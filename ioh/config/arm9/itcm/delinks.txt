@@ -1,0 +1,42 @@
+    .text       start:0x01ff8000 end:0x01ffadf0 kind:code align:32
+    .bss        start:0x01ffae00 end:0x01ffae00 kind:bss align:32
+
+src/lib/nitro/os/os_irqHandler@01ff8000.c:
+    complete
+    .text start:0x01ff8000 end:0x01ff81e4
+
+src/lib/nitro/os/os_reset@01ff81e4.c:
+    complete
+    .text start:0x01ff81e4 end:0x01ff8480
+
+src/lib/nitro/mi/mi_dma@01ff8480.c:
+    complete
+    .text start:0x01ff8480 end:0x01ff85b8
+
+src/system/sprite/sprite@01ff85b8.cpp:
+    complete
+    .text start:0x01ff85b8 end:0x01ff8ab8
+
+src/system/render/widget_list@01ff8ab8.cpp:
+    complete
+    .text start:0x01ff8ab8 end:0x01ff8d6c
+
+src/system/render/model@01ff8d6c.cpp:
+    complete
+    .text start:0x01ff8d6c end:0x01ff8f80
+
+src/system/render/world_to_screen@01ff8f80.cpp:
+    complete
+    .text start:0x01ff8f80 end:0x01ff9108
+
+src/game/field/triangle_collision@01ff9108.cpp:
+    complete
+    .text start:0x01ff9108 end:0x01ff97ec
+
+src/game/field/map3d@01ff97ec.cpp:
+    complete
+    .text start:0x01ff97ec end:0x01ffa420
+
+src/game/field/ground@01ffa420.cpp:
+    complete
+    .text start:0x01ffa420 end:0x01ffadf0

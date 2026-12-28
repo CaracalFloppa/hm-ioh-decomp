@@ -1,0 +1,24 @@
+# What the `lint` check asks of the game's own code. Each finding is worth stopping for: a mistake, or a name that says
+# nothing. Style belongs to clang-format, and a rule the original's code can't follow is not here.
+#
+# A formula that needs its letters says so where it stands: // NOLINT(readability-identifier-length): the SDK's notation
+Checks: >-
+  -*,
+  readability-identifier-length,
+  readability-misleading-indentation,
+  clang-diagnostic-shadow-field,
+  misc-misplaced-const,
+  bugprone-argument-comment,
+  bugprone-copy-constructor-init,
+  bugprone-infinite-loop,
+  bugprone-macro-repeated-side-effects,
+  bugprone-redundant-branch-condition,
+  bugprone-sizeof-expression,
+  bugprone-suspicious-enum-usage,
+  bugprone-suspicious-memset-usage,
+  bugprone-suspicious-semicolon,
+  bugprone-undelegated-constructor
+CheckOptions:
+  # Loop counters, coordinates, a width and a height are names that everybody reads. So are words of two letters.
+  readability-identifier-length.IgnoredVariableNames: "^([ijk]|[dp]?[xyz][0-9]?|[wh]|id|to|at|on|up|ok|lo|hi|hp|bg)$"
+  readability-identifier-length.IgnoredParameterNames: "^([ijk]|[dp]?[xyz][0-9]?|[wh]|id|to|at|on|up|ok|lo|hi|hp|bg)$"

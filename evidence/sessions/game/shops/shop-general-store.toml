@@ -1,0 +1,88 @@
+# The General Store (Script.bin 818, Chen; SCENE_SHOP_GENERAL_STORE through ShopMain), started from the field. A held
+# stack of three Turnips (toolbar slot 0, selected) is set up first. The list opens on Summer's seeds: Cabbage Seeds
+# (row 0, 500 G) shows its item, picked again (the buy), the quantity's ones arrow raises it to 2, Buy, "Where do you
+# want it?" Rucksack: 1000 G paid, two more packets owned. Nineteen presses of the down arrow scroll one row each to
+# the last row, "Sell Item I'm Holding" (ShopMain's SHOP_STOCK_SELL_HELD_ITEM row): picked twice, "I'll pay you 108G
+# for Turnip (3). Deal?" Sell: 108 G paid in, the turnips gone (TOOL_USE_UP). Rtn, "Come again!": the store fades
+# out and the field's HUD is built again. The session stops in the script's last fade-in: 818 ends with
+# NPC_RECORD_TALK for Chen, who is on no map here (the script was started by hand, not from a talk in the store), so
+# the command's live_inhabitant is null and the game aborts in Inhabitant::record_talk a few frames later.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/shops/ShopMain.cpp", "src/game/shops/ShopMainMenu.cpp",
+          "src/game/shops/shop_arrow_widget.cpp", "src/game/shops/shop_button_widget.cpp",
+          "src/game/shops/shop_panel.cpp"]
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0x294 bytes:00000000646464002a000300",
+    "write GAME_STATE+0x1F74:1 0",
+    "write [PLAYER+0x524] bytes:00000000646464002a000300",
+    "call Player::held_stack_store [FIELD+0x7A4] [PLAYER+0x524] 0",
+    "call Player::held_item_object_create [FIELD+0x7A4] 0",
+    "write GAME_STATE+0xB0:1 1",
+    "call Player::action_ring_queue_command [FIELD+0x7A4] {ACTION_IDLE:x} 0 0 0xFFFFFFFF 0 0xFFFFFFFF",
+    "step 60",
+    "expect GAME_STATE+0x64 == 314159",
+    "call item_count_owned {ITEM_TURNIP:x} -> == 3",
+    "call item_count_owned {ITEM_CABBAGE_SEEDS:x} -> == 0",
+    # "Welcome to my store!", then the list
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SHOP_SCRIPT_CHEN} 0 0 0 0 0 0 0",
+    "step 300",
+    "touch 128 96 settle=300",
+    "shot 80-list",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0x10",
+    "call ShopMain::mode_get SCREEN -> == 0",
+    # buy two Cabbage Seeds into the rucksack
+    "touch 100 45 settle=60",
+    "call ShopMain::selected_row_item_id SCREEN -> == {ITEM_CABBAGE_SEEDS:x}",
+    "touch 100 45 settle=120",
+    "shot 81-quantity",
+    "touch 205 62 settle=60",
+    "shot 82-quantity-2",
+    "touch 80 140 settle=200",
+    "touch 128 80 settle=200",
+    "shot 83-thanks",
+    "touch 128 96 settle=120",
+    "touch 128 96 settle=200",
+    "expect GAME_STATE+0x64 == 313159",
+    "call item_count_owned {ITEM_CABBAGE_SEEDS:x} -> == 2",
+    # down to the last row and sell the held turnips
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "touch 128 176 settle=60",
+    "shot 84-last-row",
+    "touch 100 155 settle=60",
+    "touch 100 155 settle=200",
+    "shot 85-deal",
+    "touch 128 108 settle=200",
+    "expect GAME_STATE+0x64 == 313267",
+    "call item_count_owned {ITEM_TURNIP:x} -> == 0",
+    "touch 128 96 settle=200",
+    "touch 128 96 settle=200",
+    # Rtn, "Come again!", the HUD again
+    "touch 240 180 settle=200",
+    "shot 86-come-again",
+    "touch 128 96 settle=1",
+    "step 120",
+    "shot 87-field",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "expect PLAYER+0xC >= 0x12FB",
+    "expect PLAYER+0xC < 0x1314",
+    "expect GAME_STATE+0x64 == 313267",
+]

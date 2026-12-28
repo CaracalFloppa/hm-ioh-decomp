@@ -1,0 +1,132 @@
+# The storage-screen duplication (docs/bugs.md, Player::held_item_sync_from_toolbar) and the batch it cooks
+# (CookWindow::count_step), from the Refrigerator (Script.bin 118). Two Milks (quality, size and freshness
+# 100) in the toolbar's slot A are taken out (A): the hand holds them. On the storage screen slot A's cell is held
+# one at a time and moved by hand, page turned, into the rucksack's third page, then the two Milks into the
+# Refrigerator. At the close the toolbar's slot A is empty but still selected, and the hand holds the Milk with a
+# count of 0. Dragged onto the player it goes into the rucksack (PUT_IN: picked_stack_store), a Milk stack of 0 in
+# the first cell; the two real Milks are still in the Refrigerator.
+# The cook screen (Script.bin 186): the pot takes the best Milk at hand, and on a tie the larger stack, so the
+# Refrigerator is emptied first, as a player takes the real Milks out. Hot Milk (its recipe one Milk): the make-count
+# window's most is 0 (pot_max_make_count), its arrows are built (max != 1), DOWN goes 1 -> 0 -> 65535 (the u16 count
+# wraps), and Make stores the batch: 99 Hot Milks in every rucksack cell (36) and the toolbar's free slot, 3663; the
+# rest of the 65535 is lost. The Milk stack of 0 is used up.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/player/player_base.cpp", "src/ui/rucksack/equip_page.cpp", "src/ui/rucksack/BoxItemEquip.cpp",
+          "src/game/cooking/CookWindow.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::rucksack_clear GAME_STATE",
+    "call GameState::refrigerator_clear GAME_STATE",
+    "write GAME_STATE+0x294+12 bytes:00000000646464004f000200",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "key A settle=120",
+    "expect GAME_STATE+0xBA:2 == 0x4f",
+    "expect GAME_STATE+0xBC:2 == 2",
+    "expect GAME_STATE+0x1F74:1 == 1",
+    "expect [FIELD+0x7A4]+0x45A:1 == 1",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_REFRIGERATOR} 0 0 0 0 0 0 0",
+    "step 400",
+    "shot f1-refrigerator",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 11",
+    # The equipment page (the left arrow wraps to it): slot A's cell is selected and holds the two Milks.
+    "touch 8 48 settle=120",
+    "expect [SCREEN+0x1C]+0x05:1 == 3",
+    "expect EQUIP_PAGE+0x10:1 == 1",
+    "expect [EQUIP_CELLS+4]+0x12:1 == 1",
+    "expect [EQUIP_CELLS+4]+0x1E:2 == 2",
+    # A tap holds one; the left arrow turns to the rucksack's third page with it held.
+    "touch 155 51 settle=60",
+    "expect [EQUIP_CELLS+4]+0x0F:1 == 0",
+    "touch 8 48 settle=120",
+    "expect [SCREEN+0x1C]+0x05:1 == 2",
+    "expect SCREEN+0x24 != 0",
+    # Into an empty cell one by one (ItemCell::take_one, then the last one whole: stack_merge clears the cell).
+    "touch 25 36 settle=60",
+    "expect [RUCK_CELLS_3]+0x1E:2 == 1",
+    "expect [EQUIP_CELLS+4]+0x1E:2 == 1",
+    "expect [EQUIP_CELLS+4]+0x0F:1 == 1",
+    "touch 25 36 settle=60",
+    "shot f2-moved",
+    "expect [RUCK_CELLS_3]+0x1C:2 == 0x4f",
+    "expect [RUCK_CELLS_3]+0x1E:2 == 2",
+    "expect SCREEN+0x24 == 0",
+    # The emptied cell was never on screen, so its deselect never ran: still selected, slot A still the page's.
+    "expect [EQUIP_CELLS+4]+0x1C:2 == 0xffff",
+    "expect [EQUIP_CELLS+4]+0x1E:2 == 0",
+    "expect [EQUIP_CELLS+4]+0x12:1 == 1",
+    "expect EQUIP_PAGE+0x10:1 == 1",
+    # Both Milks into the Refrigerator: a tap holds one, R the whole stack, a second tap moves it (StorageCell::tap).
+    "touch 25 36 settle=60",
+    "key R settle=60",
+    "expect [RUCK_CELLS_3]+0x0F:1 == 1",
+    "touch 25 36 settle=60",
+    "expect [BOX_CELLS]+0x1C:2 == 0x4f",
+    "expect [BOX_CELLS]+0x1E:2 == 2",
+    "expect [RUCK_CELLS_3]+0x1C:2 == 0xffff",
+    # Rtn: the toolbar's slot A is written back empty and still selected; held_item_sync_from_toolbar gives the hand
+    # slot A's count, 0, and keeps the Milk and its grades: the hand holds a Milk stack of 0 (not empty: an id).
+    "touch 237 184 settle=400",
+    "shot f3-closed",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "expect GAME_STATE+0x294+20:2 == 0xffff",
+    "expect GAME_STATE+0x294+22:2 == 0",
+    "expect GAME_STATE+0x1F74:1 == 1",
+    "expect [FIELD+0x7A4]+0x45A:1 == 1",
+    "expect GAME_STATE+0xB2 == 0",
+    "expect GAME_STATE+0xB6 == 0x646464",
+    "expect GAME_STATE+0xBA:2 == 0x4f",
+    "expect GAME_STATE+0xBC:2 == 0",
+    "expect GAME_STATE+0x984+8:2 == 0x4f",
+    "expect GAME_STATE+0x984+10:2 == 2",
+    "call container_count_units {ITEM_MILK:x} 2 -> == 0",
+    # The held Milk dragged onto the player: a Milk stack of 0 in the rucksack's first cell, the hand empty.
+    "touch 128 63 held=10 settle=0",
+    "touch 128 70 held=3 settle=0",
+    "touch 128 78 held=3 settle=0",
+    "touch 128 86 held=3 settle=0",
+    "touch 128 96 held=10 settle=200",
+    "shot f4-put-in",
+    "expect GAME_STATE+0xBA:2 == 0xffff",
+    "expect GAME_STATE+0x1F74:1 == 0xff",
+    "expect GAME_STATE+0xE4+4 == 0x646464",
+    "expect GAME_STATE+0xE4+8:2 == 0x4f",
+    "expect GAME_STATE+0xE4+10:2 == 0",
+    "expect GAME_STATE+0x984+8:2 == 0x4f",
+    "expect GAME_STATE+0x984+10:2 == 2",
+    # Cook Hot Milk from the Milk stack of 0 (the Soup / Drink tab, 22 rows down).
+    "call GameState::refrigerator_clear GAME_STATE",
+    "call GameState::recipe_known_set GAME_STATE 0x88 1",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_KITCHEN} 0 0 0 0 0 0 0",
+    "step 120",
+    { each = "x y settle", do = [
+        "touch {x} {y} settle={settle}",
+    ], rows = [
+        "128   76  400 | 242   58  200 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "100  133  200 | 100  133  200 | 128  144  300 |  65  163  300",
+        "128  108  300",
+    ] },
+    "shot f5-window",
+    "expect [SCREEN+0x1C]+0x0A:2 == 0x88",
+    "expect [SCREEN+0x1C]+0x0C:2 == 1",
+    "expect [SCREEN+0x1C]+0x0E:2 == 0",
+    "expect [SCREEN+0x1C]+0x07:1 == 2",
+    "touch 209 118 settle=30",
+    "expect [SCREEN+0x1C]+0x0C:2 == 0",
+    "touch 209 118 settle=30",
+    "shot f6-count",
+    "expect [SCREEN+0x1C]+0x0C:2 == 0xffff",
+    "touch 65 148 settle=400",
+    "shot f7-made",
+    "call container_count_units {ITEM_HOT_MILK:x} 2 -> == 3564",
+    "call container_count_units {ITEM_HOT_MILK:x} 1 -> == 99",
+    "call container_count_units {ITEM_MILK:x} 2 -> == 0",
+    "expect GAME_STATE+0xE4+8:2 == 0x88",
+    "expect GAME_STATE+0xE4+10:2 == 99",
+    "expect GAME_STATE+0x294+20:2 == 0x88",
+    "expect GAME_STATE+0x294+22:2 == 99",
+]

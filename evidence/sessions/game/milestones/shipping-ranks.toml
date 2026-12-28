@@ -1,0 +1,40 @@
+# The shipping milestones (game/milestones/shipping_milestone_check.cpp): for every rank the count one short of its threshold and
+# the threshold itself, the event started with its rank and item, and the item's rank after it; no event past the last.
+save = "saves/IoH-newgame.sav"
+covers = ["src/game/milestones/shipping_milestone_check.cpp"]
+
+steps = [
+    "step 120",
+    # A script that only waits, so that the field takes no pending event meanwhile.
+    "write [PLAYER+0x524] bytes:524946461900000053435220434f44450d0000000000000022ff7f210300000020",
+    "call ScriptVm::parse PLAYER [PLAYER+0x524] 0 -> == 1",
+    { each = "item        rank    count  item_id               crc   event_arg    event_id  shipping_rank", do = [
+        "write [PLAYER+0x524] bytes:524946461900000053435220434f44450d0000000000000022ff7f210300000020",
+        "call ScriptVm::parse PLAYER [PLAYER+0x524] 0 -> == 1",
+        "call memset PLAYER+0x750 0xa5 0x1c",
+        "call GameState::shipping_rank_set GAME_STATE {item} {rank}",
+        "call GameState::shipping_add GAME_STATE {item} 0x80000000",
+        "call GameState::shipping_add GAME_STATE {item} {count}",
+        "call shipping_milestone_check {item_id}",
+        "call MATH_CalcCRC32POSIX resource_cache_crc32_table PLAYER+0x750 0x1c -> == {crc}",
+        "expect PLAYER+0x750 == {event_arg}",
+        "expect PLAYER+0x52c == {event_id}",
+        "call GameState::shipping_rank_get GAME_STATE {item} -> == {shipping_rank}",
+    ], rows = [
+        "  42         0x0      999  {ITEM_TURNIP}  0xc8ec28ff  0xa5a5a5a5  0xffffffff            0x0",
+        "  42         0x0     1000  {ITEM_TURNIP}  0x15560da8         0x1       0x34a            0x1",
+        "  42         0x1     1999  {ITEM_TURNIP}  0xc8ec28ff  0xa5a5a5a5       0x34a            0x1",
+        "  42         0x1     2000  {ITEM_TURNIP}  0x16c58c45         0x2       0x34a            0x2",
+        "  42         0x2     3999  {ITEM_TURNIP}  0xc8ec28ff  0xa5a5a5a5       0x34a            0x2",
+        "  42         0x2     4000  {ITEM_TURNIP}  0x17b4f31e         0x3       0x34a            0x3",
+        "  42         0x3     5999  {ITEM_TURNIP}  0xc8ec28ff  0xa5a5a5a5       0x34a            0x3",
+        "  42         0x3     6000  {ITEM_TURNIP}  0x11e28f9f         0x4       0x34a            0x4",
+        "  42         0x4     7999  {ITEM_TURNIP}  0xc8ec28ff  0xa5a5a5a5       0x34a            0x4",
+        "  42         0x4     8000  {ITEM_TURNIP}  0x1093f0c4         0x5       0x34a            0x5",
+        "  42         0x5     9999  {ITEM_TURNIP}  0xc8ec28ff  0xa5a5a5a5       0x34a            0x5",
+        "  42         0x5    10000  {ITEM_TURNIP}  0x13007129         0x6       0x34a            0x6",
+        "  42         0x6  2000000  {ITEM_TURNIP}  0xc8ec28ff  0xa5a5a5a5       0x34a            0x6",
+        "  42  0xffffffff  2000000  {ITEM_TURNIP}  0xc8ec28ff  0xa5a5a5a5       0x34a     0xffffffff",
+        "  60         0x0   500000  {ITEM_APPLE}   0x9b4aedf8         0x1       0x34a            0x1",
+    ] },
+]

@@ -1,0 +1,10 @@
+# What two inhabitants say to a chick and a chicken in hand (game/npcs/gift_reaction.cpp).
+save = "saves/IoH-newgame.sav"
+covers = ["src/game/npcs/gift_reaction.cpp"]
+
+steps = [
+    "step 120",
+    # A chicken in hand reads past the table (bugs.md); the id is one retail passes.
+    "call item_reaction_get 4 {ITEM_CHICK:x} -> == 0",
+    "call item_reaction_get 11 {ITEM_CHICKEN:x} -> == 0xf",
+]

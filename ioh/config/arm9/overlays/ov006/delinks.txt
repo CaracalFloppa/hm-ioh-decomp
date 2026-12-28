@@ -1,0 +1,488 @@
+    .text       start:0x0216bd80 end:0x0218dcb0 kind:code align:32
+    .rodata     start:0x0218dcb0 end:0x02190f98 kind:rodata align:4
+    .ctor       start:0x02190f98 end:0x02190f98 kind:rodata align:4
+    .data       start:0x02190fa0 end:0x02192a40 kind:data align:32
+    .bss        start:0x02192a40 end:0x021950e8 kind:bss align:32
+
+src/game/wifi/wifi_setup_scene.cpp:
+    complete
+    .text start:0x0216bd80 end:0x0216bea8
+    .data start:0x02190fa0 end:0x02190fbc
+    .bss start:0x02192a40 end:0x02192a4c
+
+src/lib/wifi/setup/aoss.c:
+    complete
+    .text start:0x0216bea8 end:0x0216e0f4
+    .rodata start:0x0218dcb0 end:0x0218dcb4
+    .data start:0x02190fbc end:0x02191034
+    .bss start:0x02192a4c end:0x02193818
+
+src/lib/wifi/setup/aosslink.c:
+    complete
+    .text start:0x0216e0f4 end:0x0216e6d4
+    .data start:0x02191034 end:0x02191064
+    .bss start:0x02193820 end:0x02193980
+
+src/lib/wifi/setup/apc.c:
+    complete
+    .text start:0x0216e6d4 end:0x0216ed30
+    .bss start:0x02193980 end:0x021939d0
+
+src/lib/wifi/setup/atermset.c:
+    complete
+    .text start:0x0216ed30 end:0x02172518
+    .rodata start:0x0218dcb4 end:0x021904e4
+    .data start:0x02191064 end:0x0219112c
+    .bss start:0x021939d0 end:0x02194f04
+
+src/lib/wifi/setup/anime.c:
+    complete
+    .text start:0x02172518 end:0x021726f0
+    .rodata start:0x021904e4 end:0x021904e8
+    .bss start:0x02194f04 end:0x02194f08
+
+src/lib/wifi/setup/button.c:
+    complete
+    .text start:0x021726f0 end:0x02172d64
+    .rodata start:0x021904e8 end:0x0219051c
+    .bss start:0x02194f08 end:0x02194f0c
+
+src/lib/wifi/setup/comment.c:
+    complete
+    .text start:0x02172d64 end:0x02172e84
+    .data start:0x0219112c end:0x02191140
+    .bss start:0x02194f0c end:0x02194f10
+
+src/lib/wifi/setup/common.c:
+    complete
+    .text start:0x02172e84 end:0x021730f4
+    .rodata start:0x0219051c end:0x0219056c
+    .bss start:0x02194f10 end:0x02194f50
+
+src/lib/wifi/setup/focus.c:
+    complete
+    .text start:0x021730f4 end:0x02173318
+    .rodata start:0x0219056c end:0x02190574
+    .bss start:0x02194f50 end:0x02194f54
+
+src/lib/wifi/setup/headline.c:
+    complete
+    .text start:0x02173318 end:0x02173470
+    .data start:0x02191140 end:0x02191374
+    .bss start:0x02194f54 end:0x02194f58
+
+src/lib/wifi/setup/icon.c:
+    complete
+    .text start:0x02173470 end:0x02173614
+    .rodata start:0x02190574 end:0x02190580
+    .bss start:0x02194f58 end:0x02194f5c
+
+src/lib/wifi/setup/keyboard.c:
+    complete
+    .text start:0x02173614 end:0x021752c0
+    .rodata start:0x02190580 end:0x02190844
+    .data start:0x02191374 end:0x02191554
+    .bss start:0x02194f5c end:0x02194f60
+
+src/lib/wifi/setup/keyboard10.c:
+    complete
+    .text start:0x021752c0 end:0x02176814
+    .rodata start:0x02190844 end:0x02190954
+    .bss start:0x02194f60 end:0x02194f64
+
+src/lib/wifi/setup/libAoss.c:
+    complete
+    .text start:0x02176814 end:0x021769f0
+    .rodata start:0x02190954 end:0x02190960
+    .bss start:0x02194f64 end:0x02194f6c
+
+src/lib/wifi/setup/main.c:
+    complete
+    .text start:0x021769f0 end:0x02176fc8
+    .bss start:0x02194f6c end:0x02194f8c
+
+src/lib/wifi/setup/message.c:
+    complete
+    .text start:0x02176fc8 end:0x021770e0
+    .bss start:0x02194f8c end:0x02194f90
+
+src/lib/wifi/setup/move.c:
+    complete
+    .text start:0x021770e0 end:0x02177520
+    .data start:0x02191554 end:0x021915b4
+    .bss start:0x02194f90 end:0x02194f94
+
+src/lib/wifi/setup/rakuraku.c:
+    complete
+    .text start:0x02177520 end:0x021776cc
+    .bss start:0x02194f94 end:0x02194f98
+
+src/lib/wifi/setup/sceneEnd.c:
+    complete
+    .text start:0x021776cc end:0x0217777c
+
+src/lib/wifi/setup/sceneInit.c:
+    complete
+    .text start:0x0217777c end:0x02177a0c
+    .data start:0x021915b4 end:0x02191758
+    .bss start:0x02194f98 end:0x02194f9c
+
+src/lib/wifi/setup/sceneMenu.c:
+    complete
+    .text start:0x02177a0c end:0x02177f84
+    .rodata start:0x02190960 end:0x02190998
+    .data start:0x02191758 end:0x0219179c
+    .bss start:0x02194f9c end:0x02194fa4
+
+src/lib/wifi/setup/sceneOptErase.c:
+    complete
+    .text start:0x02177f84 end:0x02178368
+    .data start:0x0219179c end:0x021917b0
+    .bss start:0x02194fa4 end:0x02194fa8
+
+src/lib/wifi/setup/sceneOptErase1.c:
+    complete
+    .text start:0x02178368 end:0x02178594
+    .data start:0x021917b0 end:0x021917c4
+
+src/lib/wifi/setup/sceneOptInfo.c:
+    complete
+    .text start:0x02178594 end:0x02178a44
+    .data start:0x021917c4 end:0x02191820
+
+src/lib/wifi/setup/sceneOptMenu.c:
+    complete
+    .text start:0x02178a44 end:0x0217915c
+    .rodata start:0x02190998 end:0x02190a00
+    .data start:0x02191820 end:0x02191850
+    .bss start:0x02194fa8 end:0x02194fb4
+
+src/lib/wifi/setup/sceneOptMovComm.c:
+    complete
+    .text start:0x0217915c end:0x021793d4
+    .data start:0x02191850 end:0x02191864
+    .bss start:0x02194fb4 end:0x02194fb8
+
+src/lib/wifi/setup/sceneOptMovComplete.c:
+    complete
+    .text start:0x021793d4 end:0x021795e4
+
+src/lib/wifi/setup/sceneOptMovConfirm.c:
+    complete
+    .text start:0x021795e4 end:0x02179810
+
+src/lib/wifi/setup/sceneOptMovConfirm1.c:
+    complete
+    .text start:0x02179810 end:0x02179b5c
+    .data start:0x02191864 end:0x02191878
+    .bss start:0x02194fb8 end:0x02194fbc
+
+src/lib/wifi/setup/sceneOptMovDisconnect.c:
+    complete
+    .text start:0x02179b5c end:0x02179d44
+    .data start:0x02191878 end:0x0219188c
+    .bss start:0x02194fbc end:0x02194fc0
+
+src/lib/wifi/setup/sceneOptMovFailure.c:
+    complete
+    .text start:0x02179d44 end:0x0217a0ac
+    .data start:0x0219188c end:0x021918a0
+    .bss start:0x02194fc0 end:0x02194fc4
+
+src/lib/wifi/setup/sceneOptMovUser.c:
+    complete
+    .text start:0x0217a0ac end:0x0217a484
+    .data start:0x021918a0 end:0x021918b4
+    .bss start:0x02194fc4 end:0x02194fc8
+
+src/lib/wifi/setup/sceneOptMovWait.c:
+    complete
+    .text start:0x0217a484 end:0x0217a87c
+    .data start:0x021918b4 end:0x021918c8
+    .bss start:0x02194fc8 end:0x02194fcc
+
+src/lib/wifi/setup/sceneSetAossButton.c:
+    complete
+    .text start:0x0217a87c end:0x0217ae38
+    .data start:0x021918c8 end:0x0219190c
+    .bss start:0x02194fcc end:0x02194fd4
+
+src/lib/wifi/setup/sceneSetAossComplete.c:
+    complete
+    .text start:0x0217ae38 end:0x0217b02c
+    .data start:0x0219190c end:0x02191920
+    .bss start:0x02194fd4 end:0x02194fd8
+
+src/lib/wifi/setup/sceneSetApList.c:
+    complete
+    .text start:0x0217b02c end:0x0217c5c8
+    .rodata start:0x02190a00 end:0x02190a88
+    .data start:0x02191920 end:0x02191938
+    .bss start:0x02194fd8 end:0x02194fe0
+
+src/lib/wifi/setup/sceneSetEdit32.c:
+    complete
+    .text start:0x0217c5c8 end:0x0217d108
+    .rodata start:0x02190a88 end:0x02190ab4
+    .data start:0x02191938 end:0x021919a8
+    .bss start:0x02194fe0 end:0x02194fe4
+
+src/lib/wifi/setup/sceneSetEditAddress.c:
+    complete
+    .text start:0x0217d108 end:0x0217ddd0
+    .rodata start:0x02190ab4 end:0x02190b00
+    .data start:0x021919a8 end:0x02191a20
+    .bss start:0x02194fe4 end:0x02194fe8
+
+src/lib/wifi/setup/sceneSetError.c:
+    complete
+    .text start:0x0217ddd0 end:0x0217e404
+    .rodata start:0x02190b00 end:0x02190b2c
+    .data start:0x02191a20 end:0x02191a38
+    .bss start:0x02194fe8 end:0x02194fec
+
+src/lib/wifi/setup/sceneSetList.c:
+    complete
+    .text start:0x0217e404 end:0x021808e0
+    .rodata start:0x02190b2c end:0x02190c34
+    .data start:0x02191a38 end:0x02191ab8
+    .bss start:0x02194fec end:0x02194ff8
+
+src/lib/wifi/setup/sceneSetListSave.c:
+    complete
+    .text start:0x021808e0 end:0x02180b00
+    .data start:0x02191ab8 end:0x02191afc
+
+src/lib/wifi/setup/sceneSetRakuButton.c:
+    complete
+    .text start:0x02180b00 end:0x02180f18
+    .data start:0x02191afc end:0x02191b10
+    .bss start:0x02194ff8 end:0x02194ffc
+
+src/lib/wifi/setup/sceneSetRakuButton1.c:
+    complete
+    .text start:0x02180f18 end:0x02181368
+    .data start:0x02191b10 end:0x02191b24
+    .bss start:0x02194ffc end:0x02195000
+
+src/lib/wifi/setup/sceneSetRakuComplete.c:
+    complete
+    .text start:0x02181368 end:0x02181570
+    .data start:0x02191b24 end:0x02191b38
+    .bss start:0x02195000 end:0x02195004
+
+src/lib/wifi/setup/sceneSetRakuReady.c:
+    complete
+    .text start:0x02181570 end:0x02181a04
+    .data start:0x02191b38 end:0x02191b7c
+    .bss start:0x02195004 end:0x02195008
+
+src/lib/wifi/setup/sceneSetSearch.c:
+    complete
+    .text start:0x02181a04 end:0x02181ee8
+    .data start:0x02191b7c end:0x02191bc0
+    .bss start:0x02195008 end:0x0219500c
+
+src/lib/wifi/setup/sceneSetSelectAp.c:
+    complete
+    .text start:0x02181ee8 end:0x02182c28
+    .rodata start:0x02190c34 end:0x02190ce8
+    .data start:0x02191bc0 end:0x02191c30
+    .bss start:0x0219500c end:0x02195014
+
+src/lib/wifi/setup/sceneSetSelectWay.c:
+    complete
+    .text start:0x02182c28 end:0x021833e0
+    .rodata start:0x02190ce8 end:0x02190dac
+    .data start:0x02191c30 end:0x02191c74
+    .bss start:0x02195014 end:0x0219501c
+
+src/lib/wifi/setup/sceneSetTest.c:
+    complete
+    .text start:0x021833e0 end:0x021837dc
+    .rodata start:0x02190dac end:0x02190db8
+    .data start:0x02191c74 end:0x02191cb8
+    .bss start:0x0219501c end:0x02195020
+
+src/lib/wifi/setup/sceneSetTestComplete.c:
+    complete
+    .text start:0x021837dc end:0x02183a50
+    .data start:0x02191cb8 end:0x02191ccc
+    .bss start:0x02195020 end:0x02195024
+
+src/lib/wifi/setup/sceneSetTestConfirm.c:
+    complete
+    .text start:0x02183a50 end:0x02183ca4
+    .rodata start:0x02190db8 end:0x02190dc4
+    .data start:0x02191ccc end:0x02191ce0
+
+src/lib/wifi/setup/sceneSetUsbComplete.c:
+    complete
+    .text start:0x02183ca4 end:0x02183eb0
+    .data start:0x02191ce0 end:0x02191cf4
+    .bss start:0x02195024 end:0x02195028
+
+src/lib/wifi/setup/sceneSetUsbReady.c:
+    complete
+    .text start:0x02183eb0 end:0x0218423c
+    .data start:0x02191cf4 end:0x02191d38
+    .bss start:0x02195028 end:0x0219502c
+
+src/lib/wifi/setup/sceneSetUsbReady1.c:
+    complete
+    .text start:0x0218423c end:0x02184838
+    .data start:0x02191d38 end:0x02191d7c
+    .bss start:0x0219502c end:0x02195030
+
+src/lib/wifi/setup/screen.c:
+    complete
+    .text start:0x02184838 end:0x02184a4c
+    .bss start:0x02195030 end:0x0219503c
+
+src/lib/wifi/setup/scrollBar.c:
+    complete
+    .text start:0x02184a4c end:0x02185110
+    .rodata start:0x02190dc4 end:0x02190dcc
+    .bss start:0x0219503c end:0x02195040
+
+src/lib/wifi/setup/search.c:
+    complete
+    .text start:0x02185110 end:0x021855a8
+    .rodata start:0x02190dcc end:0x02190e1c
+    .bss start:0x02195040 end:0x02195044
+
+src/lib/wifi/setup/setting.c:
+    complete
+    .text start:0x021855a8 end:0x0218610c
+    .rodata start:0x02190e1c end:0x02190e20
+    .data start:0x02191d7c end:0x02191d8c
+    .bss start:0x02195044 end:0x02195048
+
+src/lib/wifi/setup/sound.c:
+    complete
+    .text start:0x0218610c end:0x0218625c
+    .data start:0x02191d8c end:0x02191da4
+    .bss start:0x02195048 end:0x0219504c
+
+src/lib/wifi/setup/step.c:
+    complete
+    .text start:0x0218625c end:0x02186d98
+    .rodata start:0x02190e20 end:0x02190e54
+    .data start:0x02191da4 end:0x02191e1c
+    .bss start:0x0219504c end:0x02195054
+
+src/lib/wifi/setup/usbap.c:
+    complete
+    .text start:0x02186d98 end:0x0218747c
+    .rodata start:0x02190e54 end:0x02190eac
+    .bss start:0x02195054 end:0x02195058
+
+src/lib/wifi/setup/window.c:
+    complete
+    .text start:0x0218747c end:0x02187fe4
+    .rodata start:0x02190eac end:0x02190f70
+    .bss start:0x02195058 end:0x0219505c
+
+src/lib/wifi/setup/dwc_mov_mbp.c:
+    complete
+    .text start:0x02187fe4 end:0x02188c7c
+    .data start:0x02191e1c end:0x02192108
+    .bss start:0x0219505c end:0x02195060
+
+src/lib/wifi/setup/dwc_mov_wh.c:
+    complete
+    .text start:0x02188c7c end:0x02189e1c
+    .data start:0x02192108 end:0x021929b8
+    .bss start:0x02195060 end:0x02195068
+
+src/lib/wifi/setup/dwc_moveid.c:
+    complete
+    .text start:0x02189e1c end:0x0218ac74
+    .bss start:0x02195068 end:0x0219506c
+
+src/lib/wifi/setup/archive.c:
+    complete
+    .text start:0x0218ac74 end:0x0218b0ec
+    .rodata start:0x02190f70 end:0x02190f74
+    .data start:0x021929b8 end:0x021929e4
+    .bss start:0x0219506c end:0x02195070
+
+src/lib/wifi/setup/cell.c:
+    complete
+    .text start:0x0218b0ec end:0x0218b6a8
+    .bss start:0x02195070 end:0x02195074
+
+src/lib/wifi/setup/cellInfo.c:
+    complete
+    .text start:0x0218b6a8 end:0x0218b808
+    .bss start:0x02195074 end:0x0219507c
+
+src/lib/wifi/setup/deque.c:
+    complete
+    .text start:0x0218b808 end:0x0218b948
+
+src/lib/wifi/setup/effect.c:
+    complete
+    .text start:0x0218b948 end:0x0218bc58
+    .rodata start:0x02190f74 end:0x02190f80
+    .bss start:0x0219507c end:0x02195080
+
+src/lib/wifi/setup/font.c:
+    complete
+    .text start:0x0218bc58 end:0x0218c460
+    .rodata start:0x02190f80 end:0x02190f8c
+    .data start:0x021929e4 end:0x02192a24
+    .bss start:0x02195080 end:0x02195084
+
+src/lib/wifi/setup/foundation.c:
+    complete
+    .text start:0x0218c460 end:0x0218c4b8
+    .rodata start:0x02190f8c end:0x02190f94
+
+src/lib/wifi/setup/graphics.c:
+    complete
+    .text start:0x0218c4b8 end:0x0218c7ec
+
+src/lib/wifi/setup/heap.c:
+    complete
+    .text start:0x0218c7ec end:0x0218c940
+    .bss start:0x02195084 end:0x02195088
+
+src/lib/wifi/setup/input.c:
+    complete
+    .text start:0x0218c940 end:0x0218d0d0
+    .bss start:0x02195088 end:0x021950a0
+
+src/lib/wifi/setup/interrupt.c:
+    complete
+    .text start:0x0218d0d0 end:0x0218d1a8
+    .bss start:0x021950a0 end:0x021950a8
+
+src/lib/wifi/setup/list.c:
+    complete
+    .text start:0x0218d1a8 end:0x0218d278
+
+src/lib/wifi/setup/obj.c:
+    complete
+    .text start:0x0218d278 end:0x0218d40c
+    .bss start:0x021950a8 end:0x021950ac
+
+src/lib/wifi/setup/objVram.c:
+    complete
+    .text start:0x0218d40c end:0x0218d684
+    .bss start:0x021950ac end:0x021950b0
+
+src/lib/wifi/setup/str.c:
+    complete
+    .text start:0x0218d684 end:0x0218d6f8
+
+src/lib/wifi/setup/sub.c:
+    complete
+    .text start:0x0218d6f8 end:0x0218d974
+    .bss start:0x021950b0 end:0x021950e4
+
+src/lib/wifi/setup/task.c:
+    complete
+    .text start:0x0218d974 end:0x0218dcb0
+    .rodata start:0x02190f94 end:0x02190f98
+    .bss start:0x021950e4 end:0x021950e8

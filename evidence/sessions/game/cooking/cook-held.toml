@@ -1,0 +1,72 @@
+# The cook screen is not a second producer of the hand's stack of 0 (docs/bugs.md, Player::held_item_sync_from_toolbar).
+# Cook's destructor restores the toolbar the same way the storage screens do, and the pot draws from the toolbar, but
+# the kitchen's script (Script.bin 186) asks PLAYER_HOLDING first: with anything in the hand it only shows the
+# kitchen's sign. With the hand empty the restore has no held item to rebuild (held_item_sync_from_toolbar returns).
+save = "saves/IoH-farm.sav"
+covers = ["src/game/cooking/Cook.cpp", "src/game/player/player_base.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::rucksack_clear GAME_STATE",
+    "call GameState::refrigerator_clear GAME_STATE",
+    "write GAME_STATE+0x294+12 bytes:00000000646464004f000100",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "call GameState::recipe_known_set GAME_STATE 0x88 1",
+    "step 30",
+    "key A settle=120",
+    "expect GAME_STATE+0xBA:2 == 0x4f",
+    "expect GAME_STATE+0xBC:2 == 1",
+    "expect GAME_STATE+0x1F74:1 == 1",
+    # 1. Holding the Milk: the kitchen shows its sign and no screen opens; the hand and the slot keep their Milk.
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_KITCHEN} 0 0 0 0 0 0 0",
+    "step 120",
+    "shot h1-sign",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "touch 128 96 settle=200",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "expect GAME_STATE+0xBA:2 == 0x4f",
+    "expect GAME_STATE+0xBC:2 == 1",
+    "expect GAME_STATE+0x294+20:2 == 0x4f",
+    "expect GAME_STATE+0x294+22:2 == 1",
+    # 2. The hand empty and the one Milk in slot A: the pot takes it from the toolbar, the window offers 1 (no arrows),
+    # Make clears the slot. Closing restores the toolbar, and the empty hand stays empty.
+    # A drinks the held Milk: the hand and the slot are empty. One Milk goes back into slot A.
+    "key A settle=120",
+    "expect GAME_STATE+0xBA:2 == 0xffff",
+    "expect GAME_STATE+0x294+20:2 == 0xffff",
+    "call GameState::rucksack_clear GAME_STATE",
+    "write GAME_STATE+0x294+12 bytes:00000000646464004f000100",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "expect GAME_STATE+0xBA:2 == 0xffff",
+    "expect GAME_STATE+0x1F74:1 == 0xff",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_KITCHEN} 0 0 0 0 0 0 0",
+    "step 120",
+    { each = "x y settle", do = [
+        "touch {x} {y} settle={settle}",
+    ], rows = [
+        "128   76  400 | 242   58  200 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "100  133  200 | 100  133  200 | 128  144  300 |  65  163  300",
+        "128  108  300",
+    ] },
+    "shot h2-window",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 6",
+    "expect [SCREEN+0x1C]+0x0C:2 == 1",
+    "expect [SCREEN+0x1C]+0x0E:2 == 1",
+    "expect [SCREEN+0x1C]+0x07:1 == 0",
+    "touch 65 148 settle=400",
+    "shot h3-made",
+    "call container_count_units {ITEM_HOT_MILK:x} 2 -> == 1",
+    "expect GAME_STATE+0x294+20:2 == 0xffff",
+    "expect GAME_STATE+0x294+22:2 == 0",
+    "touch 128 96 settle=200",
+    "key B settle=200",
+    "shot h4-closed",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "expect GAME_STATE+0xBA:2 == 0xffff",
+    "expect GAME_STATE+0xBC:2 == 0",
+    "expect GAME_STATE+0x294+20:2 == 0xffff",
+]

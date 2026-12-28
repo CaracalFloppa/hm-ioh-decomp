@@ -1,0 +1,24 @@
+# The 16x16 code lookup (system/text/Font.cpp, Font::glyph16_lookup) over the game's font2x2.bin, as loaded in the
+# field: a code's index is its first place in the table; a code the table lacks is searched for through twice the
+# table's length, the heap after it included. Retail's text has two such codes, in four entries: 0x813F (a stray
+# 0x81 before a "?": bank 38 entry 0, bank 97 entry 11, bank 98 entry 102) and 0x9273 (bank 121 entry 5700: a
+# Windows-1252 apostrophe taken as a Shift-JIS lead byte, which takes the "s" after it). The key is written into the
+# event buffer as the u16 the decoder builds (the lead byte low: 0x8140 is 0x4081) and its address passed. Both
+# missing codes find nothing and give glyph 0. The table's last code, 0x0A0D, gives 1418, one past FontIndex.bin's
+# 1,418 glyphs; no text builds that key (text-and-fonts.md Edges).
+save = "saves/IoH-farm.sav"
+covers = ["src/system/text/Font.cpp", "src/system/input/input_touch_init.cpp"]
+
+steps = [
+    "step 120",
+    "write [PLAYER+0x524]:2 0x4081",
+    "call Font::glyph16_lookup 0 [PLAYER+0x524] -> == 0",
+    "write [PLAYER+0x524]:2 0x6782",
+    "call Font::glyph16_lookup 0 [PLAYER+0x524] -> == 100",
+    "write [PLAYER+0x524]:2 0x0a0d",
+    "call Font::glyph16_lookup 0 [PLAYER+0x524] -> == 1418",
+    "write [PLAYER+0x524]:2 0x3f81",
+    "call Font::glyph16_lookup 0 [PLAYER+0x524] -> == 0",
+    "write [PLAYER+0x524]:2 0x7392",
+    "call Font::glyph16_lookup 0 [PLAYER+0x524] -> == 0",
+]

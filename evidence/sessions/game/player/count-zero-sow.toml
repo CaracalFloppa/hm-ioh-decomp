@@ -1,0 +1,26 @@
+# The sow take from a stack of 0 (Player::crop_plant_from_toolbar: count-- before the test for 0). Turnip Seeds with a
+# count of 0 in slot A, picked and used with its button: the slot reads 65535 bags and the count digits abort the
+# ARM9.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/player/player_base.cpp", "src/ui/field/PlayerEquipmentIcon.cpp"]
+data_abort = "NNS_G2dResetAnimCtrlState+0x20"
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0x294+12 bytes:00000000000000000d000000",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "key A settle=120",
+    "expect GAME_STATE+0x1F74:1 == 1",
+    "expect GAME_STATE+0x294+22:2 == 0",
+    "key A held=4 settle=120",
+    "shot s1-sown",
+    "fingerprint s1-sown",
+    "expect GAME_STATE+0x294+20:2 == 0x0d",
+    "expect GAME_STATE+0x294+22:2 == 0xffff",
+    "write s_frame_count 0",
+    "step 120",
+    "expect s_frame_count == 0",
+    # The ARM9 stopped: the screens stay as they were.
+    "fingerprint s2-frozen",
+]

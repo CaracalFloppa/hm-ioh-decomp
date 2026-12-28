@@ -1,0 +1,32 @@
+# Taps beside a neighbor start no talk (game/npcs/InhabitantManager.cpp, touch_select): Shea at the Rice Festival, as in festival-stage.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/npcs/InhabitantManager.cpp"]
+
+steps = [
+    "step 120",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_RICE_FESTIVAL_SETUP} 0 210 0 0 0 0 0",
+    "step 900",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    "expect INHABITANT+0x54 == 6",
+    "write GAME_STATE+0x38 0xffffb000",
+    "write GAME_STATE+0x40 92160",
+    "step 30",
+    "call Inhabitant::screen_hit_rectangle INHABITANT 0x21f1c80 0x21f1c84 0x21f1c88 0x21f1c8c",
+    "expect 0x21f1c80 == 0x90",
+    "expect 0x21f1c84 == 0xa4",
+    "expect 0x21f1c88 == 0x67",
+    "expect 0x21f1c8c == 0x82",
+    # To his left and to his right at the same height, above his head and below his feet: no talk. On him: the talk (event 197,
+    # his). Each tap is held for six frames: one of a single frame falls between two of the field's updates half of the time.
+    "touch 140 105 held=6 settle=10",
+    "expect FIELD+0x540 == {EVENT_NONE:x}",
+    "touch 186 105 held=6 settle=10",
+    "expect FIELD+0x540 == {EVENT_NONE:x}",
+    "touch 163 84 held=6 settle=10",
+    "expect FIELD+0x540 == {EVENT_NONE:x}",
+    "touch 154 140 held=6 settle=10",
+    "expect FIELD+0x540 == {EVENT_NONE:x}",
+    "shot a0-beside",
+    "touch 163 105 held=6 settle=10",
+    "expect FIELD+0x540 == {EVENT_TALK_SHEA}",
+]

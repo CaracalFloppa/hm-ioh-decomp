@@ -1,0 +1,36 @@
+# The Snow Festival ceremony (Script.bin 759, EVENT_SNOW_FESTIVAL_CEREMONY) with Pierre as the only helper: every
+# STAT_SNOW_FESTIVAL_HELPER_* stat 0 but Pierre's, no child. The ceremony ranks each helper by their friendship
+# (RANKING_INSERT) and spawns the ranked inhabitants at the places its records give (NPC_SPAWN). Under Pierre's stat
+# the script inserts NPC_ELLIOT (4) with Pierre's friendship: the one inhabitant placed is Elliot, and Pierre is not
+# there (docs/bugs.md). The meadow is entered with the inhabitants' loading skipped, so only the spawned ones are live.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/script/field_scene_commands.cpp"]
+
+steps = [
+    "step 120",
+    "write PLAYER+0x468 0",
+    "write PLAYER+0x470 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_ELLIOT} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_NATALIE} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_FELICIA} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_CHARLIE} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_JULIA} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_VAUGHN} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_ELIZA} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_DENNY} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_LANNA} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_SABRINA} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_MARK} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_CHELSEA} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_CHILD} 0",
+    "call GameState::stat_set GAME_STATE {STAT_CHILD_STAGE} 0",
+    "call GameState::stat_set GAME_STATE {STAT_SNOW_FESTIVAL_HELPER_PIERRE} 1",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SNOW_FESTIVAL_CEREMONY} 0 0 0 0 0 0 0",
+    "step 900",
+    "shot 20-ceremony",
+    # One rank, and it is Elliot's.
+    "expect PLAYER+0x468 == 4",
+    "expect PLAYER+0x470 == 0",
+    "call InhabitantManager::live_find INHABITANTS 4 -> != 0",
+    "call InhabitantManager::live_find INHABITANTS 7 -> == 0",
+]

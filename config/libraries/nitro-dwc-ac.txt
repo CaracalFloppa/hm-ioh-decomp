@@ -1,0 +1,132 @@
+common/wifi_include/nitro-dwc-ac/ac.h
+  from libraries/ac/include/ac.h
+  = 1-68
+  = 71-153
+
+common/wifi_include/nitro-dwc-ac/callback.h
+  from libraries/ac/include/callback.h
+  = 1-6
+  + void DWCi_AC_CallBackWCM(WCMNotice *notice);
+  = 8-9
+
+common/wifi_include/nitro-dwc-ac/search.h
+  from libraries/ac/include/search.h
+  = 1-8
+  + void DWCi_AC_SearchReStart(u8 phase);
+  = 10-11
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/beacon.c
+  from libraries/ac/src/beacon.c
+  = 1-12
+  + static void UpDateList(int no, WMBssDesc *bssdesc, u8 channel, ACWORK *wk);
+  = 14-28
+  +         } else if (bssdesc->ssidLength == 1 || bssdesc->ssid[0] == ' ') {
+  = 30-142
+  +         UpDateList(find, bssdesc, channel, wk);
+  = 144-170
+  + static void UpDateList(int no, WMBssDesc *bssdesc, u8 channel, ACWORK *wk)
+  = 172-210
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/callback.c
+  from libraries/ac/src/callback.c
+  = 1-8
+  + void DWCi_AC_CallBackWCM(WCMNotice *notice)
+  = 10-33
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/close.c
+  from libraries/ac/src/close.c
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/connect.c
+  from libraries/ac/src/connect.c
+  = 1-190
+  +         MI_CpuCopy8(&info->ap.wep[0][0], wepkey->key, WM_SIZE_WEPKEY);
+  = 192-198
+  +         MI_CpuCopy8(&info->ap.wep2[0][0], wepkey->key, 20);
+  +         wepkey->key[20] = 0;
+  = 200-216
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/dwc_ac.c
+  from libraries/ac/src/dwc_ac.c
+  = 1-16
+  + static ACHOLD *acHold;
+  = 18-62
+  +     if (result == WCM_RESULT_FAILURE || result >= WCM_RESULT_REJECT) {
+  = 64-135
+  +
+  +     if (acHold == NULL) {
+  = 379-380
+  +
+  = 136-144
+  = 159-173
+  = 188-251
+  +     if ((hd->allocState & name) != 0) {
+  = 253-254
+  = 259-264
+  = 268-295
+  = 297-335
+  = 337 indent 4 spaces
+  = 341-357
+  +     acHold->type = DWCi_ConvConnectAPType(type);
+  = 372-409
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/error.c
+  from libraries/ac/src/error.c
+  = 1-7
+  + static int GetProgramaError(int error);
+  = 9-29
+  +         return GetProgramaError(error);
+  = 31-39
+  + static int GetProgramaError(int error)
+  = 41-72
+  = 74-76
+  +             ret = DWC_AC_ECODE_WEP_FAILURE - hd->endType;
+  = 78
+  +             ret = DWC_AC_ECODE_OVER_CAPACITY - hd->endType;
+  +         } else {
+  +             ret = DWC_AC_ECODE_NOT_CONNECTED - hd->endType;
+  = 82-83
+  +         ret = DWC_AC_ECODE_DHCP - hd->endType;
+  = 85
+  +         ret = DWC_AC_ECODE_DISCONNECTED - hd->endType;
+  = 87
+  +         ret = DWC_AC_ECODE_NETCHECK_DNS - hd->endType;
+  = 89
+  +         ret = DWC_AC_ECODE_NETCHECK_1 - hd->endType;
+  = 91
+  +         ret = DWC_AC_ECODE_NETCHECK_2 - hd->endType;
+  = 93
+  +         ret = DWC_AC_ECODE_AUTH_1 - hd->endType;
+  = 95
+  +         ret = DWC_AC_ECODE_AUTH_2 - hd->endType;
+  = 97
+  +         ret = DWC_AC_ECODE_AUTH_3 - hd->endType;
+  = 99-104
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/makelist.c
+  from libraries/ac/src/makelist.c
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/retry.c
+  from libraries/ac/src/retry.c
+  = 1-19
+  +             DWCi_AC_SearchReStart(phase);
+  = 21-44
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/search.c
+  from libraries/ac/src/search.c
+  = 1-104
+  + void DWCi_AC_SearchReStart(u8 phase)
+  = 106-235
+  +     DWCi_AC_SearchReStart(phase);
+  = 237-299
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/shop_usb.c
+  from libraries/ac/src/shop_usb.c
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/start.c
+  from libraries/ac/src/start.c
+  = 1-22
+  +         int result = WCM_StartupAsync(&config, DWCi_AC_CallBackWCM);
+  = 24-33
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/test.c
+  from libraries/ac/src/test.c

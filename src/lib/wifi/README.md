@@ -1,0 +1,175 @@
+# lib/wifi
+
+NitroWiFi, DWC and GameSpy (overlay 008)
+
+Notes: docs/systems/wifi.md.
+
+Folders:
+
+- [`setup/`](setup/) The Wi-Fi Connection setup utility (overlay 006): DWC's connection-settings screens, C library code
+- [`wh/`](wh/) NitroSDK's wireless-helper demo wh.c linked into overlay 005: the local-wireless (WM) parent/child session states, scanning, channel measuring, data sharing
+
+- gamespy/, nitro-dwc/ and nitro-wifi/ are whole library files, which `kiloflop setup` makes from public sources, each at the path it has there, with the changes that [IMPORT.md](IMPORT.md) lists. Overlay 005 starts with NitroDWC's ranking session, dwc_ranksession.c (library code, rebuilt to the game's bytes); its header comment says where its names are published
+
+Sources:
+
+- [`dwc_ranksession.c`](dwc_ranksession.c)
+- `gamespy/src/GameSpy/GP/gp.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gp.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpi.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpi.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiBuddy.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiBuddy.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiBuffer.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiBuffer.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiCallback.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiCallback.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiConnect.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiConnect.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiInfo.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiInfo.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiKeys.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiKeys.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiOperation.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiOperation.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiPS3.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiPeer.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiPeer.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiProfile.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiProfile.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiSearch.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiSearch.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiTransfer.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiTransfer.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiUnique.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiUnique.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/GP/gpiUtility.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/GP/gpiUtility.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/common/gsAvailable.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/common/gsCrypt.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/common/gsLargeInt.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/common/gsMemory.c` *(made by `kiloflop setup`)* (included by nonport.c)
+- `gamespy/src/GameSpy/common/gsPlatformUtil.c` *(made by `kiloflop setup`)* (included by nonport.c)
+- `gamespy/src/GameSpy/common/gsRC4.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/common/gsSHA1.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/common/gsSSL.c` *(made by `kiloflop setup`)* (data only)
+- `gamespy/src/GameSpy/common/gsUdpEngine.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/common/gsXML.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/darray.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/ghttp/ghttp.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/ghttp/ghttpASCII.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/ghttp/ghttpBuffer.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/ghttp/ghttpBuffer.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/ghttp/ghttpCallbacks.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/ghttp/ghttpCallbacks.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/ghttp/ghttpCommon.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/ghttp/ghttpCommon.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/ghttp/ghttpConnection.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/ghttp/ghttpConnection.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/ghttp/ghttpEncryption.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/ghttp/ghttpEncryption.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/ghttp/ghttpMain.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/ghttp/ghttpMain.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/ghttp/ghttpPost.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/ghttp/ghttpPost.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/ghttp/ghttpProcess.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/ghttp/ghttpProcess.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/gstats/gbucket.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/gstats/gstats.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/gt2/gt2Main.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/gt2/gt2Message.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/gt2/gt2Socket.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/gt2/gt2Utility.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/hashtable.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/md5c.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/natneg/NATify.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/natneg/natneg.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/natneg/nninternal.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/nonport.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/qr2/qr2.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/qr2/qr2.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/qr2/qr2regkeys.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/serverbrowsing/sb_internal.h` *(made by `kiloflop setup`)* (a header)
+- `gamespy/src/GameSpy/serverbrowsing/sb_queryengine.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/serverbrowsing/sb_server.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/serverbrowsing/sb_serverbrowsing.c` *(made by `kiloflop setup`)*
+- `gamespy/src/GameSpy/serverbrowsing/sb_serverlist.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/ac/src/beacon.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/ac/src/callback.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/ac/src/close.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/ac/src/connect.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/ac/src/dwc_ac.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/ac/src/error.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/ac/src/makelist.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/ac/src/retry.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/ac/src/search.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/ac/src/shop_usb.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/ac/src/start.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/ac/src/test.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/account/src/dwc_account.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/account/src/dwc_init.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/auth/src/dwc_auth.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/auth/src/dwc_ca_cybertrust_baltimore.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-dwc/libraries/auth/src/dwc_ca_cybertrust_globalsign.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-dwc/libraries/auth/src/dwc_ca_cybertrust_gteglroot.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-dwc/libraries/auth/src/dwc_ca_cybertrust_gteroot.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-dwc/libraries/auth/src/dwc_ca_globalsign_rootcar2.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-dwc/libraries/auth/src/dwc_ca_nas_self.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-dwc/libraries/auth/src/dwc_ca_thawte_premiumserver.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-dwc/libraries/auth/src/dwc_ca_thawte_server.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-dwc/libraries/auth/src/dwc_ca_verisign_c3pcag2v2.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-dwc/libraries/auth/src/dwc_ca_verisign_c3pcag3v2.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-dwc/libraries/auth/src/dwc_ca_verisign_pca3ssv4.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-dwc/libraries/auth/src/dwc_ca_verisign_secureserver.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-dwc/libraries/auth/src/dwc_cal.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/auth/src/dwc_http.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/auth/src/dwc_nastime.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/auth/src/dwc_netcheck.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/auth/src/util_base64.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_common.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_connectinet.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_error.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_friend.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_ghttp.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_login.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_main.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_match.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_memfunc.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_nasfunc.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_ranking.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_reliable.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/base/src/dwc_transport.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/bm/src/dwc_backup.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/bm/src/dwc_bm_init.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/bm/src/util_wifiidtool.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/gs/gt2/gt2Auth.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/gs/gt2/gt2Buffer.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/gs/gt2/gt2Callback.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/gs/gt2/gt2Connection.c` *(made by `kiloflop setup`)*
+- `nitro-dwc/libraries/gs/serverbrowsing/sb_crypt.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/cps/src/network.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/soc.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_bind.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_cleanup.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_close.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_command.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_const.c` *(made by `kiloflop setup`)* (data only)
+- `nitro-wifi/libraries/soc/src/socl_create.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_list.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_misc.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_poll.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_read.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_resolve.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_shutdown.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_startup.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/soc/src/socl_write.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/ssl/src/biginteger.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/ssl/src/md5.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/ssl/src/rc4.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/ssl/src/sha1.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/ssl/src/ssl.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/stubs/md5/src/dummy_md5.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/wcm/src/aplist.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/wcm/src/cpsif.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/wcm/src/system.c` *(made by `kiloflop setup`)*
+- `nitro-wifi/libraries/wcm/src/util.c` *(made by `kiloflop setup`)*

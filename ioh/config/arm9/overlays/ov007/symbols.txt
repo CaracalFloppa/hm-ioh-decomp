@@ -1,0 +1,33 @@
+_ZN11Test3DSceneC1Ev kind:function(arm,size=0x180) addr:0x0216bd80
+_ZN11Test3DSceneD1Ev kind:function(arm,size=0x14) addr:0x0216bf00
+_ZN11Test3DSceneD0Ev kind:function(arm,size=0x1c) addr:0x0216bf14
+_ZN11Test3DScene6updateEv kind:function(arm,size=0x130) addr:0x0216bf30
+_ZN11Test3DScene6renderEv kind:function(arm,size=0x38) addr:0x0216c060
+_ZN11Test3DScene6vblankEv kind:function(arm,size=0x4) addr:0x0216c098
+_ZN11Test3DScene12display_initEv kind:function(arm,size=0x6c) addr:0x0216c09c
+_ZN11Test3DScene11frame_resetEv kind:function(arm,size=0x20) addr:0x0216c108
+_ZN11Test3DScene12colors_applyEv kind:function(arm,size=0xc0) addr:0x0216c128
+_Z15sheep_head_hideP9NNSG3dRS_ kind:function(arm,size=0x88) addr:0x0216c1e8
+_ZN18SheepWoolModelNodeC1Ev kind:function(arm,size=0x5c) addr:0x0216c270
+_ZN18SheepWoolModelNodeD1Ev kind:function(arm,size=0x14) addr:0x0216c2cc
+_ZN18SheepWoolModelNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216c2e0
+_ZN18SheepWoolModelNode6updateEv kind:function(arm,size=0xd4) addr:0x0216c2fc
+_ZN18SheepWoolModelNode6renderEv kind:function(arm,size=0x20) addr:0x0216c3d0
+_ZN15Test3DSheepWoolC1Ev kind:function(arm,size=0x250) addr:0x0216c3f0
+_ZN15Test3DSheepWoolD1Ev kind:function(arm,size=0x70) addr:0x0216c640
+_ZN15Test3DSheepWoolD0Ev kind:function(arm,size=0x78) addr:0x0216c6b0
+_ZN15Test3DSheepWool6updateEv kind:function(arm,size=0xfc) addr:0x0216c728
+_ZN15Test3DSheepWool6renderEv kind:function(arm,size=0x3c) addr:0x0216c824
+s_node_names kind:data(any) addr:0x0216c860 local
+sheep_wool_node_names kind:data(any) addr:0x0216c890
+test3d_sheep_wool_unk_0216c9f0 kind:data(any) addr:0x0216c9f0
+_ZTV11Test3DScene kind:data(word[7]) addr:0x0216ca00
+@9348 kind:data(any) addr:0x0216ca1c local
+@9349 kind:data(byte[30]) addr:0x0216ca3c local
+_ZTV18SheepWoolModelNode kind:data(word[7]) addr:0x0216ca5c
+@9889 kind:data(byte[27]) addr:0x0216ca78 local
+@9890 kind:data(any) addr:0x0216ca94 local
+_ZTV15Test3DSheepWool kind:data(word[7]) addr:0x0216caac
+s_pools kind:bss addr:0x0216cae0 local
+s_unk_0216cae8 kind:bss addr:0x0216cae8 local
+s_hide_count kind:bss addr:0x0216caec local

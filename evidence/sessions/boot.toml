@@ -1,0 +1,15 @@
+# The steps every session starts with, and the date and time the console's clock is set to.
+[boot]
+rtc = [2009, 1, 1, 12, 0, 0, 0]
+# Title (touch) -> Continue -> slot 1 -> Yes -> "Loaded" -> field.
+steps = [
+    "step 1600",
+    "shot 01-title",
+    "touch 128 96 settle=120",
+    "touch 128 96 settle=120",
+    "touch 128 65 settle=120",
+    "touch 128 65 settle=240",
+    "touch 72 160 settle=300",
+    "touch 128 96 settle=800",
+    "shot 02-field",
+]

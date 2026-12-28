@@ -1,0 +1,32 @@
+# The eat take from a stack of 0 (Player::action_ring_command_execute, ACTION_EAT: count-- before the test for 0).
+# The held Milk of 0 (fridge-dup's close, here written into slot A and restored) is drunk with its slot's button:
+# slot A and the hand read 65535 Milks, and the toolbar's count digits abort the ARM9 two frames later
+# (PlayerEquipmentIcon::count_digits_place, as in count-zero-toss).
+save = "saves/IoH-farm.sav"
+covers = ["src/game/player/player_base.cpp", "src/ui/field/PlayerEquipmentIcon.cpp"]
+data_abort = "NNS_G2dResetAnimCtrlState+0x20"
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0x294+12 bytes:00000000646464004f000200",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "key A settle=120",
+    "write GAME_STATE+0x294+12 bytes:00000000646464004f000000",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "expect GAME_STATE+0xBA:2 == 0x4f",
+    "expect GAME_STATE+0xBC:2 == 0",
+    "expect GAME_STATE+0x1F74:1 == 1",
+    "key A held=4 settle=30",
+    "shot e1-drunk",
+    "fingerprint e1-drunk",
+    "expect GAME_STATE+0x294+20:2 == 0x4f",
+    "expect GAME_STATE+0x294+22:2 == 0xffff",
+    "expect GAME_STATE+0xBC:2 == 0xffff",
+    "write s_frame_count 0",
+    "step 120",
+    "expect s_frame_count == 0",
+    # The ARM9 stopped: the screens stay as they were.
+    "fingerprint e2-frozen",
+]

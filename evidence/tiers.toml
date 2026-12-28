@@ -1,0 +1,1105 @@
+# How far each of the game's source files has come: the tiers of docs/NAMING_VOCABULARY.md. Tiers 1 to 3 can be read off the code, so
+# they aren't here. An entry says that a file has reached tier 4, "understood", and README.md in this folder tells what that takes.
+#
+# `reviewer`: the AI session that checked the file against its page (`doc`) and its tests. `editor`: the one that changed it last.
+# `hash`: of the source and its header, without comments and spaces. When the code changes, the file is back at tier 3.
+# `mutants`: how many changes were tried, and what became of them. `no_mutants`: why there are none.
+
+[exceptions]
+# The files that stay at Tier 3.
+reason = """These files of the Wi-Fi mode stay at Tier 3: they were written for Nintendo Wi-Fi Connection, which has closed, \
+or for a second DS, and the tests play one DS without the service."""
+sources = [
+    "src/game/wifi/ChatLobby.cpp",
+    "src/game/wifi/FriendList.cpp",
+    "src/game/wifi/Friendcode.cpp",
+    "src/game/wifi/RankingDisp.cpp",
+    "src/game/wifi/SubFriendList.cpp",
+    "src/game/wifi/SubVChatRoom.cpp",
+    "src/game/wifi/WifiGame.cpp",
+    "src/game/wifi/Wifisystem.cpp",
+    "src/game/wifi/friend_roster.cpp",
+    "src/game/wifi/wifi_setup_scene.cpp",
+    "src/game/wifi/wifi_voice_chat.cpp",
+    "src/game/wifi/wm_exchange_node.cpp",
+]
+
+[honest_unknowns]
+# Explicitly audited unknowns with no proven richer role yet (permitted at Tier 3+ until new evidence arrives).
+classes = [
+    "UnkClass_020688B0",  # empty polymorphic base of SubItemDetail (only empty ctor/dtor)
+    "UnkClass_020CF888",  # uncalled ctor/dtor with unread fields
+    "UnkClass_02057578",  # global sprite-layer object with unread layout fields
+]
+# Files where numbered `arg0..arg7` are authentic script/event slot parameters.
+arg_files = [
+    "src/game/script/DSFarmScriptPlayer.cpp",
+]
+
+[tu."src/system/save/save_data.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-d1", doc = "docs/systems/save-device.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/save.cpp", "tools/kit/test_host_semantics.py", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 578, sampled = 150, killed = 128, marked = 21, by_rule = 0 }, hash = "sha256:84cdc02534715260" }
+
+[tu."src/system/save/save_backup.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/save-device.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/save.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 180, sampled = 150, killed = 95, marked = 54, by_rule = 0 }, hash = "sha256:81d90c3bc0aee26c" }
+
+[tu."src/game/cooking/CookUtil.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/cooking.md", tests = ["tools/kit/test_host_semantics.py", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 514, sampled = 150, killed = 135, marked = 0, by_rule = 0 }, hash = "sha256:733c245f5a5e75b8" }
+
+[tu."src/game/cooking/BoxCook.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-c5", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 220, sampled = 60, killed = 53, marked = 0, by_rule = 1 }, hash = "sha256:1b736fe678e0b488" }
+
+[tu."src/game/cooking/BoxCookButton.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-f1", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 108, sampled = 60, killed = 50, marked = 0, by_rule = 0 }, hash = "sha256:e0bd58a3c455c996" }
+
+[tu."src/game/cooking/BoxItemCookRuck.cpp"]
+understood = { reviewer = "agent-review-5", editor = "agent-edit-6", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 35, sampled = 35, killed = 34, marked = 0, by_rule = 0 }, hash = "sha256:08f2aaa7a6f04ba1" }
+
+[tu."src/game/cooking/Cook.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-m1", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 599, sampled = 150, killed = 123, marked = 11, by_rule = 1 }, hash = "sha256:bc0110849850862c" }
+
+[tu."src/game/cooking/CookArrow.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-r2", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 136, sampled = 60, killed = 54, marked = 0, by_rule = 1 }, hash = "sha256:633fe51c48790acc" }
+
+[tu."src/game/cooking/CookButton.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-f1", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 108, sampled = 60, killed = 55, marked = 0, by_rule = 1 }, hash = "sha256:e4be0b078c699ed4" }
+
+[tu."src/game/cooking/CookWindow.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 642, sampled = 60, killed = 53, marked = 2, by_rule = 1 }, hash = "sha256:765f5700f894e7ae" }
+
+[tu."src/game/cooking/cook_pane.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-c3", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 251, sampled = 60, killed = 55, marked = 0, by_rule = 1 }, hash = "sha256:0c155b3d42addef0" }
+
+[tu."src/system/input/input.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/input.md", tests = ["tools/kit/test_host_semantics.py", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 175, sampled = 60, killed = 45, marked = 4, by_rule = 0 }, hash = "sha256:86e358e94c773a7c" }
+
+[tu."src/game/npcs/InhabitantManager.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-r1", doc = "docs/systems/npcs.md", tests = ["tools/kit/test_host_semantics.py", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 1124, sampled = 60, killed = 47, marked = 6, by_rule = 1 }, hash = "sha256:c679948a906fb3fc" }
+
+[tu."src/system/objects/ManageList.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/object-pools.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/object_pools.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 105, sampled = 60, killed = 52, marked = 0, by_rule = 0 }, hash = "sha256:b096adad28976a83" }
+
+[tu."src/system/objects/object_node.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/object-pools.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/object_pools.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 112, sampled = 60, killed = 53, marked = 0, by_rule = 0 }, hash = "sha256:ee20f195fe456549" }
+
+[tu."src/system/objects/object_pool_list.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/object-pools.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/object_pools.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 109, sampled = 60, killed = 47, marked = 9, by_rule = 0 }, hash = "sha256:3af6c1b35d31bdd8" }
+
+[tu."src/system/input/TouchManager.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-d3", doc = "docs/systems/input.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/touch.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 78, sampled = 60, killed = 57, marked = 0, by_rule = 0 }, hash = "sha256:5973c23ab6647b47" }
+
+[tu."src/system/input/touch_manager_row.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/input.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/touch.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 22, sampled = 22, killed = 22, marked = 0, by_rule = 0 }, hash = "sha256:f749bee22e6073e6" }
+
+[tu."src/system/input/input_touch_init.cpp"]
+understood = { reviewer = "agent-review-d3", editor = "release", doc = "docs/systems/input.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/touch.cpp"], boundary_audit = true, mutants = { reached = 3, sampled = 3, killed = 3, marked = 0, by_rule = 0 }, hash = "sha256:a89df3ba72147d9c" }
+
+[tu."src/ui/menu_widget.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/menus.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/touch.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 104, sampled = 60, killed = 53, marked = 0, by_rule = 1 }, hash = "sha256:0b80df09a60bc04a" }
+
+[tu."src/system/math/random.cpp"]
+understood = { reviewer = "agent-review-d3", editor = "release", doc = "docs/systems/math.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/math.cpp"], boundary_audit = true, mutants = { reached = 19, sampled = 19, killed = 19, marked = 0, by_rule = 0 }, hash = "sha256:13d359fcf4e2ed4a" }
+
+[tu."src/system/math/triangle_test.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/math.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/math.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 54, sampled = 54, killed = 54, marked = 0, by_rule = 0 }, hash = "sha256:83ba2095d3d54d6e" }
+
+[tu."src/system/debug/debug_assert_ctx.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/debug.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/debug.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 23, sampled = 23, killed = 10, marked = 13, by_rule = 0 }, hash = "sha256:dd4e273dadde5ba0" }
+
+[tu."src/system/debug/debug_print.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-d3", doc = "docs/systems/debug.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/debug.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, no_mutants = "the printing functions are empty, and the assert screen's code runs only from DebugAssertCtx::report, which nothing calls", hash = "sha256:9d19b28dee7208fb" }
+
+[tu."src/system/heap/Memory.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/heap.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/heap.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 18, sampled = 18, killed = 6, marked = 12, by_rule = 0 }, hash = "sha256:5a9aba0b688a65c7" }
+
+[tu."src/system/heap/memory_manager.c"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/heap.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/heap.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 206, sampled = 60, killed = 54, marked = 0, by_rule = 0 }, hash = "sha256:9664e61bc541ed76" }
+
+[tu."src/system/filesystem/File.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/files-and-archives.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/files.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 122, sampled = 60, killed = 49, marked = 10, by_rule = 0 }, hash = "sha256:7c04f54aa68f99e7" }
+
+[tu."src/system/filesystem/resource_bank.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/files-and-archives.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/files.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 115, sampled = 60, killed = 41, marked = 12, by_rule = 1 }, hash = "sha256:6394c216244243eb" }
+
+[tu."src/system/filesystem/file_cache.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/files-and-archives.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/files.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 75, sampled = 60, killed = 44, marked = 9, by_rule = 0 }, hash = "sha256:211608defe0ddceb" }
+
+[tu."src/system/filesystem/XbbArcManager.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/files-and-archives.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/files.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 50, sampled = 50, killed = 38, marked = 8, by_rule = 2 }, hash = "sha256:d27cd1f7640fde35" }
+
+[tu."src/system/filesystem/xbb_arc_entry.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/files-and-archives.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/files.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 34, sampled = 34, killed = 32, marked = 0, by_rule = 2 }, hash = "sha256:faf270042760a0f9" }
+
+[tu."src/system/filesystem/xbb_table.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/files-and-archives.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/files.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 67, sampled = 60, killed = 53, marked = 2, by_rule = 0 }, hash = "sha256:2add5d34a59992fa" }
+
+[tu."src/system/filesystem/xbb_name_hash.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/files-and-archives.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/files.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 20, sampled = 20, killed = 20, marked = 0, by_rule = 0 }, hash = "sha256:37feb8454a401575" }
+
+[tu."src/game/script/Properties.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-m1", doc = "docs/systems/script-vm.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/script_vm.cpp"], boundary_audit = true, mutants = { reached = 157, sampled = 60, killed = 50, marked = 0, by_rule = 1 }, hash = "sha256:8558e517208a7295" }
+
+[tu."src/game/script/script_item_list.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/script-vm.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/script_vm.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 54, sampled = 54, killed = 45, marked = 0, by_rule = 0 }, hash = "sha256:a0d6699eeae39d53" }
+
+[tu."src/game/script/min_u32.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/script-vm.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/script_vm.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 1, sampled = 1, killed = 1, marked = 0, by_rule = 0 }, hash = "sha256:828dea28321dfc49" }
+
+[tu."src/game/script/script_vm.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/script-vm.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/script_vm.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 897, sampled = 60, killed = 54, marked = 0, by_rule = 1 }, hash = "sha256:ee397f006ed63120" }
+
+[tu."src/game/script/DSFarmScriptPlayer.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-m1", doc = "docs/systems/script-vm.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/script_vm.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 602, sampled = 60, killed = 49, marked = 5, by_rule = 0 }, hash = "sha256:8f67afadad5fc906" }
+
+[tu."src/game/script/field_scene_commands.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-r1", doc = "docs/systems/script-commands.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 9237, sampled = 150, killed = 135, marked = 8, by_rule = 0 }, hash = "sha256:4f278453717febd0" }
+
+[tu."src/game/milestones/collapse_milestone_check.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/milestones.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 33, sampled = 33, killed = 32, marked = 0, by_rule = 0 }, hash = "sha256:7feefa882e6c408c" }
+
+[tu."src/game/milestones/completion_checks.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-7", doc = "docs/systems/milestones.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp"], boundary_audit = true, mutants = { reached = 103, sampled = 60, killed = 58, marked = 0, by_rule = 0 }, hash = "sha256:79af217e447c76d8" }
+
+[tu."src/game/milestones/offering_milestone_check.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/milestones.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 19, sampled = 19, killed = 19, marked = 0, by_rule = 0 }, hash = "sha256:1acd02240e8b8301" }
+
+[tu."src/game/milestones/pedometer_milestone_check.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/milestones.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 16, sampled = 16, killed = 16, marked = 0, by_rule = 0 }, hash = "sha256:b73d5bd8c4a4feba" }
+
+[tu."src/game/milestones/thrown_item_milestone_check.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/milestones.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 19, sampled = 19, killed = 19, marked = 0, by_rule = 0 }, hash = "sha256:753a04723d11abce" }
+
+[tu."src/game/milestones/witch_princess_gift_milestone_check.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/milestones.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 19, sampled = 19, killed = 19, marked = 0, by_rule = 0 }, hash = "sha256:8c670d06999c8e5c" }
+
+[tu."src/game/game_state/game_stat_bank_get.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/game-state-and-saves.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 42, sampled = 42, killed = 38, marked = 0, by_rule = 0 }, hash = "sha256:51f50f0d1827e873" }
+
+[tu."src/game/game_state/game_state_item_storage.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/game-state-and-saves.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 812, sampled = 60, killed = 58, marked = 0, by_rule = 0 }, hash = "sha256:70efc82120d9c186" }
+
+[tu."src/game/game_state/game_state_record_banks.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-c1", doc = "docs/systems/game-state-and-saves.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp"], boundary_audit = true, mutants = { reached = 235, sampled = 60, killed = 57, marked = 0, by_rule = 0 }, hash = "sha256:b5a86ded7518c7bc" }
+
+[tu."src/game/milestones/shipping_milestone_check.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/milestones.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 24, sampled = 24, killed = 23, marked = 0, by_rule = 0 }, hash = "sha256:b2655f7285b90f70" }
+
+[tu."src/game/game_state/game_state.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-r2", doc = "docs/systems/game-state-and-saves.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 3386, sampled = 60, killed = 57, marked = 1, by_rule = 0 }, hash = "sha256:8b2c87725eee2541" }
+
+[tu."src/ui/diary/Diary.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/game-state-and-saves.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 897, sampled = 150, killed = 121, marked = 25, by_rule = 1 }, hash = "sha256:0294d41cd8fd00b2" }
+
+[tu."src/game/items/item_containers.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-c1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp"], boundary_audit = true, mutants = { reached = 754, sampled = 60, killed = 52, marked = 0, by_rule = 0 }, hash = "sha256:0903cd9c7cfbdc31" }
+
+[tu."src/game/items/container_slots.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-12", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp"], boundary_audit = true, mutants = { reached = 88, sampled = 60, killed = 58, marked = 0, by_rule = 0 }, hash = "sha256:89d58dde52a60037" }
+
+[tu."src/ui/rucksack/BoxBase.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 79, sampled = 79, killed = 62, marked = 2, by_rule = 0 }, hash = "sha256:649134023a3d3c19" }
+
+[tu."src/ui/rucksack/BoxItem.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-r2", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 127, sampled = 60, killed = 55, marked = 0, by_rule = 0 }, hash = "sha256:ed9aa52b3fc10cfe" }
+
+[tu."src/ui/rucksack/BoxItemRuck.cpp"]
+understood = { reviewer = "agent-review-10", editor = "agent-edit-12", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 30, sampled = 30, killed = 27, marked = 0, by_rule = 0 }, hash = "sha256:e7addcb483a7a0af" }
+
+[tu."src/ui/rucksack/BoxPage.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-r2", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 139, sampled = 60, killed = 54, marked = 0, by_rule = 0 }, hash = "sha256:edac6f9f6b3732a2" }
+
+[tu."src/ui/rucksack/BoxPageRuck.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 136, sampled = 60, killed = 52, marked = 0, by_rule = 0 }, hash = "sha256:aa3b14b17bb2456c" }
+
+[tu."src/ui/rucksack/BoxTool.cpp"]
+understood = { reviewer = "agent-review-51", editor = "release", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 76, sampled = 60, killed = 51, marked = 4, by_rule = 1 }, hash = "sha256:f036989be91f3c56" }
+
+[tu."src/ui/rucksack/BoxTrunkRuck.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 151, sampled = 60, killed = 57, marked = 0, by_rule = 1 }, hash = "sha256:95887bcd261c6a1d" }
+
+[tu."src/ui/rucksack/ConsoleBase.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-m1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 224, sampled = 60, killed = 51, marked = 0, by_rule = 0 }, hash = "sha256:ece4afc506ad9e3a" }
+
+[tu."src/ui/rucksack/ConsolePage.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 90, sampled = 60, killed = 51, marked = 8, by_rule = 1 }, hash = "sha256:a69ba810b662dfba" }
+
+[tu."src/ui/rucksack/ConsoleTrunk.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 199, sampled = 60, killed = 54, marked = 0, by_rule = 0 }, hash = "sha256:33112f17f10010d1" }
+
+[tu."src/ui/rucksack/console_return_button.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 64, sampled = 64, killed = 59, marked = 3, by_rule = 1 }, hash = "sha256:26f7ab5e2b61f1bd" }
+
+[tu."src/ui/rucksack/item_cell.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-r2", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 582, sampled = 60, killed = 47, marked = 1, by_rule = 0 }, hash = "sha256:7379248cc8748b81" }
+
+[tu."src/ui/rucksack/box_trunk_storage.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-c5", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 334, sampled = 60, killed = 53, marked = 0, by_rule = 0 }, hash = "sha256:4b76f714746dacfc" }
+
+[tu."src/ui/assets_book/ShisanAnimal.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 151, sampled = 60, killed = 55, marked = 0, by_rule = 1 }, hash = "sha256:b292459c30f3c111" }
+
+[tu."src/ui/assets_book/ShisanAnimalLabel.cpp"]
+understood = { reviewer = "agent-review-12", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 496, sampled = 60, killed = 50, marked = 0, by_rule = 0 }, hash = "sha256:dbb067ce2688e5a0" }
+
+[tu."src/ui/assets_book/ShisanAnimalList.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 380, sampled = 60, killed = 57, marked = 0, by_rule = 1 }, hash = "sha256:258bc93fdf92a2c5" }
+
+[tu."src/ui/assets_book/ShisanAnimalMenu.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-13", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 117, sampled = 60, killed = 55, marked = 4, by_rule = 1 }, hash = "sha256:7306f7d312e8ceea" }
+
+[tu."src/ui/assets_book/ShisanAnimalMenuTab.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 258, sampled = 60, killed = 53, marked = 0, by_rule = 0 }, hash = "sha256:ca123bf48dacc98e" }
+
+[tu."src/ui/assets_book/ShisanArrow.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-r2", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 125, sampled = 60, killed = 52, marked = 0, by_rule = 0 }, hash = "sha256:4d7793ed39607521" }
+
+[tu."src/ui/assets_book/ShisanBasePart.cpp"]
+understood = { reviewer = "agent-review-50", editor = "release", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 45, sampled = 45, killed = 27, marked = 12, by_rule = 0 }, hash = "sha256:bce51119fc7fb2ff" }
+
+[tu."src/ui/assets_book/ShisanCook.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 55, sampled = 55, killed = 39, marked = 13, by_rule = 1 }, hash = "sha256:2df6bdde1f1498c0" }
+
+[tu."src/ui/assets_book/ShisanCookLabel.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 240, sampled = 60, killed = 51, marked = 0, by_rule = 0 }, hash = "sha256:a9035d36d5fa5fab" }
+
+[tu."src/ui/assets_book/ShisanCookList.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 305, sampled = 60, killed = 51, marked = 2, by_rule = 1 }, hash = "sha256:1ba062a55fd4a410" }
+
+[tu."src/ui/assets_book/ShisanCookMenuTab.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 160, sampled = 60, killed = 52, marked = 0, by_rule = 0 }, hash = "sha256:bd458d9368d1a160" }
+
+[tu."src/ui/assets_book/ShisanCookMenu.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-13", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 118, sampled = 60, killed = 50, marked = 0, by_rule = 1 }, hash = "sha256:8eb041069fc9b7d5" }
+
+[tu."src/ui/assets_book/ShisanInhabitant.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-13", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 61, sampled = 61, killed = 45, marked = 12, by_rule = 1 }, hash = "sha256:97363aa2748f051a" }
+
+[tu."src/ui/assets_book/ShisanInhabitantLabel.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 553, sampled = 60, killed = 48, marked = 4, by_rule = 0 }, hash = "sha256:21def0a722adea8f" }
+
+[tu."src/ui/assets_book/ShisanInhabitantList.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 306, sampled = 60, killed = 50, marked = 2, by_rule = 1 }, hash = "sha256:e95e2296ecff45da" }
+
+[tu."src/ui/assets_book/ShisanMenu.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 108, sampled = 60, killed = 48, marked = 0, by_rule = 1 }, hash = "sha256:3fe37c2e53b22ab5" }
+
+[tu."src/ui/assets_book/ShisanMenuIcon.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 136, sampled = 60, killed = 51, marked = 3, by_rule = 0 }, hash = "sha256:ec791a1a3ef4e4a6" }
+
+[tu."src/ui/assets_book/ShisanMineralLabel.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-13", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 233, sampled = 60, killed = 51, marked = 0, by_rule = 0 }, hash = "sha256:cbff0e4ba5c88d65" }
+
+[tu."src/ui/assets_book/ShisanShisan.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 212, sampled = 60, killed = 54, marked = 0, by_rule = 1 }, hash = "sha256:c681111af84bf424" }
+
+[tu."src/ui/assets_book/ShisanShisanIcon.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 306, sampled = 60, killed = 53, marked = 0, by_rule = 0 }, hash = "sha256:c052a43631680333" }
+
+[tu."src/ui/assets_book/ShisanSyukka.cpp"]
+understood = { reviewer = "agent-review-50", editor = "release", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 33, sampled = 33, killed = 23, marked = 9, by_rule = 1 }, hash = "sha256:962cc719c3e3226a" }
+
+[tu."src/ui/assets_book/ShisanSyukkaLabel.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 376, sampled = 60, killed = 50, marked = 0, by_rule = 0 }, hash = "sha256:ddb5f60251a0e547" }
+
+[tu."src/ui/assets_book/ShisanSyukkaMenu.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 102, sampled = 60, killed = 51, marked = 2, by_rule = 1 }, hash = "sha256:db78e61f30eeb91d" }
+
+[tu."src/ui/assets_book/ShisanSyukkaMenuTab.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 129, sampled = 60, killed = 51, marked = 1, by_rule = 0 }, hash = "sha256:347021cd038f4eaf" }
+
+[tu."src/ui/assets_book/ShisanSyushi.cpp"]
+understood = { reviewer = "agent-review-50", editor = "release", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 42, sampled = 42, killed = 27, marked = 13, by_rule = 1 }, hash = "sha256:d9ce7b89459e66d1" }
+
+[tu."src/ui/assets_book/ShisanSyushiLabel.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-13", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 346, sampled = 60, killed = 51, marked = 0, by_rule = 0 }, hash = "sha256:d52fff20ae93af46" }
+
+[tu."src/ui/assets_book/shisan_animal_background.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-r2", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 66, sampled = 60, killed = 58, marked = 0, by_rule = 1 }, hash = "sha256:8af9ded78dfed0d9" }
+
+[tu."src/ui/assets_book/shisan_build_background.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-13", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 61, sampled = 60, killed = 57, marked = 0, by_rule = 1 }, hash = "sha256:512bcf0daaaae705" }
+
+[tu."src/ui/assets_book/shisan_list_base.cpp"]
+understood = { reviewer = "agent-review-50", editor = "release", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 30, sampled = 30, killed = 24, marked = 4, by_rule = 1 }, hash = "sha256:1632ccff2c39544d" }
+
+[tu."src/ui/assets_book/shisan_cursor.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-c5", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 76, sampled = 60, killed = 52, marked = 0, by_rule = 0 }, hash = "sha256:b2c8aee5fd3597e8" }
+
+[tu."src/ui/assets_book/shisan_cook_background.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-13", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 39, sampled = 39, killed = 37, marked = 0, by_rule = 1 }, hash = "sha256:341f0fd0c3eeecca" }
+
+[tu."src/ui/assets_book/shisan_fish_background.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-r2", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 58, sampled = 58, killed = 55, marked = 0, by_rule = 1 }, hash = "sha256:ef7e233db7044c0e" }
+
+[tu."src/ui/assets_book/shisan_inhabitant_background.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-r2", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 60, sampled = 60, killed = 57, marked = 0, by_rule = 1 }, hash = "sha256:ec3115684f41d914" }
+
+[tu."src/ui/assets_book/shisan_mineral_background.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-13", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 35, sampled = 35, killed = 32, marked = 0, by_rule = 1 }, hash = "sha256:789d1a47ce0fb1ab" }
+
+[tu."src/ui/assets_book/shisan_mineral_list.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 252, sampled = 60, killed = 54, marked = 0, by_rule = 1 }, hash = "sha256:877d5c9512012a71" }
+
+[tu."src/ui/assets_book/shisan_return_button.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 70, sampled = 60, killed = 53, marked = 0, by_rule = 1 }, hash = "sha256:622470edf443b9bb" }
+
+[tu."src/ui/assets_book/shisan_shisan_background.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-13", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 79, sampled = 60, killed = 58, marked = 0, by_rule = 1 }, hash = "sha256:d649c7e6cf1f6072" }
+
+[tu."src/ui/assets_book/shisan_syukka_background.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-13", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 52, sampled = 52, killed = 50, marked = 0, by_rule = 1 }, hash = "sha256:a9efaf83ba22e6af" }
+
+[tu."src/ui/assets_book/shisan_syukka_list.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 215, sampled = 60, killed = 49, marked = 0, by_rule = 1 }, hash = "sha256:07304d5ef1823d70" }
+
+[tu."src/ui/assets_book/shisan_syushi_background.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-c5", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 68, sampled = 60, killed = 54, marked = 0, by_rule = 0 }, hash = "sha256:7a7b1d2bd5dca747" }
+
+[tu."src/ui/assets_book/shisan_syushi_list.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 257, sampled = 60, killed = 56, marked = 0, by_rule = 1 }, hash = "sha256:702c135ed2e7e67a" }
+
+[tu."src/game/game_state/records_object.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-t1", doc = "docs/systems/shops.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/records.cpp"], boundary_audit = true, mutants = { reached = 576, sampled = 60, killed = 58, marked = 2, by_rule = 0 }, hash = "sha256:e16faf543bcfbd99" }
+
+[tu."src/game/shops/ShopMainMenu.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-r1", doc = "docs/systems/shops.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 520, sampled = 60, killed = 53, marked = 0, by_rule = 1 }, hash = "sha256:7f3846f09416bbd8" }
+
+[tu."src/game/shops/ShopMain.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-m1", doc = "docs/systems/shops.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 4455, sampled = 60, killed = 51, marked = 0, by_rule = 0 }, hash = "sha256:d93fdaff96db1565" }
+
+[tu."src/game/shops/shop_enlarge_row.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/shops.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 198, sampled = 60, killed = 50, marked = 2, by_rule = 1 }, hash = "sha256:1840c7c004098b10" }
+
+[tu."src/ui/SubItemDetail.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 2305, sampled = 60, killed = 54, marked = 0, by_rule = 0 }, hash = "sha256:487147768a65a28e" }
+
+[tu."src/ui/rucksack/BoxSuteki.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-m1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 458, sampled = 60, killed = 49, marked = 0, by_rule = 1 }, hash = "sha256:47df1675e5c0929b" }
+
+[tu."src/ui/rucksack/BoxSutekiWeapon.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-c5", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 387, sampled = 60, killed = 52, marked = 0, by_rule = 1 }, hash = "sha256:732a425d155778c4" }
+
+[tu."src/ui/rucksack/suteki_cell.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 83, sampled = 60, killed = 54, marked = 0, by_rule = 1 }, hash = "sha256:f7d669bb39c3f53d" }
+
+[tu."src/ui/rucksack/BoxItemSuteki.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-r2", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 221, sampled = 60, killed = 51, marked = 0, by_rule = 1 }, hash = "sha256:91e85814bd6f9e8d" }
+
+[tu."src/ui/rucksack/BoxItemSutekiRuck.cpp"]
+understood = { reviewer = "agent-review-15", editor = "release", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 30, sampled = 30, killed = 30, marked = 0, by_rule = 0 }, hash = "sha256:32d3a3310047f282" }
+
+[tu."src/ui/rucksack/suteki_background.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-r2", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 43, sampled = 43, killed = 42, marked = 0, by_rule = 0 }, hash = "sha256:90aa860ebdff793a" }
+
+[tu."src/game/shops/shop_arrow_widget.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-c5", doc = "docs/systems/shops.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 122, sampled = 60, killed = 48, marked = 3, by_rule = 1 }, hash = "sha256:6e7cba6de30d095a" }
+
+[tu."src/game/shops/shop_button_widget.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/shops.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 123, sampled = 60, killed = 46, marked = 4, by_rule = 1 }, hash = "sha256:6ca757fbb8a218d9" }
+
+[tu."src/game/shops/shop_panel.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/shops.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 771, sampled = 60, killed = 54, marked = 2, by_rule = 1 }, hash = "sha256:ee9728ca4602be90" }
+
+[tu."src/game/items/ItemDataBase.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/items.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 153, sampled = 60, killed = 48, marked = 0, by_rule = 2 }, hash = "sha256:e7c2b334e89a172c" }
+
+[tu."src/ui/rucksack/ruck.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 144, sampled = 60, killed = 49, marked = 0, by_rule = 1 }, hash = "sha256:1318d81c01d487ea" }
+
+[tu."src/ui/rucksack/RuckItem.cpp"]
+understood = { reviewer = "agent-review-13", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 70, sampled = 60, killed = 50, marked = 0, by_rule = 0 }, hash = "sha256:20994d60891a5c9a" }
+
+[tu."src/ui/rucksack/RuckItemEquip.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 90, sampled = 60, killed = 57, marked = 0, by_rule = 0 }, hash = "sha256:46f29221831336f1" }
+
+[tu."src/ui/rucksack/RuckButton.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 123, sampled = 60, killed = 51, marked = 0, by_rule = 0 }, hash = "sha256:95aa06054243f03d" }
+
+[tu."src/ui/rucksack/ruck_cell.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 125, sampled = 60, killed = 52, marked = 0, by_rule = 0 }, hash = "sha256:74efc38de2ce5001" }
+
+[tu."src/ui/rucksack/BoxTrunkEquip.cpp"]
+understood = { reviewer = "agent-review-51", editor = "release", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 34, sampled = 34, killed = 30, marked = 1, by_rule = 1 }, hash = "sha256:cdc2c611cff96c44" }
+
+[tu."src/ui/rucksack/equip_page.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 116, sampled = 60, killed = 50, marked = 2, by_rule = 1 }, hash = "sha256:7f19ba44b057f5c3" }
+
+[tu."src/ui/rucksack/item_circle.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-c5", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 136, sampled = 60, killed = 54, marked = 0, by_rule = 0 }, hash = "sha256:c5603f9c79c24a5e" }
+
+[tu."src/ui/rucksack/ConsoleArrow.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-r2", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 123, sampled = 60, killed = 50, marked = 0, by_rule = 0 }, hash = "sha256:04ae08b9db6f7997" }
+
+[tu."src/ui/rucksack/box_drag_cell.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-r2", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 48, sampled = 48, killed = 40, marked = 0, by_rule = 1 }, hash = "sha256:d374b3f60294111a" }
+
+[tu."src/ui/rucksack/ruck_drag_cell.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-r2", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 76, sampled = 60, killed = 53, marked = 0, by_rule = 1 }, hash = "sha256:2059e2dd2d8381a0" }
+
+[tu."src/ui/rucksack/drag_block.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 146, sampled = 60, killed = 57, marked = 0, by_rule = 0 }, hash = "sha256:81dac90182e1849c" }
+
+[tu."src/ui/rucksack/console_background.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 76, sampled = 60, killed = 50, marked = 0, by_rule = 1 }, hash = "sha256:9a67a0d1314041f8" }
+
+[tu."src/ui/rucksack/BoxItemEquip.cpp"]
+understood = { reviewer = "agent-review-b1", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 40, sampled = 40, killed = 37, marked = 0, by_rule = 0 }, hash = "sha256:2ba873380cbb9cee" }
+
+[tu."src/ui/rucksack/BoxItemSutekiEquip.cpp"]
+understood = { reviewer = "agent-review-16", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 36, sampled = 36, killed = 34, marked = 0, by_rule = 0 }, hash = "sha256:c048d0bacc69bf0c" }
+
+[tu."src/ui/rucksack/console_sprites.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-r2", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 20, sampled = 20, killed = 17, marked = 2, by_rule = 0 }, hash = "sha256:854ad0245f85594f" }
+
+[tu."src/ui/rucksack/storage_cell.cpp"]
+understood = { reviewer = "agent-review-18", editor = "agent-edit-f1", doc = "docs/systems/items-and-rucksack.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 75, sampled = 60, killed = 49, marked = 0, by_rule = 1 }, hash = "sha256:103dc52735794e07" }
+
+[tu."src/ui/assets_book/SubShisanMain.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/assets-book.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 823, sampled = 60, killed = 50, marked = 0, by_rule = 1 }, hash = "sha256:f9e073cc3435d272" }
+
+[tu."src/ui/field/SubTutorial.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/tutorials.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 61, sampled = 60, killed = 36, marked = 13, by_rule = 0 }, hash = "sha256:5bf3789a82c600ea" }
+
+[tu."src/game/cooking/BoxCookChange.cpp"]
+understood = { reviewer = "agent-review-50", editor = "agent-edit-f1", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 57, sampled = 57, killed = 51, marked = 3, by_rule = 0 }, hash = "sha256:0777b7a7de148f72" }
+
+[tu."src/game/cooking/BoxTrunkCook.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-c5", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 328, sampled = 60, killed = 54, marked = 0, by_rule = 1 }, hash = "sha256:fb0d5ce92ca47c35" }
+
+[tu."src/game/cooking/BoxItemCookFridge.cpp"]
+understood = { reviewer = "agent-review-19", editor = "release", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 62, sampled = 60, killed = 53, marked = 0, by_rule = 0 }, hash = "sha256:0ac599abfc4be873" }
+
+[tu."src/game/cooking/cook_restores.cpp"]
+understood = { reviewer = "agent-review-50", editor = "agent-edit-c3", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 38, sampled = 38, killed = 38, marked = 0, by_rule = 0 }, hash = "sha256:d80aaadfc1b06f1d" }
+
+[tu."src/game/cooking/BoxItemCook.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-f1", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 167, sampled = 60, killed = 56, marked = 0, by_rule = 0 }, hash = "sha256:d42ae43f0e29ea51" }
+
+[tu."src/game/cooking/cook_cell.cpp"]
+understood = { reviewer = "agent-review-50", editor = "agent-edit-r2", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 84, sampled = 60, killed = 48, marked = 1, by_rule = 1 }, hash = "sha256:003cf9ea779b2690" }
+
+[tu."src/game/cooking/BoxItemCookEquip.cpp"]
+understood = { reviewer = "agent-review-50", editor = "agent-edit-f1", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 46, sampled = 46, killed = 46, marked = 0, by_rule = 0 }, hash = "sha256:bad718d90d36159d" }
+
+[tu."src/game/cooking/SubRecipe.cpp"]
+understood = { reviewer = "agent-review-51", editor = "release", doc = "docs/systems/cooking.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 406, sampled = 60, killed = 48, marked = 0, by_rule = 1 }, hash = "sha256:8bced828bb1a7fa0" }
+
+[tu."src/system/text/FontManager.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-c5", doc = "docs/systems/text-and-fonts.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 37, sampled = 37, killed = 29, marked = 6, by_rule = 2 }, hash = "sha256:22f5a0292a5c3c11" }
+
+[tu."src/system/text/text_window.cpp"]
+understood = { reviewer = "agent-review-21", editor = "release", doc = "docs/systems/text-and-fonts.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 103, sampled = 60, killed = 51, marked = 0, by_rule = 1 }, hash = "sha256:0e53b9f5bf092cfe" }
+
+[tu."src/system/text/Font.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/text-and-fonts.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 365, sampled = 60, killed = 50, marked = 0, by_rule = 1 }, hash = "sha256:f511c07ff3d61b18" }
+
+[tu."src/system/text/SubFontManager.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-c5", doc = "docs/systems/text-and-fonts.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 105, sampled = 60, killed = 47, marked = 11, by_rule = 0 }, hash = "sha256:2e5cb58f8270c088" }
+
+[tu."src/system/filesystem/loader.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-f1", doc = "docs/systems/files-and-archives.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 1234, sampled = 60, killed = 50, marked = 0, by_rule = 0 }, hash = "sha256:375e468d9067bbee" }
+
+[tu."src/system/text/FontNode.cpp"]
+understood = { reviewer = "agent-review-23", editor = "release", doc = "docs/systems/text-and-fonts.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 168, sampled = 60, killed = 54, marked = 0, by_rule = 1 }, hash = "sha256:a6bfec9f221bd815" }
+
+[tu."src/system/text/Msg.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-c5", doc = "docs/systems/text-and-fonts.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 817, sampled = 60, killed = 54, marked = 0, by_rule = 1 }, hash = "sha256:bfeca00f81e57526" }
+
+[tu."src/system/text/MsgTalk.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/text-and-fonts.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 523, sampled = 60, killed = 44, marked = 6, by_rule = 1 }, hash = "sha256:c55104d9afd2dc4f" }
+
+[tu."src/system/text/MsgCharacter.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-m1", doc = "docs/systems/text-and-fonts.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 403, sampled = 60, killed = 57, marked = 0, by_rule = 0 }, hash = "sha256:a0f9378993e16cfc" }
+
+[tu."src/system/text/MsgSelect.cpp"]
+understood = { reviewer = "agent-review-26", editor = "agent-edit-f1", doc = "docs/systems/text-and-fonts.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 376, sampled = 60, killed = 49, marked = 0, by_rule = 1 }, hash = "sha256:9ab4289b6eea012e" }
+
+[tu."src/system/text/MessageManager.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/text-and-fonts.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 181, sampled = 60, killed = 36, marked = 14, by_rule = 1 }, hash = "sha256:0e1b31b2a6a5d003" }
+
+[tu."src/game/calendar/weather.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/calendar-weather.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/calendar_weather.cpp"], boundary_audit = true, mutants = { reached = 158, sampled = 60, killed = 59, marked = 1, by_rule = 0 }, hash = "sha256:a081de2ae085de83" }
+
+[tu."src/game/calendar/festival_calendar.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/festivals.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/calendar_weather.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 673, sampled = 60, killed = 58, marked = 0, by_rule = 0 }, hash = "sha256:16657a5fa8cdd2a5" }
+
+[tu."src/game/calendar/birthday.cpp"]
+understood = { reviewer = "agent-review-28", editor = "agent-edit-f1", doc = "docs/systems/calendar-weather.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/calendar_weather.cpp"], boundary_audit = true, mutants = { reached = 49, sampled = 49, killed = 42, marked = 0, by_rule = 0 }, hash = "sha256:a68831e0f2ef13ba" }
+
+[tu."src/game/calendar/CalendarDay.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/calendar-weather.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/calendar_weather.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 373, sampled = 60, killed = 56, marked = 0, by_rule = 0 }, hash = "sha256:e4ce8470f151bf76" }
+
+[tu."src/game/calendar/Calendar.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-m1", doc = "docs/systems/calendar-weather.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 126, sampled = 60, killed = 55, marked = 0, by_rule = 1 }, hash = "sha256:01a020ca1d326ab6" }
+
+[tu."src/game/calendar/calendar_return_button.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/calendar-weather.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 74, sampled = 60, killed = 52, marked = 0, by_rule = 1 }, hash = "sha256:c50e199d43912ff0" }
+[tu."src/game/calendar/game_clock.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-m1", doc = "docs/systems/calendar-weather.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/calendar_weather.cpp", "tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 239, sampled = 150, killed = 124, marked = 5, by_rule = 0 }, hash = "sha256:4ff89cc918b930a0" }
+
+[tu."src/game/calendar/calendar_title.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/calendar-weather.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 171, sampled = 60, killed = 56, marked = 0, by_rule = 1 }, hash = "sha256:f7f673080393a51b" }
+
+[tu."src/game/calendar/EffectWeather.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/calendar-weather.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 266, sampled = 150, killed = 121, marked = 19, by_rule = 1 }, hash = "sha256:0f89123ad6da431d" }
+
+[tu."src/game/calendar/SubCalendar.cpp"]
+understood = { reviewer = "agent-review-56", editor = "agent-edit-r1", doc = "docs/systems/festivals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 378, sampled = 60, killed = 50, marked = 0, by_rule = 1 }, hash = "sha256:f961583abb266f65" }
+
+[tu."src/ui/name_entry/InputScreen.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 194, sampled = 60, killed = 55, marked = 0, by_rule = 1 }, hash = "sha256:53b23855eb149dce" }
+
+[tu."src/ui/name_entry/InputScreenDisp.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 446, sampled = 60, killed = 54, marked = 0, by_rule = 1 }, hash = "sha256:e2cba480ab4ab5e8" }
+
+[tu."src/ui/name_entry/InputScreenDispChar.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-f1", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 238, sampled = 60, killed = 48, marked = 0, by_rule = 0 }, hash = "sha256:7be2879c6285844f" }
+
+[tu."src/ui/name_entry/input_screen_keyboard.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-f1", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 188, sampled = 60, killed = 53, marked = 0, by_rule = 1 }, hash = "sha256:bbe2d4518b703789" }
+
+[tu."src/ui/name_entry/InputScreenKeyBoardChar.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-f1", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 163, sampled = 60, killed = 57, marked = 0, by_rule = 0 }, hash = "sha256:61342e35aaaea507" }
+
+[tu."src/ui/name_entry/InputScreenKeyMode.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-c1", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 89, sampled = 60, killed = 51, marked = 0, by_rule = 0 }, hash = "sha256:b50848d7bed20d15" }
+
+[tu."src/ui/name_entry/input_screen_ok.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-r2", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 71, sampled = 60, killed = 51, marked = 1, by_rule = 1 }, hash = "sha256:cf7ee3319ed1dea0" }
+
+[tu."src/ui/name_entry/InputBirthday.cpp"]
+understood = { reviewer = "agent-review-50", editor = "agent-edit-r2", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 212, sampled = 60, killed = 52, marked = 1, by_rule = 1 }, hash = "sha256:d0843cc7fd46980e" }
+
+[tu."src/ui/name_entry/InputBirthdaySeason.cpp"]
+understood = { reviewer = "agent-review-50", editor = "agent-edit-c1", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 74, sampled = 60, killed = 55, marked = 3, by_rule = 0 }, hash = "sha256:0f4410681b2388d4" }
+
+[tu."src/ui/name_entry/InputBirthdayDay.cpp"]
+understood = { reviewer = "agent-review-50", editor = "agent-edit-c1", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 143, sampled = 60, killed = 53, marked = 4, by_rule = 0 }, hash = "sha256:c3e107d186ab8485" }
+
+[tu."src/ui/name_entry/input_birthday_button.cpp"]
+understood = { reviewer = "agent-review-50", editor = "agent-edit-f1", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 34, sampled = 34, killed = 28, marked = 5, by_rule = 1 }, hash = "sha256:2904853dcac74180" }
+
+[tu."src/ui/name_entry/input_birthday_date.cpp"]
+understood = { reviewer = "agent-review-50", editor = "agent-edit-c1", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 225, sampled = 60, killed = 52, marked = 1, by_rule = 1 }, hash = "sha256:86f896d3c92df6e6" }
+
+[tu."src/ui/name_entry/input_birthday_ok.cpp"]
+understood = { reviewer = "agent-review-50", editor = "agent-edit-f1", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 82, sampled = 60, killed = 45, marked = 6, by_rule = 1 }, hash = "sha256:f3a08d1b6fcd8efb" }
+
+[tu."src/game/field/door_open.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-r2", doc = "docs/systems/festivals.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 453, sampled = 60, killed = 59, marked = 1, by_rule = 0 }, hash = "sha256:1e8af94995f06090" }
+
+[tu."src/game/npcs/inhabitant_of_model.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-f1", doc = "docs/systems/npcs.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/npcs.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 18, sampled = 18, killed = 18, marked = 0, by_rule = 0 }, hash = "sha256:f92681daceae2ad5" }
+
+[tu."src/game/npcs/gift_reaction.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/npcs.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/npcs.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 52, sampled = 52, killed = 51, marked = 0, by_rule = 0 }, hash = "sha256:4ddfed4c761b90b1" }
+
+[tu."src/game/npcs/npc_places.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-r1", doc = "docs/systems/npcs.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 35, sampled = 35, killed = 34, marked = 1, by_rule = 0 }, hash = "sha256:2960a1fd2aea04e3" }
+
+[tu."src/game/npcs/npc_model.cpp"]
+understood = { reviewer = "agent-review-51", editor = "release", doc = "docs/systems/npcs.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 78, sampled = 60, killed = 57, marked = 3, by_rule = 0 }, hash = "sha256:9658a7185ed22d91" }
+
+[tu."src/game/npcs/ActionPattern.cpp"]
+understood = { reviewer = "agent-review-31", editor = "release", doc = "docs/systems/npcs.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 68, sampled = 60, killed = 57, marked = 0, by_rule = 0 }, hash = "sha256:9e049d653e10c5b8" }
+
+[tu."src/game/npcs/Inhabitant.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/npcs.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 563, sampled = 60, killed = 53, marked = 1, by_rule = 1 }, hash = "sha256:bccb30f1ede08551" }
+
+[tu."src/game/npcs/npc_goto.cpp"]
+understood = { reviewer = "agent-review-31", editor = "agent-edit-r1", doc = "docs/systems/npcs.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 124, sampled = 60, killed = 52, marked = 0, by_rule = 0 }, hash = "sha256:ece1c984605c1eeb" }
+
+[tu."src/game/npcs/npc_schedule_follower.cpp"]
+understood = { reviewer = "agent-review-31", editor = "agent-edit-r1", doc = "docs/systems/npcs.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 132, sampled = 60, killed = 47, marked = 0, by_rule = 1 }, hash = "sha256:da539fe5cacaf068" }
+
+[tu."src/game/npcs/npc_walk_behavior.cpp"]
+understood = { reviewer = "agent-review-52", editor = "agent-edit-r1", doc = "docs/systems/npcs.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 94, sampled = 60, killed = 55, marked = 0, by_rule = 1 }, hash = "sha256:9f6ea2b2f44073fa" }
+
+[tu."src/ui/assets_book/SubInhabitant.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/npcs.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 123, sampled = 60, killed = 49, marked = 4, by_rule = 1 }, hash = "sha256:ec5711db507253f1" }
+
+[tu."src/game/game_state/game_stat_limits.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/romance-and-family.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/game_state.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 28, sampled = 28, killed = 23, marked = 5, by_rule = 0 }, hash = "sha256:12ebfdb93a8a7652" }
+
+[tu."src/game/items/item_helpers.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/romance-and-family.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 80, sampled = 60, killed = 56, marked = 3, by_rule = 0 }, hash = "sha256:1e1cab5ba44baa15" }
+
+[tu."src/ui/name_entry/input_birthday_bg.cpp"]
+understood = { reviewer = "agent-review-50", editor = "agent-edit-r2", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 58, sampled = 58, killed = 54, marked = 0, by_rule = 1 }, hash = "sha256:11fb21ebf3b9ccf4" }
+
+[tu."src/ui/name_entry/input_screen_bg.cpp"]
+understood = { reviewer = "agent-review-30", editor = "release", doc = "docs/systems/name-entry.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 39, sampled = 39, killed = 35, marked = 0, by_rule = 0 }, hash = "sha256:b1eb8065b4a0d204" }
+
+[tu."src/game/npcs/schedule.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-r2", doc = "docs/systems/npcs.md", tests = ["tools/test_host_systems.py", "evidence/host_tests/schedule.cpp", "tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 606, sampled = 60, killed = 58, marked = 2, by_rule = 0 }, hash = "sha256:ba308e45c0438a42" }
+
+[tu."src/game/minigames/end_button_node.cpp"]
+understood = { reviewer = "agent-review-32", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 24, sampled = 24, killed = 23, marked = 0, by_rule = 0 }, hash = "sha256:35c48930aba7fffe" }
+
+[tu."src/game/minigames/paw_button_node.cpp"]
+understood = { reviewer = "agent-review-32", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 22, sampled = 22, killed = 21, marked = 0, by_rule = 0 }, hash = "sha256:3deb5b90936b6337" }
+
+[tu."src/game/minigames/full_screen_sprite.cpp"]
+understood = { reviewer = "agent-review-33", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 17, sampled = 17, killed = 14, marked = 0, by_rule = 0 }, hash = "sha256:f9a3a4fa08b84125" }
+
+[tu."src/game/minigames/sprite_effect_node.cpp"]
+understood = { reviewer = "agent-review-33", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 29, sampled = 29, killed = 22, marked = 0, by_rule = 2 }, hash = "sha256:b916e39f94489574" }
+
+[tu."src/game/minigames/model_effect_node.cpp"]
+understood = { reviewer = "agent-review-51", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 98, sampled = 60, killed = 51, marked = 8, by_rule = 0 }, hash = "sha256:6762108a10bfb6b4" }
+
+[tu."src/game/minigames/model_node_index.cpp"]
+understood = { reviewer = "agent-review-33", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 3, sampled = 3, killed = 3, marked = 0, by_rule = 0 }, hash = "sha256:b7b7a4bf5c2ac570" }
+
+[tu."src/game/minigames/effect_node.cpp"]
+understood = { reviewer = "agent-review-51", editor = "agent-edit-f1", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 31, sampled = 31, killed = 28, marked = 2, by_rule = 1 }, hash = "sha256:b04ea2906ab08a02" }
+
+[tu."src/ui/diary/diary_return_button.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 74, sampled = 60, killed = 55, marked = 0, by_rule = 1 }, hash = "sha256:c2c389f330bc887f" }
+
+[tu."src/ui/item_detail_base.cpp"]
+understood = { reviewer = "agent-review-52", editor = "release", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 1, sampled = 1, killed = 0, marked = 1, by_rule = 0 }, hash = "sha256:678197baa14f9f43" }
+
+[tu."src/game/minigames/minigame.cpp"]
+understood = { reviewer = "agent-review-35", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 87, sampled = 60, killed = 43, marked = 12, by_rule = 3 }, hash = "sha256:e29658582dbacbce" }
+
+[tu."src/game/minigames/hand_node.cpp"]
+understood = { reviewer = "agent-review-35", editor = "agent-edit-f1", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 158, sampled = 60, killed = 46, marked = 10, by_rule = 1 }, hash = "sha256:721f2e0f9f5cb02f" }
+
+[tu."src/game/minigames/nadenade_animal_node.cpp"]
+understood = { reviewer = "agent-review-35", editor = "agent-edit-f1", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 507, sampled = 60, killed = 46, marked = 4, by_rule = 2 }, hash = "sha256:7cdaa8a7d5661126" }
+
+[tu."src/game/minigames/nadenade_closing_node.cpp"]
+understood = { reviewer = "agent-review-35", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 31, sampled = 31, killed = 29, marked = 2, by_rule = 0 }, hash = "sha256:9d3fdf3b3ba9fa1f" }
+
+[tu."src/game/minigames/cow_minigame.cpp"]
+understood = { reviewer = "agent-review-35", editor = "agent-edit-f1", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 153, sampled = 60, killed = 55, marked = 0, by_rule = 1 }, hash = "sha256:9481b665c3b92ed4" }
+
+[tu."src/game/minigames/touch_button_node.cpp"]
+understood = { reviewer = "agent-review-35", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 128, sampled = 60, killed = 49, marked = 0, by_rule = 2 }, hash = "sha256:71adc57593ca2289" }
+
+[tu."src/game/animals/pool_base.cpp"]
+understood = { reviewer = "agent-review-35", editor = "release", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, mutants = { reached = 1, sampled = 1, killed = 0, marked = 0, by_rule = 1 }, hash = "sha256:db85f7a3905fc6dd" }
+
+[tu."src/ui/title/10thLogo.cpp"]
+understood = { reviewer = "agent-review-35", editor = "release", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 63, sampled = 60, killed = 49, marked = 7, by_rule = 1 }, hash = "sha256:79653ce02c43a789" }
+
+[tu."src/ui/title/LanguageButton.cpp"]
+understood = { reviewer = "agent-review-35", editor = "agent-edit-f1", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 123, sampled = 60, killed = 56, marked = 2, by_rule = 1 }, hash = "sha256:513543aa85e7eaa1" }
+
+[tu."src/ui/diary/DiaryLabel.cpp"]
+understood = { reviewer = "agent-review-35", editor = "agent-edit-f1", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 546, sampled = 60, killed = 49, marked = 0, by_rule = 1 }, hash = "sha256:9ae5ee5431d7e0be" }
+
+[tu."src/game/animals/animal_record.cpp"]
+understood = { reviewer = "agent-review-35", editor = "agent-edit-f1", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 2614, sampled = 150, killed = 132, marked = 17, by_rule = 0 }, hash = "sha256:c5c49a2773f22353" }
+
+[tu."src/ui/title/LicenseLogo.cpp"]
+understood = { reviewer = "agent-review-35", editor = "release", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 80, sampled = 60, killed = 49, marked = 0, by_rule = 1 }, hash = "sha256:32eb4a1fa5979cf7" }
+
+[tu."src/ui/title/NATLogo.cpp"]
+understood = { reviewer = "agent-review-35", editor = "release", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 62, sampled = 60, killed = 49, marked = 0, by_rule = 1 }, hash = "sha256:19cef506478448c1" }
+
+[tu."src/ui/title/MMVLogo.cpp"]
+understood = { reviewer = "agent-review-35", editor = "release", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 63, sampled = 60, killed = 49, marked = 0, by_rule = 1 }, hash = "sha256:8a44071e6cafaf40" }
+
+[tu."src/game/minigames/words_node.cpp"]
+understood = { reviewer = "agent-review-36", editor = "agent-edit-f1", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 189, sampled = 60, killed = 48, marked = 8, by_rule = 1 }, hash = "sha256:5c0ee646fed15f33" }
+
+[tu."src/game/minigames/milk_bottle_row.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 339, sampled = 150, killed = 125, marked = 24, by_rule = 1 }, hash = "sha256:225309fb7efffa20" }
+
+[tu."src/game/minigames/nadenade_minigame.cpp"]
+understood = { reviewer = "agent-review-36", editor = "agent-edit-f1", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 136, sampled = 60, killed = 53, marked = 0, by_rule = 1 }, hash = "sha256:3ad0cf293eeeba76" }
+
+[tu."src/game/minigames/sheep_minigame.cpp"]
+understood = { reviewer = "agent-review-36", editor = "agent-edit-f1", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 148, sampled = 60, killed = 49, marked = 0, by_rule = 1 }, hash = "sha256:586a20a62015bf62" }
+
+[tu."src/game/minigames/milking_machine_node.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 78, sampled = 60, killed = 42, marked = 17, by_rule = 1 }, hash = "sha256:600ad9be74777fa8" }
+
+[tu."src/game/minigames/words_paw_node.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 63, sampled = 60, killed = 52, marked = 0, by_rule = 2 }, hash = "sha256:7feeda85451bd587" }
+
+[tu."src/game/minigames/cell_sprite_handles.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 49, sampled = 49, killed = 36, marked = 4, by_rule = 0 }, hash = "sha256:2237bc29ad8c02c6" }
+
+[tu."src/game/minigames/model_node.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 85, sampled = 60, killed = 48, marked = 0, by_rule = 1 }, hash = "sha256:7860d2c06875068e" }
+
+[tu."src/game/minigames/cow_music_node.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 200, sampled = 60, killed = 44, marked = 4, by_rule = 2 }, hash = "sha256:e7e6ab8030f6038f" }
+
+[tu."src/game/minigames/icon_node.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 55, sampled = 55, killed = 47, marked = 0, by_rule = 1 }, hash = "sha256:a16b37c706a301fb" }
+
+[tu."src/game/minigames/sheep_wool_node.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 76, sampled = 60, killed = 50, marked = 0, by_rule = 1 }, hash = "sha256:a74785c463312299" }
+
+[tu."src/game/minigames/model_anm_wrapper.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 156, sampled = 60, killed = 44, marked = 4, by_rule = 0 }, hash = "sha256:a99e05b78b79d0d8" }
+
+[tu."src/ui/diary/DiaryButton.cpp"]
+understood = { reviewer = "agent-review-36", editor = "agent-edit-f1", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 167, sampled = 60, killed = 52, marked = 0, by_rule = 1 }, hash = "sha256:45618da3144078df" }
+
+[tu."src/ui/diary/diary_message_row.cpp"]
+understood = { reviewer = "agent-review-36", editor = "agent-edit-r2", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 60, sampled = 60, killed = 48, marked = 0, by_rule = 1 }, hash = "sha256:02fed9b44cb425ce" }
+
+[tu."src/system/sprite/bitmap_to_tiles.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/sprites-and-cells.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 105, sampled = 60, killed = 54, marked = 0, by_rule = 0 }, hash = "sha256:57b8fbd5e9daa883" }
+
+[tu."src/system/sprite/brightness_fade.cpp"]
+understood = { reviewer = "agent-review-36", editor = "agent-edit-m1", doc = "docs/systems/rendering.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 177, sampled = 60, killed = 52, marked = 0, by_rule = 0 }, hash = "sha256:ec631aa9d70b81b8" }
+
+[tu."src/system/sprite/sprite_transfer_queue_append.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/sprites-and-cells.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 10, sampled = 10, killed = 10, marked = 0, by_rule = 0 }, hash = "sha256:fba0f67d9b703c07" }
+
+[tu."src/system/sprite/screen_entries_copy.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/sprites-and-cells.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 10, sampled = 10, killed = 10, marked = 0, by_rule = 0 }, hash = "sha256:335aa85bbe773fa7" }
+
+[tu."src/system/sprite/sprite_obj_char_shift_get.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/sprites-and-cells.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 48, sampled = 48, killed = 41, marked = 0, by_rule = 0 }, hash = "sha256:d1a90b5971ccd95a" }
+
+[tu."src/system/sprite/unknown_class.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/sprites-and-cells.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 7, sampled = 7, killed = 2, marked = 5, by_rule = 0 }, hash = "sha256:05b33864c5fdda2d" }
+
+[tu."src/system/render/texture_size.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/rendering.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 23, sampled = 23, killed = 23, marked = 0, by_rule = 0 }, hash = "sha256:eba932e458698b9a" }
+
+[tu."src/system/scene/field_entry_scene.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/main-loop-and-scenes.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 9, sampled = 9, killed = 7, marked = 1, by_rule = 0 }, hash = "sha256:327d1d4c04fc4a42" }
+
+[tu."src/ui/assets_book/ShisanFish.cpp"]
+understood = { reviewer = "agent-review-36", editor = "release", doc = "docs/systems/fishing.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 52, sampled = 52, killed = 33, marked = 9, by_rule = 1 }, hash = "sha256:c596019e7722c739" }
+
+[tu."src/system/scene/scratch_buffer.cpp"]
+understood = { reviewer = "agent-review-37", editor = "release", doc = "docs/systems/main-loop-and-scenes.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, no_mutants = "one function that returns a fixed address: no mutant can be made of it", hash = "sha256:6936692d8ea5e742" }
+
+[tu."src/system/sprite/fade_overlay.cpp"]
+understood = { reviewer = "agent-review-37", editor = "release", doc = "docs/systems/rendering.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 74, sampled = 60, killed = 48, marked = 6, by_rule = 1 }, hash = "sha256:8eff308ffa0433f4" }
+
+[tu."src/system/sprite/cellVramTrans.cpp"]
+understood = { reviewer = "agent-review-37", editor = "release", doc = "docs/systems/models-3d.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 82, sampled = 60, killed = 55, marked = 0, by_rule = 1 }, hash = "sha256:f308f80e793a95cf" }
+
+[tu."src/ui/assets_book/ShisanBuild.cpp"]
+understood = { reviewer = "agent-review-37", editor = "release", doc = "docs/systems/development.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 105, sampled = 60, killed = 49, marked = 3, by_rule = 1 }, hash = "sha256:8eeb88fe7460f71f" }
+
+[tu."src/ui/assets_book/ShisanMineral.cpp"]
+understood = { reviewer = "agent-review-37", editor = "release", doc = "docs/systems/mines.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 116, sampled = 60, killed = 51, marked = 0, by_rule = 1 }, hash = "sha256:1e9273cb3fa2c9e8" }
+
+[tu."src/ui/title/LanguageLabel.cpp"]
+understood = { reviewer = "agent-review-37", editor = "agent-edit-f1", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 83, sampled = 60, killed = 52, marked = 0, by_rule = 0 }, hash = "sha256:c2212e2ab07d5d8a" }
+
+[tu."src/system/render/widget_renderer.cpp"]
+understood = { reviewer = "agent-review-38", editor = "release", doc = "docs/systems/sprites-and-cells.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 20, sampled = 20, killed = 18, marked = 0, by_rule = 0 }, hash = "sha256:17a993a7d9eddb9f" }
+
+[tu."src/system/scene/scene_manager.cpp"]
+understood = { reviewer = "agent-review-38", editor = "release", doc = "docs/systems/main-loop-and-scenes.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 169, sampled = 60, killed = 50, marked = 2, by_rule = 0 }, hash = "sha256:5e66451c2e2509dc" }
+
+[tu."src/game/npcs/npc_action_pattern_walker.cpp"]
+understood = { reviewer = "agent-review-38", editor = "agent-edit-r1", doc = "docs/systems/npcs.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 104, sampled = 60, killed = 54, marked = 0, by_rule = 0 }, hash = "sha256:b4db6625766d0b5b" }
+
+[tu."src/ui/assets_book/ShisanMain.cpp"]
+understood = { reviewer = "agent-review-38", editor = "agent-edit-m1", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 390, sampled = 60, killed = 50, marked = 1, by_rule = 1 }, hash = "sha256:f3c19e5a7e22c71e" }
+
+[tu."src/ui/diary/SubDiary.cpp"]
+understood = { reviewer = "agent-review-38", editor = "agent-edit-f1", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 604, sampled = 150, killed = 116, marked = 4, by_rule = 1 }, hash = "sha256:e6281b2f4f9f5031" }
+
+[tu."src/ui/name_entry/SubNameBirth.cpp"]
+understood = { reviewer = "agent-review-38", editor = "release", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 237, sampled = 150, killed = 122, marked = 25, by_rule = 0 }, hash = "sha256:c74eabdc7ad1954b" }
+
+[tu."src/ui/title/TitleLabel.cpp"]
+understood = { reviewer = "agent-review-38", editor = "agent-edit-f1", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 220, sampled = 60, killed = 51, marked = 0, by_rule = 0 }, hash = "sha256:a652cb7f04a76b32" }
+
+[tu."src/ui/title/title_fade.cpp"]
+understood = { reviewer = "agent-review-38", editor = "release", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 64, sampled = 60, killed = 52, marked = 0, by_rule = 0 }, hash = "sha256:3571402e462d47ad" }
+
+[tu."src/ui/title/title_logo.cpp"]
+understood = { reviewer = "agent-review-38", editor = "release", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 226, sampled = 60, killed = 45, marked = 4, by_rule = 1 }, hash = "sha256:4d463bee321fc6a3" }
+
+[tu."src/ui/title/language_back.cpp"]
+understood = { reviewer = "agent-review-38", editor = "release", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 146, sampled = 60, killed = 50, marked = 0, by_rule = 1 }, hash = "sha256:3319453dd3b36d77" }
+
+[tu."src/ui/title/Staffroll.cpp"]
+understood = { reviewer = "agent-review-38", editor = "agent-edit-f1", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 292, sampled = 60, killed = 49, marked = 7, by_rule = 0 }, hash = "sha256:06d1ca2fdac693c2" }
+
+[tu."src/game/animals/wild_dog_actor.cpp"]
+understood = { reviewer = "agent-review-38", editor = "agent-edit-f1", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 170, sampled = 60, killed = 55, marked = 0, by_rule = 1 }, hash = "sha256:fc340f7643753de7" }
+
+[tu."src/game/animals/wild_dog_target_pool.cpp"]
+understood = { reviewer = "agent-review-38", editor = "release", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 161, sampled = 60, killed = 56, marked = 0, by_rule = 0 }, hash = "sha256:03439a574fa9c503" }
+
+[tu."src/game/animals/script_actor_pool.cpp"]
+understood = { reviewer = "agent-review-38", editor = "release", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 296, sampled = 60, killed = 45, marked = 8, by_rule = 0 }, hash = "sha256:f7fc454cce17f5fc" }
+
+[tu."src/game/animals/Egg.cpp"]
+understood = { reviewer = "agent-review-38", editor = "release", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 101, sampled = 60, killed = 44, marked = 4, by_rule = 1 }, hash = "sha256:26e18326c272a1cc" }
+
+[tu."src/game/animals/egg_record.cpp"]
+understood = { reviewer = "agent-review-38", editor = "release", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 68, sampled = 60, killed = 57, marked = 0, by_rule = 0 }, hash = "sha256:00cd6d7e8e869805" }
+
+[tu."src/game/animals/critter.cpp"]
+understood = { reviewer = "agent-review-38", editor = "agent-edit-f1", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 407, sampled = 60, killed = 50, marked = 0, by_rule = 2 }, hash = "sha256:ac6e9c1f029582be" }
+
+[tu."src/game/minigames/sheep_node.cpp"]
+understood = { reviewer = "agent-review-40", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 418, sampled = 60, killed = 49, marked = 0, by_rule = 1 }, hash = "sha256:87c475f470e2f162" }
+
+[tu."src/system/sprite/screen_fade.cpp"]
+understood = { reviewer = "agent-review-40", editor = "release", doc = "docs/systems/rendering.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 99, sampled = 60, killed = 54, marked = 0, by_rule = 0 }, hash = "sha256:02b4733f04f2ff5c" }
+
+[tu."src/game/field/scene_request.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/main-loop-and-scenes.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 713, sampled = 60, killed = 56, marked = 4, by_rule = 0 }, hash = "sha256:bb241ac7e2118112" }
+
+[tu."src/ui/assets_book/ShisanBuildCard.cpp"]
+understood = { reviewer = "agent-review-40", editor = "agent-edit-f1", doc = "docs/systems/development.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 523, sampled = 60, killed = 53, marked = 0, by_rule = 0 }, hash = "sha256:72f5dac9ff601dfc" }
+
+[tu."src/ui/assets_book/ShisanFishList.cpp"]
+understood = { reviewer = "agent-review-40", editor = "agent-edit-f1", doc = "docs/systems/fishing.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 298, sampled = 60, killed = 54, marked = 0, by_rule = 1 }, hash = "sha256:ccc5bf13b24f0554" }
+
+[tu."src/ui/title/title_scene.cpp"]
+understood = { reviewer = "agent-review-40", editor = "agent-edit-f1", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 515, sampled = 60, killed = 45, marked = 11, by_rule = 0 }, hash = "sha256:c438556dd76d790e" }
+
+[tu."src/ui/title/TitleMain.cpp"]
+understood = { reviewer = "agent-review-40", editor = "agent-edit-f1", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 185, sampled = 60, killed = 53, marked = 0, by_rule = 1 }, hash = "sha256:a2fd13076acd65c4" }
+
+[tu."src/ui/title/TitleBack.cpp"]
+understood = { reviewer = "agent-review-40", editor = "release", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 335, sampled = 60, killed = 54, marked = 0, by_rule = 1 }, hash = "sha256:9397929ab209936c" }
+
+[tu."src/ui/title/LanguageMain.cpp"]
+understood = { reviewer = "agent-review-40", editor = "release", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 132, sampled = 60, killed = 50, marked = 8, by_rule = 1 }, hash = "sha256:aee9034282a4e18f" }
+
+[tu."src/ui/title/LanguageWindow.cpp"]
+understood = { reviewer = "agent-review-40", editor = "release", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 145, sampled = 60, killed = 46, marked = 9, by_rule = 1 }, hash = "sha256:508ed155f29c391e" }
+
+[tu."src/ui/title/OpeningScreen.cpp"]
+understood = { reviewer = "agent-review-40", editor = "release", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 33, sampled = 33, killed = 24, marked = 4, by_rule = 1 }, hash = "sha256:296eeb77bb0b8cbe" }
+
+[tu."src/ui/title/WifiInit.cpp"]
+understood = { reviewer = "agent-review-40", editor = "release", doc = "docs/systems/title-and-opening.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 155, sampled = 60, killed = 48, marked = 6, by_rule = 1 }, hash = "sha256:aa201de8bb7e7458" }
+
+[tu."src/game/animals/dog_actor.cpp"]
+understood = { reviewer = "agent-review-40", editor = "agent-edit-r1", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 284, sampled = 60, killed = 47, marked = 1, by_rule = 1 }, hash = "sha256:cc66fd1528ab6bab" }
+
+[tu."src/game/animals/dog_actor_base.cpp"]
+understood = { reviewer = "agent-review-40", editor = "agent-edit-f1", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 100, sampled = 60, killed = 46, marked = 2, by_rule = 3 }, hash = "sha256:0540e1e201f149da" }
+
+[tu."src/game/animals/script_actor.cpp"]
+understood = { reviewer = "agent-review-40", editor = "release", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 8, sampled = 8, killed = 6, marked = 1, by_rule = 0 }, hash = "sha256:a59bf7c74a094251" }
+
+[tu."src/game/animals/script_idle_actor.cpp"]
+understood = { reviewer = "agent-review-40", editor = "release", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 27, sampled = 27, killed = 26, marked = 1, by_rule = 0 }, hash = "sha256:e22e2834230189d4" }
+
+[tu."src/game/animals/animal_actor.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 748, sampled = 60, killed = 57, marked = 1, by_rule = 1 }, hash = "sha256:f19cc3ba3149a868" }
+
+[tu."src/game/animals/animal_behavior.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-r1", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 2211, sampled = 150, killed = 134, marked = 13, by_rule = 0 }, hash = "sha256:3c9398c128dc9820" }
+
+[tu."src/game/animals/animal_manager.cpp"]
+understood = { reviewer = "agent-review-40", editor = "agent-edit-m1", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 1111, sampled = 150, killed = 132, marked = 12, by_rule = 1 }, hash = "sha256:2cc07ad58c2c5a04" }
+
+[tu."src/game/animals/actor_shadow.cpp"]
+understood = { reviewer = "agent-review-40", editor = "agent-edit-f1", doc = "docs/systems/effects.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 166, sampled = 60, killed = 56, marked = 0, by_rule = 0 }, hash = "sha256:b828147a759939ea" }
+[tu."src/game/development/BuildSchedule.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-r1", doc = "docs/systems/development.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 198, sampled = 60, killed = 53, marked = 0, by_rule = 0 }, hash = "sha256:538a30e5f4091bc0" }
+
+[tu."src/game/development/build_schedule_stats.cpp"]
+understood = { reviewer = "agent-review-39", editor = "agent-edit-r2", doc = "docs/systems/development.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 202, sampled = 60, killed = 42, marked = 8, by_rule = 0 }, hash = "sha256:baeb9dcac679137b" }
+
+[tu."src/game/fishing/FishDataBase.cpp"]
+understood = { reviewer = "agent-review-39", editor = "agent-edit-m1", doc = "docs/systems/fishing.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 177, sampled = 60, killed = 51, marked = 0, by_rule = 1 }, hash = "sha256:a8c8bb3c7a827393" }
+
+[tu."src/game/milestones/fish_book_milestone_check.cpp"]
+understood = { reviewer = "agent-review-39", editor = "release", doc = "docs/systems/fishing.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 19, sampled = 19, killed = 18, marked = 0, by_rule = 0 }, hash = "sha256:ca6a7b8c862b512a" }
+
+[tu."src/game/mines/mine_tables.cpp"]
+understood = { reviewer = "agent-review-39", editor = "agent-edit-c1", doc = "docs/systems/mines.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 283, sampled = 60, killed = 55, marked = 0, by_rule = 0 }, hash = "sha256:f57f9cd63872e713" }
+
+[tu."src/game/player/player_collapse_handle.cpp"]
+understood = { reviewer = "agent-review-39", editor = "release", doc = "docs/systems/player-condition.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 52, sampled = 52, killed = 51, marked = 0, by_rule = 0 }, hash = "sha256:c3aaffc1693a0f5c" }
+
+[tu."src/game/field/summit_sky.cpp"]
+understood = { reviewer = "agent-review-39", editor = "agent-edit-c1", doc = "docs/systems/maps.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 132, sampled = 60, killed = 45, marked = 4, by_rule = 1 }, hash = "sha256:214a7d19a8b3ce95" }
+
+[tu."src/game/development/build_schedule_conditions.cpp"]
+understood = { reviewer = "agent-review-41", editor = "agent-edit-r1", doc = "docs/systems/development.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 221, sampled = 60, killed = 56, marked = 3, by_rule = 0 }, hash = "sha256:f8eeb5d9286307c6" }
+
+[tu."src/game/development/Structure.cpp"]
+understood = { reviewer = "agent-review-41", editor = "agent-edit-f1", doc = "docs/systems/development.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 67, sampled = 60, killed = 47, marked = 1, by_rule = 1 }, hash = "sha256:a25d95e81871ba07" }
+
+[tu."src/game/game_state/game_stats_daily_refresh.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/development.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 2191, sampled = 60, killed = 60, marked = 0, by_rule = 0 }, hash = "sha256:1caea76fea2cc061" }
+
+[tu."src/game/npcs/AppearData.cpp"]
+understood = { reviewer = "agent-review-41", editor = "agent-edit-r1", doc = "docs/systems/development.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 791, sampled = 60, killed = 49, marked = 3, by_rule = 0 }, hash = "sha256:504175b1313d83d8" }
+
+[tu."src/game/development/SubExtension.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/development.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 1619, sampled = 150, killed = 132, marked = 16, by_rule = 1 }, hash = "sha256:e2b1c79298ec65f8" }
+
+[tu."src/game/development/StructureData.cpp"]
+understood = { reviewer = "agent-review-41", editor = "agent-edit-t1", doc = "docs/systems/development.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 459, sampled = 60, killed = 50, marked = 0, by_rule = 0 }, hash = "sha256:6cc1e47615596bcc" }
+
+[tu."src/game/field/map_forage_tables.cpp"]
+understood = { reviewer = "agent-review-41", editor = "agent-edit-c1", doc = "docs/systems/forage-and-field-objects.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 331, sampled = 60, killed = 53, marked = 0, by_rule = 0 }, hash = "sha256:e1b3c7e293bde238" }
+
+[tu."src/game/field/map3d_object_rules.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-c1", doc = "docs/systems/maps.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 1616, sampled = 60, killed = 60, marked = 0, by_rule = 0 }, hash = "sha256:08199a598774dd0c" }
+
+[tu."src/game/field/scene_camera.cpp"]
+understood = { reviewer = "agent-review-41", editor = "agent-edit-c1", doc = "docs/systems/cameras.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 284, sampled = 60, killed = 48, marked = 0, by_rule = 0 }, hash = "sha256:c337e76af5358578" }
+
+[tu."src/game/field/crop_data.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/crops-and-fields.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 1198, sampled = 60, killed = 49, marked = 5, by_rule = 0 }, hash = "sha256:f4263a1972f1e94d" }
+
+[tu."src/game/field/Game.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-m1", doc = "docs/systems/cameras.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 2438, sampled = 150, killed = 126, marked = 21, by_rule = 1 }, hash = "sha256:b3f592056416c697" }
+
+[tu."src/game/field/forage_manager.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-c1", doc = "docs/systems/field-tools.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 388, sampled = 150, killed = 127, marked = 22, by_rule = 1 }, hash = "sha256:c8d170d4e110678e" }
+
+[tu."src/game/fishing/fish_catch.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-c1", doc = "docs/systems/fishing.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 287, sampled = 150, killed = 114, marked = 36, by_rule = 0 }, hash = "sha256:ad9ac5845bb862cf" }
+
+[tu."src/main/FarmMain.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/debug.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 275, sampled = 60, killed = 46, marked = 9, by_rule = 0 }, hash = "sha256:ea4ecbe0afcb84d9" }
+
+[tu."src/game/field/map3d.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/field.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 3330, sampled = 150, killed = 133, marked = 16, by_rule = 0 }, hash = "sha256:61ddd49046ab610c" }
+
+[tu."src/game/player/PlayerMotion.cpp"]
+understood = { reviewer = "agent-review-43", editor = "agent-edit-f1", doc = "docs/systems/field.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 541, sampled = 150, killed = 121, marked = 29, by_rule = 0 }, hash = "sha256:e864914d1affe315" }
+
+[tu."src/game/player/motion.cpp"]
+understood = { reviewer = "agent-review-43", editor = "release", doc = "docs/systems/field.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 295, sampled = 60, killed = 40, marked = 11, by_rule = 0 }, hash = "sha256:49d16e55169a0d88" }
+
+[tu."src/ui/field/PlayerMenuIcon.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-r2", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 1327, sampled = 60, killed = 51, marked = 8, by_rule = 1 }, hash = "sha256:0875a647050cde2a" }
+
+[tu."src/ui/sprite_screen.cpp"]
+understood = { reviewer = "agent-review-43", editor = "agent-edit-f1", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 53, sampled = 53, killed = 41, marked = 5, by_rule = 1 }, hash = "sha256:abffa698515105bf" }
+
+[tu."src/ui/sub_bg_scroll.cpp"]
+understood = { reviewer = "agent-review-43", editor = "release", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 22, sampled = 22, killed = 15, marked = 5, by_rule = 0 }, hash = "sha256:33664d3209c5daae" }
+
+[tu."src/ui/assets_book/SubMine.cpp"]
+understood = { reviewer = "agent-review-43", editor = "release", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 196, sampled = 60, killed = 44, marked = 10, by_rule = 1 }, hash = "sha256:66ae3d345c4cb9de" }
+[tu."src/game/minigames/looping_effect_node.cpp"]
+understood = { reviewer = "agent-review-42", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 52, sampled = 52, killed = 42, marked = 0, by_rule = 0 }, hash = "sha256:e61d14c10bdf13f0" }
+
+[tu."src/game/minigames/kemuri_node.cpp"]
+understood = { reviewer = "agent-review-42", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 35, sampled = 35, killed = 26, marked = 6, by_rule = 0 }, hash = "sha256:4c5486aa20a001d8" }
+
+[tu."src/game/minigames/minigame_camera.cpp"]
+understood = { reviewer = "agent-review-42", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 85, sampled = 60, killed = 38, marked = 11, by_rule = 1 }, hash = "sha256:3b4a34805faf8883" }
+
+[tu."src/game/minigames/test3d_scene.cpp"]
+understood = { reviewer = "agent-review-42", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, no_mutants = "no retail path builds the test scene", hash = "sha256:eaff5ab8f8db1b17" }
+
+[tu."src/game/minigames/Test3DSheepWool.cpp"]
+understood = { reviewer = "agent-review-42", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, no_mutants = "runs only in the test scene, which no retail path builds", hash = "sha256:5b65e9b8bbc1f7c5" }
+
+[tu."src/game/minigames/sheep_wool_model_node.cpp"]
+understood = { reviewer = "agent-review-42", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, no_mutants = "runs only in the test scene, which no retail path builds", hash = "sha256:c161400188072547" }
+
+[tu."src/game/minigames/sheep_head_hide.cpp"]
+understood = { reviewer = "agent-review-42", editor = "release", doc = "docs/systems/minigames.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, no_mutants = "runs only in the test scene, which no retail path builds", hash = "sha256:fba171d63d13774b" }
+
+[tu."src/game/player/player_tool_swing.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/crops-and-fields.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 2180, sampled = 150, killed = 112, marked = 37, by_rule = 0 }, hash = "sha256:9fc6b2f7917c12fb" }
+
+[tu."src/system/sound/sound.cpp"]
+understood = { reviewer = "agent-review-44", editor = "release", doc = "docs/systems/sound.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 117, sampled = 60, killed = 39, marked = 9, by_rule = 0 }, hash = "sha256:67f760d64b3badf7" }
+
+[tu."src/game/field/field_object.cpp"]
+understood = { reviewer = "agent-review-44", editor = "release", doc = "docs/systems/field.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 52, sampled = 52, killed = 49, marked = 1, by_rule = 0 }, hash = "sha256:c307d66f9154667a" }
+
+[tu."src/game/minigames/SubCow.cpp"]
+understood = { reviewer = "agent-review-44", editor = "agent-edit-f1", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 644, sampled = 60, killed = 43, marked = 5, by_rule = 0 }, hash = "sha256:bb20f41eae76b6eb" }
+
+[tu."src/game/minigames/SubSheep.cpp"]
+understood = { reviewer = "agent-review-44", editor = "agent-edit-f1", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 567, sampled = 60, killed = 46, marked = 3, by_rule = 0 }, hash = "sha256:14c4fb7d12b01c55" }
+
+[tu."src/game/minigames/minigame_scene.cpp"]
+understood = { reviewer = "agent-review-44", editor = "agent-edit-f1", doc = "docs/systems/cameras.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 246, sampled = 150, killed = 128, marked = 21, by_rule = 1 }, hash = "sha256:383043691df50f2c" }
+
+[tu."src/main/global_objects.cpp"]
+understood = { reviewer = "agent-review-44", editor = "release", doc = "docs/systems/main-loop-and-scenes.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, no_mutants = "the mutants are in the destructors the compiler makes for the global objects; only the exit chain calls them, and it never runs", hash = "sha256:49b4da891311565e" }
+
+[tu."src/system/render/Effect.cpp"]
+understood = { reviewer = "agent-review-44", editor = "agent-edit-f1", doc = "docs/systems/effects.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 154, sampled = 60, killed = 50, marked = 7, by_rule = 1 }, hash = "sha256:ddd10d03041bb5bf" }
+
+[tu."src/ui/field/SubEvent.cpp"]
+understood = { reviewer = "agent-review-45", editor = "release", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 233, sampled = 60, killed = 41, marked = 9, by_rule = 1 }, hash = "sha256:19e9f77f5427fee3" }
+
+[tu."src/ui/field/MiniMap.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 1812, sampled = 60, killed = 53, marked = 3, by_rule = 0 }, hash = "sha256:6150400ca264b0d5" }
+
+[tu."src/ui/field/PlayerEquipmentIcon.cpp"]
+understood = { reviewer = "agent-review-45", editor = "agent-edit-r2", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 452, sampled = 60, killed = 50, marked = 1, by_rule = 0 }, hash = "sha256:365739cbf1bb10bf" }
+
+[tu."src/ui/assets_book/SubBalance.cpp"]
+understood = { reviewer = "agent-review-45", editor = "release", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 322, sampled = 60, killed = 45, marked = 10, by_rule = 1 }, hash = "sha256:19cdb5c5e4f7c004" }
+
+[tu."src/ui/sub_screen_base.cpp"]
+understood = { reviewer = "agent-review-46", editor = "release", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 101, sampled = 60, killed = 51, marked = 4, by_rule = 0 }, hash = "sha256:0e87a5903ae3b4d6" }
+
+[tu."src/system/render/effect_manager.cpp"]
+understood = { reviewer = "agent-review-46", editor = "agent-edit-f1", doc = "docs/systems/effects.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 282, sampled = 60, killed = 43, marked = 7, by_rule = 1 }, hash = "sha256:a2e141a37e7cd83c" }
+
+[tu."src/ui/assets_book/ShisanFishLabel.cpp"]
+understood = { reviewer = "agent-review-46", editor = "agent-edit-f1", doc = "docs/systems/fishing.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 360, sampled = 60, killed = 44, marked = 5, by_rule = 0 }, hash = "sha256:3264655c1348ca44" }
+
+[tu."src/ui/assets_book/SubAnimal.cpp"]
+understood = { reviewer = "agent-review-46", editor = "agent-edit-r2", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 441, sampled = 60, killed = 44, marked = 6, by_rule = 1 }, hash = "sha256:5eb688850bd7af49" }
+
+[tu."src/ui/assets_book/SubFishing.cpp"]
+understood = { reviewer = "agent-review-46", editor = "release", doc = "docs/systems/fishing.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 378, sampled = 60, killed = 47, marked = 4, by_rule = 0 }, hash = "sha256:d6f1f2df09cb7cb0" }
+
+[tu."src/game/player/PlayerUser.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-m1", doc = "docs/systems/field-tools.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 3305, sampled = 150, killed = 146, marked = 4, by_rule = 0 }, hash = "sha256:62812e8aaf98bd17" }
+
+[tu."src/system/render/gx_display_init.cpp"]
+understood = { reviewer = "agent-review-46", editor = "release", doc = "docs/systems/rendering.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 177, sampled = 60, killed = 48, marked = 1, by_rule = 0 }, hash = "sha256:47a2a29bead587ed" }
+
+[tu."src/game/field/ground.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-f1", doc = "docs/systems/crops-and-fields.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 6714, sampled = 150, killed = 132, marked = 16, by_rule = 0 }, hash = "sha256:ec9456bb94d71325" }
+
+[tu."src/game/field/ground_object.cpp"]
+understood = { reviewer = "agent-review-48", editor = "agent-edit-f1", doc = "docs/systems/forage-and-field-objects.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 674, sampled = 60, killed = 49, marked = 2, by_rule = 1 }, hash = "sha256:a8ee1931cbe8df99" }
+
+[tu."src/system/render/model.cpp"]
+understood = { reviewer = "agent-review-48", editor = "agent-edit-f1", doc = "docs/systems/models-3d.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 244, sampled = 60, killed = 42, marked = 10, by_rule = 0 }, hash = "sha256:afc627ef94741ab4" }
+
+[tu."src/system/sprite/cell.cpp"]
+understood = { reviewer = "agent-review-48", editor = "agent-edit-f1", doc = "docs/systems/models-3d.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 327, sampled = 60, killed = 47, marked = 2, by_rule = 0 }, hash = "sha256:6d2acc3340c52c83" }
+
+[tu."src/game/player/player_base.cpp"]
+understood = { reviewer = "agent-review-55", editor = "agent-edit-r1", doc = "docs/systems/field-tools.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 7906, sampled = 150, killed = 141, marked = 9, by_rule = 0 }, hash = "sha256:379a6d5ca2951f64" }
+
+[tu."src/game/field/triangle_collision.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/maps.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 203, sampled = 150, killed = 144, marked = 6, by_rule = 0 }, hash = "sha256:50245e71ca0dcefd" }
+
+[tu."src/system/render/world_to_screen.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/cameras.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 42, sampled = 42, killed = 42, marked = 0, by_rule = 0 }, hash = "sha256:eb660108a8cbebe4" }
+
+[tu."src/system/text/text_tables.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/text-and-fonts.md", tests = ["tools/emu_tests.py", "evidence/sessions/"], boundary_audit = true, no_mutants = "data only", hash = "sha256:930de845361fbc2b" }
+
+[tu."src/game/field/tool_range_grid.cpp"]
+understood = { reviewer = "agent-review-47", editor = "agent-edit-f1", doc = "docs/systems/effects.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 365, sampled = 60, killed = 45, marked = 3, by_rule = 1 }, hash = "sha256:ae8d3b169a38e528" }
+
+[tu."src/game/items/Item.cpp"]
+understood = { reviewer = "agent-review-49", editor = "agent-edit-f1", doc = "docs/systems/field.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 492, sampled = 60, killed = 46, marked = 2, by_rule = 1 }, hash = "sha256:08e12779e1233f7a" }
+
+[tu."src/system/sprite/sprite.cpp"]
+understood = { reviewer = "agent-review-55", editor = "release", doc = "docs/systems/models-3d.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 1084, sampled = 60, killed = 44, marked = 11, by_rule = 0 }, hash = "sha256:7785de846936385c" }
+
+[tu."src/system/sprite/sprite_engine.cpp"]
+understood = { reviewer = "agent-review-49", editor = "agent-edit-r2", doc = "docs/systems/sprites-and-cells.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 360, sampled = 60, killed = 51, marked = 5, by_rule = 0 }, hash = "sha256:3a809ddb70d52314" }
+
+[tu."src/system/render/widget_list.cpp"]
+understood = { reviewer = "agent-review-49", editor = "release", doc = "docs/systems/menus.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 276, sampled = 60, killed = 39, marked = 8, by_rule = 1 }, hash = "sha256:487258b561fd0efa" }
+
+[tu."src/game/animals/field_actor.cpp"]
+understood = { reviewer = "agent-review-49", editor = "release", doc = "docs/systems/animals.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 51, sampled = 51, killed = 37, marked = 2, by_rule = 3 }, hash = "sha256:866e327d9d599dcb" }
+
+[tu."src/game/animals/field_actor_step.cpp"]
+understood = { reviewer = "agent-review-49", editor = "agent-edit-f1", doc = "docs/systems/effects.md", tests = ["tools/emu_tests.py", "evidence/sessions/", "tools/mutants.py"], boundary_audit = true, mutants = { reached = 383, sampled = 60, killed = 46, marked = 4, by_rule = 0 }, hash = "sha256:a2b3dcb6c1e348aa" }

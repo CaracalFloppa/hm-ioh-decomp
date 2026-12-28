@@ -1,0 +1,46 @@
+# Charlie's counter (Script.bin 819), started from the field: "Equip Wonderfuls", "Pick a tool...", and the suteki
+# console opens (ui/rucksack/BoxSuteki.cpp, SCENE_BOX_SUTEKI): the rucksack's page and the equipped ring. A tap on
+# the ring's Hammer chooses it (BOX_SUTEKI_TOOL_CHOSEN, "Which Wonderful?"); the next tap ends the text and the
+# console fades to the tool's view (BoxSutekiWeapon, BOX_SUTEKI_FITTING). The detail panel on the top screen
+# (SubItemDetail, set_tool_stack then build_tool) shows the Hammer: its name, its Wonderful count, the area and
+# stamina rows and hammer_effects' rows (materials, the multiplier, the money). Nothing is fitted. The session stops
+# in the weapon view. The ring is the lower trunk's (SCREEN+0x20, a BoxTrunkEquip) EquipPage of BoxItemSutekiEquip
+# cells: each loads its toolbar slot's stack, and the Hammer's circle sits at its diamond place for the lower trunk,
+# (155, 147).
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/SubItemDetail.cpp", "src/ui/rucksack/BoxSuteki.cpp", "src/ui/rucksack/BoxSutekiWeapon.cpp",
+          "src/ui/rucksack/BoxItemSutekiEquip.cpp"]
+
+steps = [
+    "step 120",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SHOP_SCRIPT_CHARLIE} 0 0 0 0 0 0 0",
+    "step 300",
+    "shot d0-counter",
+    "touch 128 94 settle=200",
+    "touch 128 128 settle=200",
+    "step 300",
+    "shot d1-console",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0xf",
+    "expect SCREEN+0x4C:1 == 0",
+    "expect [[[[SCREEN+0x20]+0x18]+0x0C]+0]+0x1C:2 == 2",
+    "expect [[[[SCREEN+0x20]+0x18]+0x0C]+4]+0x1C:2 == 3",
+    "expect [[[[SCREEN+0x20]+0x18]+0x0C]+8]+0x1C:2 == 1",
+    "expect [[[[SCREEN+0x20]+0x18]+0x0C]+12]+0x1C:2 == 4",
+    "expect [[[[[SCREEN+0x20]+0x18]+0x0C]+4]+0x2C]+0x0C == 0x9b000",
+    "expect [[[[[SCREEN+0x20]+0x18]+0x0C]+4]+0x2C]+0x10 == 0x93000",
+    "touch 154 147 settle=200",
+    "expect SCREEN+0x4C:1 == 1",
+    "touch 128 128 settle=200",
+    "step 200",
+    "shot d2-hammer",
+    "expect SCREEN+0x4C:1 == 2",
+    "expect SCREEN+0x54 != 0",
+    # the panel: built (+0x40), not empty (+0x68), nothing pending (+0x6C), the Hammer's stack (+0x80, its item id
+    # at +0x88), its text made (+0x90 text_dirty cleared, +0x48 message)
+    "expect [SCREEN+0x58]+0x40:1 == 1",
+    "expect [SCREEN+0x58]+0x68:1 == 1",
+    "expect [SCREEN+0x58]+0x6C == 0xffffffff",
+    "expect [SCREEN+0x58]+0x88:2 == 3",
+    "expect [SCREEN+0x58]+0x90:1 == 0",
+    "expect [SCREEN+0x58]+0x48 != 0",
+]

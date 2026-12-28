@@ -1,0 +1,68 @@
+# A whole stack from two pieces at the Tool Box alone: Player::held_item_sync_from_toolbar gives the held item the count
+# of whatever is in the selected slot. The new game of title-opening (Spring 3, 6:00).
+#   1. 99 Turnip Seeds from the rucksack into the box. Two Seaweed out of slot X, both laid into the rucksack from
+#      another page (as in tool-box-dup): slot X is empty and still selected.
+#   2. A single seed to each empty place, until the rucksack is full. Key A then sends the other 94 to the upper pane's
+#      first empty cell (ConsoleTrunk::first_empty_cell), which is slot X on the equipment page.
+#   3. Two single seeds joined, for a free place. Rtn: Seaweed x 94 in the hand, never 0. Dragged onto the farmer it
+#      joins the two real ones: 96, and the 94 seeds are gone.
+# Set: the Tool Box, the two Seaweed, the 99 seeds, and the Tool Box's event, started by hand because the box stands in
+# the house only when the map is loaded with it. The rest is input.
+save = "saves/IoH-newgame.sav"
+covers = ["src/game/player/player_base.cpp", "src/ui/rucksack/ConsoleTrunk.cpp", "src/ui/rucksack/BoxItem.cpp",
+          "src/ui/rucksack/BoxItemEquip.cpp", "src/ui/rucksack/item_cell.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::stat_set GAME_STATE {STAT_TOOL_BOX_OWNED} 1",
+    "write GAME_STATE+0x294 bytes:00000000be64c70046000200",
+    "write GAME_STATE+0xE4+0x48 bytes:00000000000000000d006300",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "key X settle=120",
+    "expect GAME_STATE+0xBC:2 == 2",
+    "call item_count_owned 0x0D -> == 101",
+    # 1. the seeds into the box; the equipment page, one Seaweed held; the rucksack page, a free cell twice
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_TOOL_BOX} 0 0 0 0 0 0 0",
+    "step 400",
+    "touch 27 66 settle=60",
+    "key R settle=60",
+    "key A settle=60",
+    "touch 8 48 settle=120",
+    "touch 131 26 settle=60",
+    "touch 8 48 settle=120",
+    "touch 27 66 settle=60",
+    "touch 27 66 settle=60",
+    "expect [EQUIP_CELLS]+0x1C:2 == 0xffff",
+    "expect [EQUIP_CELLS]+0x12:1 == 1",
+    # 2. the seeds in the box: held, five single ones, the rest whole
+    "touch 27 117 settle=60",
+    "touch 27 117 settle=60",
+    "touch 27 117 settle=60",
+    "touch 27 117 settle=60",
+    "touch 27 117 settle=60",
+    "touch 27 117 settle=60",
+    "key R settle=60",
+    "key A settle=60",
+    "shot b1-filled",
+    "expect [EQUIP_CELLS]+0x1C:2 == 0x0d",
+    "expect [EQUIP_CELLS]+0x1E:2 == 94",
+    "expect [EQUIP_CELLS]+0x12:1 == 1",
+    # 3. one seed onto another, Rtn, the drag
+    "touch 67 66 settle=60",
+    "touch 107 66 settle=60",
+    "touch 237 184 settle=400",
+    "shot b2-hand",
+    "expect GAME_STATE+0xBA:2 == 0x46",
+    "expect GAME_STATE+0xBC:2 == 94",
+    "expect GAME_STATE+0x294+8:2 == 0x0d",
+    "touch 128 60 held=4 settle=0",
+    "touch 128 85 held=3 settle=0",
+    "touch 128 100 held=3 settle=120",
+    "shot b3-stored",
+    "expect GAME_STATE+0xBA:2 == 0xffff",
+    "expect GAME_STATE+0x294+8:2 == 0xffff",
+    "expect GAME_STATE+0xE4+0x48+8:2 == 0x46",
+    "expect GAME_STATE+0xE4+0x48+10:2 == 96",
+    "call item_count_owned 0x0D -> == 7",
+]

@@ -1,0 +1,141 @@
+# The day's schedule (ScheduleLoader::schedule_select through InhabitantManager::reload_one_today) and where it puts an
+# inhabitant by the clock (InhabitantManager::scheduled_map_get). Pierre's list on Summer 10: rain or a typhoon on
+# a weekday picks his single schedules (20 and 23, the Gourmet's map all day); married to the player, his rainy one
+# (21) and his fair one (18) take him to the house's rooms, the Gourmet at noon and, from 22:00, to the house of the
+# house's size (the rooms answer the small house's map whatever the size); after the rival wedding his rainy
+# schedule 22; not yet come (0) or away (1), no map; on the Chicken Festival his festival schedule (2). Vaughn's
+# rainy Thursday (18) runs from 18:00 at the beach past midnight to 1:00, a step scheduled_map_get never matches:
+# it answers his house at 19:00 as at 0:30 (the BUG in scheduled_map_get). The models' variants by id.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/npcs/schedule.cpp", "src/game/npcs/npc_places.cpp", "src/game/npcs/npc_model.cpp"]
+
+steps = [
+    "step 120",
+    "write GAME_STATE+8 bytes:01000000010903",
+    "call GameState::weather_day_set GAME_STATE 0 3",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_PIERRE} 1",
+    "call GameState::stat_set GAME_STATE {STAT_MARRIED} 0",
+    "call GameState::stat_set GAME_STATE 0x137 0",
+    "call GameState::stat_set GAME_STATE {STAT_FESTIVAL_ACTIVE:X} 0",
+    "call GameState::stat_set GAME_STATE {STAT_HOUSE_SIZE:x} 2",
+    "call festival_gathering_active -> == 0",
+    "call InhabitantManager::reload_one_today INHABITANTS 7",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_PIERRE} -> == 20",
+    { each = "clock", do = [
+        "write GAME_STATE+0x14 bytes:{clock:le8}00",
+        "call InhabitantManager::scheduled_map_get INHABITANTS 7 -> == 0x19",
+    ], rows = [
+        "8 | 12 | 20",
+    ] },
+    "call GameState::weather_day_set GAME_STATE 0 6",
+    "call InhabitantManager::reload_one_today INHABITANTS 7",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_PIERRE} -> == 23",
+    { each = "clock", do = [
+        "write GAME_STATE+0x14 bytes:{clock:le8}00",
+        "call InhabitantManager::scheduled_map_get INHABITANTS 7 -> == 0x19",
+    ], rows = [
+        "8 | 12 | 20",
+    ] },
+    # Married to the player.
+    "call GameState::weather_day_set GAME_STATE 0 3",
+    "call GameState::stat_set GAME_STATE {STAT_MARRIED} 1",
+    "call GameState::stat_set GAME_STATE {STAT_SPOUSE:x} 7",
+    "call InhabitantManager::reload_one_today INHABITANTS 7",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_PIERRE} -> == 21",
+    "write GAME_STATE+0x14 bytes:0a00",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 7 -> == 0x26",
+    "write GAME_STATE+0x14 bytes:161e",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 7 -> == 0x28",
+    "call GameState::weather_day_set GAME_STATE 0 0",
+    "call InhabitantManager::reload_one_today INHABITANTS 7",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_PIERRE} -> == 18",
+    "write GAME_STATE+0x14 bytes:0a00",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 7 -> == 0x26",
+    "write GAME_STATE+0x14 bytes:0c00",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 7 -> == 0x19",
+    "write GAME_STATE+0x14 bytes:161e",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 7 -> == 0x28",
+    # Natalie's husband after the rival wedding.
+    "call GameState::stat_set GAME_STATE {STAT_MARRIED} 0",
+    "call GameState::stat_set GAME_STATE 0x137 1",
+    "call GameState::weather_day_set GAME_STATE 0 3",
+    "call InhabitantManager::reload_one_today INHABITANTS 7",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_PIERRE} -> == 22",
+    "call GameState::stat_set GAME_STATE 0x137 0",
+    # Not yet come, then away.
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_PIERRE} 0",
+    "call InhabitantManager::reload_one_today INHABITANTS 7",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_PIERRE} -> == 0",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 7 -> == 0xffffffff",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_PIERRE} 2",
+    "call InhabitantManager::reload_one_today INHABITANTS 7",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_PIERRE} -> == 1",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 7 -> == 0xffffffff",
+    # The Chicken Festival (Summer 7) while it runs.
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_PIERRE} 1",
+    "write GAME_STATE+8 bytes:01000000010600",
+    "call GameState::stat_set GAME_STATE {STAT_FESTIVAL_ACTIVE:X} 1",
+    "call festival_gathering_active -> == 1",
+    "call InhabitantManager::reload_one_today INHABITANTS 7",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_PIERRE} -> == 2",
+    "write GAME_STATE+0x14 bytes:0c00",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 7 -> == 0x19",
+    "call GameState::stat_set GAME_STATE {STAT_FESTIVAL_ACTIVE:X} 0",
+    # Vaughn's rainy Thursday.
+    "write GAME_STATE+8 bytes:01000000010904",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_VAUGHN} 1",
+    "call GameState::stat_set GAME_STATE 0x129 0",
+    "call InhabitantManager::reload_one_today INHABITANTS 3",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_VAUGHN} -> == 18",
+    "write GAME_STATE+0x14 bytes:0c00",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 3 -> == 0x15",
+    "write GAME_STATE+0x14 bytes:1300",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 3 -> == 0x15",
+    "write GAME_STATE+0x14 bytes:001e",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 3 -> == 0x15",
+    # A model's variant (its cell count) by character id: Pierre's 3; the children's by their growth stage, 1 in bed,
+    # 3 once walking.
+    "call npc_cell_set_count_get 7 -> == 3",
+    "call GameState::stat_set GAME_STATE {STAT_CHILD_STAGE:X} 0",
+    "call npc_cell_set_count_get 13 -> == 1",
+    "call npc_cell_set_count_get 14 -> == 1",
+    "call GameState::stat_set GAME_STATE {STAT_CHILD_STAGE:X} 2",
+    "call npc_cell_set_count_get 13 -> == 3",
+    "call npc_cell_set_count_get 14 -> == 3",
+    # Conditions (ScheduleLoader::conditions_ok): the lists with no schedule that always holds pair two conditions
+    # that cover every state. List 41 on a fair Wednesday: the Inn not remodeled (stage 1) takes schedule 5 (any day,
+    # condition 10), remodeled (stage 2) schedule 6 (condition 11); on the Chicken Festival schedules 2 and 3.
+    "write GAME_STATE+8 bytes:01000000010903",
+    "call GameState::weather_day_set GAME_STATE 0 0",
+    "call GameState::stat_set GAME_STATE {STAT_FESTIVAL_ACTIVE:X} 0",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_ELISON} 1",
+    "call GameState::stat_set GAME_STATE {STAT_INN_STAGE:x} 1",
+    "call InhabitantManager::reload_one_today INHABITANTS 41",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_ELISON} -> == 5",
+    "call GameState::stat_set GAME_STATE {STAT_INN_STAGE:x} 2",
+    "call InhabitantManager::reload_one_today INHABITANTS 41",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_ELISON} -> == 6",
+    "write GAME_STATE+8 bytes:01000000010600",
+    "call GameState::stat_set GAME_STATE {STAT_FESTIVAL_ACTIVE:X} 1",
+    "call InhabitantManager::reload_one_today INHABITANTS 41",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_ELISON} -> == 3",
+    "call GameState::stat_set GAME_STATE {STAT_INN_STAGE:x} 1",
+    "call InhabitantManager::reload_one_today INHABITANTS 41",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_ELISON} -> == 2",
+    # List 37 on the festival: Wada's tower stat 0 takes schedule 2 (condition 35, not 1), 1 schedule 3 (condition
+    # 34, not 0); on a plain day schedules 4 and 5.
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_MANFRED} 1",
+    "call GameState::stat_set GAME_STATE {STAT_WADA_TOWER:X} 0",
+    "call InhabitantManager::reload_one_today INHABITANTS 37",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_MANFRED} -> == 2",
+    "call GameState::stat_set GAME_STATE {STAT_WADA_TOWER:X} 1",
+    "call InhabitantManager::reload_one_today INHABITANTS 37",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_MANFRED} -> == 3",
+    "call GameState::stat_set GAME_STATE {STAT_FESTIVAL_ACTIVE:X} 0",
+    "write GAME_STATE+8 bytes:01000000010903",
+    "call InhabitantManager::reload_one_today INHABITANTS 37",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_MANFRED} -> == 5",
+    "call GameState::stat_set GAME_STATE {STAT_WADA_TOWER:X} 0",
+    "call InhabitantManager::reload_one_today INHABITANTS 37",
+    "call GameState::inhabitant_schedule_get GAME_STATE {NPC_MANFRED} -> == 4",
+]

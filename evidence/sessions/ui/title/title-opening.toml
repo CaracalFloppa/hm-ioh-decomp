@@ -1,0 +1,532 @@
+# The title and the opening (docs/systems/title-and-opening.md, Edges), on a blank save: 256 KiB of 0xFF, no
+# game in either slot and no name in it.
+# The title without a save, its pages and logos, the main page's intro, menu and timeout, the Wi-Fi start
+# page's read-error and erased-data states (written in), the language page; New Game, the opening with a
+# neutral name ("Rex"), birthday and ranch ("Bay"), the storm picture; the game saved, a soft reset, the title
+# with a save and Continue; the staff roll to its end; the Wi-Fi label. `# fingerprint: FILE` marks the moments
+# the screens show what that file draws.
+save = "blank:256K"
+covers = ["src/ui/title/10thLogo.cpp", "src/ui/title/LanguageButton.cpp", "src/ui/title/LanguageLabel.cpp",
+          "src/ui/title/LanguageMain.cpp", "src/ui/title/LanguageWindow.cpp", "src/ui/title/LicenseLogo.cpp",
+          "src/ui/title/MMVLogo.cpp", "src/ui/title/NATLogo.cpp", "src/ui/title/OpeningScreen.cpp",
+          "src/ui/title/Staffroll.cpp", "src/ui/title/TitleBack.cpp", "src/ui/title/TitleLabel.cpp",
+          "src/ui/title/TitleMain.cpp", "src/ui/title/WifiInit.cpp", "src/ui/title/title_fade.cpp",
+          "src/ui/title/title_logo.cpp", "src/ui/title/language_back.cpp", "src/ui/title/title_scene.cpp"]
+
+# The one object of the class.
+words.FriendRoster = "[_ZN9SingletonI12FriendRosterE10s_instanceE]"
+
+steps = [
+    # Phase A: the title on a blank save (no game in either slot). [boot]'s touches on this save went title ->
+    # New Game -> File 1, so the session starts on the diary's new-game file screen; its Rtn goes back to the title.
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 8",
+    "expect GAME_STATE+0xC917:1 == 0",
+    "touch 240 182 settle=1",
+    "step 30",
+    # The Wi-Fi start page (0x28) built and idle: it reads the save header and checks the user data at once.
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x28",
+    "step 10",
+    # The title scene: the light white (light_r, light_g, light_b 0x1F), running, the byte at 0x16 (never read) -1.
+    "expect [[[g_scene_pool_table+0x18]+4]+0xC]+0x11:1 == 0x1f",
+    "expect [[[g_scene_pool_table+0x18]+4]+0xC]+0x12:1 == 0x1f",
+    "expect [[[g_scene_pool_table+0x18]+4]+0xC]+0x13:1 == 0x1f",
+    "expect [[[g_scene_pool_table+0x18]+4]+0xC]+0x14:1 == 0x0",
+    "expect [[[g_scene_pool_table+0x18]+4]+0xC]+0x16:1 == 0xff",
+    "step 10",
+    # WifiInit asked for the license page with a fade: the page step is RELEASE, the Wi-Fi page still current.
+    "expect title_page_state+2:1 == 0",
+    "expect title_page_state+3:1 == 0x35",
+    "expect title_page_state+4:1 == 0x28",
+    "expect title_page_state:1 == 1",
+    "step 50",
+    # Logo page 0x35 idle; its timer counts one an update (the game updates every second frame).
+    # fingerprint: src/ui/title/LicenseLogo.cpp
+    # the page pools: this page holds its one block, the Wi-Fi page's is back
+    "expect [title_object_pools+0x14]+0x14 == 0",
+    "expect [title_object_pools+0xc]+0x14 == 1",
+    "fingerprint license-logo-1",
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x35",
+    "expect [title_page_state+8]+0x1c:1 == 0x11",
+    "step 50",
+    "expect [title_page_state+8]+0x1c:1 == 0x2a",
+    # A fade still running on either layer holds the page at its 60th update (as the 10th-anniversary logo's).
+    "expect fade_active:2 == 0",
+    "expect fade_active+2:2 == 0",
+    "write fade_active:2 1",
+    "write [title_page_state+8]+0x1c:1 0x3d",
+    "call LicenseLogo::update [title_page_state+8] -> == 1",
+    "expect [title_page_state+8]+0x1c:1 == 0x3d",
+    "expect title_page_state+3:1 == 0xff",
+    "write fade_active:2 0",
+    "write fade_active+2:2 1",
+    "call LicenseLogo::update [title_page_state+8] -> == 1",
+    "expect [title_page_state+8]+0x1c:1 == 0x3d",
+    "expect title_page_state+3:1 == 0xff",
+    "write fade_active+2:2 0",
+    "write [title_page_state+8]+0x1c:1 0x2a",
+    "step 48",
+    # The license logo asked for the next page with a fade: RELEASE. Its update returned 0 with the request, so its
+    # pool deleted it at once: its block is back while the fade runs.
+    "expect title_page_state+2:1 == 0",
+    "expect title_page_state+3:1 == 0x34",
+    "expect title_page_state:1 == 1",
+    "expect [title_object_pools+0x14]+0x14 == 1",
+    "expect title_page_state+4:1 == 0x35",
+    "step 62",
+    # Logo page 0x34 idle; its timer counts one an update (the game updates every second frame).
+    # fingerprint: src/ui/title/NATLogo.cpp
+    # the page pools: this page holds its one block, the license logo's is back
+    "expect [title_object_pools+0x10]+0x14 == 0",
+    "expect [title_object_pools+0x14]+0x14 == 1",
+    "fingerprint natlogo-1",
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x34",
+    "expect [title_page_state+8]+0x1c:1 == 0x14",
+    "step 50",
+    "expect [title_page_state+8]+0x1c:1 == 0x2d",
+    # A fade still running on either layer holds the page at its 60th update (as the 10th-anniversary logo's).
+    "expect fade_active:2 == 0",
+    "expect fade_active+2:2 == 0",
+    "write fade_active:2 1",
+    "write [title_page_state+8]+0x1c:1 0x3d",
+    "call NATLogo::update [title_page_state+8] -> == 1",
+    "expect [title_page_state+8]+0x1c:1 == 0x3d",
+    "expect title_page_state+3:1 == 0xff",
+    "write fade_active:2 0",
+    "write fade_active+2:2 1",
+    "call NATLogo::update [title_page_state+8] -> == 1",
+    "expect [title_page_state+8]+0x1c:1 == 0x3d",
+    "expect title_page_state+3:1 == 0xff",
+    "write fade_active+2:2 0",
+    "write [title_page_state+8]+0x1c:1 0x2d",
+    "step 42",
+    # The NAT logo asked for the next page with a fade: RELEASE. Its update returned 0 with the request, so its
+    # pool deleted it at once: its block is back while the fade runs.
+    "expect title_page_state+2:1 == 0",
+    "expect title_page_state+3:1 == 0x29",
+    "expect title_page_state:1 == 1",
+    "expect [title_object_pools+0x10]+0x14 == 1",
+    "expect title_page_state+4:1 == 0x34",
+    "step 68",
+    # Logo page 0x29 idle; its timer counts one an update (the game updates every second frame).
+    # fingerprint: src/ui/title/MMVLogo.cpp
+    # the page pools: this page holds its one block, the NAT logo's is back
+    "expect [title_object_pools+0x0]+0x14 == 0",
+    "expect [title_object_pools+0x10]+0x14 == 1",
+    "fingerprint mmvlogo-1",
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x29",
+    "expect [title_page_state+8]+0x18:1 == 0x17",
+    "step 50",
+    "expect [title_page_state+8]+0x18:1 == 0x30",
+    # A fade still running on either layer holds the page at its 60th update (as the 10th-anniversary logo's).
+    "expect fade_active:2 == 0",
+    "expect fade_active+2:2 == 0",
+    "write fade_active:2 1",
+    "write [title_page_state+8]+0x18:1 0x3d",
+    "call MMVLogo::update [title_page_state+8] -> == 1",
+    "expect [title_page_state+8]+0x18:1 == 0x3d",
+    "expect title_page_state+3:1 == 0xff",
+    "write fade_active:2 0",
+    "write fade_active+2:2 1",
+    "call MMVLogo::update [title_page_state+8] -> == 1",
+    "expect [title_page_state+8]+0x18:1 == 0x3d",
+    "expect title_page_state+3:1 == 0xff",
+    "write fade_active+2:2 0",
+    "write [title_page_state+8]+0x18:1 0x30",
+    "step 36",
+    # The MMV logo asked for the next page with a fade: RELEASE. Its update returned 0 with the request, so its
+    # pool deleted it at once: its block is back while the fade runs.
+    "expect title_page_state+2:1 == 0",
+    "expect title_page_state+3:1 == 0x2a",
+    "expect title_page_state:1 == 1",
+    "expect [title_object_pools+0x0]+0x14 == 1",
+    "expect title_page_state+4:1 == 0x29",
+    "step 74",
+    # Logo page 0x2a idle; its timer counts one an update (the game updates every second frame).
+    # fingerprint: src/ui/title/10thLogo.cpp
+    # the page pools: this page holds its one block, the MMV logo's is back
+    "expect [title_object_pools+0x4]+0x14 == 0",
+    "expect [title_object_pools+0x0]+0x14 == 1",
+    "fingerprint 10th-logo-1",
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x2a",
+    "expect [title_page_state+8]+0x11:1 == 0x1a",
+    "step 50",
+    "expect [title_page_state+8]+0x11:1 == 0x33",
+    # A fade still running on either layer holds the page past its 60th update: each update counts one and takes it
+    # back, and nothing is requested, with only layer 0 fading and with only layer 1 (both idle here; put back after).
+    # The count starts at 0x3D: the call and the game's own update in the frame after it each hold it there.
+    "expect fade_active:2 == 0",
+    "expect fade_active+2:2 == 0",
+    "write fade_active:2 1",
+    "write [title_page_state+8]+0x11:1 0x3d",
+    "call TenthLogo::update [title_page_state+8] -> == 1",
+    "expect [title_page_state+8]+0x11:1 == 0x3d",
+    "expect title_page_state+3:1 == 0xff",
+    "write fade_active:2 0",
+    "write fade_active+2:2 1",
+    "call TenthLogo::update [title_page_state+8] -> == 1",
+    "expect [title_page_state+8]+0x11:1 == 0x3d",
+    "expect title_page_state+3:1 == 0xff",
+    "write fade_active+2:2 0",
+    "write [title_page_state+8]+0x11:1 0x33",
+    "step 30",
+    # The 10th-anniversary page asked for the main page: RELEASE, then the request taken, then BUILD. Its update
+    # returned 0 with the request, so its pool deleted it at once: its block is back while the fade runs.
+    "expect title_page_state+2:1 == 0",
+    "expect title_page_state+3:1 == 0x2b",
+    "expect title_page_state:1 == 1",
+    "expect [title_object_pools+0x4]+0x14 == 1",
+    "expect title_page_state+4:1 == 0x2a",
+    "step 20",
+    "expect title_page_state+2:1 == 1",
+    "expect title_page_state+3:1 == 0x2b",
+    "expect title_page_state+4:1 == 0x2a",
+    "step 20",
+    "expect title_page_state+2:1 == 2",
+    "expect title_page_state+3:1 == 0x2b",
+    "expect title_page_state+4:1 == 0x2a",
+    "step 30",
+    # Built: idle once the fade-in is over.
+    "expect title_page_state+2:1 == 3",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x2b",
+    "step 20",
+    # TitleMain: no save, so has_save 0 and the intro state; the labels close up over Continue: New Game's
+    # rectangle at (4, 52), Wi-Fi's at (4, 108), both 248 x 32; New Game's cells 20 px lower, Wi-Fi's 20 px
+    # higher, the Wi-Fi icon at (228, 116); Continue is not set up.
+    "expect [title_page_state+8]+0x11:1 == 0",
+    "expect [title_page_state+8]+0x12:1 == 0",
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x0+6:2 == 4",
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x0+8:2 == 52",
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x0+0xA:1 == 248",
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x0+0xB:1 == 32",
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x48+8:2 == 108",
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x24+0x10:1 == 1",
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x24+0xE:1 == 0",
+    "expect [[[[title_page_state+8]+0x1C]+0xC]+0x0+0x18]+0x10 == 0x74000",
+    "expect [[[[title_page_state+8]+0x1C]+0xC]+0x0+0x1C]+0x10 == 0x74000",
+    "expect [[[[title_page_state+8]+0x1C]+0xC]+0x48+0x18]+0x10 == 0x4c000",
+    "expect [[[[title_page_state+8]+0x1C]+0xC]+0x48+0x20]+0xC == 0xe4000",
+    "expect [[[[title_page_state+8]+0x1C]+0xC]+0x48+0x20]+0x10 == 0x74000",
+    # The labels' cells a little see-through (TITLE_LABEL_ALPHA 25).
+    "expect [[[[title_page_state+8]+0x1C]+0xC]+0x0+0x18]+0x1E:1 == 25",
+    # The fence and bushes logo cells start opaque, the players' and Eliza's at 0.
+    "expect [[[title_page_state+8]+0x1C]+0x40]+0x1E:1 == 31",
+    "expect [[[title_page_state+8]+0x1C]+0x44]+0x1E:1 == 31",
+    "expect [[[title_page_state+8]+0x1C]+0x38]+0x1E:1 == 0x0",
+    # The fades: the players' first, its level one an update; Taro's (the last) 124 updates behind.
+    "expect [[[title_page_state+8]+0x1C]+0x8C]+0x0+2:2 == 0x11",
+    "expect [[[title_page_state+8]+0x1C]+0x8C]+0x6c+2:2 == 0xff95",
+    "expect [[[[title_page_state+8]+0x1C]+0x8C]+0x0+4]+0x1E:1 == 0x10",
+    "expect [[[[title_page_state+8]+0x1C]+0x8C]+0x0+8]+0x1E:1 == 0xc",
+    "expect [[title_page_state+8]+0x1C]+4:1 == 0",
+    "expect [[title_page_state+8]+0x20]+5:1 == 0",
+    "expect [[title_page_state+8]+0x20]+4:1 == 0xee",
+    "step 150",
+    # fingerprint: src/ui/title/title_fade.cpp
+    # Mid-intro: the players' pair done (alpha 31, shadow 12); the third wave part way.
+    "fingerprint title-fade-1",
+    "expect [[[title_page_state+8]+0x1C]+0x8C]+0x0:1 == 1",
+    "expect [[[title_page_state+8]+0x1C]+0x8C]+0x0+2:2 == 31",
+    "expect [[[[title_page_state+8]+0x1C]+0x8C]+0x0+4]+0x1E:1 == 31",
+    "expect [[[[title_page_state+8]+0x1C]+0x8C]+0x0+8]+0x1E:1 == 12",
+    "expect [[[title_page_state+8]+0x1C]+0x8C]+0x24+2:2 == 0x1e",
+    "expect [[[[title_page_state+8]+0x1C]+0x8C]+0x24+4]+0x1E:1 == 0x1d",
+    "expect [[[[title_page_state+8]+0x1C]+0x8C]+0x24+8]+0x1E:1 == 0xc",
+    "expect [[[title_page_state+8]+0x1C]+0x8C]+0x6c+2:2 == 0xffe0",
+    "expect [[[title_page_state+8]+0x1C]+0x8C]+0x6c:1 == 0",
+    "step 120",
+    "expect [[[title_page_state+8]+0x1C]+0x8C]+0x6c+2:2 == 0x1c",
+    "expect [[title_page_state+8]+0x20]+5:1 == 0",
+    "expect [[title_page_state+8]+0x20]+4:1 == 0x67",
+    "step 10",
+    # The last fade full: TitleMain::logo_intro_start, the logo slides in (intro_frame from 1), TitleBack counts
+    # its 120 intro frames.
+    "expect [[[title_page_state+8]+0x1C]+0x8C]+0x6c:1 == 1",
+    "expect [[[title_page_state+8]+0x1C]+0x8C]+0x6c+2:2 == 31",
+    "expect [[title_page_state+8]+0x20]+5:1 == 0x3",
+    "expect [[title_page_state+8]+0x1C]+4:1 == 0x2",
+    "step 120",
+    # fingerprint: src/ui/title/title_logo.cpp
+    "fingerprint title-graphics-1",
+    "expect [[title_page_state+8]+0x20]+5:1 == 0x3f",
+    "expect [[title_page_state+8]+0x1C]+4:1 == 0x3e",
+    # The sky scrolls a pixel an update, 0xFF down to 0 and round again.
+    "step 70",
+    "expect [[title_page_state+8]+0x20]+4:1 == 0x3",
+    "step 10",
+    "expect [[title_page_state+8]+0x20]+4:1 == 0xfe",
+    "step 40",
+    # The intro over: the logo in (intro_frame 120), TitleBack's intro 120, the prompt blinking (TOUCH_WAIT).
+    # fingerprint: src/ui/title/TitleBack.cpp
+    # fingerprint: src/ui/title/TitleMain.cpp
+    # fingerprint: src/ui/title/title_scene.cpp
+    # the page pools: this page holds its one block, the 10th-anniversary logo's is back
+    "expect [title_object_pools+0x8]+0x14 == 0",
+    "expect [title_object_pools+0x4]+0x14 == 1",
+    "fingerprint title-back-1",
+    "expect [[title_page_state+8]+0x20]+5:1 == 120",
+    "expect [[title_page_state+8]+0x1C]+4:1 == 120",
+    "expect [title_page_state+8]+0x12:1 == 2",
+    "expect [[title_page_state+8]+0x1C]+5:1 == 0x3",
+    "step 60",
+    "expect [[title_page_state+8]+0x1C]+5:1 == 0x21",
+    "step 70",
+    "expect [[title_page_state+8]+0x1C]+5:1 == 0x7",
+    # A touch away from the labels: TOUCHED, and its release opens the menu (idle from 0).
+    "touch 128 20 held=4 settle=0",
+    "expect [title_page_state+8]+0x12:1 == 3",
+    "step 6",
+    "expect [title_page_state+8]+0x12:1 == 4",
+    "expect [title_page_state+8]+0x14:2 == 0x2",
+    # fingerprint: src/ui/title/TitleLabel.cpp
+    # Continue's place (y 96) without a save: no label there, nothing chosen.
+    "fingerprint title-label-1",
+    "touch 128 96 held=6 settle=10",
+    "expect [[[g_scene_pool_table+0x18]+4]+0xC]+0x14:1 == 0",
+    "expect [title_page_state+8]+0x12:1 == 4",
+    # New Game pressed lights it; the touch sliding off unlights it, and its release chooses nothing.
+    "touch 128 60 held=6 settle=0",
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x0+0xF:1 == 1",
+    "touch 128 20 held=6 settle=0",
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x0+0xF:1 == 0",
+    "step 10",
+    "expect [[[g_scene_pool_table+0x18]+4]+0xC]+0x14:1 == 0",
+    "expect [title_page_state+8]+0x12:1 == 4",
+    # New Game held through the 900 idle updates: the menu times out to the prompt and unlights the label, and
+    # the release then chooses nothing.
+    "touch 128 60 held=1700 settle=0",
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x0+0xF:1 == 1",
+    "expect [title_page_state+8]+0x12:1 == 4",
+    "expect [title_page_state+8]+0x14:2 == 0x367",
+    "touch 128 60 held=120 settle=0",
+    "expect [title_page_state+8]+0x12:1 == 2",
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x0+0xF:1 == 0",
+    "step 10",
+    "expect [title_page_state+8]+0x12:1 == 2",
+    "expect [[[g_scene_pool_table+0x18]+4]+0xC]+0x14:1 == 0",
+    # The Wi-Fi start page again (title_page_request, as the scene's constructor does), here with a fade; a
+    # second request while the change runs is refused. Its rare states are set up by writing its state while the
+    # fade-in holds it before its first step: the read error stays up with no way out, and the "user data erased"
+    # notice counts down its wait and then closes on a touch.
+    "call title_page_request 0x28 1 -> == 1",
+    "call title_page_request 0x28 1 -> == 0",
+    "call title_page_request_no_release 0x2B -> == 0",
+    "expect title_page_state:1 == 1",
+    "step 44",
+    "expect title_page_state+2:1 == 3",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x28",
+    "expect [title_page_state+8]+0x28 == 0",
+    "write [title_page_state+8]+0x28 4",
+    "step 200",
+    # WIFI_INIT_READ_FAILED: nothing changes, no page is requested.
+    "expect [title_page_state+8]+0x28 == 4",
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x28",
+    "touch 128 96 held=6 settle=30",
+    "expect [title_page_state+8]+0x28 == 4",
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x28",
+    # (Written in, the state has no text behind it: texts[0] stays 0, so no window is drawn.)
+    "write [title_page_state+8]+0x28 2",
+    "write [title_page_state+8]+0x2C 10",
+    "step 10",
+    # WIFI_INIT_ERASED_NOTICE: the wait counts down one an update; a touch before it runs out is ignored.
+    "expect [title_page_state+8]+0x28 == 2",
+    "expect [title_page_state+8]+0x2C == 5",
+    "touch 128 96 held=4 settle=0",
+    "expect [title_page_state+8]+0x28 == 2",
+    "step 20",
+    "expect [title_page_state+8]+0x2C == 0",
+    "expect [title_page_state+8]+0x28 == 2",
+    "step 30",
+    "expect [title_page_state+8]+0x28 == 2",
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x28",
+    "touch 128 96 held=6 settle=0",
+    "expect [title_page_state+8]+0x28 == 3",
+    "step 20",
+    # WifiInit asked for the license page with a fade: the page step is RELEASE, the Wi-Fi page still current.
+    "expect title_page_state+2:1 == 0",
+    "expect title_page_state+3:1 == 0x35",
+    "expect title_page_state+4:1 == 0x28",
+    "expect title_page_state:1 == 1",
+    "step 50",
+    # Logo page 0x35 idle; its timer counts one an update (the game updates every second frame).
+    # fingerprint: src/ui/title/LicenseLogo.cpp
+    # the page pools: this page holds its one block, the Wi-Fi page's is back
+    "expect [title_object_pools+0x14]+0x14 == 0",
+    "expect [title_object_pools+0xc]+0x14 == 1",
+    "fingerprint license-logo-2",
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x35",
+    "expect [title_page_state+8]+0x1c:1 == 0x13",
+    "step 50",
+    "expect [title_page_state+8]+0x1c:1 == 0x2c",
+    "step 110",
+    # Logo page 0x34 idle; its timer counts one an update (the game updates every second frame).
+    # fingerprint: src/ui/title/NATLogo.cpp
+    # the page pools: this page holds its one block, the license logo's is back
+    "expect [title_object_pools+0x10]+0x14 == 0",
+    "expect [title_object_pools+0x14]+0x14 == 1",
+    "fingerprint natlogo-2",
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x34",
+    "expect [title_page_state+8]+0x1c:1 == 0x16",
+    "step 50",
+    "expect [title_page_state+8]+0x1c:1 == 0x2f",
+    "step 110",
+    # Logo page 0x29 idle; its timer counts one an update (the game updates every second frame).
+    # fingerprint: src/ui/title/MMVLogo.cpp
+    # the page pools: this page holds its one block, the NAT logo's is back
+    "expect [title_object_pools+0x0]+0x14 == 0",
+    "expect [title_object_pools+0x10]+0x14 == 1",
+    "fingerprint mmvlogo-2",
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x29",
+    "expect [title_page_state+8]+0x18:1 == 0x19",
+    "step 50",
+    "expect [title_page_state+8]+0x18:1 == 0x32",
+    "step 110",
+    # Logo page 0x2a idle; its timer counts one an update (the game updates every second frame).
+    # fingerprint: src/ui/title/10thLogo.cpp
+    # the page pools: this page holds its one block, the MMV logo's is back
+    "expect [title_object_pools+0x4]+0x14 == 0",
+    "expect [title_object_pools+0x0]+0x14 == 1",
+    "fingerprint 10th-logo-2",
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x2a",
+    "expect [title_page_state+8]+0x11:1 == 0x1c",
+    "step 50",
+    "expect [title_page_state+8]+0x11:1 == 0x35",
+    "step 30",
+    # The 10th-anniversary page asked for the main page: RELEASE, then the request taken, then BUILD. Its update
+    # returned 0 with the request, so its pool deleted it at once: its block is back while the fade runs.
+    "expect title_page_state+2:1 == 0",
+    "expect title_page_state+3:1 == 0x2b",
+    "expect title_page_state:1 == 1",
+    "expect [title_object_pools+0x4]+0x14 == 1",
+    "expect title_page_state+4:1 == 0x2a",
+    "step 40",
+    "expect title_page_state+2:1 == 2",
+    "expect title_page_state+3:1 == 0x2b",
+    "expect title_page_state+4:1 == 0x2a",
+    "step 30",
+    # Built: idle once the fade-in is over.
+    "expect title_page_state+2:1 == 3",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x2b",
+    "step 50",
+    # The main page again, its intro under way.
+    "expect [title_page_state+8]+0x12:1 == 0",
+    # The language page (0x36): no title code asks for it; a request with a fade, as the others.
+    "call title_page_request 0x36 1 -> == 1",
+    "step 100",
+    # fingerprint: src/ui/title/language_back.cpp
+    # fingerprint: src/ui/title/LanguageMain.cpp
+    # fingerprint: src/ui/title/LanguageLabel.cpp
+    # The language page: selecting, no window open; one window per language; the labels' rectangles and cells.
+    "fingerprint title-logo-1",
+    "expect title_page_state+2:1 == 4",
+    "expect title_page_state+3:1 == 0xff",
+    "expect title_page_state+4:1 == 0x36",
+    "expect [title_page_state+8]+0x11:1 == 0",
+    "expect [title_page_state+8]+0x20 == 0",
+    "expect [[title_page_state+8]+0x24]+8 == 0",
+    "expect [[title_page_state+8]+0x24]+4:1 == 0x0",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x0+0xF:1 == 0",
+    "expect [[title_page_state+8]+0x28]+8 == 1",
+    "expect [[title_page_state+8]+0x28]+4:1 == 0x0",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x1c+0xF:1 == 1",
+    "expect [[title_page_state+8]+0x2c]+8 == 2",
+    "expect [[title_page_state+8]+0x2c]+4:1 == 0x0",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x38+0xF:1 == 2",
+    "expect [[title_page_state+8]+0x30]+8 == 3",
+    "expect [[title_page_state+8]+0x30]+4:1 == 0x0",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x54+0xF:1 == 3",
+    "expect [[title_page_state+8]+0x34]+8 == 4",
+    "expect [[title_page_state+8]+0x34]+4:1 == 0x0",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x70+0xF:1 == 4",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x1c+6:2 == 0x56",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x1c+8:2 == 0x42",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x1c+0xA:1 == 90",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x1c+0xB:1 == 26",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x70+6:2 == 0x50",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x70+8:2 == 0xa1",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x70+0xA:1 == 90",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x70+0xB:1 == 26",
+    # A label's two cells show the panel's frames language and 5 + language, at alpha 25.
+    "expect [[[[title_page_state+8]+0x1C]+8]+0x1c+0x14]+0x1C:2 == 1",
+    "expect [[[[title_page_state+8]+0x1C]+8]+0x1c+0x18]+0x1C:2 == 6",
+    "expect [[[[title_page_state+8]+0x1C]+8]+0x1c+0x14]+0x1E:1 == 25",
+    # The upper screen's sky scrolls one an update (every second frame) from 256 down to 1 (a static, kept between visits).
+    "expect sky_scroll:4 == 0xe3",
+    # A button's update queues its cell and returns 1.
+    "call LanguageButton::update [[[title_page_state+8]+0x28]+0x10]+0x28 -> == 1",
+    "step 8",
+    "expect sky_scroll:4 == 0xde",
+    # fingerprint: src/ui/title/LanguageButton.cpp
+    # fingerprint: src/ui/title/LanguageWindow.cpp
+    # The window buttons' cells: yes at x 68, no at x 188, both y 148, showing the window's language frame.
+    "fingerprint language-button-1",
+    "expect [[[[title_page_state+8]+0x28]+0x10]+0x0+0x18]+0xC == 0x44000",
+    "expect [[[[title_page_state+8]+0x28]+0x10]+0x28+0x18]+0xC == 0xbc000",
+    "expect [[[[title_page_state+8]+0x28]+0x10]+0x28+0x18]+0x10 == 0x94000",
+    "expect [[[[title_page_state+8]+0x30]+0x10]+0x28+0x18]+0x1C:2 == 3",
+    "expect [[[title_page_state+8]+0x28]+0x10]+0x28+0xF:1 == 1",
+    # French: the label lights while held, and its release opens the French window.
+    "touch 131 79 held=6 settle=0",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x1c+0xE:1 == 1",
+    "step 10",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x1c+0xE:1 == 0",
+    "expect [[title_page_state+8]+0x20]+8 == 1",
+    "expect [[title_page_state+8]+0x28]+4:1 == 0x0",
+    # With a window open the labels take no touches: Spanish stays unlit, the French window stays.
+    "touch 125 174 held=6 settle=0",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x70+0xE:1 == 0",
+    "step 10",
+    "expect [[title_page_state+8]+0x20]+8 == 1",
+    # No: held, its cell shows the held frame (language + 5); released, the window answers NO and is dropped.
+    "expect GAME_STATE+6:1 == 0",
+    "touch 188 148 held=6 settle=0",
+    # fingerprint: src/ui/title/LanguageButton.cpp
+    "fingerprint language-button-2",
+    "expect [[[title_page_state+8]+0x28]+0x10]+0x28+0xE:1 == 1",
+    "expect [[[[title_page_state+8]+0x28]+0x10]+0x28+0x18]+0x1C:2 == 6",
+    "step 10",
+    "expect [title_page_state+8]+0x20 == 0",
+    "expect [[title_page_state+8]+0x28]+4:1 == 0x2",
+    "expect [[[title_page_state+8]+0x28]+0x10]+0x28+0xE:1 == 0",
+    "expect [[[[title_page_state+8]+0x28]+0x10]+0x28+0x18]+0x1C:2 == 1",
+    # French pressed and slid off: the press plays SEQ_TOUCH on the effects voice, the label goes back to its normal
+    # frame, and the release opens no window.
+    "expect [sound_voice_handles+8]+0x38:2 == 0x66",
+    "touch 131 79 held=6 settle=0",
+    "expect [sound_voice_handles+8]+0x38:2 == 0x6D",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x1c+0xE:1 == 1",
+    "touch 250 100 held=6 settle=0",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x1c+0xE:1 == 0",
+    "step 10",
+    "expect [[[title_page_state+8]+0x1C]+8]+0x1c+0xE:1 == 0",
+    "expect [title_page_state+8]+0x20 == 0",
+    "expect GAME_STATE+6:1 == 0",
+    "expect [title_page_state+8]+0x11:1 == 0",
+]
+# It goes on in title-opening.2.toml.

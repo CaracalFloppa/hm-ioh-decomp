@@ -1,0 +1,25 @@
+# Where a tap reaches a neighbor (game/npcs/Inhabitant.cpp, screen_hit_rectangle): left, right, top and bottom on the screen, at two spots.
+save = "saves/IoH-newgame.sav"
+covers = ["src/game/npcs/Inhabitant.cpp"]
+
+steps = [
+    "step 120",
+    "call InhabitantManager::live_list_release INHABITANTS",
+    "step 1",
+    "call InhabitantManager::spawn_model INHABITANTS 0x7 0x5000 0x5000 2",
+    "step 2",
+    "write INHABITANT+0x18 0x5000",
+    "write INHABITANT+0x20 0x5000",
+    "call Inhabitant::screen_hit_rectangle INHABITANT 0x21f1c80 0x21f1c84 0x21f1c88 0x21f1c8c",
+    "expect 0x21f1c80 == 0x90",
+    "expect 0x21f1c84 == 0xa4",
+    "expect 0x21f1c88 == 0x69",
+    "expect 0x21f1c8c == 0x84",
+    "write INHABITANT+0x18 0x8000",
+    "write INHABITANT+0x20 0x3000",
+    "call Inhabitant::screen_hit_rectangle INHABITANT 0x21f1c80 0x21f1c84 0x21f1c88 0x21f1c8c",
+    "expect 0x21f1c80 == 0xa0",
+    "expect 0x21f1c84 == 0xb4",
+    "expect 0x21f1c88 == 0x62",
+    "expect 0x21f1c8c == 0x7d",
+]

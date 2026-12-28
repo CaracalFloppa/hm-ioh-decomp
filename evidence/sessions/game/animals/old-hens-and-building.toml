@@ -1,0 +1,36 @@
+# Old age and Gannon's work on one morning. The night draws the deaths (AnimalRecord::old_age_roll), and the morning's
+# script plays them only when nothing is being built: with an order pending the hen is drawn and lives.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/animals/animal_record.cpp"]
+
+steps = [
+    # A hen (record 20) that came to the farm six years ago, on a Spring evening, and an order that waits for the night.
+    "step 120",
+    "write GAME_STATE+0xa545 bytes:48656e0000000000000000000001080000000000000000000000000000000000000000b80b00000000ffff000000120000000000000100000000000000000000000000",
+    "write GAME_STATE+8 6",
+    "write GAME_STATE+0xC:1 0",
+    "write GAME_STATE+0xD:1 4",
+    "write GAME_STATE+0x14:1 21",
+    "write GAME_STATE+0x15:1 0",
+    "call GameState::stat_set GAME_STATE {STAT_CONSTRUCTION_PENDING} 1",
+    "call rand_seed_set 1",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SLEEP:x} 0 0 0 0 0 0 0",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "key A held=4 settle=296",
+    "expect GAME_STATE+0x14:1 == 6",
+    # Drawn, and still there.
+    "expect GAME_STATE+0xA6EC == 20",
+    "expect GAME_STATE+0xa545:1 != 0",
+]

@@ -1,0 +1,2 @@
+# Every text file has LF line ends, on Windows too: the build and the checks compare files byte for byte.
+* text=auto eol=lf

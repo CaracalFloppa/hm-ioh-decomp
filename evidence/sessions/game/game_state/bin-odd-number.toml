@@ -1,0 +1,16 @@
+# An item number far below the shipping records (GameState::shipping_add) lands on the words of the player's marriage:
+# three of item -314 in the bin, and the player is engaged. The new game of title-opening. The bin's event (111) is
+# started by hand with the item and the count that a throw gives it.
+save = "saves/IoH-newgame.sav"
+covers = ["src/game/game_state/game_state.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::stat_get GAME_STATE {STAT_FIANCE:x} -> == 0xFF",
+    "expect GAME_STATE+0xA848 == 0xFF00FF",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SHIPPING_BIN} 0xFFFFFEC6 3 0 0 0 0 0",
+    "step 90",
+    "expect GAME_STATE+0xA848 == 0xFF0102",
+    "call GameState::stat_get GAME_STATE {STAT_FIANCE:x} -> == 2",
+    "call GameState::stat_get GAME_STATE {STAT_DAYS_ENGAGED:x} -> == 1",
+]

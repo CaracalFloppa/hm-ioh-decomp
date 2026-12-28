@@ -1,0 +1,43 @@
+# Script.bin 709, the Harvest Goddess Festival missed (chunk 20 starts it on Spring 7 for a planned festival with a
+# date, STAT_GODDESS_FESTIVAL_DATE 1..10, or a spouse): unmarried with date 3 (Lanna), after 18:00, the scene ends
+# with INHABITANT_ADD_FRIENDSHIP(Lanna, -10000) and STAT_GODDESS_FESTIVAL_PARTNER_MISSED set, then the player goes to bed
+# (EVENT_SLEEP). Lanna's talk and gift flags and days without contact are cleared first, so the night's
+# relationship update leaves her points alone: 20000 before, 10000 the next morning.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/game_state/game_state.cpp", "src/game/script/field_scene_commands.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::stat_set GAME_STATE {STAT_MARRIED} 0",
+    "call GameState::stat_set GAME_STATE {STAT_GODDESS_FESTIVAL_DATE} 3",
+    "call GameState::stat_set GAME_STATE {STAT_GODDESS_FESTIVAL_PARTNER_MISSED} 0",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_LANNA} 1",
+    "call GameState::inhabitant_friendship_set GAME_STATE {NPC_LANNA} 20000",
+    "call GameState::inhabitant_friendship_get GAME_STATE {NPC_LANNA} -> == 20000",
+    "call GameState::inhabitant_talked_today_set GAME_STATE {NPC_LANNA} 0",
+    "call GameState::inhabitant_gift_today_set GAME_STATE {NPC_LANNA} 0",
+    "call GameState::inhabitant_days_since_contact_set GAME_STATE {NPC_LANNA} 0",
+    "write GAME_STATE+0x14:1 19",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_LETS_GO_TO_THE_H_G_FESTIVAL_MISSED} 0 0 0 0 0 0 0",
+    "step 600",
+    "shot 21-missed-scene",
+    "call GameState::inhabitant_friendship_get GAME_STATE {NPC_LANNA} -> == 20000",
+    "expect GAME_STATE+0xA0 == 0x3F800000",
+    "touch 128 96 settle=240",
+    "touch 128 96 settle=240",
+    "touch 128 96 settle=240",
+    "touch 128 96 settle=240",
+    "touch 128 96 settle=240",
+    "touch 128 96 settle=240",
+    "shot 22-next-morning",
+    "touch 128 96 settle=240",
+    "touch 128 96 settle=240",
+    "touch 128 96 settle=240",
+    "touch 128 96 settle=240",
+    "touch 128 96 settle=240",
+    "touch 128 96 settle=240",
+    "shot 23-next-morning-points",
+    "call GameState::stat_get GAME_STATE {STAT_GODDESS_FESTIVAL_PARTNER_MISSED} -> == 1",
+    "call GameState::inhabitant_friendship_get GAME_STATE {NPC_LANNA} -> == 10000",
+    "call GameState::inhabitant_state_get GAME_STATE {NPC_LANNA} -> == 1",
+]

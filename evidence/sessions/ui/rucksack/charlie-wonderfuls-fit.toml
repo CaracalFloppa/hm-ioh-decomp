@@ -1,0 +1,93 @@
+# Charlie's counter again (Script.bin 819), into the Hammer's weapon view as charlie-wonderfuls does, then a Wonderful
+# on and off: the Orange slot taken off (Yes: remove_apply, wonderful_add -1; the stone goes to the rucksack's first
+# empty cell) and asked again (No: remove_cancel), a drink refused, the Orange fitted back (Yes: fit_wonderful,
+# wonderful_add +1, the stone used up), one taken off again, then B, "anything else" and from_weapon back to the
+# trunks, whose delete of the weapon writes its stack (stack_write). Choosing the Hammer again shows one.
+# The rucksack's cells are BoxItemSutekiRuck's (SutekiCell::press), the slots BoxItemSuteki's (BoxItemSuteki.cpp), the
+# weapon's backdrop a SutekiBackground. BoxSuteki's state is SCREEN+0x4C, its weapon +0x54; the weapon's remove_slot /
+# remove_cell are +0x20 / +0x24.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/rucksack/BoxSuteki.cpp", "src/ui/rucksack/BoxSutekiWeapon.cpp", "src/ui/rucksack/suteki_cell.cpp",
+          "src/ui/rucksack/BoxItemSuteki.cpp", "src/ui/rucksack/BoxItemSutekiRuck.cpp", "src/ui/rucksack/suteki_background.cpp"]
+
+steps = [
+    "step 120",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SHOP_SCRIPT_CHARLIE} 0 0 0 0 0 0 0",
+    "step 300",
+    "touch 128 94 settle=200",
+    "touch 128 128 settle=200",
+    "step 300",
+    "touch 154 147 settle=200",
+    "touch 128 128 settle=200",
+    "step 200",
+    # the weapon view on the Hammer: two Oranges fitted (the stats' third byte, Orange in its high nibble)
+    "shot w0-weapon",
+    "expect SCREEN+0x4C:1 == 2",
+    "expect [SCREEN+0x54]+0x0A:1 == 0x20",
+    # the rucksack's third cell (the trunk's first page, cell 2: its stack at +0x14) is empty, in GameState too
+    "expect [[[[[SCREEN+0x1C]+0x10]]+0x0C]+8]+0x1C:2 == 0xffff",
+    "expect GAME_STATE+0xE4+24+8:2 == 0xffff",
+    # the Orange slot: "Wanna remove this Wonderful stone?" (BOX_SUTEKI_REMOVE_PROMPT); Yes takes one off
+    "touch 157 128 settle=200",
+    "shot w1-remove-prompt",
+    "expect SCREEN+0x4C:1 == 6",
+    "expect [SCREEN+0x54]+0x20 != 0",
+    "touch 128 108 settle=200",
+    "shot w2-removed",
+    # the stone went to that cell (return_one): one Orange Wonderful (0x162); GameState sees it only at the commit
+    "expect [[[[[SCREEN+0x1C]+0x10]]+0x0C]+8]+0x1C:2 == 0x162",
+    "expect [[[[[SCREEN+0x1C]+0x10]]+0x0C]+8]+0x1E:2 == 1",
+    "expect GAME_STATE+0xE4+24+8:2 == 0xffff",
+    "expect SCREEN+0x4C:1 == 2",
+    "expect [SCREEN+0x54]+0x0A:1 == 0x10",
+    "expect [SCREEN+0x54]+0x20 == 0",
+    # again, and No keeps it (remove_cancel)
+    "touch 157 128 settle=200",
+    "expect SCREEN+0x4C:1 == 6",
+    "touch 128 146 settle=200",
+    "expect SCREEN+0x4C:1 == 2",
+    "expect [SCREEN+0x54]+0x0A:1 == 0x10",
+    "expect [SCREEN+0x54]+0x20 == 0",
+    "expect [SCREEN+0x54]+0x24 == 0",
+    # a drink from the rucksack: the refusal (BOX_SUTEKI_NOT_A_WONDERFUL); a tap closes it
+    "touch 27 45 settle=100",
+    "shot w3-refused",
+    "expect SCREEN+0x4C:1 == 3",
+    "touch 128 25 settle=200",
+    "expect SCREEN+0x4C:1 == 2",
+    # the Orange that came off, now in the rucksack's third cell: Yes fits it (fit_wonderful)
+    "touch 110 45 settle=200",
+    "shot w4-fit-prompt",
+    "expect SCREEN+0x4C:1 == 5",
+    "touch 128 108 settle=200",
+    "shot w5-fitted",
+    # the stone used up (count_consume): the cell is empty again
+    "expect [[[[[SCREEN+0x1C]+0x10]]+0x0C]+8]+0x1C:2 == 0xffff",
+    "expect SCREEN+0x4C:1 == 2",
+    "expect [SCREEN+0x54]+0x0A:1 == 0x20",
+    # and one off again, so the tool leaves with one
+    "touch 157 128 settle=200",
+    "touch 128 108 settle=200",
+    "expect [SCREEN+0x54]+0x0A:1 == 0x10",
+    "expect [[[[[SCREEN+0x1C]+0x10]]+0x0C]+8]+0x1C:2 == 0x162",
+    "expect [[[[[SCREEN+0x1C]+0x10]]+0x0C]+8]+0x1E:2 == 1",
+    # B: "Need anything else?" (BOX_SUTEKI_ANYTHING_ELSE); a tap closes it and from_weapon goes back to the trunks
+    "key B settle=120",
+    "shot w6-anything-else",
+    "expect SCREEN+0x4C:1 == 4",
+    "touch 128 25 settle=200",
+    "step 100",
+    "shot w7-trunks",
+    "expect SCREEN+0x4C:1 == 0",
+    "expect SCREEN+0x54 == 0",
+    # the Hammer again: the weapon view reads back the stack from_weapon's delete wrote (stack_write): one
+    "touch 154 147 settle=200",
+    "touch 128 128 settle=200",
+    "step 200",
+    "shot w8-weapon-again",
+    # the rucksack's cells were written back (stack_write) on the way: GameState holds the stone now
+    "expect GAME_STATE+0xE4+24+8:2 == 0x162",
+    "expect GAME_STATE+0xE4+24+10:2 == 1",
+    "expect SCREEN+0x4C:1 == 2",
+    "expect [SCREEN+0x54]+0x0A:1 == 0x10",
+]

@@ -1,0 +1,90 @@
+# Where a crop's pictures stand on the screen (docs/systems/crops-and-fields.md): the fruit on the plant, the grain's ear by its
+# stage; the greenhouse without a sun; which fruit hangs on which tree.
+save = "saves/IoH-newgame.sav"
+covers = ["src/game/field/crop_data.cpp"]
+
+steps = [
+    "step 120",
+    # A crop's first picture stands on its cell; only grass sits two pixels lower. The second one, the fruit or the ear,
+    # hangs higher on the plant: eight pixels on a tomato, an eggplant and a bell pepper, on corn to the left as well,
+    # twelve on a fruit tree. Whatever else grows, lies or stands on a cell is not moved.
+    { each = "type screen_xy screen_xy_2", do = [
+        "write 0x021f2800 0x320064",
+        "call ground_object_sprite_offset {type} 3 0x021f2800 0x021f2802 0",
+        "expect 0x021f2800 == {screen_xy}",
+        "write 0x021f2800 0x320064",
+        "call ground_object_sprite_offset {type} 3 0x021f2800 0x021f2802 1",
+        "expect 0x021f2800 == {screen_xy_2}",
+    ], rows = [
+        " 0  0x320064  0x320064 |  1  0x320064  0x320064 |  2  0x320064  0x320064 |  3  0x320064  0x320064",
+        " 4  0x320064  0x320064 |  5  0x320064  0x2a0064 |  6  0x320064  0x2a005c |  7  0x320064  0x320064",
+        " 8  0x320064  0x320064 |  9  0x320064  0x320064 | 10  0x320064  0x2a0064 | 11  0x320064  0x320064",
+        "12  0x320064  0x320064 | 13  0x320064  0x320064 | 14  0x320064  0x2a0064 | 15  0x320064  0x260064",
+        "16  0x320064  0x260064 | 17  0x320064  0x260064 | 18  0x320064  0x260064 | 19  0x320064  0x260064",
+        "20  0x320064  0x320064 | 21  0x320064  0x320064 | 22  0x320064  0x320064 | 23  0x340064  0x320064",
+        "28  0x320064  0x320064 | 35  0x320064  0x320064 | 39  0x320064  0x320064 | 49  0x320064  0x320064",
+        "50  0x320064  0x320064 | 54  0x320064  0x320064",
+    ] },
+    # The grains by their stage: rice beside its stalk, wheat and buckwheat above it once the ear shows, soybeans lower
+    # once they are ripe. The first picture stays.
+    { each = "type", across = "stage/sprite 5/0 4/0 0/1 1/1 2/1 3/1 4/1 5/1 6/1", do = [
+        "write 0x021f2800 0x320064",
+        "call ground_object_sprite_offset {type} {stage} 0x021f2800 0x021f2802 {sprite}",
+        "expect 0x021f2800 == {screen_xy}",
+    ], rows = [
+        "  24  0x320064  0x320064  0x320064  0x320064  0x320064  0x320064  0x320074  0x320074  0x320064",
+        "  25  0x320064  0x320064  0x320064  0x320064  0x320064  0x320064  0x1a005c  0x1a005c  0x320064",
+        "  26  0x320064  0x320064  0x320064  0x320064  0x320064  0x220064  0x2a0064  0x2a0064  0x320064",
+        "  27  0x320064  0x320064  0x320064  0x320064  0x320064  0x120064  0x120064  0x120064  0x320064",
+    ] },
+    # At the screen's edge too, where a place is below 0.
+    "write 0x021f2800 0xfffe0003",
+    "call ground_object_sprite_offset 6 2 0x021f2800 0x021f2802 1",
+    "expect 0x021f2800 == 0xfff6fffb",
+    "write 0x021f2800 0x50000",
+    "call ground_object_sprite_offset 15 6 0x021f2800 0x021f2802 1",
+    "expect 0x021f2800 == 0xfff90000",
+    "write 0x021f2800 0xaffff",
+    "call ground_object_sprite_offset 25 5 0x021f2800 0x021f2802 1",
+    "expect 0x021f2800 == 0xfff2fff7",
+    # A greenhouse without a sun has no season: no vegetable's pictures are loaded, and there is nothing to give back.
+    # With a season they are there again.
+    "call crop_season_set 0",
+    "call crop_season_gfx_load",
+    "expect s_season_ncbr != 0",
+    "call crop_season_gfx_release",
+    "call crop_season_set 4",
+    "call crop_season_gfx_load",
+    "expect s_season_ncbr == 0",
+    "expect s_season_nclr == 0",
+    "call crop_season_gfx_release",
+    "call crop_season_set 0",
+    "call crop_season_gfx_load",
+    "expect s_season_ncbr != 0",
+    "expect s_season_nclr != 0",
+    # Each fruit tree and its fruit, how many hang on it, and no answer for what is no fruit tree or no fruit. Only a
+    # crop has a last stage.
+    "call crop_tree_type_to_fruit 15 -> == 50",
+    "call crop_fruit_to_tree_type 50 -> == 15",
+    "call crop_tree_fruit_count 15 -> == 1",
+    "call crop_tree_type_to_fruit 16 -> == 51",
+    "call crop_fruit_to_tree_type 51 -> == 16",
+    "call crop_tree_fruit_count 16 -> == 1",
+    "call crop_tree_type_to_fruit 17 -> == 52",
+    "call crop_fruit_to_tree_type 52 -> == 17",
+    "call crop_tree_fruit_count 17 -> == 2",
+    "call crop_tree_type_to_fruit 18 -> == 53",
+    "call crop_fruit_to_tree_type 53 -> == 18",
+    "call crop_tree_fruit_count 18 -> == 1",
+    "call crop_tree_type_to_fruit 19 -> == 54",
+    "call crop_fruit_to_tree_type 54 -> == 19",
+    "call crop_tree_fruit_count 19 -> == 2",
+    "call crop_tree_type_to_fruit 14 -> == 0xffffffff",
+    "call crop_tree_fruit_count 14 -> == 0xffffffff",
+    "call crop_tree_type_to_fruit 20 -> == 0xffffffff",
+    "call crop_tree_fruit_count 20 -> == 0xffffffff",
+    "call crop_fruit_to_tree_type 49 -> == 0xffffffff",
+    "call crop_fruit_to_tree_type 55 -> == 0xffffffff",
+    "call crop_stage_max_check 28 0 -> == 0",
+    "call crop_stage_max_check 49 0 -> == 0",
+]

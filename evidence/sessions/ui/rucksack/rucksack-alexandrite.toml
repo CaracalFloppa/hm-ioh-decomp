@@ -1,0 +1,29 @@
+# The rucksack opened outdoors with an Alexandrite in it (ui/rucksack/item_cell.cpp): the stone's icon is its outdoor one,
+# the next in the archive; the items next to it in the item list keep theirs. A cell pressed plays the touch sound.
+save = "saves/IoH-newgame.sav"
+covers = ["src/ui/rucksack/item_cell.cpp"]
+
+steps = [
+    "step 120",
+    # the player stands in a room: the game state's map is set to the ranch's, as the screen reads it outdoors
+    "write GAME_STATE+0x44 0",
+    "call game_state_map_is_indoor -> == 0",
+    "call GameState::rucksack_clear GAME_STATE",
+    "call GameState::toolbar_clear GAME_STATE",
+    "write GAME_STATE+0xE4 bytes:00000000646464003901020000000000646464003801010000000000646464003a010c0000000000646464002a006300",
+    # the heap's free top filled first: a member the screen forgets to clear shows
+    "call MI_CpuFill8 [g_heap_base]+0x18 0x5A [[g_heap_base]+4]",
+    "call SceneRequest::begin 2 0",
+    "step 300",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 2",
+    "shot b0-alexandrite",
+    "fingerprint alexandrite",
+    "call sound_play 0x65 2",
+    "touch 28 36 held=4 settle=0",
+    "expect [sound_voice_handles+8]+0x38:2 == 0x6d",
+    "step 20",
+    "fingerprint one-held",
+    "touch 236 176 held=4 settle=300",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "fingerprint alexandrite-closed",
+]

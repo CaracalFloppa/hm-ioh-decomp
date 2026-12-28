@@ -1,0 +1,35 @@
+# The field's diary (ui/diary/Diary.cpp, DiaryScreen in mode DIARY_SAVE_OR_LOAD): the field menu's Diary row
+# requests SCENE_DIARY (SceneRequest::s_record + 1). The game was continued from the diary's File 1 (save slot 0,
+# save_slot_get): Save asks to overwrite that slot's game, shown by its label, and Yes runs the save job on it
+# (save_start, save_update). The money is set to 1234567 first: the label read back after the save (the slot's
+# record reloaded) shows it (shot 34-saved). The next tap goes back to the question and Go Back to the field, with
+# the save slot still 0. Then the money is changed and slot 0 loaded (save_slot_load): it comes back as saved.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/diary/Diary.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::save_slot_get GAME_STATE -> == 0",
+    "write GAME_STATE+0x64 1234567",
+    "touch 236 180 settle=150",
+    "shot 30-menu",
+    "touch 200 22 settle=300",
+    "shot 31-question",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 7",
+    "touch 128 94 settle=200",
+    "shot 32-overwrite",
+    "touch 72 160 settle=10",
+    "step 120",
+    "shot 33-saving",
+    "step 400",
+    "shot 34-saved",
+    "touch 128 60 settle=200",
+    "shot 35-question",
+    "touch 128 162 settle=400",
+    "shot 36-field",
+    "expect _ZN12SceneRequest8s_recordE+1:1 != 7",
+    "call GameState::save_slot_get GAME_STATE -> == 0",
+    "write GAME_STATE+0x64 5",
+    "call save_slot_load 0 -> == 0",
+    "expect GAME_STATE+0x64 == 1234567",
+]

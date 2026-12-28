@@ -1,0 +1,62 @@
+src/lib/wifi/nitro-wifi/libraries/cps/src/network.c
+  from libraries/cps/src/network.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/soc.c
+  from libraries/soc/src/soc.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_bind.c
+  from libraries/soc/src/socl_bind.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_cleanup.c
+  from libraries/soc/src/socl_cleanup.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_close.c
+  from libraries/soc/src/socl_close.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_command.c
+  from libraries/soc/src/socl_command.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_const.c
+  from libraries/soc/src/socl_const.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_create.c
+  from libraries/soc/src/socl_create.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_list.c
+  from libraries/soc/src/socl_list.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_misc.c
+  from libraries/soc/src/socl_misc.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_poll.c
+  from libraries/soc/src/socl_poll.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_read.c
+  from libraries/soc/src/socl_read.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_resolve.c
+  from libraries/soc/src/socl_resolve.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_shutdown.c
+  from libraries/soc/src/socl_shutdown.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_startup.c
+  from libraries/soc/src/socl_startup.c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_write.c
+  from libraries/soc/src/socl_write.c
+
+src/lib/wifi/nitro-wifi/libraries/stubs/md5/src/dummy_md5.c
+  from libraries/stubs/md5/src/dummy_md5.c
+
+src/lib/wifi/nitro-wifi/libraries/wcm/src/aplist.c
+  from libraries/wcm/src/aplist.c
+
+src/lib/wifi/nitro-wifi/libraries/wcm/src/cpsif.c
+  from libraries/wcm/src/cpsif.c
+
+src/lib/wifi/nitro-wifi/libraries/wcm/src/system.c
+  from libraries/wcm/src/system.c
+
+src/lib/wifi/nitro-wifi/libraries/wcm/src/util.c
+  from libraries/wcm/src/util.c

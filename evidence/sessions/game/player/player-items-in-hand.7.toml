@@ -1,0 +1,24 @@
+# player-items-in-hand, part 7. It begins where the part before it stops.
+steps = [
+    # A mushroom spore goes onto the log in front of him.
+    "write GAME_STATE+0x38 bytes:001809000000000000e90700",
+    "write 0x021F2C00 bytes:006009000000000000e90700",
+    "expect [[FIELD+0x7AC]+0x54]:1 == 0xff",
+    "write GAME_STATE+0xB2 bytes:0000000000000000ffff0000",
+    "write GAME_STATE+0x294 bytes:0000000000000000210002000000000000000000ffff00000000000000000000ffff00000000000000000000ffff0000",
+    "write GAME_STATE+0x1f74:1 0",
+    "write FARMER+0x45a:1 0",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "write GAME_STATE+0xac 0x4000",
+    "call Player::crop_plant_from_toolbar FARMER 0x021F2C00",
+    "expect [[FIELD+0x7AC]+0x54]:1 == 0x14",
+    "expect GAME_STATE+0x29e:2 == 1",
+    "write GAME_STATE+0xB2 bytes:0000000000000000ffff0000",
+    "write GAME_STATE+0x294 bytes:0000000000000000ffff00000000000000000000ffff00000000000000000000ffff00000000000000000000ffff0000",
+    "write GAME_STATE+0x1f74:1 0xff",
+    "write FARMER+0x45a:1 0",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "farm_squares_clear",
+    "write GAME_STATE+0x38 bytes:000000000000000000d00900",
+    "write GAME_STATE+0xc:1 1",
+]

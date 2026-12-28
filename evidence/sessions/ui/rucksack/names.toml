@@ -1,0 +1,11 @@
+[names]
+# A storage screen's cells (ConsoleTrunk +0x10, the first page; ConsolePage +0x0C, its cells): the rucksack trunk's
+# and the box's. A cell's stack is at +0x14 (its item id at +0x1C, its count at +0x1E), what is held of it at +0x0F
+# (ITEM_HOLD_ONE 0, ITEM_HOLD_ALL 1).
+RUCK_CELLS = "[[[[SCREEN+0x1C]+0x10]]+0x0C]"
+BOX_CELLS = "[[[[SCREEN+0x20]+0x10]]+0x0C]"
+# A storage screen's equipment page (the rucksack trunk's last page, BoxTrunkRuck::equip_page: EquipPage, its
+# selected_slot at +0x10) and its four cells (BoxItemEquip); the rucksack trunk's third page's cells.
+EQUIP_PAGE = "[[SCREEN+0x1C]+0x1C]"
+EQUIP_CELLS = "[EQUIP_PAGE+0x0C]"
+RUCK_CELLS_3 = "[[[[SCREEN+0x1C]+0x10]+8]+0x0C]"

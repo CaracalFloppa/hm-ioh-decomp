@@ -1,0 +1,505 @@
+# The kitchen's cook screen (game/cooking/): five Turnips go into the rucksack's first slot and the kitchen's own
+# script (Script.bin 186: the Cook / Quit choice, then SCENE_REQUEST_BEGIN SCENE_COOK) runs. The screen is the Cook
+# widget (SceneRequest::s_record: scene 6, the widget's vtable pointer _ZTV4Cook + 8). Pickled Turnip (its recipe
+# one Turnip) is chosen twice, "Make some alterations" opens the console (the rucksack page with the Turnip in the
+# pot, then the refrigerator page and back), Make, Yes: the make-count window offers up to the pot's smallest stack
+# (5), and its up arrow wraps past the most back to 1, so six taps from 1 make 2. The two dishes land in the first
+# free rucksack slot with the Turnips' quality, size and freshness (the Cucumber's are the same, so the average is, too),
+# and 3 Turnips stay.
+# Before that, Pickled Turnip's Stamina / Fullness when eaten with and without a journal extra (cook_restores.cpp),
+# and in the console the change buttons, the trunk's pages and turns (BoxTrunkCook) and the refrigerator cells.
+# Five Cucumbers (44: Pickled Turnip has a topping record for it, +3 / +2) go in the rucksack's fourth slot: the
+# recipe panel shows the Cucumber the journal records, the console puts one in the pot, takes it out and puts it
+# back, and the window compares the pot (18 / 4) with the recorded recipe once the journal is cleared (15 / 2).
+# While the window is up the screen is dimmed (FadeOverlay::show_tint at alpha 12, depth 0x22); its release
+# stops the fade.
+save = "saves/IoH-farm.sav"
+covers = ["src/system/sprite/fade_overlay.cpp", "src/game/cooking/Cook.cpp", "src/game/cooking/CookWindow.cpp", "src/game/cooking/CookArrow.cpp",
+          "src/game/cooking/CookButton.cpp", "src/game/cooking/CookUtil.cpp", "src/game/cooking/BoxCook.cpp",
+          "src/game/cooking/BoxCookButton.cpp", "src/game/cooking/BoxItemCookRuck.cpp", "src/game/cooking/cook_pane.cpp",
+          "src/game/cooking/BoxCookChange.cpp", "src/game/cooking/BoxTrunkCook.cpp",
+          "src/game/cooking/BoxItemCookFridge.cpp", "src/game/cooking/cook_restores.cpp",
+          "src/game/cooking/BoxItemCook.cpp", "src/ui/rucksack/BoxPage.cpp", "src/ui/rucksack/console_background.cpp",
+          "src/game/cooking/BoxItemCookEquip.cpp", "src/game/cooking/cook_cell.cpp",
+          "src/game/cooking/SubRecipe.cpp", "src/system/text/FontManager.cpp", "src/system/text/text_window.cpp",
+          "src/system/text/SubFontManager.cpp", "src/system/text/Font.cpp", "src/system/text/FontNode.cpp",
+          "src/system/filesystem/loader.cpp"]
+
+# The cook screen's text box's frame (Cook::text_box, MsgTalk::window: a TextWindow).
+names.COOK_TALK_FRAME = "[[SCREEN+0x34]+8]"
+
+# The one object of the class.
+words.ItemDataBase = "[_ZN9SingletonI12ItemDataBaseE10s_instanceE]"
+
+steps = [
+    "step 120",
+    # Pickled Turnip known; five Turnips (quality, size and freshness 100) in the rucksack's first slot.
+    "call GameState::recipe_known_set GAME_STATE 99 1",
+    "call GameState::recipes_known_count GAME_STATE -> >= 1",
+    # A dish's Stamina / Fullness when eaten (ItemDataBase, cook_dish_restore_sums): Pickled Turnip's base record in
+    # cooktopping.bin is 15 / 2; the journal records no extra for it; written down with ingredient 44 (its topping
+    # record +3 / +2) every Pickled Turnip counts 18 / 4; then the journal entry is cleared again.
+    "call GameState::recipe_ingredient_get GAME_STATE 0x64 0 -> == 0xffffffff",
+    "call ItemDataBase::stamina_scaled {ItemDataBase} 0x64 100 100 -> == 15",
+    "call ItemDataBase::fullness_scaled {ItemDataBase} 0x64 100 -> == 2",
+    "call GameState::recipe_ingredient_set GAME_STATE 0x64 44 0",
+    "call ItemDataBase::stamina_scaled {ItemDataBase} 0x64 100 100 -> == 18",
+    "call ItemDataBase::fullness_scaled {ItemDataBase} 0x64 100 -> == 4",
+    "call GameState::recipe_ingredient_set GAME_STATE 0x64 0xFFFFFFFF 0",
+    "call ItemDataBase::stamina_scaled {ItemDataBase} 0x64 100 100 -> == 15",
+    "write [PLAYER+0x524] bytes:00000000646464002a000500",
+    "call GameState::rucksack_stack_store GAME_STATE [PLAYER+0x524] 0 0",
+    "write [PLAYER+0x524] bytes:00000000646464002c000500",
+    "call GameState::rucksack_stack_store GAME_STATE [PLAYER+0x524] 0 3",
+    # Raw Rice (goods) and a Pedometer (an accessory) in the fifth and sixth slots, for the console's cells.
+    "write [PLAYER+0x524] bytes:000000006464640024010500",
+    "call GameState::rucksack_stack_store GAME_STATE [PLAYER+0x524] 0 4",
+    "write [PLAYER+0x524] bytes:000000006464640065010100",
+    "call GameState::rucksack_stack_store GAME_STATE [PLAYER+0x524] 0 5",
+    # Cucumber recorded as Pickled Turnip's extra: the recipe panel shows it.
+    "call GameState::recipe_ingredient_set GAME_STATE 0x64 44 0",
+    # The kitchen's script: Cook.
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_KITCHEN} 0 0 0 0 0 0 0",
+    "step 120",
+    "shot 30-choice",
+    "fingerprint cook-choice",
+    "touch 128 76 settle=400",
+    "shot 31-recipes",
+    "fingerprint cook-recipes",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 6",
+    "expect SCREEN == 0x0219F798",
+    # The text box's frame (TextWindow: _ZTV10TextWindow + 8) at (0x80, 0x20), built (draw_flags 1) and hidden while
+    # the list shows, its second sprite unplaced (-1).
+    "expect COOK_TALK_FRAME == 0x020D7910",
+    "expect COOK_TALK_FRAME+0x14:2 == 0x80",
+    "expect COOK_TALK_FRAME+0x16:2 == 0x20",
+    "expect COOK_TALK_FRAME+0x18:1 == 1",
+    "expect COOK_TALK_FRAME+0x10 == 0xFFFFFFFF",
+    # Pickled Turnip, chosen, then "Make some alterations": the console.
+    "touch 100 97 settle=200",
+    "touch 100 97 settle=200",
+    "shot 32-how",
+    "fingerprint cook-how",
+    # The recipe panel (SubRecipe::show_recipe): a label a row of the six on BG1 row 8 (bg_screen_buffers[1], x 8,
+    # 12, ..): the recipe's Turnip (need), the recorded Cucumber (may add), four empty; the icons on BG0 (screen at
+    # 0x06200000) rows 8..11, row r's first tile 16r + 1 in palette 10 + r.
+    "expect bg_screen_buffers+0x1210:2 == 0x2091",
+    "expect bg_screen_buffers+0x1218:2 == 0x208E",
+    "expect bg_screen_buffers+0x1220:2 == 0x2094",
+    "expect bg_screen_buffers+0x1238:2 == 0x2094",
+    "expect 0x06200210:2 == 0xA001",
+    "expect 0x06200218:2 == 0xB011",
+    # Each icon's characters (BG0CNT 4: characters at 0x06204000; row r's from 0x20 + 0x200r): two words in the
+    # icon's middle, item.bin's own for the item (its 32 x 32 bitmap inside the 4-pixel border, as tiles): the
+    # Turnip's (42) in row 0, the Cucumber's (44) in row 1. Another item's icon (Strawberry, 45: 0x00378999) fails.
+    "expect 0x04001008:2 == 4",
+    "expect 0x062040E8 == 0x00059BBB",
+    "expect 0x062040F0 == 0x0004799B",
+    "expect 0x062042E8 == 0x72F66A00",
+    "expect 0x062042F0 == 0x9151B848",
+    "touch 128 144 settle=300",
+    "shot 33-console",
+    # The console (BoxCook, pool 14): the rucksack pages (source 0, page 0); the change buttons (BoxCookChange
+    # 0 and 1, 0x14 B each) stand at x 202 and 228.
+    "fingerprint cook-console",
+    "expect [[[g_object_manager+0x38]+4]+0xC]+0x4D:1 == 0",
+    "expect [[[[g_object_manager+0x38]+4]+0xC]+0x1C]+0x5:1 == 0",
+    "expect [[[[g_object_manager+0x38]+4]+0xC]+0x5C]+0xF:1 == 0",
+    "expect [[[[g_object_manager+0x38]+4]+0xC]+0x5C]+0x23:1 == 1",
+    # The recipe pane (BoxItemCook): six slots in a row from x 58, 34 apart, at y 0x80; the first shows the
+    # recipe's Turnip (state 0) through the Turnip's rucksack cell, which is marked (CookCell: its slot, a check
+    # sprite); the rest are empty (2). A recipe slot will not give its cell back.
+    "expect COOK_SLOTS+0x48:1 == 0",
+    "expect COOK_SLOTS+0x9C:1 == 2",
+    "expect COOK_SLOTS+0x1EC:1 == 2",
+    "call BoxItemCook::slot_x COOK_SLOTS -> == 58",
+    "call BoxItemCook::slot_x COOK_SLOTS+0x1A4 -> == 228",
+    "call BoxItemCook::slot_y COOK_SLOTS -> == 0x80",
+    "expect [[COOK_SLOTS+0x50]+0x48]+0x48:1 == 0",
+    "expect [COOK_SLOTS+0x50]+0x4C != 0",
+    "expect [COOK_RUCK_CELLS+0x48]+0x48:1 == 0",
+    "call BoxItemCook::remove COOK_SLOTS -> == 0",
+    "expect COOK_SLOTS+0x48:1 == 0",
+    "write [PLAYER+0x524] 0xFFFFFFFF",
+    "call BoxItemCook::ingredient_get COOK_SLOTS [PLAYER+0x524]",
+    "expect [PLAYER+0x524]:1 == 2",
+    "expect [PLAYER+0x524]+1:1 == 0",
+    "expect [PLAYER+0x524]+2:1 == 0",
+    "call BoxCookChange::button_x 0 -> == 202",
+    "call BoxCookChange::button_x 1 -> == 228",
+    # Button 1's rectangle ends at (248, 20): a touch a pixel below or right of it presses nothing.
+    "touch 237 21 settle=4",
+    "touch 249 8 settle=4",
+    "expect COOK_BOX+0x4D:1 == 0",
+    "expect SOUND_SE:2 == 0xF11",
+    "touch 248 20 settle=4",
+    "expect COOK_BOX+0x4D:1 == 1",
+    "expect SOUND_SE:2 == 0x6A",
+    "step 196",
+    "shot 34-refrigerator",
+    "fingerprint cook-refrigerator",
+    # A touch that slides onto button 0 presses nothing.
+    "touch 128 188 held=4 settle=0",
+    "touch 213 8 held=4 settle=4",
+    "expect COOK_BOX+0x4D:1 == 1",
+    # change button 1: the storage pages, from page 4 (STAT_RUCKSACK_PAGES 3 + 1: after the equipment page);
+    # its twelve refrigerator cells (BoxItemCookFridge, 0x50 B each) in two rows of six from (28, 0x24); cell 7
+    # is the refrigerator's (container 4) box 0, slot 7.
+    "expect [[[g_object_manager+0x38]+4]+0xC]+0x4D:1 == 1",
+    "expect [[[[g_object_manager+0x38]+4]+0xC]+0x1C]+0x5:1 == 4",
+    "call BoxItemCookFridge::slot_x [[[[[[[g_object_manager+0x38]+4]+0xC]+0x1C]+0x10]+0x10]+0x10] -> == 28",
+    "call BoxItemCookFridge::slot_y [[[[[[[g_object_manager+0x38]+4]+0xC]+0x1C]+0x10]+0x10]+0x10] -> == 0x24",
+    "call BoxItemCookFridge::slot_x [[[[[[[g_object_manager+0x38]+4]+0xC]+0x1C]+0x10]+0x10]+0x10]+0x230 -> == 68",
+    "call BoxItemCookFridge::slot_y [[[[[[[g_object_manager+0x38]+4]+0xC]+0x1C]+0x10]+0x10]+0x10]+0x230 -> == 0x4C",
+    "call BoxItemCookFridge::ingredient_get [[[[[[[g_object_manager+0x38]+4]+0xC]+0x1C]+0x10]+0x10]+0x10]+0x230 [PLAYER+0x524]",
+    "expect [PLAYER+0x524]:1 == 4",
+    "expect [PLAYER+0x524]+1:1 == 0",
+    "expect [PLAYER+0x524]+2:1 == 7",
+    "touch 213 8 settle=200",
+    # change button 0: back to the rucksack's page 0; turning back from page 0 wraps to the last storage page
+    # (15: the rucksack 0..2, the equipment 3, the storage 4..15) and switches the source to storage; turning on
+    # from the last page wraps to page 0 and the rucksack.
+    "expect [[[g_object_manager+0x38]+4]+0xC]+0x4D:1 == 0",
+    "expect [[[[g_object_manager+0x38]+4]+0xC]+0x1C]+0x5:1 == 0",
+    "call BoxTrunkCook::turn [[[[g_object_manager+0x38]+4]+0xC]+0x1C] 1",
+    "expect [[[g_object_manager+0x38]+4]+0xC]+0x4D:1 == 1",
+    "expect [[[[g_object_manager+0x38]+4]+0xC]+0x1C]+0x5:1 == 15",
+    "call BoxTrunkCook::turn [[[[g_object_manager+0x38]+4]+0xC]+0x1C] 0",
+    "expect [[[g_object_manager+0x38]+4]+0xC]+0x4D:1 == 0",
+    "expect [[[[g_object_manager+0x38]+4]+0xC]+0x1C]+0x5:1 == 0",
+    # The Cucumber's cell (rucksack slot 3, at (148, 36)) tapped: food, not the recipe's, so the first free slot
+    # (1) holds it (state 1) and marks it; its place is the rucksack's page 0, slot 3. Slot 1 tapped: the cell goes
+    # back unmarked and the slot is empty; tapped again, the Cucumber is in the pot.
+    "touch 148 36 held=4 settle=0",
+    "expect SOUND_SE:2 == 0x6D",
+    "step 32",
+    "fingerprint cook-cucumber-in",
+    "expect COOK_SLOTS+0x9C:1 == 1",
+    "expect [[COOK_SLOTS+0xA4]+0x48]+0x48:1 == 1",
+    "expect [COOK_RUCK_CELLS+0x138]+0x48:1 == 1",
+    "expect COOK_RUCK_CELLS+0x13C != 0",
+    "call BoxItemCook::ingredient_get COOK_SLOTS+0x54 [PLAYER+0x524]",
+    "expect [PLAYER+0x524]:1 == 2",
+    "expect [PLAYER+0x524]+2:1 == 3",
+    "touch 92 128 settle=30",
+    "fingerprint cook-cucumber-out",
+    "expect COOK_SLOTS+0x9C:1 == 2",
+    "expect COOK_RUCK_CELLS+0x13C == 0",
+    "expect COOK_RUCK_CELLS+0x138 == 0",
+    "call BoxItemCook::ingredient_get COOK_SLOTS+0x54 [PLAYER+0x524]",
+    "expect [PLAYER+0x524]:1 == 0xFF",
+    "touch 148 36 settle=30",
+    "expect COOK_SLOTS+0x9C:1 == 1",
+    # Raw Rice is goods: it goes in slot 2, and out again. The Pedometer is no ingredient: the message,
+    # nothing in the pot. A touch slid onto the Raw Rice presses nothing.
+    "touch 188 36 settle=30",
+    "expect COOK_SLOTS+0xF0:1 == 1",
+    "fingerprint cook-goods-in",
+    "touch 188 36 settle=30",
+    "expect COOK_SLOTS+0xF0:1 == 2",
+    "touch 128 188 held=4 settle=0",
+    "touch 188 36 held=4 settle=4",
+    "expect COOK_SLOTS+0xF0:1 == 2",
+    "touch 228 36 held=4 settle=0",
+    "step 6",
+    "expect COOK_SLOTS+0xF0:1 == 2",
+    "step 120",
+    "shot 34a-not-an-ingredient",
+    "fingerprint cook-not-an-ingredient",
+    "touch 128 100 settle=60",
+    "expect COOK_BOX+0x12:1 == 1",
+    # The equipment page's cells (BoxItemCookEquip): the toolbar's slots (container 1), the first at (0x83, 0x1B).
+    "call BoxItemCookEquip::slot_x COOK_EQUIP_CELLS -> == 0x83",
+    "call BoxItemCookEquip::slot_y COOK_EQUIP_CELLS -> == 0x1B",
+    "write [PLAYER+0x524] 0xFFFFFFFF",
+    "call BoxItemCookEquip::ingredient_get COOK_EQUIP_CELLS+0x50 [PLAYER+0x524]",
+    "expect [PLAYER+0x524]:1 == 1",
+    "expect [PLAYER+0x524]+2:1 == 1",
+    # The page number (BoxTrunkCook::page_number_update, the digits' sequences): "1/3" on page 0, "2/3" on page 1;
+    # on through the equipment page (3, still the rucksack source, its button disabled: a tap on it changes
+    # nothing) to the first refrigerator page (4, storage), "1/12" there (the ones: 1 and 2); back to the
+    # equipment page (the rucksack source), then to page 0.
+    "expect [COOK_TRUNK+0x3C]+0x1C:2 == 1",
+    "expect [COOK_TRUNK+0x48]+0x1C:2 == 3",
+    "call BoxTrunkCook::turn COOK_TRUNK 0",
+    "expect [COOK_TRUNK+0x3C]+0x1C:2 == 2",
+    "call BoxTrunkCook::turn COOK_TRUNK 0",
+    "call BoxTrunkCook::turn COOK_TRUNK 0",
+    "expect COOK_TRUNK+0x5:1 == 3",
+    "expect COOK_BOX+0x4D:1 == 0",
+    "step 4",
+    "shot 34b-equipment",
+    "fingerprint cook-equipment",
+    "expect [COOK_BOX+0x5C]+0xE:1 == 1",
+    "touch 213 8 settle=30",
+    "expect COOK_TRUNK+0x5:1 == 3",
+    "expect COOK_BOX+0x4D:1 == 0",
+    "call BoxTrunkCook::turn COOK_TRUNK 0",
+    "expect COOK_TRUNK+0x5:1 == 4",
+    "expect COOK_BOX+0x4D:1 == 1",
+    "expect [COOK_TRUNK+0x3C]+0x1C:2 == 1",
+    "expect [COOK_TRUNK+0x48]+0x1C:2 == 2",
+    "call BoxTrunkCook::turn COOK_TRUNK 1",
+    "expect COOK_TRUNK+0x5:1 == 3",
+    "expect COOK_BOX+0x4D:1 == 0",
+    "call BoxTrunkCook::turn COOK_TRUNK 1",
+    "call BoxTrunkCook::turn COOK_TRUNK 1",
+    "call BoxTrunkCook::turn COOK_TRUNK 1",
+    "expect COOK_TRUNK+0x5:1 == 0",
+    # The journal cleared: the window compares the pot's 18 / 4 with the recorded 15 / 2.
+    "call GameState::recipe_ingredient_set GAME_STATE 0x64 0xFFFFFFFF 0",
+    # Make, Yes: the make-count window, 5 at most; six taps up from 1 wrap to 2.
+    "touch 65 163 settle=300",
+    "touch 128 108 settle=300",
+    "touch 209 88 settle=30",
+    "touch 209 88 settle=30",
+    "touch 209 88 settle=30",
+    "touch 209 88 settle=30",
+    "touch 209 88 settle=30",
+    "touch 209 88 settle=30",
+    "shot 35-count",
+    "fingerprint cook-count",
+    # The window dims the screen (FadeOverlay::show_tint: a holding fade, black at alpha 12, on the FADE sprite) and
+    # puts the sprite at depth 0x22 (set_depth).
+    "expect FADE_OVERLAY+4 != 0",
+    "expect [FADE_OVERLAY+4]+0x24:1 == 2",
+    "expect [FADE_OVERLAY+8]+0x8F:1 == 12",
+    "expect [FADE_OVERLAY+8] == 0x22000",
+    # Its labels (FontManager: three nodes): the title a string, the count a number node holding 2.
+    "expect [SCREEN+0x38]+0xC == 3",
+    "expect [COOK_WINDOW+0x40]+0x18 == 0",
+    "expect [COOK_WINDOW+0x44]+0x18 == 1",
+    "expect [COOK_WINDOW+0x44]+0x24 == 2",
+    # The count label's glyph (FontNode's number constructor, Font::glyph_sprite_create): one digit in
+    # FONT_MENU_WHITE (4) at (206, 96), depth the node's key 36. The sprite takes font_palettes[4]'s handle, key and
+    # palette proxy (format 3, its VRAM address 0x80), the same words as that row's FontPalette; its rectangle is
+    # centered on (206 + 4, 96 + 8), 8 x 16 and opaque, its world position the same in fx32, its depth 36 << 12; an
+    # 8 x 16 16-color texture; its pixel block is FontIndex2.bin's glyph 18 ('2'), two words of it. Another
+    # palette row (all rows pointed at row 9, or another color) fails the handle, the key and the VRAM address.
+    "expect COUNT_LABEL+0x13:1 == 4",
+    "expect COUNT_LABEL+0x14:1 == 1",
+    "expect [font_palettes+0x10]+0x14 == 0x023046C4",
+    "expect [font_palettes+0x10]+0x18 == 0x40010",
+    "expect [font_palettes+0x10]+8 == 0x80",
+    "expect COUNT_GLYPH+0x0C == 0x023046C4",
+    "expect COUNT_GLYPH+0x74 == 0x40010",
+    "expect COUNT_GLYPH+0x60 == 3",
+    "expect COUNT_GLYPH+0x68 == 0x80",
+    "expect COUNT_GLYPH+0x84:2 == 210",
+    "expect COUNT_GLYPH+0x86:2 == 104",
+    "expect COUNT_GLYPH+0x88:2 == 8",
+    "expect COUNT_GLYPH+0x8A:2 == 16",
+    "expect COUNT_GLYPH+0x8F:1 == 31",
+    "expect COUNT_GLYPH+0x78 == 0xD2000",
+    "expect COUNT_GLYPH+0x7C == 0x68000",
+    "expect COUNT_GLYPH == 0x24000",
+    "expect COUNT_GLYPH+0x48 == 0",
+    "expect COUNT_GLYPH+0x4C == 1",
+    "expect COUNT_GLYPH+0x50 == 3",
+    "expect [COUNT_GLYPH+8]+8 == 0x11344431",
+    "expect [COUNT_GLYPH+8]+0xC == 0x14533321",
+    # The title label (FontNode's string constructor): its own copy of "Make ..." (14 bytes, one glyph a byte) at
+    # (16, 96) in FONT_BLUE02 (5), a string (is_number 0); glyph i is centered on x 16 + 8i + 4, its pixels the
+    # character's own: 'M' (glyph 45) in the first, 'a' (glyph 65) in the second. y_move moves every glyph's y
+    # by its delta (104 -> 108), y_set puts it back.
+    "expect TITLE_LABEL+0x10:1 == 16",
+    "expect TITLE_LABEL+0x11:1 == 96",
+    "expect TITLE_LABEL+0x12:1 == 1",
+    "expect TITLE_LABEL+0x13:1 == 5",
+    "expect TITLE_LABEL+0x14:1 == 14",
+    "expect TITLE_LABEL+0x18 == 0",
+    "expect [TITLE_LABEL+0x24] == 0x656B614D",
+    "expect [TITLE_LABEL+0x1C]+0x84:2 == 20",
+    "expect [TITLE_LABEL+0x1C]+0x94+0x84:2 == 28",
+    "expect [TITLE_LABEL+0x1C]+0x86:2 == 104",
+    "expect [[TITLE_LABEL+0x1C]+8]+0x10 == 0x53112521",
+    "expect [[TITLE_LABEL+0x1C]+8]+0x18 == 0x55124521",
+    "expect [[TITLE_LABEL+0x1C]+0x94+8]+0x18 == 0x13555511",
+    "expect [[TITLE_LABEL+0x1C]+0x94+8]+0x20 == 0x25111111",
+    "call FontNode::y_move TITLE_LABEL 4",
+    "expect [TITLE_LABEL+0x1C]+0x86:2 == 108",
+    "expect [TITLE_LABEL+0x1C]+0x94+0x86:2 == 108",
+    "expect [TITLE_LABEL+0x1C]+0x784+0x86:2 == 108",
+    "call FontNode::y_set TITLE_LABEL 104",
+    "expect [TITLE_LABEL+0x1C]+0x86:2 == 104",
+    "expect [TITLE_LABEL+0x1C]+0x94+0x86:2 == 104",
+    # The draw (FontNode::draw): each frame a shown label hands its glyphs to the draw list, a hidden one none.
+    # With the make-count window up the list holds 43 sprites; hiding the title label (visible_set 0) takes its 14
+    # glyphs (length / token_len) out of the next frame, 29; showing it again puts them back.
+    "step 2",
+    "expect DRAW_LIST+0x18 == 43",
+    "call FontNode::visible_set TITLE_LABEL 0",
+    "expect TITLE_LABEL+0x15:1 == 0",
+    "step 2",
+    "expect DRAW_LIST+0x18 == 29",
+    "call FontNode::visible_set TITLE_LABEL 1",
+    "expect TITLE_LABEL+0x15:1 == 1",
+    "step 2",
+    "expect DRAW_LIST+0x18 == 43",
+    "expect GAME_STATE+0xE4+10:2 == 5",
+    "touch 65 148 settle=400",
+    "shot 36-made",
+    "fingerprint cook-made",
+    "expect FADE_OVERLAY+4 == 0",
+    # The "made" message shows the frame: both sprites and the skip arrow on (0xF), the second sprite still
+    # unplaced, so not drawn.
+    "expect COOK_TALK_FRAME+0x18:1 == 0xF",
+    "expect COOK_TALK_FRAME+0x10 == 0xFFFFFFFF",
+    # The comparison (CookWindow::dish_make_and_show, the window compares: 1): more stamina, more fullness (-1).
+    "expect COOK_WINDOW+6:1 == 1",
+    "expect COOK_WINDOW+4:1 == 0xFF",
+    "expect COOK_WINDOW+5:1 == 0xFF",
+    # cook_restore_sums on the window's pot (the Turnip and the Cucumber, 3 of each left): recorded
+    # 15 / 2, the pot 18 / 4; with Cucumber recorded both 18 / 4.
+    "call cook_restore_sums [PLAYER+0x524] [PLAYER+0x524]+2 [PLAYER+0x524]+4 [PLAYER+0x524]+6 [COOK_WINDOW+0x20] 0x64",
+    "expect [PLAYER+0x524]:2 == 15",
+    "expect [PLAYER+0x524]+2:2 == 2",
+    "expect [PLAYER+0x524]+4:2 == 18",
+    "expect [PLAYER+0x524]+6:2 == 4",
+    "call GameState::recipe_ingredient_set GAME_STATE 0x64 44 0",
+    "call cook_restore_sums [PLAYER+0x524] [PLAYER+0x524]+2 [PLAYER+0x524]+4 [PLAYER+0x524]+6 [COOK_WINDOW+0x20] 0x64",
+    "expect [PLAYER+0x524]:2 == 18",
+    "expect [PLAYER+0x524]+2:2 == 4",
+    "expect [PLAYER+0x524]+4:2 == 18",
+    "expect [PLAYER+0x524]+6:2 == 4",
+    "call GameState::recipe_ingredient_set GAME_STATE 0x64 0xFFFFFFFF 0",
+    # Every extra the journal can hold counts (five), the entry's grades after them do not: five Cucumbers make
+    # Pickled Turnip 30 / 12. Every one of a pot's six ingredients counts, and only six: a pot of seven Cucumbers
+    # (the fourth slot's, cook_restore_sums's pot at the buffer's +0x40) makes 33 / 14.
+    "call GameState::recipe_ingredient_set GAME_STATE 0x64 44 0",
+    "call GameState::recipe_ingredient_set GAME_STATE 0x64 44 1",
+    "call GameState::recipe_ingredient_set GAME_STATE 0x64 44 2",
+    "call GameState::recipe_ingredient_set GAME_STATE 0x64 44 3",
+    "call GameState::recipe_ingredient_set GAME_STATE 0x64 44 4",
+    "call GameState::recipe_ingredient_set GAME_STATE 0x64 44 5",
+    "write [PLAYER+0x524]+0x40 bytes:020003002c00020003002c00020003002c00020003002c00020003002c00020003002c00020003002c00",
+    "call cook_restore_sums [PLAYER+0x524] [PLAYER+0x524]+2 [PLAYER+0x524]+4 [PLAYER+0x524]+6 [PLAYER+0x524]+0x40 0x64",
+    "expect [PLAYER+0x524]:2 == 30",
+    "expect [PLAYER+0x524]+2:2 == 12",
+    "expect [PLAYER+0x524]+4:2 == 33",
+    "expect [PLAYER+0x524]+6:2 == 14",
+    "call GameState::recipe_ingredients_clear GAME_STATE 0x64",
+    # Two Pickled Turnips (0x64) in the first free slot (page 0 slot 2), graded as the average of the two
+    # ingredients, 100 each.
+    "expect GAME_STATE+0xE4+10:2 == 3",
+    "expect GAME_STATE+0xE4+24+8:2 == 0x64",
+    "expect GAME_STATE+0xE4+24+10:2 == 2",
+    "expect GAME_STATE+0xE4+24+4:1 == 100",
+    "expect GAME_STATE+0xE4+24+5:1 == 100",
+    "expect GAME_STATE+0xE4+24+6:1 == 100",
+    # The recipe panel's upper-screen font (SubRecipe's SubFontManager: SubItemDetail's base at +8, its SubFontManager
+    # at +0x24), its glyph cursor at 0. draw_value 47 at tile (26, 17), palette SUB_FONT_MENU_ORANGE (3) into row 1:
+    # the digits end at x 26, one tile each; a glyph's two screen entries (its tile, the one below) are its cursor
+    # slot's characters 4n + 1 on, in palette row 1, and the slot's characters (BG0, 0x80 B a slot from 0x20) hold
+    # FontIndex2.bin's glyph ('4' is glyph 20, '7' 23: two words of each); row 1 holds font_menu_orange.kncl
+    # (UpperFontPlt.bin). draw_text "Ab" at (2, 20), SUB_FONT_BLACKBACK_GOLD (4) into row 2: the next two slots, a
+    # tile a glyph ('A' glyph 33, 'b' 66), font_blackback_gold.kncl in row 2.
+    "expect [SCREEN+0x28]+0x2C == 0x020D7140",
+    "expect [SCREEN+0x28]+0x2C+8 == 0",
+    "call SubFontManager::draw_value [SCREEN+0x28]+0x2C 47 26 17 0 3 1",
+    "expect [SCREEN+0x28]+0x2C+8 == 2",
+    "expect 0x06200472:2 == 0x1001",
+    "expect 0x062004B2:2 == 0x1002",
+    "expect 0x06200474:2 == 0x1005",
+    "expect 0x062004B4:2 == 0x1006",
+    "expect 0x06204028 == 0x12411111",
+    "expect 0x06204030 == 0x12551111",
+    "expect 0x062040A8 == 0x14444431",
+    "expect 0x062040B0 == 0x14311111",
+    "expect 0x05000420:2 == 0x7D7F",
+    "expect 0x05000424:2 == 0x19F8",
+    "write [PLAYER+0x524] bytes:416200",
+    "call SubFontManager::draw_text [SCREEN+0x28]+0x2C [PLAYER+0x524] 2 20 4 2 1",
+    "expect [SCREEN+0x28]+0x2C+8 == 4",
+    "expect 0x06200504:2 == 0x2009",
+    "expect 0x06200544:2 == 0x200A",
+    "expect 0x06200506:2 == 0x200D",
+    "expect 0x06200546:2 == 0x200E",
+    "expect 0x06204128 == 0x11134111",
+    "expect 0x06204130 == 0x11354311",
+    "expect 0x062041A8 == 0x11111331",
+    "expect 0x062041B0 == 0x11111531",
+    "expect 0x05000440:2 == 0x5C1F",
+    "expect 0x05000444:2 == 0x00F0",
+    # The frame's second sprite (TextWindow::tail_side_set): built, it stands at place 0 (the parts table's row 2:
+    # (0x70, 0x40), not mirrored). Place 1 is row 3, (0x90, 0x40), mirrored (CELL_SPRITE_FLIP_S); -1 reads row 1,
+    # the skip arrow's: (0xF2, 0x3D), mirrored. The talk box draws the frame every frame (TextWindow::draw): the
+    # draw list holds 41 sprites with the second sprite unplaced (-1) or hidden, 42 with it placed and shown.
+    "expect [COOK_TALK_FRAME+8]+0x84:2 == 0x70",
+    "expect [COOK_TALK_FRAME+8]+0x86:2 == 0x40",
+    "expect [COOK_TALK_FRAME+8]+0x14 == 0",
+    "expect DRAW_LIST+0x18 == 41",
+    "call TextWindow::tail_side_set COOK_TALK_FRAME 1",
+    "expect COOK_TALK_FRAME+0x10 == 1",
+    "expect [COOK_TALK_FRAME+8]+0x84:2 == 0x90",
+    "expect [COOK_TALK_FRAME+8]+0x86:2 == 0x40",
+    "expect [COOK_TALK_FRAME+8]+0x14 == 0x10",
+    "expect DRAW_LIST+0x18 == 42",
+    "call TextWindow::tail_visible COOK_TALK_FRAME 0",
+    "expect COOK_TALK_FRAME+0x18:1 == 0xB",
+    "expect DRAW_LIST+0x18 == 41",
+    "call TextWindow::tail_visible COOK_TALK_FRAME 1",
+    "expect DRAW_LIST+0x18 == 42",
+    "call TextWindow::tail_side_set COOK_TALK_FRAME 0",
+    "expect COOK_TALK_FRAME+0x10 == 0",
+    "expect [COOK_TALK_FRAME+8]+0x84:2 == 0x70",
+    "expect [COOK_TALK_FRAME+8]+0x86:2 == 0x40",
+    "expect [COOK_TALK_FRAME+8]+0x14 == 0",
+    "expect DRAW_LIST+0x18 == 42",
+    "call TextWindow::tail_side_set COOK_TALK_FRAME 0xFFFFFFFF",
+    "expect COOK_TALK_FRAME+0x10 == 0xFFFFFFFF",
+    "expect [COOK_TALK_FRAME+8]+0x84:2 == 0xF2",
+    "expect [COOK_TALK_FRAME+8]+0x86:2 == 0x3D",
+    "expect [COOK_TALK_FRAME+8]+0x14 == 0x10",
+    "expect DRAW_LIST+0x18 == 41",
+    # set_depth: each part's depth is its own (1, 2, 3) plus 3, as z << 12.
+    "call TextWindow::set_depth COOK_TALK_FRAME 3",
+    "expect [COOK_TALK_FRAME+4] == 0x4000",
+    "expect [COOK_TALK_FRAME+8] == 0x5000",
+    "expect [COOK_TALK_FRAME+0xC]+0x18 == 0x6000",
+    # release deletes the parts and clears draw_flags (0xF before); by the check the talk box, still waiting for a
+    # button, has turned the skip arrow's bit (8) on again. Last in the session: the talk box goes on drawing the
+    # frame, its freed skip arrow included.
+    "call TextWindow::release COOK_TALK_FRAME",
+    "expect COOK_TALK_FRAME+0x18:1 == 8",
+    # A 16 x 16 glyph (Font::glyph_sprite_create's 2-byte path) built into the event buffer with the labels' font:
+    # glyph 100 (the code 0x8267) at (40, 50) in FONT_WINDOW_BLUE (8). The cook screen streams FontIndex.bin
+    # (font_index_loaded 0), so its pixel block is read from the file: two words of glyph 100's 0x80 bytes. The
+    # texture is 16 x 16 (GX_TEXSIZE_S16), the rectangle centered on (40 + 8, 50 + 8), 16 x 16, and the palette is
+    # row 8's. glyph_release gives the VRAM and the block back.
+    "call Font::glyph_sprite_create [[SCREEN+0x38]+0x10] [PLAYER+0x524] 100 2 40 50 8 0",
+    "expect font_index_loaded:1 == 0",
+    "expect [PLAYER+0x524]+0x48 == 1",
+    "expect [PLAYER+0x524]+0x4C == 1",
+    "expect [PLAYER+0x524]+0x84:2 == 48",
+    "expect [PLAYER+0x524]+0x86:2 == 58",
+    "expect [PLAYER+0x524]+0x88:2 == 16",
+    "expect [PLAYER+0x524]+0x8A:2 == 16",
+    "expect [font_palettes+0x20]+0x14 == 0x02304444",
+    "expect [PLAYER+0x524]+0x0C == 0x02304444",
+    "expect [[PLAYER+0x524]+8]+0x38 == 0x33335111",
+    "expect [[PLAYER+0x524]+8]+0x40 == 0x44445111",
+    "expect [PLAYER+0x524]+0x44 == 0x845d8",
+    "expect [PLAYER+0x524]+8 == 0x22e6254",
+    "call Font::glyph_release [[SCREEN+0x38]+0x10] [PLAYER+0x524]",
+    # Released, the glyph's VRAM and pixel block are free again: the same glyph built again gets the same VRAM key
+    # and the same block (a glyph that kept them would get others).
+    "call Font::glyph_sprite_create [[SCREEN+0x38]+0x10] [PLAYER+0x524] 100 2 40 50 8 0",
+    "expect [PLAYER+0x524]+0x44 == 0x845d8",
+    "expect [PLAYER+0x524]+8 == 0x22e6254",
+    "call Font::glyph_release [[SCREEN+0x38]+0x10] [PLAYER+0x524]",
+    # The palette cache's reference count (system/filesystem/loader.cpp): font_menu_white.NCLR's entry (its VRAM
+    # handle 0x40010, font_palettes[4]'s key) has one holder, the font's FontPalette. A load of the same file
+    # finds it by name and takes a reference (PaletteCache::palette_proxy_set: 2), handing back the handle;
+    # releasing by the handle drops it to 1 again (not the last: the entry and its VRAM stay).
+    "write [PLAYER+0x524]+0x100 bytes:726f6d2f666f6e742f666f6e745f6d656e755f77686974652e4e434c5200",
+    "call PaletteCache::find_by_vram_key g_palette_cache 0x40010 -> == 1",
+    "expect [g_palette_cache+0x3600]+0x28:2 == 1",
+    "call palette_cache_load [PLAYER+0x524]+0x140 [PLAYER+0x524]+0x100 [PLAYER+0x524]+0x160 -> == 0",
+    "expect [PLAYER+0x524]+0x160 == 0x40010",
+    "call PaletteCache::find_by_vram_key g_palette_cache 0x40010 -> == 1",
+    "expect [g_palette_cache+0x3600]+0x28:2 == 2",
+    "call palette_cache_release_by_vram_key 0x40010 -> == 0",
+    "call PaletteCache::find_by_vram_key g_palette_cache 0x40010 -> == 1",
+    "expect [g_palette_cache+0x3600]+0x28:2 == 1",
+]

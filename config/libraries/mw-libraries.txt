@@ -1,0 +1,1429 @@
+common/mw_include/CPlusLib.h
+  from ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/MWRuntime/CPlusLib.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/MWRuntime/CPlusLib.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-59
+  \
+
+common/mw_include/CompressedNumbers.h
+  from ARM_EABI_Support_DS2.0/Runtime/(RISC_Common)/CompressedNumbers.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(RISC_Common)/CompressedNumbers.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-166
+
+common/mw_include/ExceptionHandler.h
+  from ARM_EABI_Support_DS2.0/Runtime/(RISC_Common)/ExceptionHandler.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(RISC_Common)/ExceptionHandler.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-71
+
+common/mw_include/ExceptionHandlerTS.h
+  from ARM_EABI_Support_DS2.0/Runtime/Runtime_ARM/(Common_Source)/ExceptionHandlerTS.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/Runtime_ARM/(Common_Source)/ExceptionHandlerTS.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-245
+
+common/mw_include/ExceptionTables.h
+  from ARM_EABI_Support_DS2.0/Runtime/(RISC_Common)/ExceptionTables.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(RISC_Common)/ExceptionTables.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-416
+
+common/mw_include/MSLstring.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/MSLstring.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/MSLstring.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-96
+
+common/mw_include/MWException.h
+  from ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/MWException.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/MWException.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-73
+  \
+
+common/mw_include/MWRuntime.h
+  from ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/MWRuntime.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/MWRuntime.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-105
+  \
+
+common/mw_include/PREFIX_NITRO.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/PREFIX_NITRO.h.in
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/PREFIX_NITRO.h.in, expanded with m4 for ds/2.0/sp1p5 as the repository's meson build does: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-3
+  = 6-7
+  = 13-28
+  = 30-32
+  = 34-40
+  +  */
+  \
+
+common/mw_include/UnwindInfo.h
+  from ARM_EABI_Support_DS2.0/Runtime/Runtime_ARM/(Common_Source)/UnwindInfo.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/Runtime_ARM/(Common_Source)/UnwindInfo.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-98
+
+common/mw_include/abort_exit.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/abort_exit.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/abort_exit.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-53
+  \
+
+common/mw_include/algorithm
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/algorithm
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/algorithm: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-5099
+
+common/mw_include/ansi_files.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/ansi_files.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/ansi_files.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-83
+  \
+
+common/mw_include/ansi_fp.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/ansi_fp.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/ansi_fp.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-81
+  \
+
+common/mw_include/ansi_parms.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/ansi_parms.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/ansi_parms.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-383
+  \
+
+common/mw_include/ansi_prefix.ARM.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/ansi_prefix.ARM.h.in
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/ansi_prefix.ARM.h.in, expanded with m4 for ds/2.0/sp1p5 as the repository's meson build does: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-3
+  = 6-7
+  = 13-174
+  = 176-183
+  = 185-198
+  = 200
+  +  */
+
+common/mw_include/arith.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/arith.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/arith.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-70
+  \
+
+common/mw_include/assert.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/assert.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/assert.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-29
+  \
+
+common/mw_include/assert_api.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/assert_api.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/assert_api.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-42
+  \
+
+common/mw_include/bitvector
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/bitvector
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/bitvector: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-1633
+
+common/mw_include/buffer_io.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/buffer_io.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/buffer_io.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-40
+  \
+
+common/mw_include/cassert
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cassert
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cassert: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-71
+  \
+
+common/mw_include/cctype
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cctype
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cctype: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-111
+  \
+
+common/mw_include/cerrno
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cerrno
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cerrno: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-152
+  \
+
+common/mw_include/cfloat
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cfloat
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cfloat: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-249
+  \
+
+common/mw_include/cinttypes
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cinttypes
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cinttypes: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-48
+  +  *   181) See ÔÔfuture library directionsÕÕ (7.26.4).
+  = 50-301
+  +  *	 184) The absolute value of the most negative number cannot be represented in twoÕs complement.
+  = 303-443
+  \
+
+common/mw_include/climits
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/climits
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/climits: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-102
+  \
+
+common/mw_include/clocale
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/clocale
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/clocale: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-106
+  \
+
+common/mw_include/cmath
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cmath
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cmath: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-795
+
+common/mw_include/codecvt
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/codecvt
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/codecvt: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-443
+
+common/mw_include/console_io.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/console_io.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/console_io.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-35
+  \
+
+common/mw_include/critical_regions.NITRO.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/critical_regions.NITRO.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/critical_regions.NITRO.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-96
+  \
+
+common/mw_include/critical_regions.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/critical_regions.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/critical_regions.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-97
+  \
+
+common/mw_include/csetjmp
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/csetjmp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/csetjmp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-107
+  \
+
+common/mw_include/csignal
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/csignal
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/csignal: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-101
+  \
+
+common/mw_include/cstdarg
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cstdarg
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cstdarg: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-81
+  \
+
+common/mw_include/cstddef
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cstddef
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cstddef: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-71
+  \
+
+common/mw_include/cstdint
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cstdint
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cstdint: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-305
+  \
+
+common/mw_include/cstdio
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cstdio
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cstdio: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-260
+  \
+
+common/mw_include/cstdlib
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cstdlib
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cstdlib: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-302
+  \
+
+common/mw_include/cstring
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cstring
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cstring: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-177
+  \
+
+common/mw_include/ctime
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/ctime.in
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/ctime.in, expanded with m4 for ds/2.0/sp1p5 as the repository's meson build does: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-3
+  = 6-7
+  = 15-188
+  +  */
+
+common/mw_include/ctype
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/ctype
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/ctype: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-555
+
+common/mw_include/ctype.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/ctype.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/ctype.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-48
+  \
+
+common/mw_include/ctype_api.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/ctype_api.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/ctype_api.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-76
+  \
+
+common/mw_include/cwchar
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cwchar
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cwchar: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-111
+  \
+
+common/mw_include/cwctype
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cwctype
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/cwctype: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-139
+  \
+
+common/mw_include/cxxabi.h
+  from ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/cxxabi/cxxabi.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/cxxabi/cxxabi.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-271
+
+common/mw_include/div_t.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/div_t.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/div_t.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-54
+  \
+
+common/mw_include/eof.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/eof.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/eof.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-15
+  \
+
+common/mw_include/errno.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/errno.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/errno.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-28
+  \
+
+common/mw_include/exception
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/exception
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/exception: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-162
+
+common/mw_include/exception.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/exception.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/exception.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-33
+
+common/mw_include/extras.ARM.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_ARM/Include/extras.ARM.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_ARM/Include/extras.ARM.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-4
+
+common/mw_include/extras.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-53
+  \
+
+common/mw_include/extras_io.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras_io.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras_io.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-49
+  \
+
+common/mw_include/extras_malloc.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras_malloc.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras_malloc.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-30
+  \
+
+common/mw_include/extras_stdlib.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras_stdlib.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras_stdlib.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-40
+  \
+
+common/mw_include/extras_string.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras_string.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras_string.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-47
+  \
+
+common/mw_include/extras_time.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras_time.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras_time.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-38
+  \
+
+common/mw_include/extras_wchar.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras_wchar.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/extras_wchar.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-51
+  \
+
+common/mw_include/fdlibm.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Include/fdlibm.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Include/fdlibm.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-160
+
+common/mw_include/fenv.ARM.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/fenv.ARM.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/fenv.ARM.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-137
+
+common/mw_include/fenv.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/fenv.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/fenv.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-253
+  \
+
+common/mw_include/file_io.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/file_io.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/file_io.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-76
+  \
+
+common/mw_include/file_struc.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/file_struc.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/file_struc.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-228
+  \
+
+common/mw_include/float.ARM.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/float.ARM.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/float.ARM.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-163
+
+common/mw_include/float.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/float.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/float.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-29
+  \
+
+common/mw_include/functional
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/functional
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/functional: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-3838
+
+common/mw_include/inttypes.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/inttypes.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/inttypes.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-46
+  \
+
+common/mw_include/ios
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/ios
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/ios: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-1598
+
+common/mw_include/iosfwd
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/iosfwd
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/iosfwd: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-201
+
+common/mw_include/istream
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/istream
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/istream: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-2238
+
+common/mw_include/iterator
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/iterator
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/iterator: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-2384
+
+common/mw_include/lconv.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/lconv.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/lconv.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-31
+
+common/mw_include/libver.h
+  from tools/libver.h.in
+  + /* From mid-kid/mw-libraries (commit f0f7b14), tools/libver.h.in, configured for ds/2.0/sp1p5 as the repository's
+  +  * meson build does (vendor/mw-libraries/tools/meson.build); no license file, used with attribution (NOTICE.md). */
+  + #define LIBVER 10
+  + #define LIBVER_dsi_1_6sp1 17
+  + #define LIBVER_dsi_1_3 16
+  + #define LIBVER_dsi_1_2 15
+  + #define LIBVER_dsi_1_1p1 14
+  + #define LIBVER_dsi_1_1 13
+  + #define LIBVER_ds_2_0_sp2p3 12
+  + #define LIBVER_ds_2_0_sp2 11
+  + #define LIBVER_ds_2_0_sp1p5 10
+  + #define LIBVER_ds_2_0_sp1p2 9
+  + #define LIBVER_ds_2_0_sp1 8
+  + #define LIBVER_ds_2_0_p4 7
+  + #define LIBVER_ds_2_0_p2 6
+  + #define LIBVER_ds_2_0_base 5
+  + #define LIBVER_ds_1_2_sp4 4
+  + #define LIBVER_ds_1_2_sp3 3
+  + #define LIBVER_ds_1_2_sp2 2
+  + #define LIBVER_ds_1_2_base_b73 1
+  + #define LIBVER_ds_1_2_base 0
+
+common/mw_include/limits.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/limits.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/limits.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-28
+  \
+
+common/mw_include/limits_api.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/limits_api.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/limits_api.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-133
+  \
+
+common/mw_include/locale.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/locale.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/locale.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-34
+  \
+
+common/mw_include/locale_api.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/locale_api.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/locale_api.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-229
+  \
+
+common/mw_include/localeimp
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/localeimp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/localeimp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-896
+
+common/mw_include/math.ARM.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/math.ARM.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/math.ARM.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-309
+  \
+
+common/mw_include/math.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/math.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/math.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-241
+  \
+
+common/mw_include/math_api.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/math_api.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/math_api.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-279
+  \
+
+common/mw_include/math_config.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/math_config.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/math_config.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-62
+  \
+
+common/mw_include/math_integral.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/math_integral.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/math_integral.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-572
+  \
+
+common/mw_include/mbstring.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/mbstring.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/mbstring.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-30
+  \
+
+common/mw_include/mem_funcs.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/mem_funcs.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/mem_funcs.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-39
+  \
+
+common/mw_include/memory
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/memory
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/memory: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-1086
+
+common/mw_include/misc_io.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/misc_io.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/misc_io.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-31
+  \
+
+common/mw_include/mslGlobals.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/mslGlobals.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/mslGlobals.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-85
+  \
+
+common/mw_include/msl_c_version.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/msl_c_version.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/msl_c_version.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-46
+  \
+
+common/mw_include/msl_condition
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_condition
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_condition: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-592
+
+common/mw_include/msl_int_limits
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_int_limits
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_int_limits: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-892
+
+common/mw_include/msl_mutex
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_mutex
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_mutex: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-2547
+
+common/mw_include/msl_rsize_t.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/msl_rsize_t.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/msl_rsize_t.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-36
+  \
+
+common/mw_include/msl_secure.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/msl_secure.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/msl_secure.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-24
+  \
+
+common/mw_include/msl_secure_error.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/msl_secure_error.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/msl_secure_error.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-28
+  \
+
+common/mw_include/msl_smart_pointers
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_smart_pointers
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_smart_pointers: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-2144
+
+common/mw_include/msl_t.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/msl_t.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/msl_t.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-52
+  \
+
+common/mw_include/msl_thread
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_thread
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_thread: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-1245
+
+common/mw_include/msl_thread_local_data.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/msl_thread_local_data.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/msl_thread_local_data.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-28
+  \
+
+common/mw_include/msl_time
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_time
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_time: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-295
+
+common/mw_include/msl_utility
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_utility
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/msl_utility: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-596
+  + // Copyright (C) 1999, 2000 Jaakko Jrvi (jaakko.jarvi@cs.utu.fi)
+  = 598-2114
+
+common/mw_include/mslconfig
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/mslconfig.in
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/mslconfig.in, expanded with m4 for ds/2.0/sp1p5 as the repository's meson build does: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-3
+  = 6-7
+  = 13-546
+  = 548-552
+  = 560-579
+  = 581-583
+  + //            _MSL_NO_TIME_SUPPORT in platform mslconfig file.
+  \
+
+common/mw_include/mslconfig_ARM
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_ARM/Include/mslconfig_ARM
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_ARM/Include/mslconfig_ARM: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-224
+  \
+
+common/mw_include/mslconfig_gcc
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/mslconfig_gcc
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/mslconfig_gcc: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-120
+
+common/mw_include/new
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/new
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/new: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-202
+
+common/mw_include/null.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/null.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/null.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-14
+  \
+
+common/mw_include/numfacet
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/numfacet
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/numfacet: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-2238
+
+common/mw_include/os_enum.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/os_enum.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/os_enum.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-46
+  \
+
+common/mw_include/ostream
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/ostream
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/ostream: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-1882
+
+common/mw_include/pool_alloc.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/pool_alloc.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/pool_alloc.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-164
+  \
+
+common/mw_include/setjmp.ARM.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/setjmp.ARM.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/setjmp.ARM.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-30
+  \
+
+common/mw_include/setjmp.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/setjmp.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/setjmp.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-32
+  \
+
+common/mw_include/signal.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/signal.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/signal.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-34
+  \
+
+common/mw_include/size_t.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/size_t.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/size_t.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-54
+  \
+
+common/mw_include/stdarg.ARM.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/stdarg.ARM.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Include/stdarg.ARM.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-32
+  \
+
+common/mw_include/stdarg.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stdarg.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stdarg.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-32
+  \
+
+common/mw_include/stddef.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stddef.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stddef.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-33
+  \
+
+common/mw_include/stdexcept
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/stdexcept
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/stdexcept: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-146
+
+common/mw_include/stdint.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stdint.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stdint.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-69
+  \
+
+common/mw_include/stdio.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stdio.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stdio.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-112
+  \
+
+common/mw_include/stdio.posix.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stdio.posix.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stdio.posix.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-50
+  \
+
+common/mw_include/stdio_api.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stdio_api.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stdio_api.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-141
+  \
+
+common/mw_include/stdlib.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stdlib.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/stdlib.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-115
+  \
+
+common/mw_include/streambuf
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/streambuf
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/streambuf: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-659
+
+common/mw_include/string
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/string
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/string: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-3375
+
+common/mw_include/string.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/string.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/string.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-68
+  \
+
+common/mw_include/string_api.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/string_api.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/string_api.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-28
+  \
+
+common/mw_include/stringfwd
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/stringfwd
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/stringfwd: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-84
+
+common/mw_include/strtold.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/strtold.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/strtold.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-37
+  \
+
+common/mw_include/strtoul.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/strtoul.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/strtoul.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-49
+  \
+
+common/mw_include/sys/stat.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/sys/stat.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/sys/stat.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-139
+  \
+
+common/mw_include/time.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/time.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/time.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-71
+  \
+
+common/mw_include/time_api.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/time_api.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/time_api.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-55
+  \
+
+common/mw_include/typeinfo
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/typeinfo
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/typeinfo: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). Its part for GCC, GNU CC's own
+  +  * typeinfo, is left out. */
+  = 1-88
+  + #if __MWERKS__>=0x3100 && __IA64_CPP_ABI__
+  = 203-296
+
+common/mw_include/unistd.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/unistd.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Include/unistd.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-104
+  \
+
+common/mw_include/utility
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/utility
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/utility: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-765
+
+common/mw_include/va_list.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/va_list.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/va_list.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-47
+  \
+
+common/mw_include/vector
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/vector
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Include/vector: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-2940
+
+common/mw_include/wchar.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wchar.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wchar.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-127
+  \
+
+common/mw_include/wchar_io.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wchar_io.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wchar_io.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-44
+  \
+
+common/mw_include/wchar_t.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wchar_t.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wchar_t.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-87
+  \
+
+common/mw_include/wcstold.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wcstold.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wcstold.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-58
+  \
+
+common/mw_include/wcstoul.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wcstoul.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wcstoul.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-84
+  \
+
+common/mw_include/wctrans.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wctrans.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wctrans.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-50
+  \
+
+common/mw_include/wctype.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wctype.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wctype.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-61
+  \
+
+common/mw_include/wctype_api.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wctype_api.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wctype_api.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-66
+  \
+
+common/mw_include/weof.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/weof.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/weof.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-40
+  \
+
+common/mw_include/wmem.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wmem.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wmem.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-69
+  \
+
+common/mw_include/wprintf.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wprintf.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wprintf.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-45
+  \
+
+common/mw_include/wscanf.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wscanf.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wscanf.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-57
+  \
+
+common/mw_include/wstdio.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wstdio.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wstdio.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-50
+  \
+
+common/mw_include/wstring.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wstring.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wstring.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-107
+  \
+
+common/mw_include/wtime.h
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wtime.h
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Include/wtime.h: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-53
+  \
+
+src/lib/msl/abort_exit_ARM.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Src/abort_exit_ARM.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Src/abort_exit_ARM.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-119
+
+src/lib/msl/ansi_files.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/ansi_files.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/ansi_files.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-421
+  \
+
+src/lib/msl/ansi_fp.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Src/ansi_fp.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Src/ansi_fp.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-1021
+  +  *	binary exponent is 1024. It's decimal equivalent is 1024 log 2 ÅÅ 308.
+  = 1023-1285
+  \
+
+src/lib/msl/arith.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/arith.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/arith.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-521
+  \
+
+src/lib/msl/assert.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/assert.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/assert.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-76
+  \
+
+src/lib/msl/buffer_io.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/buffer_io.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/buffer_io.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-353
+  \
+
+src/lib/msl/critical_regions_NITRO.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Src/critical_regions_NITRO.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Src/critical_regions_NITRO.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-34
+  \
+
+src/lib/msl/ctype.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/ctype.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/ctype.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-162
+  + 	'',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '', /* 8- */
+  + 	'',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '', /* 9- */
+  + 	' ',  '¡',  '¢',  '£',  '¤',  '¥',  '¦',  '§',  '¨',  '©',  'ª',  '«',  '¬',  '­',  '¾',  '¿', /* A- */
+  + 	'°',  '±',  '²',  '³',  '´',  'µ',  '¶',  '·',  '¸',  '¹',  'º',  '»',  '¼',  '½',  '¾',  '¿', /* B- */
+  + 	'À',  'Á',  'Â',  'Ã',  'Ä',  'Å',  'Æ',  'Ç',  'È',  'É',  'Ê',  '',  '',  '',  'Ï',  'Ï', /* C- */
+  + 	'Ð',  'Ñ',  'Ò',  'Ó',  'Ô',  'Õ',  'Ö',  '×',  'Ø',  'Ø',  'Ú',  'Û',  'Ü',  'Ý',  'Þ',  'ß', /* D- */
+  + 	'à',  'á',  'â',  'ã',  'ä',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '',  '', /* E- */
+  + 	'ð',  '',  '',  '',  '',  'õ',  'ö',  '÷',  'ø',  'ù',  'ú',  'û',  'ü',  'ý',  'þ',  'ÿ'  /* F- */
+  = 171-241
+  + 	'',  '',  '',  '',  '',  '',  '',  'ç',  'Ë',  'å',  '',  'Ì',  '',  '',  '',  'é', /* 8- */
+  + 	'æ',  'è',  'ê',  'í',  'ë',  'ì',  '',  'î',  'ñ',  'ï',  '',  'Í',  'ò',  'ô',  'ó',  '', /* 9- */  /*- mm 970922 -*/
+  + 	' ',  '¡',  '¢',  '£',  '¤',  '¥',  '¦',  '§',  '¨',  '©',  'ª',  '«',  '¬',  '­',  '®',  '¯', /* A- */
+  + 	'°',  '±',  '²',  '³',  '´',  'µ',  '¶',  '·',  '¸',  '¹',  'º',  '»',  '¼',  '½',  '®',  '¯', /* B- */
+  + 	'À',  'Á',  'Â',  'Ã',  'Ä',  'Å',  'Æ',  'Ç',  'È',  'É',  'Ê',  'Ë',  'Ì',  'Í',  'Î',  'Î', /* C- */
+  + 	'Ð',  'Ñ',  'Ò',  'Ó',  'Ô',  'Õ',  'Ö',  '×',  'Ù',  'Ù',  'Ú',  'Û',  'Ü',  'Ý',  'Þ',  'ß', /* D- */
+  + 	'à',  'á',  'â',  'ã',  'ä',  'å',  'æ',  'ç',  'è',  'é',  'ê',  'ë',  'ì',  'í',  'î',  'ï', /* E- */
+  + 	'ð',  'ñ',  'ò',  'ó',  'ô',  'õ',  'ö',  '÷',  'ø',  'ù',  'ú',  'û',  'ü',  'ý',  'þ',  'ÿ'  /* F- */
+  = 250-304
+  +  * JFH 960213 Changed the __ctype_map entries for 'Þ' (ligature fi) and 'ß' (ligature fl) (0xDE and 0xDF) to lowc.
+  +  * JFH 960221 Changed the __ctype_map entry for '§' (0xA7) to lowc also.
+  = 307-324
+  \
+
+src/lib/msl/direct_io.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/direct_io.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/direct_io.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-375
+  \
+
+src/lib/msl/e_pow.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_pow.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_pow.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-321
+
+src/lib/msl/errno.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/errno.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/errno.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-31
+  \
+
+src/lib/msl/extras.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Src/extras.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_Extras/MSL_Common/Src/extras.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-611
+  \
+
+src/lib/msl/file_io.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/file_io.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/file_io.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-676
+  \
+
+src/lib/msl/file_pos.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/file_pos.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/file_pos.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-295
+  \
+
+src/lib/msl/float.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/float.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/float.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-126
+
+src/lib/msl/ios.cpp
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Src/ios.cpp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Src/ios.cpp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-320
+
+src/lib/msl/locale.cpp
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Src/locale.cpp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Src/locale.cpp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-1373
+
+src/lib/msl/math_ARM.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Src/math_ARM.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_ARM/Src/math_ARM.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-62
+  \
+
+src/lib/msl/math_api.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/math_api.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/math_api.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-180
+  \
+
+src/lib/msl/math_sun.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Src/math_sun.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Src/math_sun.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-819
+  \
+
+src/lib/msl/mbstring.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/mbstring.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/mbstring.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-508
+  \
+
+src/lib/msl/mem.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/mem.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/mem.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-547
+  \
+
+src/lib/msl/mem_funcs.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/mem_funcs.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/mem_funcs.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-614
+  \
+
+src/lib/msl/msl_thread.cpp
+  from ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Src/msl_thread.cpp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C++/MSL_Common/Src/msl_thread.cpp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-702
+
+src/lib/msl/printf.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/printf.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/printf.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-2469
+  \
+
+src/lib/msl/qsort.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/qsort.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/qsort.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-248
+  \
+
+src/lib/msl/rand.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/rand.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/rand.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-52
+  \
+
+src/lib/msl/s_copysign.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_copysign.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_copysign.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-35
+
+src/lib/msl/s_fabs.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_fabs.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_fabs.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-45
+  \
+
+src/lib/msl/s_frexp.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_frexp.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_frexp.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-59
+
+src/lib/msl/s_ldexp.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_ldexp.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_ldexp.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-61
+
+src/lib/msl/scanf.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/scanf.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/scanf.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-1784
+  +  * mm  980331 Modification to allow characters >= 128, e.g. § or É to be matched from format
+  = 1786-1827
+  \
+
+src/lib/msl/signal.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/signal.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/signal.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-89
+  \
+
+src/lib/msl/string.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/string.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/string.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-1321
+  \
+
+src/lib/msl/strtold.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/strtold.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/strtold.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-95
+  +  *		'decimal' record  la SANE and MathLib. '__dec2num' is used for conversion
+  = 97-995
+
+src/lib/msl/strtoul.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/strtoul.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/strtoul.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-582
+  \
+
+src/lib/msl/w_pow.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Double_precision/w_pow.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common_Embedded/Math/Double_precision/w_pow.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-60
+
+src/lib/msl/wchar_io.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/wchar_io.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/wchar_io.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-416
+  \
+
+src/lib/msl/wstring.c
+  from ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/wstring.c
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/msl/MSL_C/MSL_Common/Src/wstring.c: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-830
+  \
+
+src/lib/runtime/CompressedNumbers.cpp
+  from ARM_EABI_Support_DS2.0/Runtime/(RISC_Common)/CompressedNumbers.cpp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(RISC_Common)/CompressedNumbers.cpp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-105
+
+src/lib/runtime/ExceptionHandler.cpp
+  from ARM_EABI_Support_DS2.0/Runtime/(RISC_Common)/ExceptionHandler.cpp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(RISC_Common)/ExceptionHandler.cpp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-1721
+
+src/lib/runtime/ExceptionHandlerTS.cpp
+  from ARM_EABI_Support_DS2.0/Runtime/Runtime_ARM/(Common_Source)/ExceptionHandlerTS.cpp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/Runtime_ARM/(Common_Source)/ExceptionHandlerTS.cpp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-523
+
+src/lib/runtime/MWException.cpp
+  from ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/MWException.cpp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/MWException.cpp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-183
+  \
+
+src/lib/runtime/StaticInitializers.cpp
+  from ARM_EABI_Support_DS2.0/Runtime/(RISC_Common)/StaticInitializers.cpp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(RISC_Common)/StaticInitializers.cpp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-89
+
+src/lib/runtime/cxxabi_alloc.cpp
+  from ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/cxxabi/cxxabi_alloc.cpp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/cxxabi/cxxabi_alloc.cpp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-520
+
+src/lib/runtime/cxxabi_ptmf.cpp
+  from ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/cxxabi/cxxabi_ptmf.cpp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/cxxabi/cxxabi_ptmf.cpp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-56
+
+src/lib/runtime/cxxabi_rtti.cpp
+  from ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/cxxabi/cxxabi_rtti.cpp
+  + /* From mid-kid/mw-libraries (commit f0f7b14), ARM_EABI_Support_DS2.0/Runtime/(Runtime_Common)/cxxabi/cxxabi_rtti.cpp: Metrowerks'
+  +  * CodeWarrior for DS 2.0 library; no license file, used with attribution (NOTICE.md). */
+  = 1-409

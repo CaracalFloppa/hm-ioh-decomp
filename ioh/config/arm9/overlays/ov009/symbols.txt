@@ -1,0 +1,2 @@
+_Z14scratch_bufferv kind:function(arm,size=0xc) addr:0x021a72c0
+s_scratch_buffer kind:bss addr:0x021a72e0 local

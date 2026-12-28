@@ -1,0 +1,263 @@
+# The libraries the game was linked with: the public source of each, pinned to a commit, and how its files are
+# compiled. Kiloflop's docs/config.md describes every setting. A `build` rule applies to the files its patterns
+# match, a later rule wins over an earlier one, and "@name" is a list of flags in kiloflop.toml.
+#
+# `{original}` is the folder a file has in the library's own repository, where the headers beside it are.
+
+[[library]]
+name = "nitro-sdk"                                      # NitroSDK: the operating system, graphics and card access
+repository = "https://github.com/ntrtwl/NitroSDK"
+commit = "9eec6c92c9d7bba9350732b11296ed16aab3a8bc"
+generate = ["gen/nitro/fx/gen_fx_const.py", "gen/nitro/fx/fx_const.csv", "gen/nitro/fx/fx_const.h"]
+sources = "config/libraries/nitro-sdk.txt"
+
+[[library.build]]
+files = ["src/lib/nitro/*", "src/lib/runtime/*.c"]
+compiler = "2.0/sp1p2"
+flags = ["@sdk", "-i", "common/mw_include"]
+[[library.build]]
+files = ["src/lib/nitro/dgt/hash*.c"]                   # these two use the SDK's types without including them
+extra_flags = ["-include", "pch/nitro_pch.h"]
+
+[[library]]
+name = "msl-include"                                    # the C library's headers, as NitroSDK's sources expect them
+repository = "https://github.com/Yotona/twewy"
+commit = "c23d6f0b7d7c19a5b03d0459318ee472a03b28cd"
+folder = "libs/c/include"
+
+[[library]]
+name = "nitro-system"                                   # NitroSystem: sprites, 3D models, fonts and sound
+repository = "https://github.com/ntrtwl/NitroSystem"
+commit = "d636fb5d2b212e8736f09859fff447be2bd0ac85"
+sources = "config/libraries/nitro-system.txt"
+
+[[library.build]]
+files = ["src/lib/nns/*"]
+original = "vendor/nitro-system/libraries/"
+compiler = "2.0/sp1p5"
+flags = [
+    "@sdk", "-i", "common/nns_include_ioh", "-i", "{original}", "-ir", "vendor/nitro-system/libraries",
+    "-i", "vendor/nitro-system/include",
+]
+[[library.build]]
+files = ["src/lib/nns/*.cpp", "src/lib/nns/NNS_G2dSetupSoftwareSpriteCamera.c"]
+flags = ["@game"]                                       # single functions, written as the game's own C++ is
+
+[[library]]
+name = "nitro-system-sra"                               # an older NitroSystem, for the files this game took from it
+repository = "https://github.com/RushRE/SonicRushAdventure-Decomp"
+commit = "fb9b7e4dd9b5babbc114d6165f0279352bd11ecc"
+sources = "config/libraries/nitro-system-sra.txt"
+sparse = [
+    "/lib/NitroSystem/", "/lib/include/nnsys/", "/lib/include/nnsys.h",
+    "/src/network/wh.c", "/include/game/network/wh.h",  # NitroSDK's wireless helper, as that game has it
+]
+
+[[library.build]]
+files = ["src/lib/nns_ioh/*"]
+original = "vendor/nitro-system-sra/lib/NitroSystem/src/"
+flags = [
+    "@sdk", "-i", "{original}", "-ir", "vendor/nitro-system-sra/lib/NitroSystem/src",
+    "-i", "vendor/nitro-system-sra/lib/include",
+]
+[[library.build]]
+files = ["src/lib/nns_ioh/g2d/g2d_OAM.c", "src/lib/nns_ioh/gfd/VramManager/*"]
+flags = [
+    "@sdk", "-i", "common/nns_include_ioh", "-ir", "vendor/nitro-system/libraries",
+    "-i", "vendor/nitro-system/include",
+]
+
+[[library]]
+name = "mw-libraries"                                   # Metrowerks' C and C++ libraries and the compiler's runtime
+repository = "https://github.com/mid-kid/mw-libraries"
+commit = "f0f7b14e4298741e3d924410b43e798c14c4ca32"
+sources = "config/libraries/mw-libraries.txt"
+sparse = ["/ARM_EABI_Support_DS2.0/", "/libvers.txt", "/meson.build", "/tools/", "/sums/ds/2.0/"]
+
+[[library.build]]
+files = ["src/lib/msl/*.c"]
+compiler = "2.0/sp1p2"
+flags = [
+    "-w", "off", "-sym", "off", "-O4,p", "-iso_templates", "on", "-ipa", "file", "-char", "signed", "-Cpp_exceptions", "on",
+    "-proc", "arm946e", "-interworking", "-msgstyle", "gcc", "-nosyspath", "-I-",
+    "-i", "common/mw_include", "-i", "vendor/nitro-sdk/include",
+    "-include", "libver.h", "-include", "PREFIX_NITRO.h",
+]
+[[library.build]]
+files = ["src/lib/msl/extras.c"]                        # from a library of its own, built with other defaults
+extra_flags = ["-char", "unsigned", "-Cpp_exceptions", "off"]
+[[library.build]]
+files = ["src/lib/msl/func_020378ac.c", "src/lib/msl/_ExitProcess.c"]
+compiler = "2.0/sp1p5"
+flags = ["@game"]                                       # single functions, written as the game's own C++ is
+[[library.build]]
+files = ["src/lib/msl/locale/*"]                        # from github.com/Yotona/twewy (NOTICE.md), with the SDK's flags
+compiler = "2.0/sp2p2"
+flags = ["@sdk", "-i", "common/mw_include"]
+[[library.build]]
+files = ["src/lib/runtime/*.cpp", "src/lib/msl/*.cpp"]
+compiler = "2.0/sp1p5"
+flags = [
+    "-w", "off", "-O4,p", "-enum", "int", "-lang", "c++", "-char", "unsigned", "-interworking", "-proc", "arm946e",
+    "-gccext,on", "-msgstyle", "gcc", "-fp", "soft", "-inline", "noauto", "-ipa", "file", "-str", "reuse",
+    "-Cpp_exceptions", "on", "-RTTI", "on", "-nosyspath",
+    "-i", "common/mw_include", "-i", "vendor/nitro-sdk/include", "-include", "libver.h",
+]
+
+[[library]]
+name = "nitro-wifi"                                     # NitroWiFi: the wireless and internet connection
+repository = "https://github.com/ntrtwl/NitroWiFi"
+commit = "9b762d812906b941d9e2d35cf16be7a44586a884"
+sources = "config/libraries/nitro-wifi.txt"
+
+[[library.build]]
+files = ["src/lib/wifi/nitro-wifi/*"]
+original = "vendor/nitro-wifi/"
+compiler = "2.0/sp1p2"
+flags = [
+    "@wifi", "-DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS",
+    "-i", "common/wifi_stub", "-i", "{original}", "-i", "{original}/../include", "-i", "vendor/nitro-wifi/include",
+    "@wifi_system_headers",
+]
+
+[[library]]
+name = "nitro-wifi-ssl"                                 # NitroWiFi's SSL library, from a later commit
+repository = "https://github.com/ntrtwl/NitroWiFi"
+commit = "040f28a557428ee72c91296c4067349202892052"
+sources = "config/libraries/nitro-wifi-ssl.txt"
+sparse = ["/include/", "/libraries/ssl/"]
+
+[[library.build]]
+files = ["src/lib/wifi/nitro-wifi/libraries/ssl/*"]
+original = "vendor/nitro-wifi-ssl/libraries/ssl/"
+flags = [
+    "@wifi", "-DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS",
+    "-i", "common/wifi_stub", "-i", "{original}", "-i", "vendor/nitro-wifi-ssl/include",
+    "-i", "vendor/nitro-wifi/include", "@wifi_system_headers",
+]
+
+[[library]]
+name = "nitro-dwc"                                      # NitroDWC: Nintendo Wi-Fi Connection
+repository = "https://github.com/ntrtwl/NitroDWC"
+commit = "9136bfa0bf3a5123ce560e6cd47017456e4c130b"
+sources = "config/libraries/nitro-dwc.txt"
+
+[[library.build]]
+files = ["src/lib/wifi/nitro-dwc/*"]
+original = "vendor/nitro-dwc/"
+compiler = "2.0/sp2p2"
+flags = [
+    "@wifi", "-i", "common/wifi_include/nitro-dwc", "-i", "common/wifi_stub",
+    "-i", "{original}", "-i", "{original}/../include", "@dwc_headers", "@wifi_system_headers",
+]
+[[library.build]]
+files = ["src/lib/wifi/dwc_ranksession.c"]
+compiler = "2.0/sp2p2"
+flags = ["@game"]
+
+[[library]]
+name = "nitro-dwc-wii"                                  # the parts of NitroDWC 3.0 that only the Wii's version shows
+repository = "https://github.com/yannicksuter/mscharged-decomp"
+commit = "b843f01b0ba78077329eaa228c9201b8c8055d9b"
+sparse = ["/LICENSE", "/src/RVL_SDK/dwc/", "/libs/RVL_SDK/include/dwc/"]
+sources = "config/libraries/nitro-dwc-wii.txt"
+
+[[library]]
+name = "nitro-dwc-ac"                                   # NitroDWC's connection set-up, from a later commit
+repository = "https://github.com/ntrtwl/NitroDWC"
+commit = "2ec6806fcd37abf57f60281e15a88be25b4f3e4f"
+sources = "config/libraries/nitro-dwc-ac.txt"
+sparse = ["/include/", "/libraries/ac/"]
+
+[[library.build]]
+files = ["src/lib/wifi/nitro-dwc/libraries/ac/*"]
+original = "vendor/nitro-dwc-ac/libraries/ac/"
+flags = [
+    "@wifi", "-i", "common/wifi_include/nitro-dwc-ac", "-i", "common/wifi_include/nitro-dwc",
+    "-i", "common/wifi_stub", "-i", "{original}", "-i", "{original}/../include", 
+    "-i", "vendor/nitro-dwc-ac/include", "-i", "vendor/nitro-dwc-ac/include/gs", "-i", "vendor/nitro-dwc-ac/include/base",
+    "-i", "vendor/nitro-wifi/include",
+    "@wifi_system_headers",
+]
+
+[[library]]
+name = "nitro-dwc-auth"                                 # NitroDWC's sign-in, from a later commit
+repository = "https://github.com/ntrtwl/NitroDWC"
+commit = "969466cb84c7bd1d8fd649450e4104b33a4cc474"
+sources = "config/libraries/nitro-dwc-auth.txt"
+sparse = ["/include/", "/libraries/auth/"]
+
+[[library.build]]
+files = ["src/lib/wifi/nitro-dwc/libraries/auth/*"]
+original = "vendor/nitro-dwc-auth/libraries/auth/"
+flags = [
+    "@wifi", "-i", "common/wifi_include/nitro-dwc-auth", "-i", "common/wifi_include/nitro-dwc",
+    "-i", "common/wifi_stub", "-i", "{original}", "-i", "{original}/../include", 
+    "-i", "vendor/nitro-dwc-auth/include", "-i", "vendor/nitro-dwc-auth/include/gs", "-i", "vendor/nitro-dwc-auth/include/base",
+    "-i", "vendor/nitro-wifi/include",
+    "@wifi_system_headers",
+]
+
+[[library]]
+name = "gamespy"                                        # GameSpy: friends, matchmaking and file transfer
+repository = "https://github.com/nitrocaster/GameSpy"
+commit = "d1deb2d1a951cf77933dda040b8d311cc09815a7"
+sources = "config/libraries/gamespy.txt"
+
+[[library.build]]
+files = ["src/lib/wifi/gamespy/*"]
+original = "vendor/gamespy/"
+compiler = "2.0/sp2p2"
+flags = [
+    "@wifi", '-DGSI_DOMAIN_NAME="gs.nintendowifi.net"',  # Nintendo ran its own GameSpy servers
+    "-i", "common/wifi_stub", "-i", "{original}",
+    "-i", "vendor/gamespy/src/GameSpy", "-i", "vendor/gamespy/src/GameSpy/common", "-i", "vendor/gamespy/src",
+    "-i", "vendor/nitro-wifi/include", "@wifi_system_headers",
+]
+
+[[library]]
+name = "libvct"                                         # NitroDWC's voice chat
+repository = "https://github.com/ntrtwl/libvct"
+commit = "233a224c5e3ff25760ff5bec7b0e14d8f0068bd9"
+sources = "config/libraries/libvct.txt"
+
+[[library.build]]
+files = ["src/lib/vchat/*"]
+original = "vendor/libvct/src/"
+compiler = "1.2/sp3"
+flags = [
+    "@wifi_defines", "@no_vblank_count", "-i", "common/wifi_stub", "-i", "{original}", "-i", "vendor/libvct/include",
+    "-i", "common/wifi_include/nitro-dwc", "@dwc_headers", "@wifi_system_headers",
+]
+
+# The Wi-Fi settings screens. Nintendo shipped them as a finished library; these sources are decompiled here.
+[[library]]
+name = "dwc-setup"
+
+[[library.build]]
+files = ["src/lib/wifi/setup/*"]
+compiler = "2.0/sp2p2"
+flags = [
+    "-i", "common/dwcutil_include", "-i", "common/include",
+    "@sdk", "-char", "unsigned",
+    "-i", "vendor/nitro-dwc/include/base", "-i", "vendor/nitro-system/include", "-D_NITRO",
+    "-i", "common/wifi_include/nitro-dwc", "-i", "vendor/nitro-dwc/include", "-i", "vendor/nitro-dwc/include/gs",
+    "-i", "vendor/nitro-wifi/include", "-i", "common/wifi_stub",
+]
+[[library.build]]
+files = ["src/lib/wifi/setup/aoss.c", "src/lib/wifi/setup/atermset.c"]
+extra_flags = ["-char", "signed"]                       # router makers' code, built with their own settings
+[[library.build]]
+files = ["src/lib/wifi/setup/aoss.c", "src/lib/wifi/setup/aosslink.c", "src/lib/wifi/setup/apc.c",
+         "src/lib/wifi/setup/atermset.c"]
+compiler = "2.0/sp1p2"
+extra_flags = ["-thumb"]
+
+# Assembly files, from several of the libraries.
+[[library]]
+name = "assembly"
+
+[[library.build]]
+files = ["src/lib/*.s"]
+compiler = "2.0/sp2p2"
+flags = ["-proc", "arm5TE", "-i", "vendor/nitro-sdk/include"]

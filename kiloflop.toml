@@ -1,0 +1,175 @@
+# How Kiloflop builds this game. Kiloflop's docs/config.md describes every setting.
+
+[game]
+name = "ioh"
+title = "Harvest Moon DS: Island of Happiness"
+rom = "roms/HM_DS_IOH_ABJEE9_00.nds"                    # your own dump (USA, ABJE rev 0)
+rom_sha1 = "5b30601c44106c8b125db4c7bc20a82a8dfb0cf0"
+dsd_config = "ioh/config/arm9/config.yaml"
+
+# Lists of compiler flags. "@name" stands for the list of that name.
+[flags]
+common = [
+    "-O4,p",                    # optimize for speed, at the highest level
+    "-enum", "int",             # an enum takes four bytes
+    "-char", "signed",
+    "-interworking",            # calls between ARM and Thumb code work
+    "-proc", "arm946e",         # the DS's main CPU
+    "-gccext,on", "-msgstyle", "gcc",
+    "-Cpp_exceptions", "off", "-RTTI", "off",
+]
+sdk_defines = [
+    "-DSDK_CW", "-DSDK_CW_FORCE_EXPORT_SUPPORT", "-DSDK_TS", "-DSDK_4M", "-DSDK_ARM9", "-DSDK_FINALROM",
+    "-DSDK_CODE_ARM", "-DNNS_FINALROM",
+]
+# NitroSDK's own flags, which the libraries that came with it share.
+sdk = [
+    "-w", "off",                # nobody here fixes a library's warnings. The game's own sources do show theirs
+    "-lang", "c99", "@common", "-ipa", "file", "-inline", "on,noauto", "@sdk_defines",
+    "-DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS",     # NitroSDK's option for a compiler of this age
+    "-gccinc", "-stdinc", "-nosyspath",
+    "-i", "vendor/nitro-sdk/include", "-i", "vendor/nitro-sdk/gen", "-i", "common/sdk_stub",
+    "-i", "vendor/msl-include", "-ir", "vendor/nitro-sdk/libraries",
+]
+# In our copy of NitroSDK, a function in gx.h that nothing calls has a variable of its own, vblank_count. The compiler
+# puts it before a file's own variables, in every object. Many files of the game do have an unused word, but after their
+# variables, and define it themselves (docs/architecture.md). So this turns vblank_count into a declaration.
+no_vblank_count = ["-Dvblank_count=*vblank_count()"]
+# The headers of the libraries the game calls. Those in common/ replace ones that came out later than this game.
+library_headers = [
+    "-i", "vendor/nitro-sdk/include", "-i", "vendor/nitro-sdk/gen",
+    "-i", "vendor/nitro-system/include",
+    "-i", "common/wifi_include/nitro-dwc", "-i", "vendor/nitro-dwc/include", "-i", "vendor/nitro-dwc/include/gs",
+    "-i", "vendor/nitro-wifi/include",
+    "-i", "vendor/libvct/include",
+]
+game = ["-lang", "c++", "@common", "@game_headers"]
+game_headers = [
+    "-nosyspath", "-gccinc",
+    "-i", "common/include", "-i", "common/mw_include",
+    "@sdk_defines", "-D_NITRO", "@no_vblank_count", "@library_headers",
+]
+# For the libraries behind Nintendo Wi-Fi Connection (libraries.toml).
+wifi_defines = [
+    "-w", "off",
+    "-lang", "c99", "@common", "-inline", "on,noauto", "-D_NITRO", "@sdk_defines",
+    "-gccinc", "-stdinc", "-nosyspath",
+    # They were built against NitroSDK's versions of these, not the C library's.
+    "-Dsprintf=OS_SPrintf", "-Dsnprintf=OS_SNPrintf", "-Dsscanf=STD_TSScanf",
+    "-DFILENAME_MAX=256",       # a constant our C library headers lack
+]
+wifi = ["@wifi_defines", "-ipa", "file"]
+wifi_system_headers = ["-i", "vendor/nitro-sdk/include", "-i", "vendor/nitro-sdk/gen", "-i", "vendor/msl-include"]
+dwc_headers = [
+    "-i", "vendor/nitro-dwc/include", "-i", "vendor/nitro-dwc/include/gs", "-i", "vendor/nitro-dwc/include/base",
+    "-i", "vendor/nitro-wifi/include",
+]
+
+# The game's own code. A source that a rule in libraries.toml matches is compiled by that rule instead.
+[compile]
+compiler = "2.0/sp1p5"
+flags = ["@game", "-str", "noreuse"]                    # retail holds equal strings several times in one file
+
+[[exception]]
+files = ["src/game/player/player_tool_swing.cpp", "src/game/milestones/shipping_milestone_check.cpp",
+         "src/system/text/SubFontManager.cpp"]
+extra_flags = ["-O3"]
+reason = "Retail's code for these files is what -O3 gives."
+
+[[exception]]
+files = ["src/game/development/build_schedule_stats.cpp"]
+extra_flags = ["-O4,s"]
+reason = "Retail's code for this file is optimized for size."
+
+[[exception]]
+files = ["src/system/heap/memory_manager.c"]
+compiler = "2.0/sp2p2"
+flags = ["-lang", "c99", "@common", "@game_headers"]
+reason = "The one C file of the game: retail's debug text names it memory_manager.c."
+
+[[exception]]
+files = ["src/system/render/texture_size.cpp", "src/system/render/effect_manager.cpp",
+         "src/system/filesystem/resource_bank.cpp", "src/game/script/script_item_list.cpp",
+         "src/game/animals/script_actor_pool.cpp"]
+drop_unused = true
+reason = "They hold functions that no code calls, which the original's linker left out of the game."
+
+# What `ninja check` needs to know about this game.
+[checks]
+own_code = ["src/game/*", "src/main/*", "src/system/*", "src/ui/*", "common/include/*"]     # not the libraries'
+names = "symbols/ioh_abje.yaml"                         # what is known about each function and variable
+words = "config/words.toml"
+data_formats = "tools/romdata"
+
+[link]
+linker = "2.0/sp1p5"
+flags = ["-proc", "arm946e", "-nostdlib", "-interworking", "-m", "_start", "-msgstyle", "gcc", "-nodead"]
+irq_stack_size = 0x400
+system_stack_size = 0                                   # 0: all of the DTCM that is left
+
+# The SDK places these right after its start-up code, in this order: the table that code reads, then the version
+# text of each library. A label names the text of a library that is in another module.
+[[link.startup]]
+source = "src/lib/nitro/init/crt0.c"
+section = ".rodata"
+[[link.startup]]
+source = "src/lib/nitro/card/card_backup.c"
+section = ".version"
+[[link.startup]]
+source = "src/lib/vchat/vct_main.c"
+section = ".version"
+label = "vct_main_id_string"
+[[link.startup]]
+source = "src/lib/wifi/nitro-wifi/libraries/cps/src/network.c"
+section = ".version"
+label = "network_id_string"
+[[link.startup]]
+source = "src/lib/wifi/nitro-wifi/libraries/soc/src/socl_startup.c"
+section = ".version"
+label = "socl_startup_id_string"
+[[link.startup]]
+source = "src/lib/wifi/nitro-wifi/libraries/ssl/src/ssl.c"
+section = ".version"
+label = "ssl_id_string"
+[[link.startup]]
+source = "src/lib/wifi/nitro-dwc/libraries/account/src/dwc_init.c"
+section = ".version"
+label = "dwc_init_id_string"
+
+# The program of the DS's second CPU. All of it is NitroSDK's own code.
+[arm7]
+layout = "ioh/config/arm7/layout.txt"
+symbols = "ioh/config/arm7/symbols.txt"
+linker = "2.0/sp1p2"
+link_flags = ["-w", "off", "-proc", "arm7tdmi", "-nopic", "-nopid", "-interworking", "-map", "closure,unused",
+              "-symtab", "sort", "-msgstyle", "gcc", "-m", "_start"]
+irq_stack_size = 0x400
+system_stack_size = 0x400
+
+[[arm7.build]]
+files = ["vendor/nitro-sdk/*"]
+original = "vendor/nitro-sdk/"
+compiler = "2.0/sp1p2"
+flags = [
+    "-w", "off",                # these sources give many warnings
+    "-O4,s", "-enum", "int", "-lang", "c99", "-char", "signed", "-interworking", "-proc", "arm7tdmi", "-fp", "soft",
+    "-gccext,on", "-msgstyle", "gcc", "-Cpp_exceptions", "off", "-ipa", "file", "-inline", "on,noauto",
+    "-DSDK_CW", "-DSDK_CW_FORCE_EXPORT_SUPPORT", "-DSDK_TS", "-DSDK_4M", "-DSDK_ARM7", "-DSDK_FINALROM",
+    "-DSDK_CODE_ARM", "-DSDK_NOINIT", "-DNNS_FINALROM", "-DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS",
+    "-gccinc", "-stdinc", "-nosyspath",
+    "-i", "{original}", "-i", "vendor/nitro-sdk/include", "-i", "vendor/nitro-sdk/gen",
+    "-i", "vendor/msl-include", "-i", "common/sdk_stub",
+    "-ir", "vendor/nitro-sdk/libraries",
+    "-i", "vendor/nitro-sdk/include/nitro_wl/ARM7",
+    "-include", "pch/nitro_pch.h",
+]
+[[arm7.build]]
+files = ["vendor/nitro-sdk/*.s"]
+flags = ["-proc", "arm4t", "-16", "-gccinc", "-i", "vendor/nitro-sdk/include"]
+
+[mods]
+# The original game's largest free block at its tightest moment (going to the farm on the evening of the Fireworks
+# Festival, 312,504 bytes), less one request of the largest size seen in play (97,792 bytes), in case a moment that
+# wasn't
+# played needs more.
+memory_to_spare = 214712

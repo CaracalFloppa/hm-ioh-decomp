@@ -1,0 +1,5 @@
+_ZN15FieldEntrySceneC1Ev kind:function(arm,size=0x20) addr:0x0216bd80
+_ZN15FieldEntrySceneD1Ev kind:function(arm,size=0x14) addr:0x0216bda0
+_ZN15FieldEntrySceneD0Ev kind:function(arm,size=0x1c) addr:0x0216bdb4
+_ZN15FieldEntryScene6updateEv kind:function(arm,size=0x20) addr:0x0216bdd0
+_ZTV15FieldEntryScene kind:data(word[7]) addr:0x0216be00

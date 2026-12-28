@@ -1,0 +1,13 @@
+# The seed of 12:00:00 is 0 (docs/bugs.md, GameApp::GameApp): the first week's weather is the same at every such start.
+save = "blank:256K"
+covers = ["src/main/FarmMain.cpp", "src/game/calendar/weather.cpp", "src/game/game_state/game_state.cpp"]
+
+steps = [
+    "call GameState::weather_day_get GAME_STATE 0 -> == 1",
+    "call GameState::weather_day_get GAME_STATE 1 -> == 0",
+    "call GameState::weather_day_get GAME_STATE 2 -> == 2",
+    "call GameState::weather_day_get GAME_STATE 3 -> == 0",
+    "call GameState::weather_day_get GAME_STATE 4 -> == 1",
+    "call GameState::weather_day_get GAME_STATE 5 -> == 2",
+    "call GameState::weather_day_get GAME_STATE 6 -> == 0",
+]

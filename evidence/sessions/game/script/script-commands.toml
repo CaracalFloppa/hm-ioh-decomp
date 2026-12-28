@@ -1,0 +1,42 @@
+# The script commands' own state (game/script/field_scene_commands.cpp, FieldScene::cmd_ranking and
+# cmd_animals): a script the session writes into the event buffer, as in the script-vm session, adds two
+# records, inserts three ranks out of order and reads them back into variables:
+#   LIST_ADD (10, 20, 1), LIST_ADD (11, 21, 2); RANKING_INSERT (NPC 3, 50), (5, 90), (7, 70);
+#   var0 = RANKING_COUNT, var1 = RANKING_GET_NPC 0, var2 = LIST_GET_VALUE 1, var3 = ANIMAL_GET_MAP -1 + 7;
+#   WAIT_UPDATES 30, end.
+# The ranking keeps its entries sorted, highest priority first (5, 7, 3); ANIMAL_GET_MAP answers 0 for -1 (no
+# animal) instead of reading a record; the counts go back to 0 when the script closes. The player's fields:
+# records at +0x378 (12 bytes each: word, value, tag), ranking at +0x468 (8 bytes: npc, priority), list_count
+# +0x508, ranking_count +0x509; vars at +0x1C0.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/script/field_scene_commands.cpp"]
+
+steps = [
+    "step 120",
+    "expect FIELD == 0x021a5c54",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    # The script: LIST_ADD, RANKING_INSERT, RANKING_COUNT, RANKING_GET_NPC, LIST_GET_VALUE, ANIMAL_GET_MAP
+    "write [PLAYER+0x524] bytes:524946468000000053435220434f44456c00000067000000230a2314230121f3010000230b2315230221f30100002303233221f40100002305235a21f40100002307234621f4010000230021f501000001162301230021f601000001162302230121f801000001162303230110217d0100002307070116231e21030000002000",
+    "call ScriptVm::parse PLAYER [PLAYER+0x524] 0 -> == 1",
+    # The call's frame ran the script up to its wait.
+    "expect PLAYER+0x510 == 30",
+    "expect PLAYER+0x508:1 == 2",
+    "expect PLAYER+0x509:1 == 3",
+    "expect PLAYER+0x378 == 10",
+    "expect PLAYER+0x37c == 20",
+    "expect PLAYER+0x380:1 == 1",
+    "expect PLAYER+0x384 == 11",
+    "expect PLAYER+0x388 == 21",
+    "expect PLAYER+0x38c:1 == 2",
+    { across = "var_offset 0x468 0x46c 0x470 0x474 0x478 0x47c 0x1c0 0x1c4 0x1c8 0x1cc", do = [
+        "expect PLAYER+{var_offset} == {var}",
+    ], rows = [
+        "5  90  7  70  3  50  3  5  21  7",
+    ] },
+    # The wait ends, the script ends and closes: both counts are 0 again, the entries stay.
+    "step 70",
+    "expect PLAYER+0x4 == 0",
+    "expect PLAYER+0x508:1 == 0",
+    "expect PLAYER+0x509:1 == 0",
+    "expect PLAYER+0x468 == 5",
+]

@@ -1,0 +1,42 @@
+# The cook screen as a producer of stacks of 0: from a pot stack of 0 one DOWN sets the count to the most, 0, and
+# Make stores the dish with a count of 0 (dish_make: s_dish.count 0; ItemStack::store_units writes it whole into a
+# free cell). The Milk stack of 0 becomes a Hot Milk stack of 0 in the rucksack's first cell.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/cooking/CookWindow.cpp", "src/game/cooking/CookUtil.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::rucksack_clear GAME_STATE",
+    "call GameState::refrigerator_clear GAME_STATE",
+    "write GAME_STATE+0xE4 bytes:00000000646464004f000000",
+    "call GameState::recipe_known_set GAME_STATE 0x88 1",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_KITCHEN} 0 0 0 0 0 0 0",
+    "step 120",
+    { each = "x y settle", do = [
+        "touch {x} {y} settle={settle}",
+    ], rows = [
+        "128   76  400 | 242   58  200 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "100  133  200 | 100  133  200 | 128  144  300 |  65  163  300",
+        "128  108  300",
+    ] },
+    "shot z1-window",
+    "fingerprint z1-window",
+    "expect [SCREEN+0x1C]+0x0A:2 == 0x88",
+    "expect [SCREEN+0x1C]+0x0C:2 == 1",
+    "expect [SCREEN+0x1C]+0x0E:2 == 0",
+    "expect [SCREEN+0x1C]+0x07:1 == 2",
+    "touch 209 118 settle=30",
+    "expect [SCREEN+0x1C]+0x0C:2 == 0",
+    "touch 65 148 settle=400",
+    "shot z3-made-zero",
+    "fingerprint z3-made-zero",
+    "call container_count_units {ITEM_HOT_MILK:x} 2 -> == 0",
+    "call container_count_units {ITEM_MILK:x} 2 -> == 0",
+    "expect GAME_STATE+0xE4+4 == 0x646464",
+    "expect GAME_STATE+0xE4+8:2 == 0x88",
+    "expect GAME_STATE+0xE4+10:2 == 0",
+    "expect GAME_STATE+0xE4+12+8:2 == 0xffff",
+]

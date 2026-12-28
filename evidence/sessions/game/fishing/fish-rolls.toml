@@ -1,0 +1,231 @@
+# What bites and what is caught (docs/systems/fishing.md), away from the water: the functions the fishing script calls,
+# called with the area, the season, the updates until the pull and the rarity roll. The generator is seeded before each
+# catch, so the kind, its length and its quality can be worked out from rom/fish/FishDataBaseU.bin and the page's
+# tables; the expected values are, for the kinds that can bite in the table's order. A catch is read as its kind, then
+# one word: the length, the quality, the size grade, the freshness (FishingLine, game/player/player.hpp).
+save = "saves/IoH-farm.sav"
+covers = ["src/game/fishing/fish_catch.cpp"]
+
+# The one object of the class.
+words.RecordsObject = "[_ZN9SingletonI13RecordsObjectE10s_instanceE]"
+
+steps = [
+    "step 120",
+    "write game_clock_paused:1 1",
+    # The waits by the time of day: the number is frames over 12 * the time scale, cut to a whole one. Each part of
+    # the day from its first minute to its last, at the plain scale; then with the Time Slowing Ring (2.0) and the
+    # Time Quickening Ring (0.5).
+    "write GAME_STATE+0xA4 0x3f800000",
+    { across = "clock 0x0 0x3b05 0x6 0x3b0b 0xc 0x3b11 0x12 0x3b15 0x16 0x3b17", do = [
+        "write GAME_STATE+0x14:2 {clock}",
+        "call fish_bite_delay_base -> == {fish_bite_delay_base}",
+    ], rows = [
+        "36  36  21  21  51  51  31  31  36  36",
+    ] },
+    "write GAME_STATE+0xA4 0x40000000",
+    "write GAME_STATE+0x14:2 0x6",
+    "call fish_bite_delay_base -> == 10",
+    "write GAME_STATE+0x14:2 0xc",
+    "call fish_bite_delay_base -> == 25",
+    "write GAME_STATE+0x14:2 0x12",
+    "call fish_bite_delay_base -> == 15",
+    "write GAME_STATE+0x14:2 0x16",
+    "call fish_bite_delay_base -> == 18",
+    "write GAME_STATE+0xA4 0x3f000000",
+    "write GAME_STATE+0x14:2 0x6",
+    "call fish_bite_delay_base -> == 43",
+    "write GAME_STATE+0x14:2 0xc",
+    "call fish_bite_delay_base -> == 103",
+    "write GAME_STATE+0x14:2 0x12",
+    "call fish_bite_delay_base -> == 63",
+    "write GAME_STATE+0x14:2 0x16",
+    "call fish_bite_delay_base -> == 73",
+    "write GAME_STATE+0xA4 0x3F800000",
+    # The kings, each under its own rule and outside of it. The Angler Fish (46, the ocean in spring) in every
+    # weather, the Spa Catfish (47, East Town).
+    "write GAME_STATE+0x14:2 0xc",
+    "write GAME_STATE+0x18 0",
+    "call fish_can_bite 5 0 6 46 -> == 1",
+    "call fish_can_bite 4 0 6 47 -> == 0",
+    "write GAME_STATE+0x18 1",
+    "call fish_can_bite 5 0 6 46 -> == 1",
+    "call fish_can_bite 4 0 6 47 -> == 0",
+    { across = "weather 2 3 4 5 6 7", do = [
+        "write GAME_STATE+0x18 {weather}",
+        "call fish_can_bite 5 0 6 46 -> == 0",
+        "call fish_can_bite 4 0 6 47 -> == {fish_can_bite}",
+    ], rows = [
+        "0  1  1  0  0  0",
+    ] },
+    # The Coelacanth (49, the Jungle) from 6:00 to 11:59, the Squid (50, the ocean) from 21:00 to 4:00.
+    "write GAME_STATE+0x18 2",
+    "write GAME_STATE+0x14:2 0x3b05",
+    "call fish_can_bite 6 0 6 49 -> == 0",
+    { across = "clock/map_type/fish 0x6/6/49 0x3b0b/6/49 0xc/6/49 0x3b14/5/50 0x15/5/50 0x3b17/5/50 0x0/5/50 0x4/5/50 0x104/5/50", do = [
+        "write GAME_STATE+0x14:2 {clock}",
+        "call fish_can_bite {map_type} 0 6 {fish} -> == {fish_can_bite}",
+    ], rows = [
+        "1  1  0  0  1  1  1  1  0",
+    ] },
+    # The Carp (48, the Goddess Pond) once each of the other five has been caught: with one of them missing it does
+    # not bite.
+    "write GAME_STATE+0xac04 1",
+    "write GAME_STATE+0xac0c 1",
+    "write GAME_STATE+0xac14 1",
+    "write GAME_STATE+0xac24 1",
+    "write GAME_STATE+0xac2c 1",
+    "call fish_can_bite 2 0 6 48 -> == 1",
+    "write GAME_STATE+0xac04 0",
+    "call fish_can_bite 2 0 6 48 -> == 0",
+    "write GAME_STATE+0xac04 1",
+    "write GAME_STATE+0xac0c 0",
+    "call fish_can_bite 2 0 6 48 -> == 0",
+    "write GAME_STATE+0xac0c 1",
+    "write GAME_STATE+0xac14 0",
+    "call fish_can_bite 2 0 6 48 -> == 0",
+    "write GAME_STATE+0xac14 1",
+    "write GAME_STATE+0xac24 0",
+    "call fish_can_bite 2 0 6 48 -> == 0",
+    "write GAME_STATE+0xac24 1",
+    "write GAME_STATE+0xac2c 0",
+    "call fish_can_bite 2 0 6 48 -> == 0",
+    "write GAME_STATE+0xac2c 1",
+    # The Huchen (45, West Town) asks for nothing more. Kings bite only at the highest rarity roll and not out of
+    # season (winter), nor in another water.
+    "write GAME_STATE+0x14:2 0xc",
+    "call fish_can_bite 3 0 6 45 -> == 1",
+    "call fish_can_bite 3 0 5 45 -> == 0",
+    "call fish_can_bite 3 3 6 45 -> == 0",
+    "call fish_can_bite 4 0 6 45 -> == 0",
+    "call fish_can_bite 2 0 5 48 -> == 0",
+    "call fish_can_bite 2 3 6 48 -> == 0",
+    "call fish_can_bite 3 0 6 48 -> == 0",
+    # The catches from here on. The day's length and the two counts of the records start at 0.
+    "call RecordsObject::day_catch_length_set {RecordsObject} 0",
+    "call RecordsObject::stat_bank_set {RecordsObject} 0x29 0",
+    "call RecordsObject::stat_bank_set {RecordsObject} 0x2A 0",
+    # On the mountain nothing bites: no catch, nothing written.
+    "write 0x021F2800 bytes:5a5a5a5a5a5a5a5a",
+    "call fish_catch_roll 0 0 0 6 0x021F2800 -> == 0",
+    "call fish_catch_roll 1 0 0 6 0x021F2800 -> == 0",
+    "expect 0x021F2800 == 0x5a5a5a5a",
+    "expect 0x021F2800+4 == 0x5a5a5a5a",
+    "expect {RecordsObject}+0xAA8 == 0",
+    "call RecordsObject::stat_bank_get {RecordsObject} 0x2A -> == 0",
+    "call RecordsObject::stat_bank_get {RecordsObject} 0x29 -> == 0",
+    # The same line pulled in after 0 to 100 updates: the quality falls at 36, 48, 60 and 72.
+    { each = "seed  reel_polls  fish  length_and_grades", do = [
+        "call rand_seed_set {seed}",
+        "call fish_catch_roll 8 1 {reel_polls} 6 0x021F2800 -> == 1",
+        "expect 0x021F2800 == {fish}",
+        "expect 0x021F2800+4 == {length_and_grades}",
+    ], rows = [
+        "   1           0    14         0xc88ec816",
+        "   1          35    14         0xc88ec816",
+        "   1          36    14         0xc88eb416",
+        "   1          47    14         0xc88eb416",
+        "   1          48    14         0xc88ea016",
+        "   1          59    14         0xc88ea016",
+        "   1          60    14         0xc88e8c16",
+        "   1          71    14         0xc88e8c16",
+        "   1          72    14         0xc88e6816",
+        "   1         100    14         0xc88e6816",
+        "  30          72     9         0xc8706407",
+        "  22          72    16         0xc8b7785c",
+    ] },
+    "expect {RecordsObject}+0xAA8 == 319",
+    "call RecordsObject::stat_bank_get {RecordsObject} 0x2A -> == 12",
+    "call RecordsObject::stat_bank_get {RecordsObject} 0x29 -> == 0",
+    # The size grade at the ends of the three classes: 50 and 51 cm, 100 and 101 cm, 249 and 250 cm; then a thing
+    # without a length.
+    { each = "seed  map_type  fish  length_and_grades", do = [
+        "call rand_seed_set {seed}",
+        "call fish_catch_roll {map_type} 0 10 6 0x021F2800 -> == 1",
+        "expect 0x021F2800 == {fish}",
+        "expect 0x021F2800+4 == {length_and_grades}",
+    ], rows = [
+        "  72         8    25         0xc86cc405",
+        "  38         8    33         0xc8c6c531",
+        " 199         8    16         0xc8c8bc32",
+        " 226         8    16         0xc864c533",
+        " 203         8    16         0xc8c6c563",
+        " 118         8    16         0xc8c8c064",
+        "2009         5    22         0xc864b665",
+        "1836         5    38         0xc8c8bff9",
+        " 664         5    39         0xc8c8c4fa",
+        "   1         8    56         0xc862c800",
+    ] },
+    "expect {RecordsObject}+0xAA8 == 1273",
+    "call RecordsObject::stat_bank_get {RecordsObject} 0x2A -> == 21",
+    "call RecordsObject::stat_bank_get {RecordsObject} 0x29 -> == 1",
+    # Every water in every season under one seed each, the rarity roll going round from 1 to 6; the pond with the Carp
+    # among its fish, the ocean at night with the Squid.
+    "write GAME_STATE+0x14:2 0x1e16",
+    "write GAME_STATE+0x18 1",
+    { each = "seed  map_type  season  reel_polls  rarity_roll  fish  length_and_grades", do = [
+        "call rand_seed_set {seed}",
+        "call fish_catch_roll {map_type} {season} {reel_polls} {rarity_roll} 0x021F2800 -> == 1",
+        "expect 0x021F2800 == {fish}",
+        "expect 0x021F2800+4 == {length_and_grades}",
+    ], rows = [
+        "1037         2       0          21            2     3         0xc880c80f",
+        "1074         2       1          22            3     3         0xc882c510",
+        "1111         2       2          23            4    56         0xc862bd00",
+        "1148         2       3          24            5     2         0xc876b60a",
+        "1185         3       0          25            6    29         0xc8b9c75d",
+        "1222         3       1          26            1    13         0xc87ac00c",
+        "1259         3       2          27            2    13         0xc878b80b",
+        "1296         3       3          28            3    14         0xc876c50a",
+        "1333         4       0          29            4     6         0xc899be1b",
+        "1370         4       1          30            5    27         0xc8c8ba64",
+        "1407         4       2          31            6    27         0xc88ab746",
+        "1444         4       3          32            1     3         0xc888c013",
+        "1481         5       0          33            2    30         0xc886bd12",
+        "1518         5       1          34            3    57         0xc862b900",
+        "1555         5       2          35            4    30         0xc876c20a",
+        "1592         5       3          36            5    20         0xc8b5ab5b",
+        "1629         6       0          37            6     7         0xc89db31d",
+        "1666         6       1          38            1    13         0xc884b011",
+        "1703         6       2          39            2    43         0xc888a945",
+        "1740         6       3          40            3    35         0xc88ea216",
+        "1777         7       0          41            4    42         0xc892ae18",
+        "1814         7       1          42            5     6         0xc8aba724",
+        "1851         7       2          43            6    42         0xc88aa414",
+        "1888         7       3          44            1    54         0xc862b000",
+        "1925         8       0          45            2    35         0xc890a917",
+        "1962         8       1          46            3    43         0xc897a24c",
+        "1999         8       2          47            4    14         0xc88ab314",
+        "2036         8       3          48            5    33         0xc8b9972b",
+        "2073         9       0          49            6    35         0xc880940f",
+        "2110         9       1          50            1     9         0xc87c8d0d",
+        "2147         9       2          51            2    44         0xc87a990c",
+        "2184         9       3          52            3    14         0xc8929618",
+    ] },
+    "expect {RecordsObject}+0xAA8 == 2218",
+    "call RecordsObject::stat_bank_get {RecordsObject} 0x2A -> == 50",
+    "call RecordsObject::stat_bank_get {RecordsObject} 0x29 -> == 4",
+    # The first and the last kind that can bite, by the draw.
+    { across = "seed/map_type/season/fish 5/2/0/2 1/2/0/56 24/5/3/0 14/5/3/57", do = [
+        "call rand_seed_set {seed}",
+        "call fish_catch_roll {map_type} {season} 5 6 0x021F2800 -> == 1",
+        "expect 0x021F2800 == {fish}",
+        "expect 0x021F2800+4 == {length_and_grades}",
+    ], rows = [
+        "0xc878bd0b  0xc862c800  0xc890c817  0xc862c400",
+    ] },
+    "expect {RecordsObject}+0xAA8 == 2252",
+    "call RecordsObject::stat_bank_get {RecordsObject} 0x2A -> == 52",
+    "call RecordsObject::stat_bank_get {RecordsObject} 0x29 -> == 6",
+    # Only the 58 kinds of the table are gone through. After the table lies the item table, which begins with the
+    # Sickle; its name taken for a fish's record would be a fish of the ocean in spring with a rarity of 107 (the
+    # letter k). No script asks for more than 6 (SCRIPT_CMD_FISH_ROLL_CATCH), and up to there, with the table as loaded
+    # here, such a fish never bites; the rarity roll of 200 is used here because with it a 59th kind would be drawn.
+    "write GAME_STATE+0x14:2 0xc",
+    "call rand_seed_set 14",
+    "call fish_catch_roll 5 0 5 200 0x021F2800 -> == 1",
+    "expect 0x021F2800 == 46",
+    "expect 0x021F2800+4 == 0xc8c8c464",
+    "expect {RecordsObject}+0xAA8 == 2352",
+    "call RecordsObject::stat_bank_get {RecordsObject} 0x2A -> == 53",
+    "call RecordsObject::stat_bank_get {RecordsObject} 0x29 -> == 6",
+]

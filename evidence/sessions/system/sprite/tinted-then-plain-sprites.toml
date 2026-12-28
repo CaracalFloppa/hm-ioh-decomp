@@ -1,0 +1,21 @@
+# Each sprite is drawn in its own color (BillboardDrawList::draw_sprite, CELL_SPRITE_TINTED): one tool in the rucksack
+# made red, and what is drawn after it, without a color of its own, looks as before.
+save = "saves/IoH-newgame.sav"
+covers = ["src/system/sprite/sprite.cpp"]
+
+# The one object of the class.
+words.BillboardDrawList = "[_ZN9SingletonI17BillboardDrawListE10s_instanceE]"
+
+steps = [
+    "step 60",
+    "touch 236 180 settle=150",
+    "touch 200 62 settle=400",
+    # Nine sprites are drawn. The third is the first tool in the rucksack; five more tools and the title come after it.
+    "expect {BillboardDrawList}+0x18 == 9",
+    "expect [[{BillboardDrawList}+0x14]+8]+0x84 == 0x24001c",
+    "expect [[{BillboardDrawList}+0x14]+8]+0x14 == 0",
+    "write [[{BillboardDrawList}+0x14]+8]+0x90:2 0x001F",
+    "write [[{BillboardDrawList}+0x14]+8]+0x14 0x800",
+    "step 4",
+    "fingerprint one-red-tool",
+]

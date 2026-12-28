@@ -1,0 +1,87 @@
+# A new game starts empty (docs/systems/game-state-and-saves.md): every table of the game state, built and set up over
+# memory that was not 0, against the structs and the stats' default tables; then the shipping table's first and last record.
+save = "saves/IoH-newgame.sav"
+covers = ["src/game/game_state/game_state.cpp"]
+
+steps = [
+    "step 120",
+    # A script that only waits, so that the field takes no pending event meanwhile.
+    "write [PLAYER+0x524] bytes:524946461900000053435220434f44450d0000000000000022ff7f210300000020",
+    "call ScriptVm::parse PLAYER [PLAYER+0x524] 0 -> == 1",
+    "write game_clock_paused:1 1",
+    "write GAME_STATE+8 bytes:01000000020a03",
+    "write GAME_STATE+0x14 bytes:091e",
+    "call _Znwm 0xC920",
+    "call ManageListNode::next_set 0x21f1bf4 [[g_heap_base]+8]+0x10",
+    # A game state built where the constructor's tables were full of 0x5A: what it promises must not lean on memory that
+    # was 0 before. The rest is a copy of the running game, which reads the new state until the pointer is back. The
+    # animals' numbers count from 0 again.
+    "call memcpy [0x21f1c00] GAME_STATE 0xC920",
+    "call memset [0x21f1c00]+0x9ff4 0x5A 0x7f4",
+    "write animal_next_serial 0",
+    "call memcpy 0x21f1c04 _ZN9SingletonI9GameStateE10s_instanceE 4",
+    "call _ZN9GameStateC1Ev [0x21f1c00]",
+    "call memcpy _ZN9SingletonI9GameStateE10s_instanceE 0x21f1c04 4",
+    "expect animal_next_serial == 26",
+    # The 26 animal records: free, nothing about an animal left.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0x9ff4 0x6e8 -> == 0x11250edb",
+    # The four groups of the night's animals: no animal in any slot.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xa6dc 0x40 -> == 0xced8c8a1",
+    # The wild dog: not out, no place, no patience.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xa71c 0xc -> == 0xd34fa82c",
+    # The twelve egg records: free.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xa728 0xc0 -> == 0x348fc804",
+    # The new game's setting, over 0x5A too.
+    "call memset [0x21f1c00]+8 0x5A 0x9fec",
+    "call memset [0x21f1c00]+0xa7e8 0x5A 0x2138",
+    "call GameState::init_once [0x21f1c00]",
+    # The rucksack, the toolbar and the five storage pieces: 652 slots without an item.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xe4 0x1e90 -> == 0x3b8feac1",
+    # The ranch's cells: nothing planted or placed.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0x1f78 0x2a3c -> == 0xd080cd2e",
+    # The greenhouse's cells.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0x49b4 0xcc0 -> == 0x55fb576e",
+    # The rice field's cells; the three banks between the beds can't be worked.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0x5674 0x7bc -> == 0x9ba63ac7",
+    # The mushroom logs.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0x5e30 0x48 -> == 0x9657b511",
+    # The inhabitants: no friendship, no talk, no gift; only Taro's family and Noe have come.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0x9b2c 0x4c8 -> == 0x20ceaf45",
+    # The stats: the default of each.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xa804 0x180 -> == 0x69d92d21",
+    # The morning events and the deferred events: none waits.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xa984 0x118 -> == 0xd81ea9d1",
+    # The fish book: nothing caught.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xaa9c 0x1d0 -> == 0xffffffff",
+    # The recipes: none known, no ingredient noted.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xac6c 0xc30 -> == 0x7b58b3e6",
+    # The minerals and the shipping records: none.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xb89c 0xf1c -> == 0xffffffff",
+    # The ledger's days and seasons: no income, no expense.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xc7dc 0x118 -> == 0xffffffff",
+    # The twelve egg records are still free.
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xa728 0xc0 -> == 0x348fc804",
+    # What the game asks of the new state:
+    "call GameState::is_new_game [0x21f1c00] -> == 1",
+    "call GameState::is_ready [0x21f1c00] -> == 1",
+    "call GameState::inhabitants_come_count [0x21f1c00] -> == 5",
+    "call GameState::shipping_kinds [0x21f1c00] -> == 0",
+    "call GameState::shipping_total [0x21f1c00] -> == 0",
+    "call GameState::fish_species_caught [0x21f1c00] -> == 0",
+    "call GameState::recipes_known_count [0x21f1c00] -> == 0",
+    "call GameState::minerals_dug_kinds [0x21f1c00] -> == 0",
+    "call GameState::morning_events_empty [0x21f1c00] -> == 1",
+    "call GameState::pending_events_empty [0x21f1c00] -> == 1",
+    # The shipping records run from the Turnip (42) to the Indigo Wonderful (356): the last counts as the first does,
+    # and nothing beside them changes.
+    "call GameState::shipping_add [0x21f1c00] 356 5",
+    "call GameState::shipping_count_get [0x21f1c00] 356 -> == 5",
+    "call GameState::shipping_kinds [0x21f1c00] -> == 1",
+    "call GameState::shipping_total [0x21f1c00] -> == 5",
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xb89c 0xf1e -> == 0x74afe56a",
+    "call GameState::shipping_add [0x21f1c00] 42 3",
+    "call GameState::shipping_count_get [0x21f1c00] 42 -> == 3",
+    "call GameState::shipping_kinds [0x21f1c00] -> == 2",
+    "call GameState::shipping_total [0x21f1c00] -> == 8",
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [0x21f1c00]+0xb89c 0xf1e -> == 0x19b8f294",
+]

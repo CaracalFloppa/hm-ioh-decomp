@@ -1,0 +1,32 @@
+# The field after the diary closes (ui/diary/Diary.cpp): the menu is shut and its lock gone, the player walks each way, the menu opens again.
+save = "saves/IoH-newgame.sav"
+covers = ["src/ui/diary/Diary.cpp"]
+
+steps = [
+    "step 120",
+    "shot field",
+    "expect GAME_STATE+0x38 == 0x0",
+    "expect GAME_STATE+0x40 == 0x0",
+    "touch 236 180 settle=150",
+    "shot menu",
+    "touch 200 22 settle=300",
+    "shot question",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 7",
+    "fingerprint diary-asks",
+    "touch 128 162 settle=400",
+    "shot back",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "expect GAME_STATE+0xC7B8:1 == 0x0",
+    "expect [FIELD+0x7A4]+0x362:1 == 0x0",
+    { across = "x/y/player_pos 128/60/0x1c33 60/100/0xffffacc8 200/100/0x1fd0 128/170/0x1fd0", do = [
+        "touch {x} {y} held=30 settle=10",
+        "expect GAME_STATE+0x38 == {player_pos}",
+        "expect GAME_STATE+0x40 == {player_z}",
+    ], rows = [
+        "0xffffd0e3  0xffffdfed  0xffffe641  0xdfdd",
+    ] },
+    "fingerprint diary-walked",
+    # The menu opens again.
+    "touch 236 180 settle=150",
+    "fingerprint diary-menu-again",
+]

@@ -1,0 +1,85 @@
+# The upper screen's sub screens opened and closed (SubScreenBase, SpriteScreen): the assets book's asset list
+# (SubShisanMain, BG1 only) requested over the HUD and left again for it. Its constructor clears all 128 KB of VRAM
+# bank C (a word written at its top by hand reads 0) and the four BG screen buffers (the HUD's BG0 cells gone). In the
+# frame its destructor runs, before the HUD is built, both OAMs hold hidden entries (0xC0), the buffers are clear and
+# BG1's screen in VRAM has been uploaded from them (its first and last uploaded cells 0). The income page and the
+# diary are closed the same way (BG2's and BG3's screens). Cells written into the ends of BG2's and BG3's buffers before
+# the diary's constructor are gone after it.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/sub_screen_base.cpp", "src/ui/sprite_screen.cpp", "src/ui/assets_book/ShisanSyushiLabel.cpp"]
+
+steps = [
+    "step 120",
+    "write 0x0621FFFC 0x12345678",
+    "call SceneRequest::begin 4 1 -> == 1",
+    "step 150",
+    "expect 0x0621FFFC == 0",
+    "expect bg_screen_buffers+0x40:2 == 0",
+    "expect bg_screen_buffers+0x1040:2 == 0x302f",
+    "expect 0x06202040:2 == 0x302f",
+    "expect 0x062025FE:2 == 0x44cd",
+    "fingerprint ssc-book",
+    "call SceneRequest::begin 0 1 -> == 1",
+    "step 8",
+    "expect 0x07000000 == 0xc0",
+    "expect 0x07000400 == 0xc0",
+    "expect bg_screen_buffers+0x40:2 == 0",
+    "expect bg_screen_buffers+0x1040:2 == 0",
+    "expect 0x06202040:2 == 0",
+    "expect 0x062025FE:2 == 0",
+    "fingerprint ssc-closed",
+    "step 120",
+    "fingerprint ssc-hud",
+    # The income page (BG1 and BG2) closed for the HUD: in the destructor's frame BG2's screen, too, has been
+    # uploaded from the cleared buffers.
+    "call SceneRequest::begin 4 1 -> == 1",
+    "step 150",
+    "touch 44 12 settle=300",
+    "expect 0x0400100C:2 == 0x510",
+    "expect 0x06202800+0xd4:4 == 0x50665066",
+    "expect 0x06202800+0x214:4 == 0x58665866",
+    "fingerprint ssc-income",
+    "call SceneRequest::begin 0 1 -> == 1",
+    "step 8",
+    "expect 0x06202800+0xd4:4 == 0",
+    "expect 0x06202800+0x214:4 == 0",
+    "fingerprint ssc-income-closed",
+    "step 120",
+    "fingerprint ssc-hud-2",
+    # The diary (SubDiary: BG1, BG2 and BG3, its page on BG3's screen at 0x3000) closed for the HUD. A cell is put in
+    # the last row of the BG1 and BG2 buffers (the diary's vblank uploads them). In the destructor's frame, before the
+    # next constructor clears bank C (the word written at its top still reads back), the three screens have been
+    # uploaded from the cleared buffers, their last cells included.
+    "call SceneRequest::begin 7 1 -> == 1",
+    "step 150",
+    "expect 0x0400100E:2 == 0x612",
+    "expect 0x06203040:2 == 0x3807",
+    "expect 0x062035FE:2 == 0x3802",
+    "write bg_screen_buffers+0x1000+0x5FE:2 0x1234",
+    "write bg_screen_buffers+0x2000+0x5FE:2 0x1234",
+    "step 2",
+    "expect 0x062025FE:2 == 0x1234",
+    "expect 0x06202DFE:2 == 0x1234",
+    "write 0x0621FFFC 0x12345678",
+    "call SceneRequest::begin 0 1 -> == 1",
+    "step 8",
+    "expect 0x0621FFFC == 0x12345678",
+    "expect 0x062025FE:2 == 0",
+    "expect 0x06202DFE:2 == 0",
+    "expect 0x06203040:2 == 0",
+    "expect 0x062035FE:2 == 0",
+    # The constructor clears all four buffers: a cell written at the end of BG2's and BG3's, which the diary's page
+    # leaves alone, between the HUD's destructor and the diary's constructor (the word at bank C's top still reads
+    # back) is gone when the diary is up.
+    "step 120",
+    "write 0x0621FFFC 0x12345678",
+    "call SceneRequest::begin 7 1 -> == 1",
+    "step 8",
+    "expect 0x0621FFFC == 0x12345678",
+    "write bg_screen_buffers+0x2FFC 0x12345678",
+    "write bg_screen_buffers+0x3FFC 0x12345678",
+    "step 150",
+    "expect 0x0400100E:2 == 0x612",
+    "expect bg_screen_buffers+0x2FFC == 0",
+    "expect bg_screen_buffers+0x3FFC == 0",
+]

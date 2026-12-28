@@ -1,0 +1,823 @@
+common/include/common/wh.h
+  from include/game/network/wh.h
+  + /* wh.h: NitroSDK's wireless-helper demo interface (build/demos/wireless_shared/wh), as the Wi-Fi
+  +  * mode uses it (src/lib/wifi/wh/wh.c). */
+  +
+  + #ifndef IOH_WH_H
+  + #define IOH_WH_H
+  +
+  + #include <nitro/wm.h>
+  = 5-6
+  + extern "C" {
+  = 9-10
+  + /* The helper's state (WH_GetSystemState). */
+  + enum {
+  = 55-65
+  +     WH_SYSSTATE_COUNT
+  = 66
+  + typedef int WHSysState;
+  +
+  + /* WH_ParentConnect / WH_ChildConnect's mode. */
+  + enum {
+  = 71-76
+  +     WH_CONNECTMODE_COUNT
+  + };
+  + typedef int WHConnectMode;
+  +
+  + /* The helper's own error codes, after WM's. */
+  + enum {
+  = 84-88
+  +     WH_ERRCODE_END
+  = 89
+  = 44-46
+  + typedef void (*WHStartScanCallbackFunc)(WMBssDesc *bssDesc);
+  + typedef BOOL (*WHJudgeAcceptFunc)(WMStartParentCallback *callback);
+  = 21
+  = 23-25
+  = 104-106
+  = 108
+  + WMLinkLevel WH_ReadSignalLevel(void);
+  = 112
+  + int WH_GetSystemState(void);
+  + void WH_LogParent(WMBssDesc *info);
+  = 115-117
+  + BOOL WH_ParentConnect(int mode, u16 tgid, u16 channel);
+  + BOOL WH_ChildConnect(int mode, WMBssDesc *bssDesc);
+  + u16 *WH_GetSharedDataAdr(u16 aid);
+  + BOOL WH_StepDS(const void *data);
+  = 125-127
+  + WMErrCode wm_entry_disable(void);
+  = 129-133
+  + #endif /* IOH_WH_H */
+
+src/lib/nns_ioh/g3d/anm.c
+  from lib/NitroSystem/src/g3d/anm.c
+  + /* NitroSystem g3d/anm.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/g3d/anm.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-281
+
+src/lib/nns_ioh/g3d/anm/nsbma.c
+  from lib/NitroSystem/src/g3d/anm/nsbma.c
+  + /* NitroSystem g3d/anm/nsbma.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/g3d/anm/nsbma.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-243
+
+src/lib/nns_ioh/g3d/anm/nsbta.c
+  from lib/NitroSystem/src/g3d/anm/nsbta.c
+  + /* NitroSystem g3d/anm/nsbta.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/g3d/anm/nsbta.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-328
+
+src/lib/nns_ioh/g3d/anm/nsbtp.c
+  from lib/NitroSystem/src/g3d/anm/nsbtp.c
+  + /* NitroSystem g3d/anm/nsbtp.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/g3d/anm/nsbtp.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-86
+
+src/lib/nns_ioh/g3d/binres/res_struct_accessor_anm.c
+  from lib/NitroSystem/src/g3d/binres/res_struct_accessor_anm.c
+  + /* NitroSystem g3d/binres/res_struct_accessor_anm.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/g3d/binres/res_struct_accessor_anm.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-232
+
+src/lib/nns_ioh/g3d/cgtool.c
+  from lib/NitroSystem/src/g3d/cgtool.c
+  + /* NitroSystem g3d/cgtool.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/g3d/cgtool.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-68
+
+src/lib/nns_ioh/g3d/glbstate.c
+  from lib/NitroSystem/src/g3d/glbstate.c
+  + /* NitroSystem g3d/glbstate.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/g3d/glbstate.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-334
+
+src/lib/nns_ioh/g3d/kernel.c
+  from lib/NitroSystem/src/g3d/kernel.c
+  + /* NitroSystem g3d/kernel.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/g3d/kernel.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-707
+
+src/lib/nns_ioh/g3d/model.c
+  from lib/NitroSystem/src/g3d/model.c
+  + /* NitroSystem g3d/model.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/g3d/model.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-452
+
+src/lib/nns_ioh/g3d/util.c
+  from lib/NitroSystem/src/g3d/util.c
+  + /* NitroSystem g3d/util.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/g3d/util.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-545
+
+src/lib/nns_ioh/gfd/gfd_PlttVramMan.c
+  from lib/NitroSystem/src/gfd/gfd_PlttVramMan.c
+  + /* NitroSystem gfd/gfd_PlttVramMan.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/gfd/gfd_PlttVramMan.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-30
+
+src/lib/nns_ioh/gfd/gfd_TexVramMan.c
+  from lib/NitroSystem/src/gfd/gfd_TexVramMan.c
+  + /* NitroSystem gfd/gfd_TexVramMan.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/gfd/gfd_TexVramMan.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-30
+
+src/lib/nns_ioh/snd/player.c
+  from lib/NitroSystem/src/snd/snd_player.c
+  + /* NitroSystem snd/player.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/snd/snd_player.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-912
+
+src/lib/nns_ioh/snd/sndarc.c
+  from lib/NitroSystem/src/snd/sndarc.c
+  + /* NitroSystem snd/sndarc.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/snd/sndarc.c;
+  +  * no license file, used with attribution (NOTICE.md). */
+  = 1-699
+
+src/lib/nns_ioh/snd/sndarc_stream.c
+  from lib/NitroSystem/src/snd/sndarc_stream.c
+  + /* NitroSystem snd/sndarc_stream.c as IoH links it (older than the 071126 build in src/lib/nns/): the file from
+  +  * RushRE/SonicRushAdventure-Decomp (Sonic Rush Adventure's decomp), commit fb9b7e4, lib/NitroSystem/src/snd/sndarc_stream.c;
+  +  * no license file, used with attribution (NOTICE.md). IoH's revision is a little newer than
+  +  * SRA's: its stream player has 071126's extVolume (NNS_SndArcStrmSetVolume, set to 127 when a stream is prepared
+  +  * and added into NNSi_SndArcStrmMain's volume; retail's player is 0x174 bytes, NNSi_SndArcStrmMain 272 B), while
+  +  * the handle checks and the u32 sample-position arithmetic are still SRA's. */
+  = 1-115
+  +     int extVolume;
+  = 116-462
+  + void NNS_SndArcStrmSetVolume(struct NNSSndStrmHandle *handle, int volume)
+  = 387-390
+  +     handle->player->extVolume = volume;
+  = 461-607
+  +         volume = SND_CalcDecibel(NNSi_SndFaderGet(&player->fader) >> 8) + SND_CalcDecibel(player->initVolume)
+  +                  + SND_CalcDecibel(player->extVolume);
+  = 609-760
+  +     player->extVolume  = 127;
+  = 761-1285
+  +                         const AdpcmState *header = (const AdpcmState *)srcp;
+  +
+  +                         srcp = (u8 *)(header + 1);
+  +                         *state = *header;
+  = 1287-1478
+  \
+
+src/lib/wifi/wh/wh.c
+  from src/network/wh.c
+  + /* wh.c: NitroSDK's wireless-helper demo (build/demos/wireless_shared/wh), the local-wireless (WM) session that IoH's
+  +  * Wi-Fi play links into overlay 005. Library code: the functions are the SDK file's in its own order, the ones IoH
+  +  * never calls dead-stripped; the debug traces compile to nothing in a FINALROM build. Made from
+  +  * RushRE/SonicRushAdventure-Decomp@fb9b7e4d src/network/wh.c, whose names it has, with the order and the declarations
+  +  * of a later revision (1.70, as Gericom/TrainDS shows it). WH_ReadSignalLevel, WH_LogParent and the _COUNT and _END
+  +  * constants aren't in that file; their names are ours. WHi_MeasureChannel isn't either; other reconstructions have it
+  +  * in DWC's own copy, which ov006 links (DWCi_MOV_WH_*, src/lib/wifi/setup). */
+  + #include <nitro/os.h>
+  + #include <nitro/mi/memory.h>
+  + #include <nitro/wm.h>
+  +
+  + #include "common/wh.h"
+  +
+  + #ifdef __cplusplus
+  + extern "C" {
+  = 126-127
+  + /* The data-sharing configuration (wh_config.h): one child, port 13, 34 bytes shared per machine. */
+  + #define WH_CHILD_MAX     1
+  + #define WH_DS_PORT       13
+  + #define WH_DS_DATA_SIZE  34
+  + #define WH_MP_FREQUENCY  1
+  + #define WH_DMA_NO        2
+  +
+  + #define WH_PARENT_MAX_SIZE 0x48
+  + #define WH_CHILD_MAX_SIZE  0x22
+  + #define WH_PARENT_SEND_BUFFER_SIZE 0x60
+  + #define WH_PARENT_RECV_BUFFER_SIZE 0x80
+  + #define WH_CHILD_SEND_BUFFER_SIZE  0x40
+  + #define WH_CHILD_RECV_BUFFER_SIZE  0x100
+  +
+  = 1814-1817
+  = 244
+  = 243
+  +
+  + /* mwcc lays these out by size (u16s, words, then the structures), not in declaration order; the order below gives
+  +  * retail's. The u8 arrays get sections of their own, after the rest. */
+  + static u8 sWmBuffer[WM_SYSTEM_BUF_SIZE] ATTRIBUTE_ALIGN(32);
+  + static u8 sRecvBuffer[WH_CHILD_RECV_BUFFER_SIZE] ATTRIBUTE_ALIGN(32);
+  + static u8 sSendBuffer[WH_PARENT_SEND_BUFFER_SIZE] ATTRIBUTE_ALIGN(32);
+  = 53
+  + static WMDataSharingInfo sWMDataSharingInfo ATTRIBUTE_ALIGN(32);
+  + static WMKeySetBuf sWMKeySetBuf ATTRIBUTE_ALIGN(32);
+  + static WMDataSet sDataSet ATTRIBUTE_ALIGN(32);
+  + static WMBssDesc sBssDesc ATTRIBUTE_ALIGN(32);
+  + static WMParentParam sParentParam ATTRIBUTE_ALIGN(32);
+  + static WMScanParam sScanParam ATTRIBUTE_ALIGN(32);
+  + static u16 sWEPKey[20 / sizeof(u16)] ATTRIBUTE_ALIGN(32);
+  +
+  = 40
+  = 37
+  = 42
+  + static s32 sSendBufferSize;
+  = 44
+  = 31
+  = 43
+  + static int sErrCode;
+  = 32
+  + static s32 sRecvBufferSize;
+  = 30
+  + static u32 sUnknown34;           /* unreferenced: this SDK version's other word (no code names it) */
+  = 26
+  + static u16 sUnknown0E;           /* unreferenced: this SDK version's other halfword */
+  = 19
+  = 21
+  = 25
+  = 24
+  = 23
+  = 27
+  +
+  + static void WH_ChangeSysState(int state);
+  + static void WH_SetError(int code);
+  = 185-216
+  = 220
+  + static u16 WH_StateInMeasureChannel(u16 channel);
+  = 223
+  + static WMErrCode WHi_MeasureChannel(WMCallbackFunc func, u16 channel);
+  = 225
+  = 227-230
+  + static void WH_ChangeSysState(int state)
+  + {
+  = 355
+  = 291-292
+  + static void WH_SetError(int code)
+  + {
+  +     /* An error already recorded is kept. */
+  = 361-363
+  +     sErrCode = code;
+  = 291-292
+  + /* ---- IDLE -> MP-PARENT */
+  +
+  + static BOOL WH_StateInSetParentParam(void)
+  = 396-411
+  + static void WH_StateOutSetParentParam(void *arg)
+  = 413-417
+  +         WH_SetError(cb->errcode);
+  = 419-434
+  + static BOOL WH_StateInSetParentWEPKey(void)
+  = 436-441
+  +     wepmode = (*sParentWEPKeyGenerator) (sWEPKey, &sParentParam);
+  +     result = WM_SetWEPKey(WH_StateOutSetParentWEPKey, wepmode, sWEPKey);
+  = 402-411
+  + static void WH_StateOutSetParentWEPKey(void *arg)
+  = 413-417
+  +         WH_SetError(cb->errcode);
+  = 461-468
+  + static BOOL WH_StateInStartParent(void)
+  = 396-398
+  +     /* The parent was already set up. */
+  +     if ((sSysState == WH_SYSSTATE_CONNECTED)
+  +         || (sSysState == WH_SYSSTATE_KEYSHARING) || (sSysState == WH_SYSSTATE_DATASHARING))
+  = 561-562
+  = 478
+  = 480-485
+  +     sMyAid = 0;
+  = 487-491
+  + static void WH_StateOutStartParent(void *arg)
+  = 493-494
+  +     const u16 target_bitmap = (u16)(1 << cb->aid);
+  = 415-417
+  +         WH_SetError(cb->errcode);
+  = 500-505
+  = 506 indent 4 spaces
+  +         break;
+  +
+  = 509 indent 4 spaces
+  = 512 indent 8 spaces
+  +         {
+  = 514 indent 12 spaces
+  = 609-611
+  = 518 indent 16 spaces
+  = 402 indent 16 spaces
+  = 616-618
+  +                 }
+  = 949-951
+  +         sConnectBitmap |= target_bitmap;
+  +         break;
+  +
+  = 534 indent 4 spaces
+  +         sConnectBitmap &= ~target_bitmap;
+  +         break;
+  +
+  = 545 indent 4 spaces
+  = 546 indent 8 spaces
+  = 426
+  +         break;
+  +
+  +     default:
+  = 391-394
+  + static BOOL WH_StateInStartParentMP(void)
+  = 396-398
+  +     if ((sSysState == WH_SYSSTATE_CONNECTED)
+  +         || (sSysState == WH_SYSSTATE_KEYSHARING) || (sSysState == WH_SYSSTATE_DATASHARING))
+  = 561-563
+  +     result = WM_StartMP(WH_StateOutStartParentMP, (u16 *)sRecvBuffer, (u16)sRecvBufferSize,
+  +                         (u16 *)sSendBuffer, (u16)sSendBufferSize, WH_MP_FREQUENCY);
+  = 567-575
+  + static void WH_StateOutStartParentMP(void *arg)
+  + {
+  = 381 indent 4 spaces
+  = 415-417
+  +         WH_SetError(cb->errcode);
+  = 500-505
+  = 384 indent 4 spaces
+  = 592 indent 8 spaces
+  +         {
+  = 594 indent 12 spaces
+  +             {
+  = 596 indent 16 spaces
+  = 1036-1038
+  = 603 indent 12 spaces
+  +             {
+  = 622-623
+  +         }
+  = 608 indent 8 spaces
+  +         {
+  = 397 indent 12 spaces
+  = 1292 indent 12 spaces
+  = 1293
+  +             aidBitmap = (u16)((1 << (WH_CHILD_MAX + 1)) - 1);
+  +             result = WM_StartDataSharing(&sWMDataSharingInfo, WH_DS_PORT, aidBitmap, WH_DS_DATA_SIZE, TRUE);
+  = 615 indent 12 spaces
+  +             {
+  = 404 indent 16 spaces
+  = 547
+  = 622-623
+  = 621 indent 12 spaces
+  = 1172-1173
+  = 1198
+  +         break;
+  = 1199
+  = 636 indent 4 spaces
+  +         break;
+  +
+  = 639 indent 4 spaces
+  = 640 indent 4 spaces
+  +     default:
+  = 391-394
+  + /* ---- MP + key sharing (kept as empty steps in this build) */
+  +
+  + static BOOL WH_StateInStartParentKeyShare(void)
+  + {
+  = 409-411
+  + static BOOL WH_StateInEndParentKeyShare(void)
+  + {
+  = 409-411
+  + /* ---- MP-PARENT -> IDLE */
+  +
+  + static BOOL WH_StateInEndParentMP(void)
+  = 784-798
+  + static void WH_StateOutEndParentMP(void *arg)
+  = 413-417
+  +         WH_SetError(cb->errcode);
+  = 806-810
+  +         WH_Reset();
+  = 291-292
+  + static BOOL WH_StateInEndParent(void)
+  = 819-831
+  + static void WH_StateOutEndParent(void *arg)
+  = 413-417
+  +         WH_SetError(cb->errcode);
+  = 839-844
+  + /* ---- IDLE -> SCANNING */
+  = 891-893
+  = 862-863
+  +     sScanCallback = callback;
+  +     sChannelIndex = channel;
+  = 873
+  = 1051
+  = 902-915
+  + static BOOL WH_StateInStartScan(void)
+  = 917-920
+  = 923-929
+  = 931-932
+  +         WH_SetError(WH_ERRCODE_NO_RADIO);
+  = 934-938
+  +         /* The next channel the console allows, round robin. */
+  = 939-942
+  = 944
+  = 946-947
+  +                 break;
+  = 951-954
+  +         sScanParam.channel = sChannelIndex;
+  = 956-958
+  +     sScanParam.scanBuf = &sBssDesc;
+  +     result = WM_StartScan(WH_StateOutStartScan, &sScanParam);
+  = 567-575
+  + static void WH_StateOutStartScan(void *arg)
+  + {
+  +     WMStartScanCallback *cb = (WMStartScanCallback *)arg;
+  = 415-417
+  +         WH_SetError(cb->errcode);
+  = 978-983
+  +         /* The scan was asked to end. */
+  = 986-992
+  = 993 indent 4 spaces
+  = 362-363
+  = 996 indent 4 spaces
+  +         break;
+  +
+  = 999 indent 4 spaces
+  +         DC_InvalidateRange(&sBssDesc, sizeof(WMBssDesc));
+  +
+  +         /* Only a parent of this game that takes entries. Each refusal keeps its trace (the texts of Sonic Rush
+  +          * Adventure's copy): OS_TPrintf is ((void)0) in a FINALROM build, but the statement still keeps mwcc from
+  +          * predicating the attribute test on the ggid compare, as retail's branches show. */
+  +         if (cb->gameInfoLength < 8 || cb->gameInfo.ggid != sParentParam.ggid)
+  +         {
+  +             OS_TPrintf("not my parent ggid\n");
+  +             break;
+  +         }
+  +         if ((cb->gameInfo.attribute & (WM_ATTR_FLAG_ENTRY | WM_ATTR_FLAG_MB)) != WM_ATTR_FLAG_ENTRY)
+  +         {
+  +             OS_TPrintf("not receive entry\n");
+  +             break;
+  = 1205-1206
+  = 1010 indent 8 spaces
+  +             sScanCallback(&sBssDesc);
+  +
+  = 1033 indent 8 spaces
+  +         {
+  = 986 indent 12 spaces
+  = 547
+  = 1172-1173
+  = 391-392
+  = 1041-1045
+  + /* ---- SCANNING -> IDLE */
+  = 1045-1050
+  = 1052-1055
+  + static BOOL WH_StateInEndScan(void)
+  = 1057-1069
+  + static void WH_StateOutEndScan(void *arg)
+  = 413-417
+  +         WH_SetError(cb->errcode);
+  = 1077-1087
+  = 426-429
+  = 1094
+  = 431-434
+  + /* ---- IDLE -> CHILD -> MP-CHILD */
+  +
+  + static BOOL WH_StateInSetChildWEPKey(void)
+  = 436-441
+  +     wepmode = (*sChildWEPKeyGenerator) (sWEPKey, &sBssDesc);
+  +     result = WM_SetWEPKey(WH_StateOutSetChildWEPKey, wepmode, sWEPKey);
+  = 402-411
+  + static void WH_StateOutSetChildWEPKey(void *arg)
+  = 413-417
+  +         WH_SetError(cb->errcode);
+  = 1128-1132
+  = 466-468
+  + static BOOL WH_StateInStartChild(void)
+  = 396-398
+  +     if ((sSysState == WH_SYSSTATE_CONNECTED)
+  +         || (sSysState == WH_SYSSTATE_KEYSHARING) || (sSysState == WH_SYSSTATE_DATASHARING))
+  = 561-562
+  = 399-400
+  +     result = WM_StartConnectEx(WH_StateOutStartChild, &sBssDesc, NULL, TRUE,
+  +                                (u16)(sChildWEPKeyGenerator != NULL ? WM_AUTHMODE_SHARED_KEY : WM_AUTHMODE_OPEN_SYSTEM));
+  = 567-575
+  + static void WH_StateOutStartChild(void *arg)
+  = 1162-1166
+  +         WH_SetError(cb->errcode);
+  = 1168-1169
+  = 426
+  = 1174
+  = 426
+  = 1179
+  = 1181
+  +         else
+  = 987-990
+  = 1191-1195
+  = 1198
+  = 1200-1201
+  = 1203-1205
+  = 1207-1215
+  +         WH_SetError(WH_ERRCODE_DISCONNECTED);
+  = 419-422
+  = 1233-1235
+  + static BOOL WH_StateInStartChildMP(void)
+  = 396-398
+  +     result = WM_StartMP(WH_StateOutStartChildMP, (u16 *)sRecvBuffer, (u16)sRecvBufferSize,
+  +                         (u16 *)sSendBuffer, (u16)sSendBufferSize, WH_MP_FREQUENCY);
+  = 567-575
+  + static void WH_StateOutStartChildMP(void *arg)
+  + {
+  = 381 indent 4 spaces
+  = 1256-1265
+  +         WH_SetError(cb->errcode);
+  = 806-809
+  = 504-505
+  = 384 indent 4 spaces
+  = 1274 indent 8 spaces
+  +         {
+  = 1276 indent 12 spaces
+  +                 return;
+  +
+  = 594 indent 12 spaces
+  +             {
+  = 1281 indent 16 spaces
+  = 1299
+  = 622-623
+  +         }
+  = 1289 indent 8 spaces
+  +         {
+  = 397 indent 12 spaces
+  = 1292 indent 12 spaces
+  = 1293
+  +             aidBitmap = (u16)((1 << (WH_CHILD_MAX + 1)) - 1);
+  +             result = WM_StartDataSharing(&sWMDataSharingInfo, WH_DS_PORT, aidBitmap, WH_DS_DATA_SIZE, TRUE);
+  = 615 indent 12 spaces
+  +             {
+  = 404 indent 16 spaces
+  = 1284 indent 16 spaces
+  = 622-623
+  = 621 indent 12 spaces
+  = 1172-1173
+  = 1198
+  +         break;
+  = 1199
+  = 639 indent 4 spaces
+  +         break;
+  +
+  = 640 indent 4 spaces
+  +         break;
+  = 641
+  = 636 indent 4 spaces
+  +     default:
+  = 391-394
+  + static BOOL WH_StateInStartChildKeyShare(void)
+  + {
+  = 409-411
+  + static BOOL WH_StateInEndChildKeyShare(void)
+  + {
+  = 409-411
+  + /* ---- MP-CHILD -> IDLE */
+  +
+  + static BOOL WH_StateInEndChildMP(void)
+  = 1474-1488
+  + static void WH_StateOutEndChildMP(void *arg)
+  = 413-417
+  +         WH_SetError(cb->errcode);
+  = 1496-1503
+  + static BOOL WH_StateInEndChild(void)
+  = 1505-1520
+  + static void WH_StateOutEndChild(void *arg)
+  = 413-417
+  +         WH_SetError(cb->errcode);
+  = 839-844
+  + /* ---- X -> IDLE */
+  +
+  + static BOOL WH_StateInReset(void)
+  = 1535-1549
+  + static void WH_StateOutReset(void *arg)
+  = 1551-1556
+  +         WH_SetError(cb->errcode);
+  = 839-844
+  + static void WH_StateOutEnd(void *arg)
+  = 1636-1647
+  + /* ---- setters and getters */
+  = 1647-1652
+  = 1661-1662
+  +     sParentParam.userGameInfo = userGameInfo;
+  = 1664-1666
+  + /* The strength of the radio link, 0 to 3, as WM reports it. */
+  + WMLinkLevel WH_ReadSignalLevel(void)
+  + {
+  +     return WM_GetLinkLevel();
+  = 1681-1687
+  + int WH_GetSystemState(void)
+  = 1689-1692
+  + /* Logs a parent that a scan found. Empty in a FINALROM build. */
+  + void WH_LogParent(WMBssDesc *info)
+  + {
+  + #pragma unused(info)
+  = 291-292
+  + /* ---- channel measuring */
+  = 1697-1700
+  +     u16 result;
+  = 1703-1708
+  +     sChannel = 0;
+  = 1710-1714
+  = 1716-1717
+  +         WH_SetError(WH_ERRCODE_NOMORE_CHANNEL);
+  = 405-407
+  = 402-409
+  = 1732-1734
+  + static u16 WH_StateInMeasureChannel(u16 channel)
+  = 1736-1737
+  = 1739-1743
+  = 927
+  = 1745-1747
+  = 1749-1750
+  +         WH_SetError(WH_ERRCODE_NO_RADIO);
+  = 1752-1762
+  +     return WHi_MeasureChannel(WH_StateOutMeasureChannel, channel);
+  = 291-292
+  + static void WH_StateOutMeasureChannel(void *arg)
+  + {
+  +     u16 result;
+  = 1773-1777
+  +         WH_SetError(cb->errcode);
+  = 419-422
+  = 1785-1786
+  +     /* Keep the channels with the lowest use rate. */
+  = 1787-1789
+  +         sChannelBitmap = (u16)(1 << (channel - 1));
+  = 1791-1803
+  = 1805-1811
+  + static WMErrCode WHi_MeasureChannel(WMCallbackFunc func, u16 channel)
+  + {
+  = 1818
+  = 1823-1826
+  = 842
+  = 1831
+  = 1834-1836
+  + static s16 SelectChannel(u16 bitmap)
+  = 1838-1840
+  +     u16 num = 0;
+  = 1842-1855
+  +     /* Several channels are equally quiet: pick one at random. */
+  = 1856-1858
+  = 1860-1865
+  = 1867-1874
+  + /* ---- initialize */
+  = 1874-1879
+  +     sReceiverFunc = NULL;
+  +     sMyAid = 0;
+  = 487
+  +     sErrCode = WM_ERRCODE_SUCCESS;
+  = 488
+  +     sParentParam.userGameInfo = NULL;
+  = 1886-1887
+  = 1889-1890
+  = 1895-1897
+  = 1645
+  = 409-411
+  + static void WH_IndicateHandler(void *arg)
+  + {
+  +     WMIndCallback *cb = (WMIndCallback *)arg;
+  = 1904-1911
+  + static BOOL WH_StateInInitialize(void)
+  = 396-400
+  = 1917
+  = 1919-1928
+  + static void WH_StateOutInitialize(void *arg)
+  = 1930-1935
+  +         WH_SetError(cb->errcode);
+  = 1937-1951
+  + /* ---- connecting */
+  +
+  + BOOL WH_ParentConnect(int mode, u16 tgid, u16 channel)
+  + {
+  +     sRecvBufferSize = WH_PARENT_RECV_BUFFER_SIZE;
+  +     sSendBufferSize = WH_PARENT_SEND_BUFFER_SIZE;
+  = 1970-1973
+  +     sParentParam.tgid = tgid;
+  +     sParentParam.channel = channel;
+  = 1976
+  +     sParentParam.parentMaxSize = WH_PARENT_MAX_SIZE;
+  +     sParentParam.childMaxSize = WH_CHILD_MAX_SIZE;
+  +     sParentParam.maxEntry = WH_CHILD_MAX;
+  +     sParentParam.CS_Flag = 0;
+  = 1989
+  +     sParentParam.entryFlag = 1;
+  +     sParentParam.KS_Flag = (u16)((mode == WH_CONNECTMODE_KS_PARENT) ? TRUE : FALSE);
+  = 1992-1994
+  = 2003 indent 4 spaces
+  = 2004 indent 4 spaces
+  = 2005 indent 4 spaces
+  = 2006 indent 8 spaces
+  +     default:
+  = 391-392
+  +
+  = 2013-2015
+  + BOOL WH_ChildConnect(int mode, WMBssDesc *bssDesc)
+  + {
+  +     sRecvBufferSize = WH_CHILD_RECV_BUFFER_SIZE;
+  +     sSendBufferSize = WH_CHILD_SEND_BUFFER_SIZE;
+  = 2034-2039
+  = 2047 indent 4 spaces
+  = 2048 indent 4 spaces
+  = 2049 indent 4 spaces
+  +         MI_CpuCopy8(bssDesc, &sBssDesc, sizeof(WMBssDesc));
+  +         DC_FlushRange(&sBssDesc, sizeof(WMBssDesc));
+  = 2052 indent 8 spaces
+  = 1085 indent 8 spaces
+  = 2055 indent 12 spaces
+  +         else
+  = 2057 indent 12 spaces
+  +     default:
+  = 391-392
+  +
+  = 2013-2015
+  + /* ---- data sharing */
+  +
+  + u16 *WH_GetSharedDataAdr(u16 aid)
+  = 2088-2091
+  + BOOL WH_StepDS(const void *data)
+  = 396-398
+  +     result = WM_StepDataSharing(&sWMDataSharingInfo, (const u16 *)data, &sDataSet);
+  = 2097-2098
+  = 1049-1050
+  = 752-760
+  + /* ---- ending */
+  = 2116-2118
+  = 2132-2138
+  = 362-363
+  +     if ((sSysState != WH_SYSSTATE_KEYSHARING)
+  +         && (sSysState != WH_SYSSTATE_DATASHARING) && (sSysState != WH_SYSSTATE_CONNECTED))
+  = 2154-2163
+  = 2048 indent 4 spaces
+  = 2165 indent 8 spaces
+  +             WH_Reset();
+  +         break;
+  +
+  = 2047 indent 4 spaces
+  = 2049 indent 4 spaces
+  = 1467 indent 8 spaces
+  +             WH_Reset();
+  +         break;
+  +
+  = 2004 indent 4 spaces
+  = 2187 indent 8 spaces
+  +             WH_Reset();
+  +         break;
+  +
+  = 2003 indent 4 spaces
+  = 2005 indent 4 spaces
+  = 773 indent 8 spaces
+  +             WH_Reset();
+  = 391-394
+  = 2210-2211
+  = 399
+  = 2216-2218
+  = 406-411
+  + WMErrCode wm_entry_disable(void)
+  + {
+  +     return WM_SetEntry(NULL, FALSE);
+  = 291-292
+  + #ifdef __cplusplus
+  + }
+  + #endif
+
+src/system/render/world_to_screen.cpp
+  from lib/NitroSystem/src/g3d/util.c
+  + /* world_to_screen.cpp: the world-to-screen projection, the game's own fast-memory (ITCM) copy of
+  +  * NitroSystem's NNS_G3dWorldPosToScrPos. The body is the library's, word for word. */
+  + #include "system/render/world_to_screen.hpp"
+  +
+  + #include <nnsys/g3d.h>
+  +
+  + #include <nitro/itcm_begin.h>
+  = 26-30
+  + int world_to_screen(const VecFx32 *pos, int *screen_x, int *screen_y)
+  = 425-427
+  +     VecFx32 view_pos;
+  = 387-393
+  +     NNS_G3D_NULL_ASSERT(pos);
+  +     NNS_G3D_NULL_ASSERT(screen_x);
+  +     NNS_G3D_NULL_ASSERT(screen_y);
+  +
+  +     proj = NNS_G3dGlbGetProjectionMtx();
+  = 437-438
+  +     MTX_MultVec43(pos, camera, &view_pos);
+  +
+  +     w = (fx32)(((fx64)view_pos.x * proj->_03 + (fx64)view_pos.y * proj->_13 +
+  +                 (fx64)view_pos.z * proj->_23) >>
+  +                FX32_SHIFT);
+  = 442-445
+  +     vec.x = (fx32)(((fx64)view_pos.x * proj->_00 + (fx64)view_pos.y * proj->_10 +
+  +                     (fx64)view_pos.z * proj->_20) >>
+  +                    FX32_SHIFT);
+  = 447-448
+  +     vec.y = (fx32)(((fx64)view_pos.x * proj->_01 + (fx64)view_pos.y * proj->_11 +
+  +                     (fx64)view_pos.z * proj->_21) >>
+  +                    FX32_SHIFT);
+  = 450-456
+  +     if (vec.x < 0 || vec.y < 0 || vec.x > FX32_ONE || vec.y > FX32_ONE) {
+  +         rval = -1;
+  +     } else {
+  = 411-417
+  +     *screen_x = x1 + ((vec.x * dx + FX32_HALF) >> FX32_SHIFT);
+  +     *screen_y = GX_LCD_SIZE_Y - 1 - y1 - ((vec.y * dy + FX32_HALF) >> FX32_SHIFT);
+  = 420-423
+  + #include <nitro/itcm_end.h>

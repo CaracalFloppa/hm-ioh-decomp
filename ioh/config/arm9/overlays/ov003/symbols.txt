@@ -1,0 +1,723 @@
+_ZN8MinigameC2EP13MinigameScene kind:function(arm,size=0x54) addr:0x0216bd80
+_ZN8MinigameD1Ev kind:function(arm,size=0x44) addr:0x0216bdd4
+_ZN8MinigameD0Ev kind:function(arm,size=0x4c) addr:0x0216be18
+_ZN8MinigameD2Ev kind:function(arm,size=0x44) addr:0x0216be64
+_ZN8Minigame6updateEv kind:function(arm,size=0x30) addr:0x0216bea8
+_ZN8Minigame11post_updateEv kind:function(arm,size=0x4) addr:0x0216bed8
+_ZN8Minigame10pre_updateEv kind:function(arm,size=0x4) addr:0x0216bedc
+_ZN8Minigame6renderEv kind:function(arm,size=0x1c) addr:0x0216bee0
+_ZN8Minigame6vblankEv kind:function(arm,size=0x10) addr:0x0216befc
+_ZN8Minigame6finishEv kind:function(arm,size=0xc) addr:0x0216bf0c
+_ZN8Minigame16advance_progressEi kind:function(arm,size=0x38) addr:0x0216bf18
+_ZN8Minigame14tick_countdownEv kind:function(arm,size=0x30) addr:0x0216bf50
+_ZN8Minigame11acquire_gfxEPKc kind:function(arm,size=0x20) addr:0x0216bf80
+_ZN8Minigame11release_gfxEv kind:function(arm,size=0x1c) addr:0x0216bfa0
+_ZN8Minigame13set_countdownEi kind:function(arm,size=0xc) addr:0x0216bfbc
+_ZN8Minigame18set_progress_limitEi kind:function(arm,size=0x10) addr:0x0216bfc8
+_ZN9SingletonI8MinigameEC2Ev kind:function(arm,size=0x1c) addr:0x0216bfd8 weak
+_ZN9SingletonI8MinigameED2Ev kind:function(arm,size=0x14) addr:0x0216bff4 weak
+_ZN9SingletonI8MinigameED1Ev kind:function(arm,size=0x14) addr:0x0216c008 weak
+_ZN9SingletonI8MinigameED0Ev kind:function(arm,size=0x24) addr:0x0216c01c weak
+_ZN16FullScreenSpriteC1Ev kind:function(arm,size=0x14) addr:0x0216c040
+_ZN16FullScreenSpriteD1Ev kind:function(arm,size=0x1c) addr:0x0216c054
+_ZN16FullScreenSprite6createEPKcS1_ kind:function(arm,size=0x54) addr:0x0216c070
+_ZN16FullScreenSprite7releaseEv kind:function(arm,size=0xc) addr:0x0216c0c4
+_ZN16FullScreenSprite6submitEv kind:function(arm,size=0xc) addr:0x0216c0d0
+_ZN8HandNodeC1EP18NadenadeAnimalNode kind:function(arm,size=0x50) addr:0x0216c0dc
+_ZN8HandNodeD1Ev kind:function(arm,size=0x30) addr:0x0216c12c
+_ZN8HandNodeD0Ev kind:function(arm,size=0x38) addr:0x0216c15c
+_ZN8HandNode6updateEv kind:function(arm,size=0x58) addr:0x0216c194
+_ZN8HandNode6renderEv kind:function(arm,size=0x1c) addr:0x0216c1ec
+_ZN8HandNodenwEm kind:function(arm,size=0x3c) addr:0x0216c208
+_Z23nadenade_progress_limitv kind:function(arm,size=0xc) addr:0x0216c244
+_ZN18NadenadeAnimalNode14progress_stageEv kind:function(arm,size=0x3c) addr:0x0216c250
+_ZN8HandNode13create_spriteEv kind:function(arm,size=0x44) addr:0x0216c28c
+_ZN8HandNode14release_spriteEv kind:function(arm,size=0x10) addr:0x0216c2d0
+_ZN8HandNode11track_touchEv kind:function(arm,size=0x4c) addr:0x0216c2e0
+_ZN8HandNode14measure_strokeEv kind:function(arm,size=0xdc) addr:0x0216c32c
+_ZN8HandNode10add_strokeEi kind:function(arm,size=0x4c) addr:0x0216c408
+_ZN8HandNode11update_idleEv kind:function(arm,size=0x9c) addr:0x0216c454
+_ZN8HandNode11update_hookEv kind:function(arm,size=0x4) addr:0x0216c4f0
+_ZN13EndButtonNodeC1Ev kind:function(arm,size=0x78) addr:0x0216c4f4
+_ZN13EndButtonNodeD1Ev kind:function(arm,size=0x14) addr:0x0216c56c
+_ZN13EndButtonNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216c580
+_ZN13EndButtonNodenwEm kind:function(arm,size=0x3c) addr:0x0216c59c
+_ZN13EndButtonNode6notifyEv kind:function(arm,size=0x2c) addr:0x0216c5d8
+_ZN17LoopingEffectNodeC2EPcS0_S0_ kind:function(arm,size=0x70) addr:0x0216c604
+_ZN17LoopingEffectNodeD1Ev kind:function(arm,size=0x14) addr:0x0216c674
+_ZN17LoopingEffectNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216c688
+_ZN17LoopingEffectNodeD2Ev kind:function(arm,size=0x14) addr:0x0216c6a4
+_ZN17LoopingEffectNode12set_positionEPK7VecFx32 kind:function(arm,size=0x10) addr:0x0216c6b8
+_ZN17LoopingEffectNode9set_scaleEl kind:function(arm,size=0x18) addr:0x0216c6c8
+_ZN8OnpuNodeC1Ei kind:function(arm,size=0x3c) addr:0x0216c6e0
+_ZN8OnpuNodeD1Ev kind:function(arm,size=0x14) addr:0x0216c71c
+_ZN8OnpuNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216c730
+_ZN8OnpuNodenwEm kind:function(arm,size=0x3c) addr:0x0216c74c
+_ZN9HeartNodeC1Ev kind:function(arm,size=0x34) addr:0x0216c788
+_ZN9HeartNodeD1Ev kind:function(arm,size=0x14) addr:0x0216c7bc
+_ZN9HeartNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216c7d0
+_ZN9HeartNodenwEm kind:function(arm,size=0x3c) addr:0x0216c7ec
+_ZN12KirakiraNodeC1Ev kind:function(arm,size=0x34) addr:0x0216c828
+_ZN12KirakiraNodeD1Ev kind:function(arm,size=0x14) addr:0x0216c85c
+_ZN12KirakiraNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216c870
+_ZN12KirakiraNodenwEm kind:function(arm,size=0x3c) addr:0x0216c88c
+_ZN15ModelEffectNode15pre_update_hookEv kind:function(arm,size=0x4) addr:0x0216c8c8 weak
+_ZN15ModelEffectNode16post_update_hookEv kind:function(arm,size=0x4) addr:0x0216c8cc weak
+_ZN10EffectNode11vblank_hookEv kind:function(arm,size=0x4) addr:0x0216c8d0 weak
+_ZN19NadenadeClosingNodeC1EP18NadenadeAnimalNode kind:function(arm,size=0x30) addr:0x0216c8d4
+_ZN19NadenadeClosingNodeD1Ev kind:function(arm,size=0x14) addr:0x0216c904
+_ZN19NadenadeClosingNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216c918
+_ZN19NadenadeClosingNode6updateEv kind:function(arm,size=0x74) addr:0x0216c934
+_ZN19NadenadeClosingNodenwEm kind:function(arm,size=0x3c) addr:0x0216c9a8
+_ZN12CowMusicNodeC1EP13MilkBottleRow kind:function(arm,size=0x50) addr:0x0216c9e4
+_ZN12CowMusicNodeD1Ev kind:function(arm,size=0x40) addr:0x0216ca34
+_ZN12CowMusicNodeD0Ev kind:function(arm,size=0x48) addr:0x0216ca74
+_ZN12CowMusicNode6updateEv kind:function(arm,size=0x3c) addr:0x0216cabc
+_ZN12CowMusicNode6renderEv kind:function(arm,size=0x14) addr:0x0216caf8
+_ZN12CowMusicNodenwEm kind:function(arm,size=0x3c) addr:0x0216cb0c
+_ZN12CowMusicNode10load_modelEv kind:function(arm,size=0x44) addr:0x0216cb48
+_ZN12CowMusicNode10free_modelEv kind:function(arm,size=0x24) addr:0x0216cb8c
+_ZN12CowMusicNode12update_partsEv kind:function(arm,size=0x2c) addr:0x0216cbb0
+_ZN12CowMusicNode17post_update_partsEv kind:function(arm,size=0x2c) addr:0x0216cbdc
+_ZN12CowMusicNode7row_getEv kind:function(arm,size=0x8) addr:0x0216cc08
+_ZN12CowMusicPartC2EP12CowMusicNode kind:function(arm,size=0x2c) addr:0x0216cc10
+_ZN12CowMusicPartD1Ev kind:function(arm,size=0x28) addr:0x0216cc3c
+_ZN12CowMusicPartD0Ev kind:function(arm,size=0x30) addr:0x0216cc64
+_ZN12CowMusicPartD2Ev kind:function(arm,size=0x28) addr:0x0216cc94
+_ZN12CowMusicPart4freeEv kind:function(arm,size=0x10) addr:0x0216ccbc
+_ZN12CowMusicPart3anmEv kind:function(arm,size=0x8) addr:0x0216cccc
+_ZN12CowMusicAnimC1EP12CowMusicNode kind:function(arm,size=0x30) addr:0x0216ccd4
+_ZN12CowMusicAnimD1Ev kind:function(arm,size=0x14) addr:0x0216cd04
+_ZN12CowMusicAnimD0Ev kind:function(arm,size=0x1c) addr:0x0216cd18
+_ZN12CowMusicAnim4loadEP9ModelNode kind:function(arm,size=0x54) addr:0x0216cd34
+_ZN12CowMusicAnim6updateEv kind:function(arm,size=0x30) addr:0x0216cd88
+_ZN12CowMusicAnim11post_updateEv kind:function(arm,size=0x30) addr:0x0216cdb8
+_ZN12CowMusicAnim5queueEi kind:function(arm,size=0x24) addr:0x0216cde8
+_ZN12CowMusicAnim4playEi kind:function(arm,size=0x2c) addr:0x0216ce0c
+_ZN13CowMusicFanimC1EP12CowMusicNode kind:function(arm,size=0x20) addr:0x0216ce38
+_ZN13CowMusicFanimD1Ev kind:function(arm,size=0x14) addr:0x0216ce58
+_ZN13CowMusicFanimD0Ev kind:function(arm,size=0x1c) addr:0x0216ce6c
+_ZN13CowMusicFanim4loadEP9ModelNode kind:function(arm,size=0x54) addr:0x0216ce88
+_ZN13CowMusicFanim6updateEv kind:function(arm,size=0x24) addr:0x0216cedc
+_ZN13CowMusicFanim11post_updateEv kind:function(arm,size=0x4) addr:0x0216cf00
+_ZN12CowMusicPart6updateEv kind:function(arm,size=0x4) addr:0x0216cf04 weak
+_ZN12CowMusicPart11post_updateEv kind:function(arm,size=0x4) addr:0x0216cf08 weak
+_ZN18NadenadeAnimalNodeC1Ei kind:function(arm,size=0x6c) addr:0x0216cf0c
+_ZN18NadenadeAnimalNodeD1Ev kind:function(arm,size=0x48) addr:0x0216cf78
+_ZN18NadenadeAnimalNodeD0Ev kind:function(arm,size=0x50) addr:0x0216cfc0
+_ZN18NadenadeAnimalNode6updateEv kind:function(arm,size=0x4c) addr:0x0216d010
+_ZN18NadenadeAnimalNode6renderEv kind:function(arm,size=0x14) addr:0x0216d05c
+_ZN18NadenadeAnimalNodenwEm kind:function(arm,size=0x3c) addr:0x0216d070
+_ZN18NadenadeAnimalNode8set_poseEi kind:function(arm,size=0x4c) addr:0x0216d0ac
+_ZN18NadenadeAnimalNode4loadEv kind:function(arm,size=0x48) addr:0x0216d0f8
+_ZN18NadenadeAnimalNode10free_partsEv kind:function(arm,size=0x2c) addr:0x0216d140
+_ZN18NadenadeAnimalNode12place_cameraEv kind:function(arm,size=0x44) addr:0x0216d16c
+_ZN18NadenadeAnimalNode10load_modelEv kind:function(arm,size=0x2c) addr:0x0216d1b0
+_ZN18NadenadeAnimalNode12update_partsEv kind:function(arm,size=0x3c) addr:0x0216d1dc
+_ZN18NadenadeAnimalNode17post_update_partsEv kind:function(arm,size=0x3c) addr:0x0216d218
+_ZN18NadenadeAnimalNode13update_pettedEv kind:function(arm,size=0x3c) addr:0x0216d254
+_ZN18NadenadeAnimalNode12setup_pettedEv kind:function(arm,size=0xc) addr:0x0216d290
+_ZN18NadenadeAnimalNode10setup_idleEv kind:function(arm,size=0x24) addr:0x0216d29c
+_ZN18NadenadeAnimalNode15setup_idle_longEv kind:function(arm,size=0x24) addr:0x0216d2c0
+_ZN18NadenadeAnimalNode13setup_closingEv kind:function(arm,size=0x1ec) addr:0x0216d2e4
+_ZN18NadenadeAnimalNode11set_hotspotEii kind:function(arm,size=0xc) addr:0x0216d4d0
+_ZN18NadenadeAnimalNode10watch_headEv kind:function(arm,size=0x2c) addr:0x0216d4dc
+_ZN18NadenadeAnimalNode13head_callbackEP9NNSG3dRS_ kind:function(arm,size=0x88) addr:0x0216d508
+_ZN18NadenadeAnimalNode10node_indexEP9NNSG3dRS_PKc kind:function(arm,size=0x18) addr:0x0216d590
+_ZN18NadenadeAnimalPartC2Ev kind:function(arm,size=0x24) addr:0x0216d5a8
+_ZN18NadenadeAnimalPartD1Ev kind:function(arm,size=0x28) addr:0x0216d5cc
+_ZN18NadenadeAnimalPartD0Ev kind:function(arm,size=0x30) addr:0x0216d5f4
+_ZN18NadenadeAnimalPartD2Ev kind:function(arm,size=0x28) addr:0x0216d624
+_ZN18NadenadeAnimalPart4freeEv kind:function(arm,size=0x10) addr:0x0216d64c
+_ZN18NadenadeAnimalPart6updateEv kind:function(arm,size=0x4) addr:0x0216d65c
+_ZN18NadenadeAnimalPart11post_updateEv kind:function(arm,size=0x4) addr:0x0216d660
+_ZN18NadenadeAnimalPart3anmEv kind:function(arm,size=0x8) addr:0x0216d664
+_ZN18NadenadeAnimalBodyC1Ev kind:function(arm,size=0x4c) addr:0x0216d66c
+_ZN18NadenadeAnimalBodyD1Ev kind:function(arm,size=0x14) addr:0x0216d6b8
+_ZN18NadenadeAnimalBodyD0Ev kind:function(arm,size=0x1c) addr:0x0216d6cc
+_ZN18NadenadeAnimalBody4loadEP9ModelNodei kind:function(arm,size=0xe0) addr:0x0216d6e8
+_ZN18NadenadeAnimalBody6updateEv kind:function(arm,size=0x4) addr:0x0216d7c8
+_ZN18NadenadeAnimalBody11post_updateEv kind:function(arm,size=0x48) addr:0x0216d7cc
+_ZN18NadenadeAnimalBody5queueEi kind:function(arm,size=0x24) addr:0x0216d814
+_ZN18NadenadeAnimalBody8set_animEi kind:function(arm,size=0x20) addr:0x0216d838
+_ZN18NadenadeAnimalBody4playEi kind:function(arm,size=0x3c) addr:0x0216d858
+_ZN18NadenadeAnimalBody7channelEii kind:function(arm,size=0x14) addr:0x0216d894
+_ZN18NadenadeAnimalBody9has_introEi kind:function(arm,size=0xc) addr:0x0216d8a8
+_ZN19NadenadeAnimalFanimC1Ev kind:function(arm,size=0x20) addr:0x0216d8b4
+_ZN19NadenadeAnimalFanimD1Ev kind:function(arm,size=0x14) addr:0x0216d8d4
+_ZN19NadenadeAnimalFanimD0Ev kind:function(arm,size=0x1c) addr:0x0216d8e8
+_ZN19NadenadeAnimalFanim4loadEP9ModelNodei kind:function(arm,size=0x64) addr:0x0216d904
+_ZN19NadenadeAnimalFanim9set_frameEi kind:function(arm,size=0x44) addr:0x0216d968
+_ZN19NadenadeAnimalCheekC1Ev kind:function(arm,size=0x28) addr:0x0216d9ac
+_ZN19NadenadeAnimalCheekD1Ev kind:function(arm,size=0x14) addr:0x0216d9d4
+_ZN19NadenadeAnimalCheekD0Ev kind:function(arm,size=0x1c) addr:0x0216d9e8
+_ZN19NadenadeAnimalCheek4loadEP9ModelNodei kind:function(arm,size=0x70) addr:0x0216da04
+_ZN19NadenadeAnimalCheek6updateEv kind:function(arm,size=0x30) addr:0x0216da74
+_ZN19NadenadeAnimalCheek11post_updateEv kind:function(arm,size=0x4) addr:0x0216daa4
+_ZN19NadenadeAnimalCheek9set_stateEi kind:function(arm,size=0x24) addr:0x0216daa8
+_ZN18NadenadeAnimalNode15camera_positionEi kind:function(arm,size=0x1c) addr:0x0216dacc
+_ZN18NadenadeAnimalNode23closing_camera_positionEi kind:function(arm,size=0x1c) addr:0x0216dae8
+_ZN18NadenadeAnimalNode13camera_targetEi kind:function(arm,size=0x1c) addr:0x0216db04
+_ZN18NadenadeAnimalNode11ring_centerEi kind:function(arm,size=0x1c) addr:0x0216db20
+_ZN18NadenadeAnimalNode11ring_radiusEi kind:function(arm,size=0x18) addr:0x0216db3c
+_ZN18NadenadeAnimalNode10ring_scaleEi kind:function(arm,size=0x18) addr:0x0216db54
+_ZN18NadenadeAnimalNode10model_pathEPci kind:function(arm,size=0x24) addr:0x0216db6c
+_ZN18NadenadeAnimalNode9anim_pathEPciib kind:function(arm,size=0x84) addr:0x0216db90
+_ZN18NadenadeAnimalNode10fanim_pathEPci kind:function(arm,size=0x24) addr:0x0216dc14
+_ZN18NadenadeAnimalNode10cheek_pathEPci kind:function(arm,size=0x24) addr:0x0216dc38
+_ZN18NadenadeAnimalNode8model_ofEi kind:function(arm,size=0x80) addr:0x0216dc5c
+_ZN18NadenadeAnimalNode9model_dirEPci kind:function(arm,size=0x48) addr:0x0216dcdc
+_ZN12WordsPawNodeC1EP9WordsNode kind:function(arm,size=0x40) addr:0x0216dd24
+_ZN12WordsPawNodeD1Ev kind:function(arm,size=0x30) addr:0x0216dd64
+_ZN12WordsPawNodeD0Ev kind:function(arm,size=0x38) addr:0x0216dd94
+_ZN12WordsPawNode6updateEv kind:function(arm,size=0x74) addr:0x0216ddcc
+_ZN12WordsPawNode6renderEv kind:function(arm,size=0x10) addr:0x0216de40
+_ZN12WordsPawNodenwEm kind:function(arm,size=0x3c) addr:0x0216de50
+_ZN12WordsPawNode11create_cellEv kind:function(arm,size=0x58) addr:0x0216de8c
+_ZN12WordsPawNode12release_cellEv kind:function(arm,size=0x10) addr:0x0216dee4
+_ZN18MilkingMachineNodeC1Ev kind:function(arm,size=0x38) addr:0x0216def4
+_ZN18MilkingMachineNodeD1Ev kind:function(arm,size=0x38) addr:0x0216df2c
+_ZN18MilkingMachineNodeD0Ev kind:function(arm,size=0x40) addr:0x0216df64
+_ZN18MilkingMachineNode6updateEv kind:function(arm,size=0x20) addr:0x0216dfa4
+_ZN18MilkingMachineNodenwEm kind:function(arm,size=0x3c) addr:0x0216dfc4
+_ZN18MilkingMachineNode14create_handlesEv kind:function(arm,size=0x20) addr:0x0216e000
+_ZN18MilkingMachineNode15release_handlesEv kind:function(arm,size=0x1c) addr:0x0216e020
+_ZN18MilkingMachineCellC1Ev kind:function(arm,size=0x14) addr:0x0216e03c
+_ZN18MilkingMachineCellD1Ev kind:function(arm,size=0x1c) addr:0x0216e050
+_ZN18MilkingMachineCell6createEv kind:function(arm,size=0x5c) addr:0x0216e06c
+_ZN18MilkingMachineCell7releaseEv kind:function(arm,size=0xc) addr:0x0216e0c8
+_ZN18MilkingMachineCell6submitEv kind:function(arm,size=0xc) addr:0x0216e0d4
+_ZN12MilkingBoardC1Ev kind:function(arm,size=0x14) addr:0x0216e0e0
+_ZN12MilkingBoardD1Ev kind:function(arm,size=0x1c) addr:0x0216e0f4
+_ZN12MilkingBoard6createEv kind:function(arm,size=0x44) addr:0x0216e110
+_ZN12MilkingBoard7releaseEv kind:function(arm,size=0xc) addr:0x0216e154
+_ZN12MilkingBoard6submitEv kind:function(arm,size=0xc) addr:0x0216e160
+_ZN15TouchButtonNodeC2ERK9RegionBoxi kind:function(arm,size=0x68) addr:0x0216e16c
+_ZN15TouchButtonNodeD1Ev kind:function(arm,size=0x34) addr:0x0216e1d4
+_ZN15TouchButtonNodeD0Ev kind:function(arm,size=0x3c) addr:0x0216e208
+_ZN15TouchButtonNodeD2Ev kind:function(arm,size=0x34) addr:0x0216e244
+_ZN15TouchButtonNode6updateEv kind:function(arm,size=0x1ac) addr:0x0216e278
+_ZN15TouchButtonNode6notifyEv kind:function(arm,size=0x4) addr:0x0216e424
+_ZN15TouchButtonNode6renderEv kind:function(arm,size=0x10) addr:0x0216e428
+_ZN13PawButtonNodeC1EP13MilkBottleRow kind:function(arm,size=0x80) addr:0x0216e438
+_ZN13PawButtonNodeD1Ev kind:function(arm,size=0x14) addr:0x0216e4b8
+_ZN13PawButtonNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216e4cc
+_ZN13PawButtonNodenwEm kind:function(arm,size=0x3c) addr:0x0216e4e8
+_ZN13PawButtonNode6notifyEv kind:function(arm,size=0x10) addr:0x0216e524
+_ZN10CellHandleC1Ev kind:function(arm,size=0xc) addr:0x0216e534
+_ZN10CellHandleD1Ev kind:function(arm,size=0x14) addr:0x0216e540
+_ZN10CellHandle6createEPKcS1_S1_S1_iii kind:function(arm,size=0xfc) addr:0x0216e554
+_ZN10CellHandle7releaseEv kind:function(arm,size=0x28) addr:0x0216e650
+_ZN10CellHandle6submitEv kind:function(arm,size=0x24) addr:0x0216e678
+_ZN10CellHandle7set_posEii kind:function(arm,size=0x30) addr:0x0216e69c
+_ZN10CellHandle12sequence_setEi kind:function(arm,size=0x24) addr:0x0216e6cc
+_ZN10CellHandle7get_posEPiS0_ kind:function(arm,size=0x38) addr:0x0216e6f0
+_ZN10CellHandle5checkEv kind:function(arm,size=0x4) addr:0x0216e728
+_ZN12SpriteHandleC1Ev kind:function(arm,size=0xc) addr:0x0216e72c
+_ZN12SpriteHandleD1Ev kind:function(arm,size=0x14) addr:0x0216e738
+_ZN12SpriteHandle6createEPKcS1_iii kind:function(arm,size=0xb4) addr:0x0216e74c
+_ZN12SpriteHandle12create_sizedEPKcS1_iiiii kind:function(arm,size=0xc0) addr:0x0216e800
+_ZN12SpriteHandle7releaseEv kind:function(arm,size=0x24) addr:0x0216e8c0
+_ZN12SpriteHandle6submitEv kind:function(arm,size=0x24) addr:0x0216e8e4
+_ZN12SpriteHandle7set_posEii kind:function(arm,size=0x30) addr:0x0216e908
+_ZN12SpriteHandle9set_alphaEi kind:function(arm,size=0x24) addr:0x0216e938
+_ZN12SpriteHandle7get_posEPiS0_ kind:function(arm,size=0x30) addr:0x0216e95c
+_ZN12SpriteHandle9get_alphaEv kind:function(arm,size=0x18) addr:0x0216e98c
+_ZN12SpriteHandle5checkEv kind:function(arm,size=0x4) addr:0x0216e9a4
+_ZN10EffectNodeC2Ev kind:function(arm,size=0x28) addr:0x0216e9a8
+_ZN10EffectNodeD1Ev kind:function(arm,size=0x14) addr:0x0216e9d0
+_ZN10EffectNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216e9e4
+_ZN10EffectNodeD2Ev kind:function(arm,size=0x14) addr:0x0216ea00
+_ZN10EffectNode6updateEv kind:function(arm,size=0x24) addr:0x0216ea14
+_ZN10EffectNode11update_hookEv kind:function(arm,size=0x4) addr:0x0216ea38
+_ZN10EffectNode6renderEv kind:function(arm,size=0x20) addr:0x0216ea3c
+_ZN10EffectNode11render_hookEv kind:function(arm,size=0x4) addr:0x0216ea5c
+_ZN10EffectNode6vblankEv kind:function(arm,size=0x20) addr:0x0216ea60
+_ZN10EffectNode4showEv kind:function(arm,size=0x24) addr:0x0216ea80
+_ZN10EffectNode4hideEv kind:function(arm,size=0xc) addr:0x0216eaa4
+_ZN15ModelEffectNodeC2EPcS0_S0_ kind:function(arm,size=0x68) addr:0x0216eab0
+_ZN15ModelEffectNodeD1Ev kind:function(arm,size=0x40) addr:0x0216eb18
+_ZN15ModelEffectNodeD0Ev kind:function(arm,size=0x48) addr:0x0216eb58
+_ZN15ModelEffectNodeD2Ev kind:function(arm,size=0x40) addr:0x0216eba0
+_ZN15ModelEffectNode11update_hookEv kind:function(arm,size=0x38) addr:0x0216ebe0
+_ZN15ModelEffectNode11render_hookEv kind:function(arm,size=0x14) addr:0x0216ec18
+_ZN15ModelEffectNode10load_modelEPc kind:function(arm,size=0x10) addr:0x0216ec2c
+_ZN15ModelEffectNode16attach_joint_anmEPc kind:function(arm,size=0x48) addr:0x0216ec3c
+_ZN15ModelEffectNode19attach_material_anmEPc kind:function(arm,size=0x48) addr:0x0216ec84
+_ZN15ModelEffectNode10free_modelEv kind:function(arm,size=0x24) addr:0x0216eccc
+_ZN15ModelEffectNode12has_anm_pathEPc kind:function(arm,size=0x28) addr:0x0216ecf0
+_ZN8IconNodeC2EPKcS1_ kind:function(arm,size=0x24) addr:0x0216ed18
+_ZN8IconNodeD1Ev kind:function(arm,size=0x14) addr:0x0216ed3c
+_ZN8IconNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216ed50
+_ZN8IconNodeD2Ev kind:function(arm,size=0x14) addr:0x0216ed6c
+_ZN8IconNode5placeEii kind:function(arm,size=0x20) addr:0x0216ed80
+_ZN8IconNode11update_hookEv kind:function(arm,size=0x6c) addr:0x0216eda0
+_ZN12GoodIconNodeC1Ev kind:function(arm,size=0x30) addr:0x0216ee0c
+_ZN12GoodIconNodeD1Ev kind:function(arm,size=0x14) addr:0x0216ee3c
+_ZN12GoodIconNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216ee50
+_ZN12GoodIconNodenwEm kind:function(arm,size=0x3c) addr:0x0216ee6c
+_ZN11BadIconNodeC1Ev kind:function(arm,size=0x30) addr:0x0216eea8
+_ZN11BadIconNodeD1Ev kind:function(arm,size=0x14) addr:0x0216eed8
+_ZN11BadIconNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216eeec
+_ZN11BadIconNodenwEm kind:function(arm,size=0x3c) addr:0x0216ef08
+_ZN16SpriteEffectNodeC2EPKcS1_i kind:function(arm,size=0x58) addr:0x0216ef44
+_ZN16SpriteEffectNodeD1Ev kind:function(arm,size=0x34) addr:0x0216ef9c
+_ZN16SpriteEffectNodeD0Ev kind:function(arm,size=0x3c) addr:0x0216efd0
+_ZN16SpriteEffectNodeD2Ev kind:function(arm,size=0x34) addr:0x0216f00c
+_ZN16SpriteEffectNode11render_hookEv kind:function(arm,size=0x10) addr:0x0216f040
+_ZN16SpriteEffectNode11update_hookEv kind:function(arm,size=0x4) addr:0x0216f050
+_ZN13MilkBottleRowC1Ev kind:function(arm,size=0xb4) addr:0x0216f054
+_ZN15MilkBottleArrayD1Ev kind:function(arm,size=0x30) addr:0x0216f108 weak
+_ZN15MilkBottleArrayixEm kind:function(arm,size=0x10) addr:0x0216f138 weak
+_ZN13MilkBottleRowD1Ev kind:function(arm,size=0x7c) addr:0x0216f148
+_ZN13MilkBottleRowD0Ev kind:function(arm,size=0x84) addr:0x0216f1c4
+_ZN13MilkBottleRow6updateEv kind:function(arm,size=0x8c) addr:0x0216f248
+_ZN13MilkBottleRow6renderEv kind:function(arm,size=0x3c) addr:0x0216f2d4
+_ZN13MilkBottleRownwEm kind:function(arm,size=0x3c) addr:0x0216f310
+_ZN13MilkBottleRow11score_pressEv kind:function(arm,size=0x120) addr:0x0216f34c
+_ZNK13MilkBottleRow11speed_stageEv kind:function(arm,size=0x3c) addr:0x0216f46c
+_ZN13MilkBottleRow14progress_limitEv kind:function(arm,size=0x8) addr:0x0216f4a8
+_ZN13MilkBottleRow11post_updateEv kind:function(arm,size=0x4) addr:0x0216f4b0
+_ZN11BottleArrowC1Ev kind:function(arm,size=0x24) addr:0x0216f4b4
+_ZN11BottleArrowD1Ev kind:function(arm,size=0x1c) addr:0x0216f4d8
+_ZN11BottleArrow12build_spriteEv kind:function(arm,size=0x44) addr:0x0216f4f4
+_ZN11BottleArrow14release_spriteEv kind:function(arm,size=0xc) addr:0x0216f538
+_ZN11BottleArrow6updateEPK13MilkBottleRow kind:function(arm,size=0x80) addr:0x0216f544
+_ZN11BottleArrow6submitEv kind:function(arm,size=0xc) addr:0x0216f5c4
+_ZN11BottleArrow5get_xEv kind:function(arm,size=0x8) addr:0x0216f5d0
+_ZN10MilkBottleC1Ev kind:function(arm,size=0x30) addr:0x0216f5d8
+_ZN10MilkBottleD1Ev kind:function(arm,size=0x24) addr:0x0216f608
+_ZN10MilkBottle9configureEii kind:function(arm,size=0x20) addr:0x0216f62c
+_ZN10MilkBottle7releaseEv kind:function(arm,size=0x1c) addr:0x0216f64c
+_ZN10MilkBottle6updateEPK11BottleArrow kind:function(arm,size=0x68) addr:0x0216f668
+_ZN10MilkBottle6renderEv kind:function(arm,size=0x1c) addr:0x0216f6d0
+_ZN10MilkBottle5scoreEv kind:function(arm,size=0x40) addr:0x0216f6ec
+_ZN10MilkBottle11build_frameEv kind:function(arm,size=0x58) addr:0x0216f72c
+_ZN10MilkBottle12build_bottleEv kind:function(arm,size=0x5c) addr:0x0216f784
+_ZN15MilkBottleArrayD0Ev kind:function(arm,size=0x30) addr:0x0216f7e0 weak
+_ZN10FixedArrayI10MilkBottleED2Ev kind:function(arm,size=0x4) addr:0x0216f810 weak
+_ZN10FixedArrayI10MilkBottleED0Ev kind:function(arm,size=0x14) addr:0x0216f814 weak
+_ZN10FixedArrayI10MilkBottleED1Ev kind:function(arm,size=0x4) addr:0x0216f828 weak
+_ZNK15MilkBottleArray5emptyEv kind:function(arm,size=0x8) addr:0x0216f82c weak
+_ZNK15MilkBottleArrayixEm kind:function(arm,size=0x10) addr:0x0216f834 weak
+_ZNK15MilkBottleArray4sizeEv kind:function(arm,size=0x8) addr:0x0216f844 weak
+_ZNK15MilkBottleArray3endEv kind:function(arm,size=0x8) addr:0x0216f84c weak
+_ZN15MilkBottleArray3endEv kind:function(arm,size=0x8) addr:0x0216f854 weak
+_ZNK15MilkBottleArray5beginEv kind:function(arm,size=0x8) addr:0x0216f85c weak
+_ZN15MilkBottleArray5beginEv kind:function(arm,size=0x8) addr:0x0216f864 weak
+_ZN14MinigameCameraC1Ev kind:function(arm,size=0x4) addr:0x0216f86c
+_ZN14MinigameCameraD1Ev kind:function(arm,size=0x4) addr:0x0216f870
+_ZN14MinigameCamera4initEv kind:function(arm,size=0xd4) addr:0x0216f874
+_ZN14MinigameCamera5applyEv kind:function(arm,size=0xd8) addr:0x0216f948
+_ZN14MinigameCamera12set_positionEPK7VecFx32 kind:function(arm,size=0xc) addr:0x0216fa20
+_ZN14MinigameCamera10set_targetEPK7VecFx32 kind:function(arm,size=0x14) addr:0x0216fa2c
+_ZN9ModelNodeC1Ev kind:function(arm,size=0x34) addr:0x0216fa40
+_ZN20ModelAnmWrapperSlotsD1Ev kind:function(arm,size=0x14) addr:0x0216fa74 weak
+_ZN9ModelNodeD1Ev kind:function(arm,size=0x28) addr:0x0216fa88
+_ZN9ModelNodeD0Ev kind:function(arm,size=0x30) addr:0x0216fab0
+_ZN9ModelNode6updateEv kind:function(arm,size=0x68) addr:0x0216fae0
+_ZN20ModelAnmWrapperSlots3endEv kind:function(arm,size=0x8) addr:0x0216fb48 weak
+_ZN20ModelAnmWrapperSlots5beginEv kind:function(arm,size=0x8) addr:0x0216fb50 weak
+_ZN9ModelNode6renderEv kind:function(arm,size=0x24) addr:0x0216fb58
+_ZN9ModelNode4loadEPc kind:function(arm,size=0x2c) addr:0x0216fb7c
+_ZN9ModelNode10free_modelEv kind:function(arm,size=0x40) addr:0x0216fba8
+_ZN9ModelNode8set_slotEiP15ModelAnmWrapper kind:function(arm,size=0x1c) addr:0x0216fbe8
+_ZN20ModelAnmWrapperSlotsixEm kind:function(arm,size=0xc) addr:0x0216fc04 weak
+_ZN9ModelNode11clear_slotsEv kind:function(arm,size=0x58) addr:0x0216fc10
+_ZN9ModelNode13set_init_funcEPFvP9NNSG3dRS_E kind:function(arm,size=0x20) addr:0x0216fc68
+_ZN9ModelNode12set_callbackEPFvP9NNSG3dRS_Eh23NNSG3dSbcCallBackTiming kind:function(arm,size=0x34) addr:0x0216fc88
+_ZN9ModelNode12set_positionEPK7VecFx32 kind:function(arm,size=0x14) addr:0x0216fcbc
+_ZN9ModelNode12set_positionElll kind:function(arm,size=0x2c) addr:0x0216fcd0
+_ZN9ModelNode9set_angleEi kind:function(arm,size=0x44) addr:0x0216fcfc
+_ZN9ModelNode6rotateEi kind:function(arm,size=0x5c) addr:0x0216fd40
+_ZN9ModelNode9set_scaleElll kind:function(arm,size=0x2c) addr:0x0216fd9c
+_ZN9ModelNode5checkEv kind:function(arm,size=0x4) addr:0x0216fdc8
+_ZN20ModelAnmWrapperSlotsD0Ev kind:function(arm,size=0x14) addr:0x0216fdcc weak
+_ZN10FixedArrayIP15ModelAnmWrapperED2Ev kind:function(arm,size=0x4) addr:0x0216fde0 weak
+_ZN10FixedArrayIP15ModelAnmWrapperED0Ev kind:function(arm,size=0x14) addr:0x0216fde4 weak
+_ZN10FixedArrayIP15ModelAnmWrapperED1Ev kind:function(arm,size=0x4) addr:0x0216fdf8 weak
+_ZNK20ModelAnmWrapperSlots5emptyEv kind:function(arm,size=0x8) addr:0x0216fdfc weak
+_ZNK20ModelAnmWrapperSlotsixEm kind:function(arm,size=0xc) addr:0x0216fe04 weak
+_ZNK20ModelAnmWrapperSlots4sizeEv kind:function(arm,size=0x8) addr:0x0216fe10 weak
+_ZNK20ModelAnmWrapperSlots3endEv kind:function(arm,size=0x8) addr:0x0216fe18 weak
+_ZNK20ModelAnmWrapperSlots5beginEv kind:function(arm,size=0x8) addr:0x0216fe20 weak
+_ZN15ModelAnmWrapperC1Ev kind:function(arm,size=0x34) addr:0x0216fe28
+_ZN9HeapArrayI15ModelAnmChannelED1Ev kind:function(arm,size=0x58) addr:0x0216fe5c weak
+_ZNK9HeapArrayI15ModelAnmChannelE5emptyEv kind:function(arm,size=0x14) addr:0x0216feb4 weak
+_ZN15ModelAnmWrapperD1Ev kind:function(arm,size=0x60) addr:0x0216fec8
+_ZN15ModelAnmWrapper10bind_modelEP13ModelInstancem kind:function(arm,size=0x84) addr:0x0216ff28
+_ZN15ModelAnmWrapper11set_channelEiPc kind:function(arm,size=0x28) addr:0x0216ffac
+_ZN9HeapArrayI15ModelAnmChannelEixEm kind:function(arm,size=0xc) addr:0x0216ffd4 weak
+_ZN15ModelAnmWrapper4bindEP13ModelInstancePc kind:function(arm,size=0x28) addr:0x0216ffe0
+_ZN15ModelAnmWrapper4bindEP13ModelInstancePPcm kind:function(arm,size=0x44) addr:0x02170008
+_ZN15ModelAnmWrapper6detachEv kind:function(arm,size=0x98) addr:0x0217004c
+_ZNK9HeapArrayI15ModelAnmChannelE4sizeEv kind:function(arm,size=0x8) addr:0x021700e4 weak
+_ZN15ModelAnmWrapper6updateEv kind:function(arm,size=0x34) addr:0x021700ec
+_ZN15ModelAnmWrapper4playEi kind:function(arm,size=0x5c) addr:0x02170120
+_ZN15ModelAnmWrapper9set_frameElb kind:function(arm,size=0x64) addr:0x0217017c
+_ZN15ModelAnmWrapper14set_frame_stepEl kind:function(arm,size=0x8) addr:0x021701e0
+_ZN15ModelAnmWrapper6resumeEv kind:function(arm,size=0xc) addr:0x021701e8
+_ZN15ModelAnmWrapper5pauseEv kind:function(arm,size=0xc) addr:0x021701f4
+_ZN15ModelAnmWrapper10hold_frameEl kind:function(arm,size=0x3c) addr:0x02170200
+_ZN15ModelAnmWrapper8set_loopEb kind:function(arm,size=0x8) addr:0x0217023c
+_ZN15ModelAnmWrapper12frame_passedEl kind:function(arm,size=0x68) addr:0x02170244
+_ZN15ModelAnmWrapper8finishedEv kind:function(arm,size=0x38) addr:0x021702ac
+_ZN15ModelAnmWrapper10remove_anmEv kind:function(arm,size=0x20) addr:0x021702e4
+_ZN15ModelAnmWrapper5frameEv kind:function(arm,size=0x1c) addr:0x02170304 weak
+_ZN15ModelAnmWrapper10last_frameEv kind:function(arm,size=0x28) addr:0x02170320 weak
+_ZN15ModelAnmWrapper18frame_out_of_rangeEl kind:function(arm,size=0x40) addr:0x02170348
+_ZN15ModelAnmWrapper16prev_frame_storeEv kind:function(arm,size=0x20) addr:0x02170388
+_ZN15ModelAnmWrapper5checkEv kind:function(arm,size=0x4) addr:0x021703a8
+_ZN15ModelAnmChannelC1Ev kind:function(arm,size=0x10) addr:0x021703ac
+_ZN15ModelAnmChannelD1Ev kind:function(arm,size=0x14) addr:0x021703bc
+_ZN15ModelAnmChannel5buildEP13ModelInstancePc kind:function(arm,size=0x88) addr:0x021703d0
+_ZN15ModelAnmChannel7releaseEv kind:function(arm,size=0x38) addr:0x02170458
+_ZN15ModelAnmChannel5checkEv kind:function(arm,size=0x4) addr:0x02170490
+_ZN9HeapArrayI15ModelAnmChannelE5beginEv kind:function(arm,size=0x8) addr:0x02170494 weak
+_ZNK9HeapArrayI15ModelAnmChannelE5beginEv kind:function(arm,size=0x8) addr:0x0217049c weak
+_ZN9HeapArrayI15ModelAnmChannelE3endEv kind:function(arm,size=0x10) addr:0x021704a4 weak
+_ZNK9HeapArrayI15ModelAnmChannelE3endEv kind:function(arm,size=0x10) addr:0x021704b4 weak
+_ZN10FixedArrayI15ModelAnmChannelED1Ev kind:function(arm,size=0x4) addr:0x021704c4 weak
+_ZN10FixedArrayI15ModelAnmChannelED0Ev kind:function(arm,size=0x14) addr:0x021704c8 weak
+_ZN10FixedArrayI15ModelAnmChannelED2Ev kind:function(arm,size=0x4) addr:0x021704dc weak
+_ZN9HeapArrayI15ModelAnmChannelED0Ev kind:function(arm,size=0x58) addr:0x021704e0 weak
+_ZNK9HeapArrayI15ModelAnmChannelEixEm kind:function(arm,size=0xc) addr:0x02170538 weak
+_ZN13SheepMinigameC1EP13MinigameScene kind:function(arm,size=0x50) addr:0x02170544
+_ZN13SheepMinigameD1Ev kind:function(arm,size=0x28) addr:0x02170594
+_ZN13SheepMinigameD0Ev kind:function(arm,size=0x30) addr:0x021705bc
+_ZN13SheepMinigame9next_stepEv kind:function(arm,size=0x9c) addr:0x021705ec
+_Z23sheep_wool_effects_showPK7VecFx32 kind:function(arm,size=0x7c) addr:0x02170688
+_Z24sheep_kemuri_effect_showPK7VecFx32 kind:function(arm,size=0x74) addr:0x02170704
+_ZN13SheepMinigame8load_gfxEv kind:function(arm,size=0x18) addr:0x02170778
+_ZN13SheepMinigame12place_cameraEv kind:function(arm,size=0x5c) addr:0x02170790
+_ZN13SheepMinigame17create_backgroundEv kind:function(arm,size=0x20) addr:0x021707ec
+_ZN13SheepMinigame18release_backgroundEv kind:function(arm,size=0x10) addr:0x0217080c
+_ZN13SheepMinigame12create_nodesEv kind:function(arm,size=0x17c) addr:0x0217081c
+_ZN13SheepMinigame10set_limitsEv kind:function(arm,size=0x24) addr:0x02170998
+_ZN13SheepMinigame10pre_updateEv kind:function(arm,size=0x4) addr:0x021709bc
+_ZN13SheepMinigame11post_updateEv kind:function(arm,size=0x4) addr:0x021709c0
+_Z15sheep_run_speedi kind:function(arm,size=0x38) addr:0x021709c4
+_Z20sheep_run_frame_stepi kind:function(arm,size=0x38) addr:0x021709fc
+_Z17sheep_fanim_framei kind:function(arm,size=0x38) addr:0x02170a34
+_Z17sheep_shear_stagej kind:function(arm,size=0x24) addr:0x02170a6c
+_Z22sheep_ring_points_initv kind:function(arm,size=0xa8) addr:0x02170a90
+_Z22sheep_ring_points_pickP7VecFx32S0_ kind:function(arm,size=0x78) addr:0x02170b38
+_ZN9SheepNodeC1Ev kind:function(arm,size=0x84) addr:0x02170bb0
+_ZN9SheepNodeD1Ev kind:function(arm,size=0x40) addr:0x02170c34
+_ZN9SheepNodeD0Ev kind:function(arm,size=0x48) addr:0x02170c74
+_ZN9SheepNode6updateEv kind:function(arm,size=0x24) addr:0x02170cbc
+_ZN9SheepNode6renderEv kind:function(arm,size=0x14) addr:0x02170ce0
+_ZN9SheepNodenwEm kind:function(arm,size=0x3c) addr:0x02170cf4
+_Z20sheep_progress_limitv kind:function(arm,size=0x8) addr:0x02170d30
+_ZN9SheepNode10load_modelEv kind:function(arm,size=0x9c) addr:0x02170d38
+_ZN9SheepNode10free_modelEv kind:function(arm,size=0x24) addr:0x02170dd4
+_ZN9SheepNode11update_playEv kind:function(arm,size=0x50) addr:0x02170df8
+_ZN9SheepNode4moveEv kind:function(arm,size=0xc4) addr:0x02170e48
+_ZN9SheepNode12update_modelEv kind:function(arm,size=0x94) addr:0x02170f0c
+_ZN9SheepNode12touch_updateEv kind:function(arm,size=0xe4) addr:0x02170fa0
+_ZN9SheepNode8pick_runEv kind:function(arm,size=0x6c) addr:0x02171084
+_ZN9SheepNode13target_passedEv kind:function(arm,size=0x5c) addr:0x021710f0
+_ZN9SheepNode9at_targetEv kind:function(arm,size=0x30) addr:0x0217114c
+_ZN9SheepNode19direction_to_targetEv kind:function(arm,size=0x3c) addr:0x0217117c
+_ZN9SheepNode5shearEv kind:function(arm,size=0x30) addr:0x021711b8
+_ZN9SheepNode9can_shearEv kind:function(arm,size=0x18) addr:0x021711e8
+_ZN9SheepNode13sheared_countEv kind:function(arm,size=0x8) addr:0x02171200
+_ZN9SheepNode18register_callbacksEv kind:function(arm,size=0x24) addr:0x02171208
+_Z26sheep_render_callbacks_setP9NNSG3dRS_ kind:function(arm,size=0x2c) addr:0x0217122c
+_Z21sheep_hotspot_captureP9NNSG3dRS_ kind:function(arm,size=0x6c) addr:0x02171258
+_Z23sheep_sheared_wool_hideP9NNSG3dRS_ kind:function(arm,size=0x70) addr:0x021712c4
+_Z16model_node_indexP9NNSG3dRS_PKc kind:function(arm,size=0x18) addr:0x02171334
+_ZN10KemuriNodeC1Ev kind:function(arm,size=0x50) addr:0x0217134c
+_ZN10KemuriNodeD1Ev kind:function(arm,size=0x14) addr:0x0217139c
+_ZN10KemuriNodeD0Ev kind:function(arm,size=0x1c) addr:0x021713b0
+_ZN10KemuriNodenwEm kind:function(arm,size=0x3c) addr:0x021713cc
+_ZN10KemuriNode12set_positionEPK7VecFx32 kind:function(arm,size=0x10) addr:0x02171408
+_ZN10KemuriNode15pre_update_hookEv kind:function(arm,size=0x4) addr:0x02171418
+_ZN10KemuriNode16post_update_hookEv kind:function(arm,size=0x44) addr:0x0217141c
+_ZN13SheepWoolNodeC1Ev kind:function(arm,size=0x40) addr:0x02171460
+_ZN13SheepWoolNodeD1Ev kind:function(arm,size=0x14) addr:0x021714a0
+_ZN13SheepWoolNodeD0Ev kind:function(arm,size=0x1c) addr:0x021714b4
+_ZN13SheepWoolNodenwEm kind:function(arm,size=0x3c) addr:0x021714d0
+_ZN13SheepWoolNode12set_positionEPK7VecFx32 kind:function(arm,size=0x14) addr:0x0217150c
+_ZN13SheepWoolNode15pre_update_hookEv kind:function(arm,size=0x58) addr:0x02171520
+_ZN13SheepWoolNode16post_update_hookEv kind:function(arm,size=0x24) addr:0x02171578
+_ZN13SheepWoolNode5resetEv kind:function(arm,size=0xe8) addr:0x0217159c
+s_stage_ends kind:data(any) addr:0x02171684 local
+s_unk_021716a0 kind:data(any) addr:0x021716a0 local
+s_frames kind:data(any) addr:0x021716a8 local
+s_head_null kind:data(any) addr:0x021716bc local
+s_closing_frame kind:data(any) addr:0x021716cc local
+s_closing_anim kind:data(any) addr:0x021716e8 local
+s_petted_frame kind:data(any) addr:0x02171704 local
+s_petted_cheek kind:data(any) addr:0x02171720 local
+s_ring_points kind:data(any) addr:0x0217173c local
+s_ring_effects kind:data(any) addr:0x0217178c local
+@11420 kind:data(any) addr:0x021719bc local
+s_camera_positions kind:data(any) addr:0x021719d0 local
+s_closing_camera_positions kind:data(any) addr:0x02171a3c local
+s_camera_targets kind:data(any) addr:0x02171aa8 local
+s_ring_centers kind:data(any) addr:0x02171b14 local
+s_ring_radii kind:data(any) addr:0x02171b80 local
+s_ring_scales kind:data(any) addr:0x02171ba4 local
+s_bottle_x_offsets kind:data(any) addr:0x02171bc8 local
+s_points kind:data(any) addr:0x02171bd4 local
+s_widths kind:data(any) addr:0x02171be0 local
+s_stage_ends kind:data(any) addr:0x02171bec local
+s_speeds kind:data(any) addr:0x02171c00 local
+s_layouts kind:data(any) addr:0x02171c14 local
+ov003_model_stage_table kind:data(byte[18]) addr:0x02171c5c
+s_pool_shapes kind:data(any) addr:0x02171c70 local
+files$15415 kind:data(any) addr:0x02171ca0 local
+@11317 kind:data(any) addr:0x02171cb4 local
+@10567 kind:data(any) addr:0x02171cc0 local
+wool_names kind:data(any) addr:0x02171ccc local
+@10575 kind:data(any) addr:0x02171e5c local
+@10583 kind:data(any) addr:0x02171e68 local
+_ZN9SheepNode8start_xzE kind:data(word) addr:0x02171e74
+body_null$10946 kind:data(any) addr:0x02171e78 local
+__sinit_end_button_node.cpp kind:function(arm,size=0x58) addr:0x02171e88 local
+__sinit_paw_button_node.cpp kind:function(arm,size=0x58) addr:0x02171ee0 local
+.p__sinit_end_button_node.cpp kind:data(word) addr:0x02171f38 local
+.p__sinit_paw_button_node.cpp kind:data(word) addr:0x02171f3c local
+_ZTV8Minigame kind:data(word[7]) addr:0x02171f60
+_ZTV9SingletonI8MinigameE kind:data(word[4]) addr:0x02171f7c weak
+@10607 kind:data(byte[10]) addr:0x02171f8c local
+@10608 kind:data(byte[10]) addr:0x02171f98 local
+_ZTV8HandNode kind:data(word[7]) addr:0x02171fa4
+s_region kind:data(any) addr:0x02171fc0 local
+_ZTV13EndButtonNode kind:data(word[8]) addr:0x02171fd4
+@9755 kind:data(any) addr:0x02172004 local
+@9756 kind:data(any) addr:0x02172014 local
+@9757 kind:data(any) addr:0x02172024 local
+@9758 kind:data(any) addr:0x02172034 local
+@10397 kind:data(any) addr:0x02172044 local
+@10398 kind:data(byte[43]) addr:0x02172070 local
+@10399 kind:data(byte[43]) addr:0x0217209c local
+@10400 kind:data(byte[45]) addr:0x021720c8 local
+@10401 kind:data(byte[45]) addr:0x021720f8 local
+@10402 kind:data(byte[45]) addr:0x02172128 local
+onpu_models kind:data(any) addr:0x02172158 local
+onpu_anm kind:data(any) addr:0x02172170 local
+heart_files kind:data(any) addr:0x02172174 local
+kirakira_files kind:data(any) addr:0x02172180 local
+_ZTV12KirakiraNode kind:data(word[12]) addr:0x0217218c
+_ZTV9HeartNode kind:data(word[12]) addr:0x021721bc
+_ZTV8OnpuNode kind:data(word[12]) addr:0x021721ec
+_ZTV17LoopingEffectNode kind:data(word[12]) addr:0x0217221c
+@10403 kind:data(byte[46]) addr:0x0217224c local
+@10446 kind:data(byte[42]) addr:0x0217227c local
+@10447 kind:data(byte[42]) addr:0x021722a8 local
+@10448 kind:data(byte[42]) addr:0x021722d4 local
+@10480 kind:data(any) addr:0x02172300 local
+@10481 kind:data(any) addr:0x02172328 local
+@10482 kind:data(any) addr:0x02172350 local
+_ZTV19NadenadeClosingNode kind:data(word[7]) addr:0x02172378
+fanim_path kind:data(any) addr:0x02172394 local
+model_path kind:data(any) addr:0x02172398 local
+anim_names kind:data(any) addr:0x0217239c local
+_ZTV12CowMusicNode kind:data(word[7]) addr:0x021723b0
+_ZTV13CowMusicFanim kind:data(word[6]) addr:0x021723cc
+_ZTV12CowMusicAnim kind:data(word[6]) addr:0x021723e4
+_ZTV12CowMusicPart kind:data(word[6]) addr:0x021723fc
+@10370 kind:data(byte[37]) addr:0x02172414 local
+@10369 kind:data(byte[37]) addr:0x0217243c local
+@10368 kind:data(byte[37]) addr:0x02172464 local
+@10367 kind:data(any) addr:0x0217248c local
+@10372 kind:data(byte[41]) addr:0x021724b4 local
+@10366 kind:data(byte[41]) addr:0x021724e0 local
+@10371 kind:data(byte[42]) addr:0x0217250c local
+@11517 kind:data(byte[19]) addr:0x02172538 local
+s_dir kind:data(any) addr:0x0217254c local
+s_dirs kind:data(any) addr:0x02172550 local
+s_model_name kind:data(any) addr:0x02172574 local
+s_anim_names kind:data(any) addr:0x02172578 local
+s_fanim_name kind:data(any) addr:0x02172698 local
+s_cheek_name kind:data(any) addr:0x0217269c local
+_ZTV18NadenadeAnimalNode kind:data(word[7]) addr:0x021726a0
+_ZTV19NadenadeAnimalCheek kind:data(word[6]) addr:0x021726bc
+_ZTV19NadenadeAnimalFanim kind:data(word[6]) addr:0x021726d4
+_ZTV18NadenadeAnimalBody kind:data(word[6]) addr:0x021726ec
+_ZTV18NadenadeAnimalPart kind:data(word[6]) addr:0x02172704
+@11518 kind:data(any) addr:0x0217271c local
+@11519 kind:data(byte[6]) addr:0x02172724 local
+@11520 kind:data(byte[7]) addr:0x0217272c local
+@11521 kind:data(byte[5]) addr:0x02172734 local
+@11522 kind:data(byte[6]) addr:0x0217273c local
+@11523 kind:data(byte[9]) addr:0x02172744 local
+@11524 kind:data(byte[9]) addr:0x02172750 local
+@11525 kind:data(byte[5]) addr:0x0217275c local
+@11526 kind:data(byte[7]) addr:0x02172764 local
+@11527 kind:data(any) addr:0x0217276c local
+@11528 kind:data(byte[1]) addr:0x02172778 local
+@11529 kind:data(byte[11]) addr:0x0217277c local
+@11530 kind:data(byte[14]) addr:0x02172788 local
+@11531 kind:data(byte[19]) addr:0x02172798 local
+@11532 kind:data(byte[1]) addr:0x021727ac local
+@11533 kind:data(byte[11]) addr:0x021727b0 local
+@11534 kind:data(byte[1]) addr:0x021727bc local
+@11535 kind:data(byte[15]) addr:0x021727c0 local
+@11536 kind:data(byte[1]) addr:0x021727d0 local
+@11537 kind:data(byte[11]) addr:0x021727d4 local
+@11538 kind:data(byte[14]) addr:0x021727e0 local
+@11539 kind:data(byte[19]) addr:0x021727f0 local
+@11540 kind:data(byte[1]) addr:0x02172804 local
+@11541 kind:data(byte[11]) addr:0x02172808 local
+@11542 kind:data(byte[1]) addr:0x02172814 local
+@11543 kind:data(byte[15]) addr:0x02172818 local
+@11544 kind:data(byte[1]) addr:0x02172828 local
+@11545 kind:data(byte[11]) addr:0x0217282c local
+@11546 kind:data(byte[14]) addr:0x02172838 local
+@11547 kind:data(byte[19]) addr:0x02172848 local
+@11548 kind:data(byte[1]) addr:0x0217285c local
+@11549 kind:data(byte[11]) addr:0x02172860 local
+@11550 kind:data(byte[1]) addr:0x0217286c local
+@11551 kind:data(byte[13]) addr:0x02172870 local
+@11552 kind:data(byte[1]) addr:0x02172880 local
+@11553 kind:data(byte[11]) addr:0x02172884 local
+@11554 kind:data(byte[14]) addr:0x02172890 local
+@11555 kind:data(byte[19]) addr:0x021728a0 local
+@11556 kind:data(byte[1]) addr:0x021728b4 local
+@11557 kind:data(byte[11]) addr:0x021728b8 local
+@11558 kind:data(byte[1]) addr:0x021728c4 local
+@11559 kind:data(byte[13]) addr:0x021728c8 local
+@11560 kind:data(byte[1]) addr:0x021728d8 local
+@11561 kind:data(byte[11]) addr:0x021728dc local
+@11562 kind:data(byte[14]) addr:0x021728e8 local
+@11563 kind:data(byte[19]) addr:0x021728f8 local
+@11564 kind:data(byte[1]) addr:0x0217290c local
+@11565 kind:data(byte[11]) addr:0x02172910 local
+@11566 kind:data(byte[1]) addr:0x0217291c local
+@11567 kind:data(byte[13]) addr:0x02172920 local
+@11568 kind:data(byte[1]) addr:0x02172930 local
+@11569 kind:data(byte[11]) addr:0x02172934 local
+@11570 kind:data(byte[14]) addr:0x02172940 local
+@11571 kind:data(byte[19]) addr:0x02172950 local
+@11572 kind:data(byte[1]) addr:0x02172964 local
+@11573 kind:data(byte[11]) addr:0x02172968 local
+@11574 kind:data(byte[1]) addr:0x02172974 local
+@11575 kind:data(byte[13]) addr:0x02172978 local
+@11576 kind:data(byte[1]) addr:0x02172988 local
+@11577 kind:data(byte[11]) addr:0x0217298c local
+@11578 kind:data(byte[14]) addr:0x02172998 local
+@11579 kind:data(byte[19]) addr:0x021729a8 local
+@11580 kind:data(byte[1]) addr:0x021729bc local
+@11581 kind:data(byte[11]) addr:0x021729c0 local
+@11582 kind:data(byte[1]) addr:0x021729cc local
+@11583 kind:data(byte[13]) addr:0x021729d0 local
+@11584 kind:data(byte[1]) addr:0x021729e0 local
+@11585 kind:data(byte[11]) addr:0x021729e4 local
+@11586 kind:data(byte[1]) addr:0x021729f0 local
+@11587 kind:data(byte[15]) addr:0x021729f4 local
+@11588 kind:data(byte[14]) addr:0x02172a04 local
+@11589 kind:data(byte[19]) addr:0x02172a14 local
+@11590 kind:data(byte[1]) addr:0x02172a28 local
+@11591 kind:data(byte[13]) addr:0x02172a2c local
+@11592 kind:data(byte[1]) addr:0x02172a3c local
+@11593 kind:data(byte[11]) addr:0x02172a40 local
+@11594 kind:data(byte[1]) addr:0x02172a4c local
+@11595 kind:data(byte[15]) addr:0x02172a50 local
+@11596 kind:data(byte[1]) addr:0x02172a60 local
+@11597 kind:data(byte[15]) addr:0x02172a64 local
+@11598 kind:data(byte[1]) addr:0x02172a74 local
+@11599 kind:data(byte[13]) addr:0x02172a78 local
+@11600 kind:data(any) addr:0x02172a88 local
+@11601 kind:data(any) addr:0x02172a94 local
+@11626 kind:data(byte[1]) addr:0x02172aa0 local
+@11666 kind:data(byte[3]) addr:0x02172aa4 local
+s_offset kind:data(any) addr:0x02172aa8 local
+_ZTV12WordsPawNode kind:data(word[7]) addr:0x02172ad0
+@9798 kind:data(any) addr:0x02172aec local
+@9799 kind:data(any) addr:0x02172af8 local
+@9800 kind:data(any) addr:0x02172b04 local
+@9801 kind:data(any) addr:0x02172b10 local
+@9790 kind:data(byte[21]) addr:0x02172b1c local
+@9791 kind:data(byte[21]) addr:0x02172b34 local
+@9792 kind:data(byte[21]) addr:0x02172b4c local
+@9793 kind:data(byte[21]) addr:0x02172b64 local
+@9830 kind:data(byte[18]) addr:0x02172b7c local
+@9831 kind:data(byte[18]) addr:0x02172b90 local
+_ZTV18MilkingMachineNode kind:data(word[7]) addr:0x02172ba4
+_ZTV15TouchButtonNode kind:data(word[8]) addr:0x02172bc0
+s_region kind:data(any) addr:0x02172bf0 local
+_ZTV13PawButtonNode kind:data(word[8]) addr:0x02172c04
+@9798 kind:data(any) addr:0x02172c34 local
+@9799 kind:data(any) addr:0x02172c40 local
+@9800 kind:data(any) addr:0x02172c4c local
+@9801 kind:data(any) addr:0x02172c58 local
+_ZTV10EffectNode kind:data(word[10]) addr:0x02172c64
+_ZTV15ModelEffectNode kind:data(word[12]) addr:0x02172c8c
+@9778 kind:data(byte[10]) addr:0x02172cbc local
+@9779 kind:data(byte[10]) addr:0x02172cc8 local
+@9823 kind:data(byte[9]) addr:0x02172cd4 local
+@9824 kind:data(byte[10]) addr:0x02172ce0 local
+_ZTV11BadIconNode kind:data(word[10]) addr:0x02172cec
+_ZTV12GoodIconNode kind:data(word[10]) addr:0x02172d14
+_ZTV8IconNode kind:data(word[10]) addr:0x02172d3c
+_ZTV16SpriteEffectNode kind:data(word[10]) addr:0x02172d64
+s_arrow_palette kind:data(any) addr:0x02172d8c local
+s_arrow_tiles kind:data(any) addr:0x02172d90 local
+s_milk_files kind:data(any) addr:0x02172d94 local
+s_frame_files kind:data(any) addr:0x02172dac local
+_ZTV13MilkBottleRow kind:data(word[7]) addr:0x02172ddc
+_ZTV15MilkBottleArray kind:data(word[12]) addr:0x02172df8 weak
+_ZTV10FixedArrayI10MilkBottleE kind:data(word[12]) addr:0x02172e28 weak
+@9793 kind:data(byte[10]) addr:0x02172e58 local
+@9795 kind:data(byte[10]) addr:0x02172e64 local
+@9791 kind:data(byte[10]) addr:0x02172e70 local
+@9789 kind:data(byte[11]) addr:0x02172e7c local
+@9781 kind:data(byte[11]) addr:0x02172e88 local
+@9785 kind:data(byte[11]) addr:0x02172e94 local
+@9794 kind:data(any) addr:0x02172ea0 local
+@9792 kind:data(any) addr:0x02172eac local
+@9790 kind:data(any) addr:0x02172eb8 local
+@9786 kind:data(byte[13]) addr:0x02172ec4 local
+@9788 kind:data(byte[13]) addr:0x02172ed4 local
+@9779 kind:data(byte[13]) addr:0x02172ee4 local
+@9780 kind:data(byte[13]) addr:0x02172ef4 local
+@9782 kind:data(byte[13]) addr:0x02172f04 local
+@9783 kind:data(byte[13]) addr:0x02172f14 local
+@9784 kind:data(byte[13]) addr:0x02172f24 local
+@9778 kind:data(byte[13]) addr:0x02172f34 local
+@9787 kind:data(byte[13]) addr:0x02172f44 local
+@9776 kind:data(byte[14]) addr:0x02172f54 local
+@9777 kind:data(byte[14]) addr:0x02172f64 local
+_ZTV9ModelNode kind:data(word[6]) addr:0x02172f74
+_ZTV20ModelAnmWrapperSlots kind:data(word[12]) addr:0x02172f8c weak
+_ZTV10FixedArrayIP15ModelAnmWrapperE kind:data(word[12]) addr:0x02172fbc weak
+_ZTV9HeapArrayI15ModelAnmChannelE kind:data(word[12]) addr:0x02172fec weak
+_ZTV10FixedArrayI15ModelAnmChannelE kind:data(word[12]) addr:0x0217301c weak
+@11305 kind:data(byte[35]) addr:0x0217304c local
+@11306 kind:data(byte[35]) addr:0x02173070 local
+@11307 kind:data(byte[35]) addr:0x02173094 local
+@11308 kind:data(byte[35]) addr:0x021730b8 local
+@11309 kind:data(byte[35]) addr:0x021730dc local
+@11327 kind:data(any) addr:0x02173100 local
+@11328 kind:data(any) addr:0x02173108 local
+@11398 kind:data(byte[13]) addr:0x02173110 local
+@11399 kind:data(byte[13]) addr:0x02173120 local
+@11400 kind:data(byte[13]) addr:0x02173130 local
+@11401 kind:data(byte[13]) addr:0x02173140 local
+@11402 kind:data(byte[11]) addr:0x02173150 local
+@11403 kind:data(byte[11]) addr:0x0217315c local
+@11404 kind:data(byte[11]) addr:0x02173168 local
+@11405 kind:data(byte[11]) addr:0x02173174 local
+_ZTV13SheepMinigame kind:data(word[7]) addr:0x02173180
+@10733 kind:data(byte[43]) addr:0x0217319c local
+@10734 kind:data(byte[41]) addr:0x021731c8 local
+@10735 kind:data(any) addr:0x021731f4 local
+_ZTV9SheepNode kind:data(word[7]) addr:0x02173214
+@10334 kind:data(any) addr:0x02173230 local
+@10335 kind:data(any) addr:0x02173254 local
+@10336 kind:data(any) addr:0x02173278 local
+_ZTV10KemuriNode kind:data(word[12]) addr:0x0217329c
+@10952 kind:data(byte[42]) addr:0x021732cc local
+_ZTV13SheepWoolNode kind:data(word[12]) addr:0x021732f8
+_ZN9SingletonI8MinigameE10s_instanceE kind:bss addr:0x02173340 weak
+data_ov003_02173344 kind:bss addr:0x02173344
+@9749 kind:bss addr:0x02173348 local
+s_unk_02173354 kind:bss addr:0x02173354 local
+s_watched kind:bss addr:0x02173358 local
+s_unk_0217335c kind:bss addr:0x0217335c local
+@9791 kind:bss addr:0x02173360 local
+s_unk_0217336c kind:bss addr:0x0217336c local
+ov003_sheep_model_globals kind:bss addr:0x02173370

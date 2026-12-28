@@ -1,0 +1,35 @@
+# What the animal feeders (Script.bin 144..180 but the dispensers 146 and 163) do with an item they refuse: an
+# item landing on one starts the feeder's event with the item's stack (Item::land), and a refused item (not the
+# feeder's food, or the feeder already filled) is given back as STACK_STORE into the selected toolbar slot with the
+# thrown item's id and the slot's count + 1, and HELD_SET of the same. Nothing caps it at 99 or checks the slot's item.
+# Here the landing is started with slot B (99 Turnips) selected: slot B and the hand become 100, then 101 Milks, and
+# the game runs on (red tens digit). A player cannot get there: the thrown item comes from the selected slot (one
+# fewer, so the + 1 only gives it back), and the player stays busy for the whole flight (throw-flight-busy), so the
+# selection cannot move before the landing.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/script/field_scene_commands.cpp", "src/game/items/Item.cpp"]
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0x294+24 bytes:00000000646464002a006300",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "key B settle=120",
+    "expect GAME_STATE+0x1F74:1 == 2",
+    "expect GAME_STATE+0xBC:2 == 99",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_FODDER_FEEDER_8} 0x4f 1 100 100 100 0 0",
+    "step 120",
+    "touch 128 96 settle=120",
+    "expect GAME_STATE+0x294+32:2 == 0x4f",
+    "expect GAME_STATE+0x294+34:2 == 100",
+    "expect GAME_STATE+0xBA:2 == 0x4f",
+    "expect GAME_STATE+0xBC:2 == 100",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_FODDER_FEEDER_8} 0x4f 1 100 100 100 0 0",
+    "step 120",
+    "touch 128 96 settle=120",
+    "shot r1-101",
+    "expect GAME_STATE+0x294+34:2 == 101",
+    "write s_frame_count 0",
+    "step 60",
+    "expect s_frame_count > 0",
+]

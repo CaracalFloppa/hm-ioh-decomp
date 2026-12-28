@@ -1,0 +1,48 @@
+# A touch widget pressed on its first and its last pixel and just past them (ui/menu_widget.cpp, update), and a row
+# that is switched off, which no touch finds (system/input/TouchManager.cpp, find_row).
+save = "saves/IoH-newgame.sav"
+covers = ["src/ui/menu_widget.cpp", "src/system/input/TouchManager.cpp"]
+
+steps = [
+    "step 120",
+    "write [PLAYER+0x524] bytes:524946461900000053435220434f44450d0000000000000022ff7f210300000020",
+    "call ScriptVm::parse PLAYER [PLAYER+0x524] 0 -> == 1",
+    "call _Znwm 0x20",
+    "call ManageListNode::next_set 0x21f1cf8 [[g_heap_base]+8]+0x10",
+    # A press on the far corner of a widget, then one pixel past it on each side.
+    { across = "g_touch_x/g_touch_y 100/70 101/70 100/71", do = [
+        "call _ZN10MenuWidgetC2Ev [0x21f1d04]",
+        "call MenuWidget::rect_set [0x21f1d04] 40 50 60 20",
+        "write g_touch_x:2 {g_touch_x}",
+        "write g_touch_y:2 {g_touch_y}",
+        "write g_touch_flags:1 0x18",
+        "call MenuWidget::update_hover [0x21f1d04] -> == {update_hover}",
+    ], rows = [
+        "0x0  0x1  0x1",
+    ] },
+    # The same at its near corner.
+    { across = "g_touch_x/g_touch_y 40/50 39/50 40/49", do = [
+        "call _ZN10MenuWidgetC2Ev [0x21f1d04]",
+        "call MenuWidget::rect_set [0x21f1d04] 40 50 60 20",
+        "write g_touch_x:2 {g_touch_x}",
+        "write g_touch_y:2 {g_touch_y}",
+        "write g_touch_flags:1 0x18",
+        "call MenuWidget::update_hover [0x21f1d04] -> == {update_hover}",
+    ], rows = [
+        "0x0  0x1  0x1",
+    ] },
+    # A row that is switched off is not found under the touch; switched on again it is.
+    "call _Znwm 0x14",
+    "call ManageListNode::next_set 0x21f1cf4 [[g_heap_base]+8]+0x10",
+    "call _ZN12TouchManagerC1Ev [0x21f1d00]",
+    "call _ZN10MenuWidgetC2Ev [0x21f1d04]",
+    "call TouchManager::row_add [0x21f1d00] [0x21f1d04] 0 0 30 30 5",
+    "write [[[0x21f1d00]+4]+0xC]+0x10:1 0",
+    "write g_touch_x:2 25",
+    "write g_touch_y:2 25",
+    "call TouchManager::find_row [0x21f1d00] 5 -> == 0",
+    "write [[[0x21f1d00]+4]+0xC]+0x10:1 1",
+    "write g_touch_x:2 25",
+    "write g_touch_y:2 25",
+    "call TouchManager::find_row [0x21f1d00] 5 -> != 0",
+]

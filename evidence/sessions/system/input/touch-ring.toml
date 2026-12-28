@@ -1,0 +1,42 @@
+# input_update's four passes over the touch panel's ring (system/input/input.cpp's BUG). The panel's own
+# samples go to a ring of one (tpState: samplingBufs at +0x10 sent to its spare TPData at +4, bufSize at +0x14 1,
+# index at +0xC 0), so the game's ring (s_input_state's first 40 bytes: five TPData of x, y, touch, validity, where
+# validity 0 is a sample to calibrate) holds what the session writes, and the newest sample stays 0. The passes then
+# read samples -3, -2, -1 and 0: the touch tests of the first three land on the upper half of s_archive_table (a
+# heap pointer, never 0), g_keys_released and s_keys_repeat (0 with no key down), so samples 3 and 4 are skipped.
+#   1. Sample 0 down and valid (the control): the last pass calibrates it, touch 1 and x a screen pixel (below 256).
+#   2. Samples 3 and 4 down and valid, 0 and 2 down but not valid: touch 0, where the wrapped order (2, 3, 4, 0)
+#      calibrates sample 4 and gives 1.
+#   3. The same with sample 0 up (a lift frame) and the touch position set to 0x7777 first: touch 0 and the position
+#      still 0x7777, an older frame's, where the wrapped order leaves sample 4's.
+save = "saves/IoH-farm.sav"
+covers = ["src/system/input/input.cpp"]
+
+steps = [
+    "step 120",
+    "write tpState+0x14:2 1",
+    "write tpState+0x10 0x020EB4F8",
+    "write tpState+0xC:2 0",
+    "step 2",
+    # 1. the control
+    "write s_input_state bytes:00080008010000000000000000000000000000000000000000000000000000000000000000000000",
+    "call input_update",
+    "expect tpState+0xC:2 == 0",
+    "expect s_input_state+0x2C:2 == 1",
+    "expect s_input_state+0x28:2 < 256",
+    # 2. two valid down samples skipped
+    "write s_input_state bytes:00080008010001000000000000000000000800080100010000080008010000000008000801000000",
+    "expect g_keys_released:2 == 0",
+    "expect s_keys_repeat:2 == 0",
+    "expect s_archive_table+2:2 != 0",
+    "call input_update",
+    "expect tpState+0xC:2 == 0",
+    "expect s_input_state+0x2C:2 == 0",
+    # 3. a lift frame keeps an older frame's position
+    "write s_input_state bytes:00000000000000000000000000000000000800080100010000080008010000000008000801000000",
+    "write s_input_state+0x28:2 0x7777",
+    "call input_update",
+    "expect s_input_state+0x2C:2 == 0",
+    "expect s_input_state+0x28:2 == 0x7777",
+    "expect g_touch_x:2 == 0x7777",
+]

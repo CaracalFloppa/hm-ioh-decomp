@@ -1,0 +1,1048 @@
+src/lib/wifi/gamespy/src/GameSpy/GP/gp.c
+  from src/GameSpy/GP/gp.c
+  = 2642-2644
+  +
+  = 1-434
+  = 436-447
+  = 452-456
+  = 463-1199
+  = 1260-1669
+  + 	if(profile->buddyStatusInfo && (profile->buddyStatusInfo->statusState == GP_OFFLINE))
+  + 	{
+  = 1672 indent 2 tabs
+  + 		status->status = profile->buddyStatusInfo->statusState;
+  = 1678
+  = 1684
+  + 		status->ip = profile->buddyStatusInfo->buddyIp;
+  + 		status->port = profile->buddyStatusInfo->buddyPort;
+  + 		status->quietModeFlags = profile->buddyStatusInfo->quietModeFlags;
+  + 	}
+  = 3359-3360
+  = 1671 indent 2 tabs
+  = 1672 indent 2 tabs
+  = 1673 indent 2 tabs
+  = 1674
+  = 1675 indent 2 tabs
+  = 1676 indent 3 tabs
+  + 		else
+  = 1678 indent 3 tabs
+  = 1679-1680
+  = 1681 indent 2 tabs
+  = 1682 indent 3 tabs
+  + 		else
+  = 1684 indent 3 tabs
+  = 1685-1686
+  = 1675 indent 2 tabs
+  = 1688 indent 3 tabs
+  + 		else
+  = 1678 indent 3 tabs
+  +
+  = 1681 indent 2 tabs
+  = 1693 indent 3 tabs
+  + 		else
+  = 1684 indent 3 tabs
+  = 1696-1697
+  = 1698 indent 2 tabs
+  = 1699 indent 2 tabs
+  = 1700 indent 2 tabs
+  = 1589-1592
+  = 1704-1991
+  = 2161-4318
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gp.h
+  from src/GameSpy/GP/gp.h
+  = 1-42
+  + 	GP_INFO_CACHING_BUDDY_ONLY,
+  = 44-358
+  + 	GP_REGISTERCDKEY_ALREADY_TAKEN
+  = 370-408
+  = 412-517
+  = 519-771
+  = 773-813
+  = 815-1107
+  = 1120-1201
+  = 1239-1631
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpi.c
+  from src/GameSpy/GP/gpi.c
+  = 813-814
+  = 813-814
+  = 1-63
+  + 	iconnection->infoCachingBuddyOnly = GPIFalse;
+  = 65-142
+  = 150-191
+  = 193-197
+  = 200-256
+  = 258-411
+  = 426-535
+  = 560-636
+  + 	case GP_INFO_CACHING_BUDDY_ONLY:
+  + 		iconnection->infoCachingBuddyOnly = GPITrue;
+  = 639-687
+  + 	else if(state == GP_INFO_CACHING_BUDDY_ONLY)
+  + 	{
+  + 		iconnection->infoCachingBuddyOnly = GPIFalse;
+  = 691-709
+  = 711-764
+  = 766-786
+  = 788-806
+  = 809-816
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpi.h
+  from src/GameSpy/GP/gpi.h
+  = 1-33
+  = 37-39
+  + #define GPI_SDKREV (GPI_NEW_AUTH_NOTIFICATION | GPI_NEW_REVOKE_NOTIFICATION | GPI_NEW_STATUS_NOTIFICATION)
+  + #else
+  + #define GPI_SDKREV (GPI_NEW_AUTH_NOTIFICATION | GPI_NEW_REVOKE_NOTIFICATION)
+  = 43-83
+  +   GPIBool infoCachingBuddyOnly;
+  = 85-170
+  = 172-231
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiBuddy.c
+  from src/GameSpy/GP/gpiBuddy.c
+  +
+  +
+  +
+  +
+  = 1-238
+  = 244 indent 2 tabs
+  = 245 indent 2 tabs
+  = 246 indent 2 tabs
+  + 		{
+  = 248 indent 3 tabs
+  = 246 indent 3 tabs
+  = 96
+  = 251 indent 3 tabs
+  = 736
+  + 			{
+  = 254 indent 4 tabs
+  = 255 indent 4 tabs
+  = 256 indent 4 tabs
+  + 			}
+  + 			else
+  = 259 indent 4 tabs
+  = 707-708
+  = 262 indent 2 tabs
+  = 65 indent 2 tabs
+  = 264 indent 2 tabs
+  = 265
+  = 343-347
+  = 271 indent 2 tabs
+  = 158
+  = 273 indent 2 tabs
+  + 		{
+  = 160
+  = 722-724
+  = 279 indent 3 tabs
+  + 		}
+  = 281 indent 2 tabs
+  = 282 indent 2 tabs
+  = 283 indent 2 tabs
+  = 284 indent 2 tabs
+  = 285 indent 3 tabs
+  = 286 indent 2 tabs
+  = 287 indent 2 tabs
+  = 155-156
+  = 290 indent 2 tabs
+  = 291 indent 2 tabs
+  = 292 indent 2 tabs
+  = 293 indent 2 tabs
+  = 285 indent 3 tabs
+  = 295 indent 2 tabs
+  = 296 indent 2 tabs
+  = 155-156
+  = 299 indent 2 tabs
+  = 300 indent 2 tabs
+  = 301 indent 2 tabs
+  = 302 indent 3 tabs
+  + 		else
+  = 304 indent 3 tabs
+  = 305
+  = 306 indent 2 tabs
+  = 355
+  = 308 indent 2 tabs
+  = 309 indent 3 tabs
+  = 723-724
+  = 312 indent 3 tabs
+  = 313 indent 3 tabs
+  = 707-708
+  = 316 indent 2 tabs
+  = 317 indent 2 tabs
+  = 318 indent 2 tabs
+  = 319 indent 3 tabs
+  + 		else
+  = 321 indent 3 tabs
+  = 177-179
+  = 325 indent 2 tabs
+  = 326 indent 2 tabs
+  + 		{
+  = 328 indent 3 tabs
+  = 329 indent 3 tabs
+  = 378-381
+  = 334 indent 3 tabs
+  = 193-194
+  = 337 indent 3 tabs
+  + 		}		break;
+  = 341-445
+  = 244 indent 1 tabs
+  = 245 indent 1 tabs
+  = 453 indent 1 tabs
+  + 	{
+  = 455 indent 2 tabs
+  = 453 indent 2 tabs
+  = 155
+  = 458 indent 2 tabs
+  = 459 indent 2 tabs
+  + 		{
+  = 461 indent 3 tabs
+  = 462 indent 3 tabs
+  = 463 indent 3 tabs
+  = 722-723
+  = 466 indent 3 tabs
+  = 467 indent 2 tabs
+  = 468 indent 2 tabs
+  = 155
+  = 413-414
+  = 472 indent 1 tabs
+  = 473 indent 1 tabs
+  = 474 indent 1 tabs
+  = 475 indent 1 tabs
+  + 	
+  = 477 indent 1 tabs
+  = 67
+  = 479 indent 1 tabs
+  = 480
+  = 481 indent 1 tabs
+  = 67
+  = 483 indent 1 tabs
+  + 	
+  = 485 indent 1 tabs
+  = 67
+  = 487 indent 1 tabs
+  + 	
+  = 489 indent 1 tabs
+  = 67
+  = 491 indent 1 tabs
+  = 492
+  = 493 indent 1 tabs
+  = 67
+  = 495 indent 1 tabs
+  = 496
+  = 497 indent 1 tabs
+  = 67
+  = 499 indent 1 tabs
+  = 500
+  = 501 indent 1 tabs
+  = 67
+  = 503 indent 1 tabs
+  + 	
+  = 505 indent 1 tabs
+  = 67
+  = 507 indent 1 tabs
+  = 508
+  = 509 indent 1 tabs
+  = 510 indent 1 tabs
+  = 67
+  = 512 indent 1 tabs
+  + 	
+  = 514 indent 1 tabs
+  = 515 indent 1 tabs
+  = 67
+  = 517 indent 1 tabs
+  = 518
+  = 519 indent 1 tabs
+  = 520 indent 1 tabs
+  = 67
+  = 522 indent 1 tabs
+  = 523
+  = 524 indent 1 tabs
+  = 525 indent 1 tabs
+  = 67
+  = 527 indent 1 tabs
+  = 528
+  = 529 indent 1 tabs
+  = 67
+  = 531 indent 1 tabs
+  = 532
+  = 533 indent 1 tabs
+  = 67
+  = 535 indent 1 tabs
+  + 	
+  = 325 indent 1 tabs
+  = 538 indent 1 tabs
+  + 	{
+  = 540 indent 2 tabs
+  = 541 indent 2 tabs
+  = 542 indent 2 tabs
+  = 155-156
+  = 545 indent 2 tabs
+  = 546 indent 2 tabs
+  = 547 indent 2 tabs
+  = 548
+  = 549 indent 2 tabs
+  + 	}	return GP_NO_ERROR;
+  = 553-555
+  +
+  +
+  +
+  = 652-1064
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiBuddy.h
+  from src/GameSpy/GP/gpiBuddy.h
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiBuffer.c
+  from src/GameSpy/GP/gpiBuffer.c
+  = 458-459
+  = 458-459
+  = 1-453
+  = 516 indent 3 tabs
+  = 518 indent 3 tabs
+  = 454-766
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiBuffer.h
+  from src/GameSpy/GP/gpiBuffer.h
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiCallback.c
+  from src/GameSpy/GP/gpiCallback.c
+  +
+  +
+  +
+  +
+  = 1-277
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiCallback.h
+  from src/GameSpy/GP/gpiCallback.h
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiConnect.c
+  from src/GameSpy/GP/gpiConnect.c
+  = 20-21
+  = 20-21
+  = 1-489
+  + 	int useAlternateEncoding = 1;
+  = 491-791
+  = 805-853
+  + 	if(profile->buddyStatus && !iconnection->infoCachingBuddyOnly)
+  + 	{
+  = 860-863
+  + 	if (profile->buddyStatusInfo && !iconnection->infoCachingBuddyOnly)
+  + 	{
+  = 867-877
+  = 880-886
+  + 	//    (we only cache buddies and the user is not a buddy)
+  = 888
+  + 		(iconnection->infoCachingBuddyOnly==GPITrue && !profile->buddyStatus && !profile->buddyStatusInfo))
+  = 890-988
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiConnect.h
+  from src/GameSpy/GP/gpiConnect.h
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiInfo.c
+  from src/GameSpy/GP/gpiInfo.c
+  +
+  +
+  +
+  +
+  = 1-1286
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiInfo.h
+  from src/GameSpy/GP/gpiInfo.h
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiKeys.c
+  from src/GameSpy/GP/gpiKeys.c
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiKeys.h
+  from src/GameSpy/GP/gpiKeys.h
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiOperation.c
+  from src/GameSpy/GP/gpiOperation.c
+  +
+  +
+  +
+  +
+  = 1-363
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiOperation.h
+  from src/GameSpy/GP/gpiOperation.h
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiPS3.h
+  from src/GameSpy/GP/gpiPS3.h
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiPeer.c
+  from src/GameSpy/GP/gpiPeer.c
+  = 504-505
+  = 504-505
+  = 1-1308
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiPeer.h
+  from src/GameSpy/GP/gpiPeer.h
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiProfile.c
+  from src/GameSpy/GP/gpiProfile.c
+  = 877-878
+  = 877-878
+  = 1-87
+  = 89-91
+  + 		4,
+  = 93-1110
+  + 	return ((profile && !profile->cache && !profile->buddyStatus && !profile->buddyStatusInfo && !profile->peerSig && !profile->authSig)) ? GPITrue:GPIFalse;
+  = 1112-1120
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiProfile.h
+  from src/GameSpy/GP/gpiProfile.h
+  = 1-75
+  = 79-87
+  = 89-203
+  + #endif
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiSearch.c
+  from src/GameSpy/GP/gpiSearch.c
+  = 26-27
+  = 26-27
+  = 1-238
+  = 281-624
+  = 650-817
+  = 578-579
+  = 820-891
+  = 894-909
+  = 912-1656
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiSearch.h
+  from src/GameSpy/GP/gpiSearch.h
+  = 1-31
+  = 33-46
+  = 49-82
+  = 94-172
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiTransfer.c
+  from src/GameSpy/GP/gpiTransfer.c
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiTransfer.h
+  from src/GameSpy/GP/gpiTransfer.h
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiUnique.c
+  from src/GameSpy/GP/gpiUnique.c
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiUnique.h
+  from src/GameSpy/GP/gpiUnique.h
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiUtility.c
+  from src/GameSpy/GP/gpiUtility.c
+  = 1-35
+  = 400-401
+  = 400-401
+  = 36-90
+  = 143-407
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiUtility.h
+  from src/GameSpy/GP/gpiUtility.h
+  = 1-24
+  + #define GPI_READ_SIZE                  (2 * 1024)
+  = 26-127
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsAvailable.c
+  from src/GameSpy/common/gsAvailable.c
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsCrypt.c
+  from src/GameSpy/common/gsCrypt.c
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsLargeInt.c
+  from src/GameSpy/common/gsLargeInt.c
+  = 91-93
+  = 5-7
+  = 3-1904
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsMemory.c
+  from src/GameSpy/common/gsMemory.c
+  = 1-114
+  + static MemManagerCallbacks memmanagercallbacks;
+  = 133-1774
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsPlatformUtil.c
+  from src/GameSpy/common/gsPlatformUtil.c
+  = 1-17
+  + 	#include "nitro/gsTimerNitro.c"
+  = 18-1897
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsRC4.c
+  from src/GameSpy/common/gsRC4.c
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsSHA1.c
+  from src/GameSpy/common/gsSHA1.c
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsSSL.c
+  from src/GameSpy/common/gsSSL.c
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsUdpEngine.c
+  from src/GameSpy/common/gsUdpEngine.c
+  = 5-6
+  = 5-8
+  = 3-1171
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsXML.c
+  from src/GameSpy/common/gsXML.c
+
+src/lib/wifi/gamespy/src/GameSpy/darray.c
+  from src/GameSpy/darray.c
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttp.h
+  from src/GameSpy/ghttp/ghttp.h
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpASCII.h
+  from src/GameSpy/ghttp/ghttpASCII.h
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpBuffer.c
+  from src/GameSpy/ghttp/ghttpBuffer.c
+  = 17-18
+  = 17-18
+  = 1-561
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpBuffer.h
+  from src/GameSpy/ghttp/ghttpBuffer.h
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpCallbacks.c
+  from src/GameSpy/ghttp/ghttpCallbacks.c
+  +
+  +
+  +
+  +
+  = 1-114
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpCallbacks.h
+  from src/GameSpy/ghttp/ghttpCallbacks.h
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpCommon.c
+  from src/GameSpy/ghttp/ghttpCommon.c
+  = 44-45
+  = 44-45
+  = 1-299
+  = 315 indent 1 tabs
+  = 317-383
+  = 404 indent 1 tabs
+  = 406-446
+  + 		connection->encryptor.mSessionEstablished == GHTTPTrue)
+  = 449-597
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpCommon.h
+  from src/GameSpy/ghttp/ghttpCommon.h
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpConnection.c
+  from src/GameSpy/ghttp/ghttpConnection.c
+  +
+  +
+  +
+  +
+  = 1-223
+  = 235-329
+  = 227 indent 1 tabs
+  + 	{
+  = 231 indent 2 tabs
+  + 		gsifree(connection->handle);
+  = 149 indent 2 tabs
+  + 	}
+  = 338-424
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpConnection.h
+  from src/GameSpy/ghttp/ghttpConnection.h
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpEncryption.c
+  from src/GameSpy/ghttp/ghttpEncryption.c
+  = 1-15
+  = 30-55
+  = 69
+  + 		connection->encryptor.mInitFunc    = ghttpEncryptorSslInitFunc;
+  + 		connection->encryptor.mCleanupFunc = ghttpEncryptorSslCleanupFunc;
+  + 		connection->encryptor.mEncryptFunc = ghttpEncryptorSslEncryptFunc;
+  + 		connection->encryptor.mDecryptFunc = ghttpEncryptorSslDecryptFunc;
+  = 75
+  = 77
+  = 81-108
+  + GHIEncryptionResult ghttpEncryptorSslInitFunc(struct GHIConnection * connection,
+  = 110-132
+  + GHIEncryptionResult ghttpEncryptorSslInitFunc(struct GHIConnection * connection,
+  = 134-154
+  + GHIEncryptionResult ghttpEncryptorSslCleanupFunc(struct GHIConnection * connection,
+  = 156-163
+  + GHIEncryptionResult ghttpEncryptorSslEncryptFunc(struct GHIConnection * connection,
+  = 165-201
+  + GHIEncryptionResult ghttpEncryptorSslDecryptFunc(struct GHIConnection * connection,
+  = 203-311
+  = 680-682
+  = 684-688
+  = 690-693
+  = 695-891
+  + GHIEncryptionResult ghttpEncryptorSslInitFunc(struct GHIConnection * connection,
+  = 893-895
+  = 963-964
+  = 896-918
+  = 381
+  = 924-926
+  = 966-1026
+  = 926-933
+  + GHIEncryptionResult ghttpEncryptorSslCleanupFunc(struct GHIConnection * connection,
+  = 935-945
+  = 947-957
+  = 1035-1037
+  + GHIEncryptionResult ghttpEncryptorSslEncryptFunc(struct GHIConnection * connection,
+  = 1039-1137
+  + GHIEncryptionResult ghttpEncryptorSslDecryptFunc(struct GHIConnection * connection,
+  = 1139-1749
+  = 1782-1786
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpEncryption.h
+  from src/GameSpy/ghttp/ghttpEncryption.h
+  = 1-79
+  = 81
+  = 91-94
+  = 96-103
+  + GHIEncryptionResult ghttpEncryptorSslInitFunc(struct GHIConnection * connection,
+  = 105
+  + GHIEncryptionResult ghttpEncryptorSslCleanupFunc(struct GHIConnection * connection,
+  = 107-108
+  + GHIEncryptionResult ghttpEncryptorSslEncryptFunc(struct GHIConnection * connection,
+  = 113-117
+  + GHIEncryptionResult ghttpEncryptorSslDecryptFunc(struct GHIConnection * connection,
+  = 119-123
+  = 134-137
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpMain.c
+  from src/GameSpy/ghttp/ghttpMain.c
+  = 1-33
+  = 35-69
+  + 		case 402: /* The game's jump table has one more label in 401 to 410 that shares default. 402 and 405 to 409 all give the same bytes; 402 stands for it. */
+  = 70-1485
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpMain.h
+  from src/GameSpy/ghttp/ghttpMain.h
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpPost.c
+  from src/GameSpy/ghttp/ghttpPost.c
+  = 19-20
+  = 19-20
+  = 1-1048
+  = 1009-1010
+  = 1077-1087
+  = 204-205
+  = 1052-1074
+  = 1088-1436
+  = 1455
+  = 961
+  = 1457-1473
+  = 1437
+  = 583-584
+  = 1441-1454
+  = 1474-1643
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpPost.h
+  from src/GameSpy/ghttp/ghttpPost.h
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpProcess.c
+  from src/GameSpy/ghttp/ghttpProcess.c
+  = 206-207
+  = 206-207
+  = 1-137
+  + 		ghttpSetRequestEncryptionEngine(connection->request, GHTTPEncryptionEngine_GameSpy);
+  = 145-154
+  = 172-453
+  + 	// Init the encryption engine (it queues the client hello)
+  + 	if (connection->encryptor.mInitialized == GHTTPFalse)
+  = 456-460
+  + 		GS_ASSERT(connection->encryptor.mInitFunc != NULL);
+  = 162
+  +
+  = 163-164
+  = 166-171
+  +
+  = 508 indent 1 tabs
+  = 509 indent 1 tabs
+  = 510 indent 1 tabs
+  + 	{
+  = 512 indent 2 tabs
+  = 513 indent 3 tabs
+  = 514
+  = 515 indent 2 tabs
+  = 1147
+  = 517 indent 2 tabs
+  = 985-986
+  = 520 indent 2 tabs
+  = 59-60
+  + 	// Get data
+  = 921-922
+  + 	
+  = 527 indent 1 tabs
+  = 528 indent 1 tabs
+  = 529 indent 1 tabs
+  = 127-128
+  = 167 indent 2 tabs
+  = 130-132
+  = 536 indent 1 tabs
+  = 933-934
+  = 539 indent 2 tabs
+  = 540 indent 2 tabs
+  = 541 indent 2 tabs
+  = 985-986
+  = 544 indent 2 tabs
+  = 545 indent 2 tabs
+  = 530-535
+  = 552 indent 2 tabs
+  = 474-480
+  = 561-583
+  = 423
+  = 586-666
+  + 		if (connection->encryptor.mEngine != GHTTPEncryptionEngine_None)
+  = 669-936
+  + 		if (connection->encryptor.mEngine != GHTTPEncryptionEngine_None)
+  = 939-1343
+  + 	const int BUFFER_LEN = 4096;
+  + 	char *buffer;
+  = 1345-1352
+  + 	buffer = gsimalloc(BUFFER_LEN);
+  +
+  + 	if (buffer == NULL)
+  = 127-128
+  = 1537 indent 2 tabs
+  = 130-132
+  = 919-920
+  + 	bufferLen = BUFFER_LEN;
+  = 1356-1360
+  + 		goto end;
+  = 928
+  + 		goto end;
+  = 930-936
+  + 		if (connection->encryptor.mEngine != GHTTPEncryptionEngine_None)
+  = 538-541
+  + 				goto end;
+  = 543-548
+  + 				goto end;
+  = 1385-1391
+  + 				goto end;
+  = 1393-1487
+  + 			goto end;
+  = 1489-1502
+  + 				goto end;
+  = 1504-1552
+  + 				goto end;
+  = 1554-1581
+  + 				goto end;
+  = 1583-1591
+  + 					goto end;
+  = 1593-1620
+  + 			goto end;
+  = 1622-1632
+  + 			goto end;
+  = 1634-1651
+  + 	end:
+  + 	gsifree(buffer);
+  = 1652-1661
+  + 	const int BUFFER_LEN = 8192;
+  + 	char *buffer;
+  = 1663-1669
+  + 	buffer = gsimalloc(BUFFER_LEN);
+  +
+  + 	if (buffer == NULL)
+  = 127-128
+  = 1537 indent 2 tabs
+  = 130-132
+  = 1670-1673
+  + 		bufferLen = BUFFER_LEN;
+  = 1675-1679
+  + 			goto end;
+  = 1681
+  + 			goto end;
+  = 1683-1690
+  + 			goto end;
+  = 1692-1695
+  + 		if (connection->encryptor.mEngine != GHTTPEncryptionEngine_None)
+  = 1698-1704
+  + 				goto end;
+  = 1706-1714
+  + 				goto end;
+  = 1716-1726
+  + 					goto end;
+  = 1728-1734
+  + 				goto end;
+  = 1736-1739
+  + 	end:
+  + 	gsifree(buffer);
+  = 1740
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpProcess.h
+  from src/GameSpy/ghttp/ghttpProcess.h
+
+src/lib/wifi/gamespy/src/GameSpy/gstats/gbucket.c
+  from src/GameSpy/gstats/gbucket.c
+  = 1-105
+  = 242-244
+  = 30-31
+  = 106-396
+
+src/lib/wifi/gamespy/src/GameSpy/gstats/gstats.c
+  from src/GameSpy/gstats/gstats.c
+
+src/lib/wifi/gamespy/src/GameSpy/gt2/gt2Main.c
+  from src/GameSpy/gt2/gt2Main.c
+  = 39-40
+  = 1-20
+  + static GT2Bool calling_closeall = GT2False;
+  = 20-308
+  + 	if (calling_closeall == GT2True)
+  = 79-80
+  + 	calling_closeall = GT2True;
+  +
+  = 309
+  +
+  + 	calling_closeall = GT2False;
+  = 310-477
+
+src/lib/wifi/gamespy/src/GameSpy/gt2/gt2Message.c
+  from src/GameSpy/gt2/gt2Message.c
+  = 1-964
+  + 		message += GTI2_MAGIC_STRING_LEN;
+  + 		actualMessage += GTI2_MAGIC_STRING_LEN;
+  + 		actualLength -= GTI2_MAGIC_STRING_LEN;
+  = 968-1802
+  +
+  + /* IoH's revision of GameSpy's gt2Message.c (noted at the end so the asserts keep their __LINE__): the vendored
+  +  * GameSpy tree's copy with one difference, the shape retail has. gti2HandleMessage steps past an unreliable app
+  +  * message's second magic string by GTI2_MAGIC_STRING_LEN (message, actualMessage and actualLength alike) where the
+  +  * vendored copy moves by socket->protocolOffset. */
+
+src/lib/wifi/gamespy/src/GameSpy/gt2/gt2Socket.c
+  from src/GameSpy/gt2/gt2Socket.c
+  = 1-439
+  = 436-528
+  +
+  + /* IoH's revision of GameSpy's gt2Socket.c (noted at the end so any asserts keep their __LINE__): the vendored GameSpy
+  +  * tree's copy with one difference, the shape retail has. gti2SocketSend's send-error chain tests WSAENOBUFS /
+  +  * WSAEWOULDBLOCK twice in a row (retail compares -42 and -6, returns GT2True, then compares the same pair again
+  +  * before WSAEMSGSIZE); what the second test was written as in GameSpy's source is unknown, so it is written as the
+  +  * same else-if repeated. */
+
+src/lib/wifi/gamespy/src/GameSpy/gt2/gt2Utility.c
+  from src/GameSpy/gt2/gt2Utility.c
+  = 21-22
+  +
+  = 1-421
+  +
+  + /* IoH's revision of GameSpy's gt2Utility.c (noted at the end, as for the other GameSpy revisions): the 12-2007 file,
+  +  * whose gt2StringToAddress starts srcIP at 0 (DWC's bundled copy does not), three lines lower: retail's assert in
+  +  * gt2StringToAddress passes line 129 where the vendored file has it at 126. Nothing pins where the lines were; they
+  +  * stand at the top, as the GP files' 4-line shift does. */
+
+src/lib/wifi/gamespy/src/GameSpy/md5c.c
+  from src/GameSpy/md5c.c
+
+src/lib/wifi/gamespy/src/GameSpy/natneg/NATify.c
+  from src/GameSpy/natneg/NATify.c
+  = 11-12
+  = 11-12
+  = 1-383
+
+src/lib/wifi/gamespy/src/GameSpy/natneg/natneg.c
+  from src/GameSpy/natneg/natneg.c
+
+src/lib/wifi/gamespy/src/GameSpy/natneg/nninternal.h
+  from src/GameSpy/natneg/nninternal.h
+  + /* IoH's natneg internal header: the vendored GameSpy tree's copy with Nintendo's retry and wait values, as DWC's
+  +  * bundled copy (vendor/nitro-dwc/include/gs/natneg/nninternal.h) has them: PING_RETRY_COUNT 12 and
+  +  * PARTNER_WAIT_TIME 10000, the constants retail ov008's SendPingPacket and ProcessInitPacket use. */
+  = 1-19
+  + #define PING_RETRY_COUNT 12
+  = 21
+  + #define PARTNER_WAIT_TIME 10000
+  = 23-109
+
+src/lib/wifi/gamespy/src/GameSpy/nonport.c
+  from src/GameSpy/nonport.c
+
+src/lib/wifi/gamespy/src/GameSpy/qr2/qr2.c
+  from src/GameSpy/qr2/qr2.c
+  = 1-181
+  = 183-409
+  = 429-440
+  = 442-587
+  = 590-763
+  = 783-1248
+  + 		if (qrec->nn_callback)
+  + 		{
+  + 			qrec->nn_callback((int)ntohl((unsigned int)cookie), qrec->udata); 
+  = 1273-1425
+  = 1434-1461
+  = 1480-1753
+
+src/lib/wifi/gamespy/src/GameSpy/qr2/qr2.h
+  from src/GameSpy/qr2/qr2.h
+  = 1-196
+  = 202-205
+  = 211-398
+  = 403-453
+
+src/lib/wifi/gamespy/src/GameSpy/qr2/qr2regkeys.c
+  from src/GameSpy/qr2/qr2regkeys.c
+
+src/lib/wifi/gamespy/src/GameSpy/serverbrowsing/sb_internal.h
+  from src/GameSpy/serverbrowsing/sb_internal.h
+  = 1-323
+  = 325-450
+  +
+  + /* IoH's revision of GameSpy's sb_internal.h (Server Browsing 2.06.00, before 2.06.01's ACE connect): struct
+  +  * _ServerBrowser has no ConnectCallback (retail's ServerBrowserNewA stores BrowserCallback at +0x838 and instance at
+  +  * +0x83C of a 0x840-byte allocation). */
+
+src/lib/wifi/gamespy/src/GameSpy/serverbrowsing/sb_queryengine.c
+  from src/GameSpy/serverbrowsing/sb_queryengine.c
+  = 15-16
+  = 15-16
+  = 1-700
+
+src/lib/wifi/gamespy/src/GameSpy/serverbrowsing/sb_server.c
+  from src/GameSpy/serverbrowsing/sb_server.c
+
+src/lib/wifi/gamespy/src/GameSpy/serverbrowsing/sb_serverbrowsing.c
+  from src/GameSpy/serverbrowsing/sb_serverbrowsing.c
+  = 1-2
+  = 4-116
+  = 118-145
+  = 147-284
+  = 341-445
+  = 447-681
+  +
+  + /* IoH's revision of GameSpy's sb_serverbrowsing.c (noted at the end, as for the other GameSpy revisions): Server
+  +  * Browsing 2.06.00 (08-06-2007), before 2.06.01's ServerBrowserConnectToServer (ACE NAT negotiation, 11-05-2007) and
+  +  * 2.06.02's NNFreeNegotiateList in ServerBrowserFree, the same pre-ACE revision as IoH's qr2.c. So no natneg.h, no
+  +  * NatNegProgressCallback / NatNegCompletedCallback / ServerBrowserConnectToServer, ServerBrowserNewA stores no
+  +  * ConnectCallback, ServerBrowserFree frees no negotiate list and ServerBrowserThink calls no NNThink, as in retail.
+  +  * sb_internal.h beside it has no ConnectCallback field (sizeof 0x840). */
+
+src/lib/wifi/gamespy/src/GameSpy/serverbrowsing/sb_serverlist.c
+  from src/GameSpy/serverbrowsing/sb_serverlist.c
+
+src/lib/wifi/setup/md5.c
+  from src/GameSpy/md5c.c
+  = 1-21
+  +    documentation and/or software.
+  = 2-3
+  + /* md5.c: the AtermStation setup's copy of the RSA Data Security, Inc. MD5 Message-Digest Algorithm (included by
+  +  * atermset.c), with NEC's MY_ prefix on the context and the three calls and its MD5Encode (one call over a buffer).
+  +  * Derived from the RSA Data Security, Inc. MD5 Message-Digest Algorithm. */
+  = 28
+  = 27
+  +
+  + typedef struct
+  + {
+  +     u32 state[4];   /* state (ABCD) */
+  +     u32 count[2];   /* number of bits, modulo 2^64 (lsb first) */
+  +     u8 buffer[64];  /* input buffer */
+  + } MY_MD5_CTX;
+  = 35-54
+  + static void MD5Transform(u32 state[4], u8 block[64]);
+  + static void Encode(u8 *output, u32 *input, unsigned int len);
+  + static void Decode(u32 *output, u8 *input, unsigned int len);
+  + static void MD5_memcpy(u8 *output, u8 *input, unsigned int len);
+  + static void MD5_memset(u8 *output, int value, unsigned int len);
+  +
+  + static u8 PADDING[64] = {
+  = 62-81
+  +     (a) += F ((b), (c), (d)) + (x) + (u32)(ac); \
+  = 83-86
+  +     (a) += G ((b), (c), (d)) + (x) + (u32)(ac); \
+  = 88-91
+  +     (a) += H ((b), (c), (d)) + (x) + (u32)(ac); \
+  = 93-96
+  +     (a) += I ((b), (c), (d)) + (x) + (u32)(ac); \
+  = 98-102
+  = 101-103
+  + static void MY_MD5Init(MY_MD5_CTX *context)
+  = 105-118
+  + static void MY_MD5Update(MY_MD5_CTX *context, u8 *input, unsigned int inputLen)
+  = 124-130
+  +   if ((context->count[0] += ((u32)inputLen << 3)) < ((u32)inputLen << 3))
+  = 132
+  +   context->count[1] += ((u32)inputLen >> 29);
+  +
+  = 135
+  +
+  = 137-139
+  +     MD5_memcpy(&context->buffer[index], input, partLen);
+  +     MD5Transform(context->state, context->buffer);
+  +
+  = 143
+  +       MD5Transform(context->state, &input[i]);
+  +
+  = 146-149
+  +
+  = 151
+  +   MD5_memcpy(&context->buffer[index], &input[i], inputLen - i);
+  = 154-158
+  + static void MY_MD5Final(u8 digest[16], MY_MD5_CTX *context)
+  + {
+  +   u8 bits[8];
+  +   unsigned int index;
+  = 166-167
+  +   Encode(bits, context->count, 8);
+  = 169-172
+  +   MY_MD5Update(context, PADDING, (index < 56) ? (56 - index) : (120 - index));
+  +
+  = 176
+  +   MY_MD5Update(context, bits, 8);
+  = 178-179
+  +   Encode(digest, context->state, 16);
+  +
+  = 182-183
+  +   MD5_memset((u8 *)context, 0, sizeof(*context));
+  = 185-188
+  + static void MD5Transform(u32 state[4], u8 block[64])
+  + {
+  +   u32 a = state[0], b = state[1], c = state[2], d = state[3], x[16];
+  = 192-273
+  +   MD5_memset ((u8 *)x, 0, sizeof (x));
+  = 114-115
+  + /* Encodes input (u32) into output (u8). Assumes len is
+  = 278-279
+  + static void Encode(u8 *output, u32 *input, unsigned int len)
+  + {
+  +   unsigned int j;
+  +
+  +   for (j = 0; j < len; j += 4) {
+  +     output[j] = (u8)(*input & 0xff);
+  +     output[j+1] = (u8)((*input >> 8) & 0xff);
+  +     output[j+2] = (u8)((*input >> 16) & 0xff);
+  +     output[j+3] = (u8)((*input >> 24) & 0xff);
+  +     input++;
+  = 289-291
+  + /* Decodes input (u8) into output (u32). Assumes len is
+  = 278-279
+  + static void Decode(u32 *output, u8 *input, unsigned int len)
+  + {
+  +   unsigned int j;
+  +
+  +   for (j = 0; j < len; j += 4) {
+  +     *output = ((u32)input[j]) | (((u32)input[j+1]) << 8) |
+  +       (((u32)input[j+2]) << 16) | (((u32)input[j+3]) << 24);
+  +     output++;
+  = 289-291
+  = 304-305
+  + static void MD5_memcpy(u8 *output, u8 *input, unsigned int len)
+  + {
+  = 331 indent 2 spaces
+  = 332
+  = 311
+  +     output[i] = input[i];
+  = 313-316
+  + static void MD5_memset(u8 *output, int value, unsigned int len)
+  + {
+  = 331 indent 2 spaces
+  = 332
+  = 311
+  +     ((char *)output)[i] = (char)value;
+  = 114-115
+  + /* The MD5 digest of srclen bytes. */
+  + static void MD5Encode(u8 *digest, u8 *psrc, int srclen)
+  + {
+  +   MY_MD5_CTX context;
+  +
+  +   MY_MD5Init(&context);
+  +   MY_MD5Update(&context, psrc, srclen);
+  +   MY_MD5Final(digest, &context);
+  + }

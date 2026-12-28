@@ -1,0 +1,59 @@
+# With no tool slot selected nothing in memory may count as the slot's tool (game/player/player_base.cpp). The number is
+# then 255, whose place in the row of slots is the Refrigerator's page 9 slot 12 (GameState + 0xE88): a tool lies there.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/player/player_base.cpp"]
+
+steps = [
+    "step 120",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_EXIT_WEST_TOWN_TO_RANCH} 0 0 0 0 0 0 0",
+    "step 900",
+    "expect GAME_STATE+0x44 == 8",
+    # The clock and the animals stand still, and so does the farmer: his own update is his base class's, which does
+    # nothing, so that each step below is one call and nothing else moves him. He acts on a copy of the field scene: an
+    # event he starts is seen there.
+    "write game_clock_paused:1 1",
+    "write GAME_STATE+0xc7b8:1 1",
+    "write GAME_STATE+0xB2 bytes:0000000000000000ffff0000",
+    "write GAME_STATE+0x294 bytes:0000000000000000ffff00000000000000000000ffff00000000000000000000ffff00000000000000000000ffff0000",
+    "call GameState::rucksack_clear GAME_STATE",
+    "write GAME_STATE+0x1f74:1 0xff",
+    "call Player::action_cancel FARMER {ACTION_CANCEL:x} -> == 1",
+    "step 60",
+    "call memcpy 0x21f2ad0 _ZTV10PlayerUser+8 0x40",
+    "call memcpy 0x21f2ad8 _ZTV10ObjectNode+0x10 4",
+    "write FARMER 0x21f2ad0",
+    "call memcpy 0x21f2280 FIELD 0x844",
+    "write FARMER+0x258 0x21f2280",
+    "call memcpy 0x21f1c00 FARMER 0x638",
+    "call PlayerMotion::set_cell FARMER+0x24 {PLAYER_ANIM_IDLE:x} 0",
+    "call PlayerMotion::set_motion FARMER+0x24 6",
+    "call PlayerMotion::load_step FARMER+0x24",
+    "call PlayerMotion::load_step FARMER+0x24",
+    "call PlayerMotion::load_step FARMER+0x24",
+    "call PlayerMotion::load_step FARMER+0x24",
+    "call PlayerMotion::load_step FARMER+0x24",
+    "call PlayerMotion::load_step FARMER+0x24",
+    "expect FARMER+0x228 == 4",
+    "expect FARMER+0x218 == 6",
+    "write GAME_STATE+0x38 bytes:000000000000000000d00900",
+    "write GAME_STATE+0xc82c 0",
+    "write GAME_STATE+0x1f74:1 0xff",
+    "write GAME_STATE+0x14:1 0xc",
+    "write GAME_STATE+0x15:1 0",
+    "write GAME_STATE+0x10 0",
+    "write GAME_STATE+0x18 1",
+    # A Hammer with three Greens there does not make the work lighter.
+    "write GAME_STATE+0xe88 bytes:c00000000000000002000100",
+    "write GAME_STATE+0x58:2 0x64",
+    "call Player::action_stamina_cost FARMER {ACTION_HAMMER_USE:x}",
+    "expect GAME_STATE+0x58:2 == 0x61",
+    # Four Purples there pay nothing.
+    "write GAME_STATE+0xe88 bytes:040000000000000002000100",
+    "write GAME_STATE+0x64 0x64",
+    "write GAME_STATE+0xc82c 0x14",
+    "write GAME_STATE+0xc82c+4 0",
+    "call Player::purple_wonderful_payout FARMER",
+    "expect GAME_STATE+0x64 == 0x64",
+    "expect GAME_STATE+0xc82c == 0x14",
+    "expect GAME_STATE+0xc82c+4 == 0",
+]

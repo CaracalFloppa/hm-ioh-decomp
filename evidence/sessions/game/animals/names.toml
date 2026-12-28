@@ -1,0 +1,22 @@
+[names]
+# The first three live nodes of POOL_ANIMAL_ACTOR: the field's animals in the order of their records.
+ANIMAL_1 = "[[[g_object_manager+0xA0]+4]+0xC]"
+ANIMAL_2 = "[ANIMAL_1+0xC]"
+ANIMAL_3 = "[ANIMAL_2+0xC]"
+# The animals' manager.
+HERD = "[_ZN9SingletonI13AnimalManagerE10s_instanceE]"
+
+[blocks]
+# The animals leave the field, and nobody holds one.
+animals_leave = { do = [
+    "call ScriptActorPool::release_all HERD+4",
+    "write FARMER+0x24c 0",
+    "write ANIMAL_1+0x10:1 1",
+    "step 4",
+] }
+
+# He stands and isn't in a jump.
+farmer_stands_idle = { do = [
+    "write FARMER+0x224 {PLAYER_ANIM_IDLE:x}",
+    "write FARMER+0x38c:2 0",
+] }

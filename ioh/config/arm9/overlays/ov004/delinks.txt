@@ -1,0 +1,54 @@
+    .text       start:0x0216bd80 end:0x0216eae4 kind:code align:32
+    .rodata     start:0x0216eae4 end:0x0216eb94 kind:rodata align:4
+    .ctor       start:0x0216eb94 end:0x0216eb94 kind:rodata align:4
+    .data       start:0x0216eba0 end:0x0216f3dc kind:data align:32
+    .bss        start:0x0216f3e0 end:0x0216fb20 kind:bss align:32
+
+src/ui/title/title_logo.cpp:
+    complete
+    .text start:0x0216bd80 end:0x0216c264
+    .data start:0x0216eba0 end:0x0216ecdc
+
+src/ui/title/TitleLabel.cpp:
+    complete
+    .text start:0x0216c264 end:0x0216c6e0
+    .data start:0x0216ecdc end:0x0216ed84
+
+src/ui/title/MMVLogo.cpp:
+    complete
+    .text start:0x0216c6e0 end:0x0216c94c
+    .data start:0x0216ed84 end:0x0216ee64
+
+src/ui/title/TitleMain.cpp:
+    complete
+    .text start:0x0216c94c end:0x0216cdf8
+    .rodata start:0x0216eae4 end:0x0216eaf8
+    .data start:0x0216ee64 end:0x0216ef80
+
+src/ui/title/10thLogo.cpp:
+    complete
+    .text start:0x0216cdf8 end:0x0216d064
+    .data start:0x0216ef80 end:0x0216f068
+
+src/ui/title/TitleBack.cpp:
+    complete
+    .text start:0x0216d064 end:0x0216d93c
+    .rodata start:0x0216eaf8 end:0x0216eb7c
+    .data start:0x0216f068 end:0x0216f24c
+
+src/ui/title/title_fade.cpp:
+    complete
+    .text start:0x0216d93c end:0x0216da6c
+
+src/ui/title/title_scene.cpp:
+    complete
+    .text start:0x0216da6c end:0x0216e510
+    .data start:0x0216f24c end:0x0216f284
+    .bss start:0x0216f3e0 end:0x0216f420
+
+src/ui/title/WifiInit.cpp:
+    complete
+    .text start:0x0216e510 end:0x0216eae4
+    .rodata start:0x0216eb7c end:0x0216eb94
+    .data start:0x0216f284 end:0x0216f3dc
+    .bss start:0x0216f420 end:0x0216fb20

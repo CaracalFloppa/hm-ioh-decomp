@@ -1,0 +1,35 @@
+# The Tool Box's storage screen (ui/rucksack/BoxTool.cpp: SCENE_TOOL_BOX, requested by its own script, Script.bin
+# 114): the rucksack's page on top, the Tool Box's below (BoxTrunkStorage), both built from the console parts. Five
+# Turnips go into the rucksack's first slot first. A tap on them holds one unit (the hold circle's first color), a
+# tap on the empty third slot drops it there, and Rtn closes the screen: the pages write their cells back
+# (ConsolePage::cells_commit), so GameState sees four Turnips in the first slot and one in the third only then.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/rucksack/BoxTool.cpp", "src/ui/rucksack/BoxBase.cpp", "src/ui/rucksack/box_trunk_storage.cpp",
+          "src/ui/rucksack/BoxTrunkRuck.cpp", "src/ui/rucksack/BoxPage.cpp", "src/ui/rucksack/BoxPageRuck.cpp",
+          "src/ui/rucksack/BoxItem.cpp", "src/ui/rucksack/BoxItemRuck.cpp", "src/ui/rucksack/ConsoleBase.cpp",
+          "src/ui/rucksack/ConsolePage.cpp", "src/ui/rucksack/ConsoleTrunk.cpp", "src/ui/rucksack/item_cell.cpp",
+          "src/ui/rucksack/console_return_button.cpp"]
+
+steps = [
+    "step 120",
+    "write [PLAYER+0x524] bytes:00000000646464002a000500",
+    "call GameState::rucksack_stack_store GAME_STATE [PLAYER+0x524] 0 0",
+    "expect GAME_STATE+0xE4+24+8:2 == 0xffff",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_TOOL_BOX} 0 0 0 0 0 0 0",
+    "step 400",
+    "shot 50-tool-box",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 10",
+    "touch 25 36 settle=60",
+    "shot 51-held",
+    "touch 107 36 settle=60",
+    "shot 52-dropped",
+    "expect GAME_STATE+0xE4+10:2 == 5",
+    "expect GAME_STATE+0xE4+24+8:2 == 0xffff",
+    "touch 237 184 settle=400",
+    "shot 53-closed",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "expect GAME_STATE+0xE4+8:2 == 0x2a",
+    "expect GAME_STATE+0xE4+10:2 == 4",
+    "expect GAME_STATE+0xE4+24+8:2 == 0x2a",
+    "expect GAME_STATE+0xE4+24+10:2 == 1",
+]

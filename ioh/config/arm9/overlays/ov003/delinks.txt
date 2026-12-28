@@ -1,0 +1,147 @@
+    .text       start:0x0216bd80 end:0x02171684 kind:code align:32
+    .rodata     start:0x02171684 end:0x02171e88 kind:rodata align:4
+    .init       start:0x02171e88 end:0x02171f38 kind:code align:4
+    .ctor       start:0x02171f38 end:0x02171f40 kind:rodata align:4
+    .data       start:0x02171f60 end:0x02173328 kind:data align:32
+    .bss        start:0x02173340 end:0x021733d4 kind:bss align:32
+
+src/game/minigames/minigame.cpp:
+    complete
+    .text start:0x0216bd80 end:0x0216c040
+    .data start:0x02171f60 end:0x02171f8c
+    .bss start:0x02173340 end:0x02173344
+
+src/game/minigames/full_screen_sprite.cpp:
+    complete
+    .text start:0x0216c040 end:0x0216c0dc
+
+src/game/minigames/hand_node.cpp:
+    complete
+    .text start:0x0216c0dc end:0x0216c4f4
+    .rodata start:0x02171684 end:0x021716a8
+    .data start:0x02171f8c end:0x02171fc0
+
+src/game/minigames/end_button_node.cpp:
+    complete
+    .text start:0x0216c4f4 end:0x0216c604
+    .init start:0x02171e88 end:0x02171ee0
+    .ctor start:0x02171f38 end:0x02171f3c
+    .data start:0x02171fc0 end:0x02172044
+    .bss start:0x02173348 end:0x02173358
+
+src/game/minigames/looping_effect_node.cpp:
+    complete
+    .text start:0x0216c604 end:0x0216c8d4
+    .data start:0x02172044 end:0x02172378
+
+src/game/minigames/nadenade_closing_node.cpp:
+    complete
+    .text start:0x0216c8d4 end:0x0216c9e4
+    .data start:0x02172378 end:0x02172394
+
+src/game/minigames/cow_music_node.cpp:
+    complete
+    .text start:0x0216c9e4 end:0x0216cf0c
+    .rodata start:0x021716a8 end:0x021716bc
+    .data start:0x02172394 end:0x02172538
+
+src/game/minigames/nadenade_animal_node.cpp:
+    complete
+    .text start:0x0216cf0c end:0x0216dd24
+    .rodata start:0x021716bc end:0x02171bc8
+    .data start:0x02172538 end:0x02172aa8
+    .bss start:0x02173358 end:0x02173360
+
+src/game/minigames/words_paw_node.cpp:
+    complete
+    .text start:0x0216dd24 end:0x0216def4
+    .data start:0x02172aa8 end:0x02172b1c
+
+src/game/minigames/milking_machine_node.cpp:
+    complete
+    .text start:0x0216def4 end:0x0216e16c
+    .data start:0x02172b1c end:0x02172bc0
+
+src/game/minigames/touch_button_node.cpp:
+    complete
+    .text start:0x0216e16c end:0x0216e438
+    .data start:0x02172bc0 end:0x02172bf0
+
+src/game/minigames/paw_button_node.cpp:
+    complete
+    .text start:0x0216e438 end:0x0216e534
+    .init start:0x02171ee0 end:0x02171f38
+    .ctor start:0x02171f3c end:0x02171f40
+    .data start:0x02172bf0 end:0x02172c64
+    .bss start:0x02173360 end:0x02173370
+
+src/game/minigames/cell_sprite_handles.cpp:
+    complete
+    .text start:0x0216e534 end:0x0216e9a8
+
+src/game/minigames/effect_node.cpp:
+    complete
+    .text start:0x0216e9a8 end:0x0216eab0
+    .data start:0x02172c64 end:0x02172c8c
+
+src/game/minigames/model_effect_node.cpp:
+    complete
+    .text start:0x0216eab0 end:0x0216ed18
+    .data start:0x02172c8c end:0x02172cbc
+
+src/game/minigames/icon_node.cpp:
+    complete
+    .text start:0x0216ed18 end:0x0216ef44
+    .data start:0x02172cbc end:0x02172d64
+
+src/game/minigames/sprite_effect_node.cpp:
+    complete
+    .text start:0x0216ef44 end:0x0216f054
+    .data start:0x02172d64 end:0x02172d8c
+
+src/game/minigames/milk_bottle_row.cpp:
+    complete
+    .text start:0x0216f054 end:0x0216f86c
+    .rodata start:0x02171bc8 end:0x02171c5c
+    .data start:0x02172d8c end:0x02172f74
+
+src/game/minigames/minigame_camera.cpp:
+    complete
+    .text start:0x0216f86c end:0x0216fa40
+
+src/game/minigames/model_node.cpp:
+    complete
+    .text start:0x0216fa40 end:0x0216fe28
+    .data start:0x02172f74 end:0x02172fec
+
+src/game/minigames/model_anm_wrapper.cpp:
+    complete
+    .text start:0x0216fe28 end:0x02170544
+    .data start:0x02172fec end:0x0217304c
+
+src/game/minigames/sheep_minigame.cpp:
+    complete
+    .text start:0x02170544 end:0x021709c4
+    .rodata start:0x02171c5c end:0x02171cc0
+    .data start:0x0217304c end:0x0217319c
+
+src/game/minigames/sheep_node.cpp:
+    complete
+    .text start:0x021709c4 end:0x02171334
+    .rodata start:0x02171cc0 end:0x02171e88
+    .data start:0x0217319c end:0x02173230
+    .bss start:0x02173370 end:0x021733d4
+
+src/game/minigames/model_node_index.cpp:
+    complete
+    .text start:0x02171334 end:0x0217134c
+
+src/game/minigames/kemuri_node.cpp:
+    complete
+    .text start:0x0217134c end:0x02171460
+    .data start:0x02173230 end:0x021732cc
+
+src/game/minigames/sheep_wool_node.cpp:
+    complete
+    .text start:0x02171460 end:0x02171684
+    .data start:0x021732cc end:0x02173328

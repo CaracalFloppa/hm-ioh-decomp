@@ -1,0 +1,139 @@
+[names]
+# The field scene (game/field/Game.hpp): the first live node of WORLD_SCENE_FIELD's pool.
+FIELD = "[[[g_scene_pool_table+4]+4]+0xC]"
+# The functions of triangle_collision.cpp and world_to_screen, which run from the ITCM.
+SEGMENT_PLANE_HIT = "0x01FF9108"
+TRIANGLE_SPHERE_HIT = "0x01FF9194"
+SEGMENTS_CROSS = "0x01FF94D4"
+QUAD_EDGE_CROSS = "0x01FF96E0"
+WORLD_TO_SCREEN = "0x01FF8F80"
+# Its script player: the DSFarmScriptPlayer / ScriptVm base at +0x14.
+PLAYER = "FIELD+0x14"
+# The farmer (FieldScene::player: game/player/player.hpp).
+FARMER = "[FIELD+0x7A4]"
+# The game state and the inhabitant manager (Singleton<T>::s_instance).
+GAME_STATE = "[_ZN9SingletonI9GameStateE10s_instanceE]"
+INHABITANTS = "[_ZN9SingletonI17InhabitantManagerE10s_instanceE]"
+# The assets book (ui/assets_book/ShisanMain.hpp): the first live node of POOL_SHISAN_MAIN.
+SHISAN = "[[[g_object_manager+0x14]+4]+0xC]"
+# The assets book's open page (ShisanMain::page) and the fish page's list (ShisanFish::list, a ShisanFishList).
+SHISAN_PAGE = "[SHISAN+0x20]"
+FISH_LIST = "[SHISAN_PAGE+0x24]"
+# The fade overlay (system/sprite/fade_overlay.hpp, Singleton<FadeOverlay>::s_instance): its running fade at +4 (a ScreenFade: mode
+# +0x24, its sprite +0x30), its FADE sprite at +8 (a CellSprite: z +0, rect.alpha +0x8F).
+FADE_OVERLAY = "[_ZN9SingletonI11FadeOverlayE10s_instanceE]"
+# The assets book's pages' parts (ShisanMain::page): the animal page's menu and list, the cooking page's menu
+# and list, the shipping page's list.
+ANIMAL_MENU = "[[SHISAN+0x20]+0x2C]"
+ANIMAL_LIST = "[ANIMAL_MENU+0x10]"
+COOK_MENU = "[[SHISAN+0x20]+0x24]"
+COOK_LIST = "[COOK_MENU+0x10]"
+SYUKKA_LIST = "[[[SHISAN+0x20]+0x20]+0x10]"
+# The scene request's built screen (SceneRequest::s_record.widget): a shop's ShopMain while one is open.
+SCREEN = "[_ZN12SceneRequest8s_recordE+0xC]"
+# The calendar screen's labels (Calendar::fonts, a FontManager: its count at +0xC) and the newest label (FontNode:
+# x / y at +0x10, is_number +0x18, the text or the number at +0x24; next +0xC); the title's ten come first, newest
+# first: the five workdays Fr .. Mo, Sa, Su, the year, ",  Year", the season.
+CAL_FONTS = "[SCREEN+0x2C]"
+CAL_LABEL1 = "[[CAL_FONTS+4]+0xC]"
+CAL_LABEL7 = "[[[[[[CAL_LABEL1+0xC]+0xC]+0xC]+0xC]+0xC]+0xC]"
+CAL_LABEL8 = "[CAL_LABEL7+0xC]"
+# The calendar's top-screen banner (Calendar::panel, SubCalendar): day_text_visible +0x34, family_text_visible
+# +0x35, the day banner Msg +0x40, the personal one +0x44 (a Msg's text +0x518, anchor_y +0x526, count +0x52E).
+CAL_BANNER = "[SCREEN+0x14]"
+# The billboard draw list (system/sprite/billboard_sprite.hpp): its sprite vector's start at +0x14, its count at +0x18.
+DRAW_LIST = "[_ZN9SingletonI17BillboardDrawListE10s_instanceE]"
+# The cell widget list (system/render/widget_list.hpp, the same vector layout): its count at +0x18.
+WIDGETS = "[_ZN9SingletonI10WidgetListE10s_instanceE]"
+# The newest text object (the last live node of g_object_manager.pool[POOL_MSG], 0x2B).
+NEW_MSG = "[[[g_object_manager+0xAC]+4]+8]"
+# The field's talk text box (FieldScene::text_box, a MsgTalk) and its message (MsgTalk::msg, a Msg).
+TALK = "[FIELD+0x7A0]"
+TALK_MSG = "[TALK+4]"
+# The message manager (Singleton<MessageManager>::s_instance).
+MESSAGES = "[_ZN9SingletonI14MessageManagerE10s_instanceE]"
+# The newest live inhabitant (game/npcs/Inhabitant.hpp: the last live node of g_object_manager.pool[POOL_INHABITANT],
+# 0x27; id +0x54, position x +0x18 / z +0x20, facing +0x44, the shown cell +0x3C, actor_flags +0x60) and its walk
+# behavior (Inhabitant::walk, an NpcWalkBehavior: kind +0x08, step_facing +0x0C, pace +0x0D, the target +0x10 / +0x18).
+INHABITANT = "[[[g_object_manager+0x9C]+4]+8]"
+INHABITANT_WALK = "[INHABITANT+0x70]"
+# PlayerUser's sessions (game/player/PlayerUser.cpp): the first live chicken; the shipping bin's event on the ranch
+# (its locator's event_fx: the event << 12); the select voice's last sound. Then the scratch memory the calls
+# use: a copy of the farmer and one of the field scene, an animal of which only the type is read, a text box, the menu bar
+# and its tab, an item stack, a vector, and room for the rucksack.
+COPY = "0x021F1C00"
+STAGE = "0x021F2280"
+BEAST = "0x021F2AE0"
+BOX = "0x021F2B60"
+MENU = "0x021F2B80"
+TAB = "0x021F2BC0"
+BAG = "0x021F2C00"
+VEC = "0x021F2C20"
+BAGS = "0x021F2C80"
+HEN = "[[[g_object_manager+0xA0]+4]+0xC]"
+BIN_EVENT = "[[FIELD+0x7BC]+0x788C]+0x42C"
+SOUND_SELECT = "[sound_voice_handles+16]+0x38"
+
+[blocks]
+# Runs a script's code in the field's player (DSFarmScriptPlayer) for `wait` frames. The script ends with a wait of 32767
+# updates, and wait_updates says that it came that far.
+run_script = { takes = "code wait", do = [
+    "write PLAYER+0x510 0xffffffff",
+    "write [PLAYER+0x524] bytes:{code}",
+    "call ScriptVm::parse PLAYER [PLAYER+0x524] 0 -> == 1",
+    "step {wait}",
+    "expect PLAYER+0x510 == 32767",
+] }
+
+# The ring of the farmer's waiting actions is made empty, read and written next at place `at`, its entries filled with
+# 0x5A bytes. No action, message or event is under way.
+action_ring_clear = { takes = "at", do = [
+    "write FARMER+0x54c:1 {at}",
+    "write FARMER+0x54d:1 {at}",
+    "write FARMER+0x550:1 0",
+    "write FARMER+0x554 0xffffffff",
+    "write FARMER+0x558 0",
+    "write FARMER+0x55c {EVENT_NONE:x}",
+    "write FARMER+0x560 0",
+    "write FARMER+0x551:1 0",
+    "write FARMER+0x362:1 0",
+    "call memset FARMER+0x484 0x5a 0xc8",
+] }
+
+# The squares of the farm around him, 11 by 9, have nothing on them.
+farm_squares_clear = { do = [
+    "write [[FIELD+0x7AC]+0x24]+0x864 bytes:ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000",
+    "write [[FIELD+0x7AC]+0x24]+0xae0 bytes:ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000",
+    "write [[FIELD+0x7AC]+0x24]+0xd5c bytes:ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000",
+    "write [[FIELD+0x7AC]+0x24]+0xfd8 bytes:ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000",
+    "write [[FIELD+0x7AC]+0x24]+0x1254 bytes:ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000",
+    "write [[FIELD+0x7AC]+0x24]+0x14d0 bytes:ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000",
+    "write [[FIELD+0x7AC]+0x24]+0x174c bytes:ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000",
+    "write [[FIELD+0x7AC]+0x24]+0x19c8 bytes:ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000",
+    "write [[FIELD+0x7AC]+0x24]+0x1c44 bytes:ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000ff0000000000000000000000",
+] }
+
+# One action waits in the ring, with no wait, message or event of its own.
+action_ring_holds_one = { takes = "action", do = [
+    "expect FARMER+0x54c:1 == 0",
+    "expect FARMER+0x54d:1 == 1",
+    "expect FARMER+0x484 == {action}",
+    "expect FARMER+0x488:2 == 0",
+    "expect FARMER+0x48c == 0xffffffff",
+    "expect FARMER+0x490 == 0",
+    "expect FARMER+0x494 == {EVENT_NONE:x}",
+] }
+
+# A square whose plant or thing must be drawn has a pointer to its object, `pointer_at` bytes into Ground.cells. It is
+# looked at and then cleared: where the object lies in memory isn't what the rules decide, and the checksum over all
+# squares that follows must not depend on it.
+square_is_drawn = { takes = "pointer_at", do = [
+    "expect [[FIELD+0x7AC]+0x24]+{pointer_at} != 0",
+    "write [[FIELD+0x7AC]+0x24]+{pointer_at} 0",
+] }
+
+# Nothing grows or lies on the ranch any more.
+ranch_emptied = { do = [
+    "call ObjectPool::release_all [g_object_manager+0x90]",
+    "call GameState::ranch_cells_reset GAME_STATE",
+] }

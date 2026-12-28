@@ -1,0 +1,61 @@
+# Stuffed Cabbage sown like a seed (rock-gives-square-number's way) puts a type of -128 on its square, which has no
+# block in cropData.bin (crop_block_select). The night's growth then goes by the last crop looked up, here a Turnip. With
+# none looked up since the start it reads through the empty crop_stage_rows, and the game stops; not played here.
+# The new game of title-opening. Set: 30 Turnip Seeds, the Hammer and 30 Stuffed Cabbage in the slots A, B and Y.
+save = "saves/IoH-newgame.sav"
+covers = ["src/game/player/player_base.cpp", "src/game/field/ground.cpp", "src/game/field/crop_data.cpp"]
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0x2A0 bytes:00000000000000000d001e00",
+    "write GAME_STATE+0x2AC bytes:000000000000000003000100",
+    "write GAME_STATE+0x2B8 bytes:000000006464c8008d001e00",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "touch 106 159 held=38 settle=0",
+    { across = "x/y/held 126/186/28 48/102/104 140/51/22 72/46/78 179/103/16 68/55/400 79/39/60 180/108/14 184/84/2 182/77/2", do = [
+        "touch {x} {y} held={held} settle={settle}",
+    ], rows = [
+        "150  0  0  0  0  0  0  0  0  34",
+    ] },
+    "shot a1-sign",
+    # the weed, stylus on the sign, L; the Rucksack opened and closed; then the two pairs of keys
+    "step 9",
+    "touch 149 100 held=5 settle=23",
+    "touch 50 85 held=18 settle=0",
+    "both L 50 85 held=8 settle=0",
+    "touch 50 85 held=6 settle=36",
+    "touch 236 180 held=6 settle=90",
+    "touch 200 62 held=6 settle=150",
+    "touch 236 180 held=6 settle=200",
+    "touch 109 160 held=62 settle=11",
+    "touch 128 152 held=23 settle=0",
+    "both Y 128 152 held=18 settle=3",
+    "key LEFT held=4 settle=0",
+    "key LEFT+L held=1 settle=0",
+    "key LEFT+R+L held=19 settle=0",
+    "key LEFT+R held=3 settle=0",
+    "key LEFT held=6 settle=25",
+    "touch 128 72 held=23 settle=0",
+    "both A 128 72 held=18 settle=3",
+    "key RIGHT held=4 settle=0",
+    "key RIGHT+L held=1 settle=0",
+    "key RIGHT+R+L held=19 settle=0",
+    "key RIGHT+R held=3 settle=0",
+    "key RIGHT held=6 settle=24",
+    "touch 183 122 held=42 settle=0",
+    "touch 104 54 held=4 settle=21",
+    "touch 60 151 held=23 settle=0",
+    "touch 130 60 held=30 settle=6",
+    "key Y held=3 settle=177",
+    "shot a2-rock",
+    "expect [[FIELD+0x7AC]+0x24]+0x1164:1 == 0x80",
+    "expect [[FIELD+0x7AC]+0x24]+0x1164+4 == 1",
+    "expect crop_stage_rows == 0",
+    # a Turnip's rules looked up (its first stage lasts two days), then the night's growth on the square
+    "call crop_stage_days 0 0 -> == 2",
+    "call crop_stage_days 0xFFFFFF80 0 -> == 2",
+    "call Ground::cell_growth_update [FIELD+0x7AC] 371 0",
+    "expect [[FIELD+0x7AC]+0x24]+0x1164+4 == 2",
+    "shot a3-after",
+]

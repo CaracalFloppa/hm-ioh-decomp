@@ -1,0 +1,13 @@
+# Bugs in the linked libraries (src/lib/). Library code is attributed vendor source and takes no `BUG:` comment, so
+# each bug is listed here, and docs/bugs.md has the same text beside the game's own bugs, with a link to its
+# proof in docs/bug_proofs.md (`## <function>`). `at` is the text of the faulty line (its first line holding it is the bug's
+# line); `text` says what goes wrong, when, and who meets it, like a BUG: comment.
+
+[[bug]]
+file = "src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_http.c"
+function = "DWC_Http_GetRecvProgress"
+at = "http->receivedbody_len / http->content_len"
+text = """the progress divides the body bytes received by the Content-Length, and a reply with `Content-Length: 0` \
+passes the `< 0` test, so it divides by zero. IoH's link dead-strips the function, so retail never runs it; a mod \
+that calls it on such a reply gets the bytes received back (the runtime's divide returns the dividend), not a \
+fraction."""

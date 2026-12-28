@@ -1,0 +1,108 @@
+# Noe's six help pictures (ui/field/SubTutorial.cpp), asked for as EVENT_NOE_HELP's scene request does
+# (SCENE_TUTORIAL_BASIC_CONTROLS 0x2E .. SCENE_TUTORIAL_FISHING 0x33), then SCENE_HUD. Each is the SubTutorial widget
+# (SceneRequest::s_record: the scene, the widget's vtable pointer _ZTV11SubTutorial + 8); the upper screen shows BG0
+# alone (DISPCNT 0x10110), with BG0CNT 0x108 (screen base 0x0800, characters 0x08000, 16 colors); BG0's screen
+# (0x06200800) and palette (0x05000400) hold the page's own .bin parts: a run read back the whole 0x800-byte screen,
+# the first 32 palette bytes and the first 1 KB of characters, each found byte for byte in its own file, and the
+# screen in no other page's file. The checks read two screen words, the first palette word and two words of BG0's
+# characters (0x06208000: the page's .kncg, the file's first part, 0x8000 B, loaded at 0): +0x400 and +0x2000, the
+# file's words there, which differ on all six pages, so another page's .kncg fails them.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/field/SubTutorial.cpp"]
+
+steps = [
+    "step 120",
+    # the heap's free top filled first: what the screen takes from it is not zero
+    "call MI_CpuFill8 [g_heap_base]+0x18 0x5A [[g_heap_base]+4]",
+    # SCENE_TUTORIAL_BASIC_CONTROLS: SubTutorialKihon_Eng.bin
+    "call SceneRequest::begin 0x2e 0 -> == 1",
+    "step 150",
+    "shot 80-tutorial-kihon",
+    "fingerprint tutorial-kihon",
+    "call SubTutorial::update [_ZN12SceneRequest8s_recordE+0xC] -> == 1",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0x2e",
+    "expect [_ZN12SceneRequest8s_recordE+0xC] == 0x020DDD0C",
+    "expect 0x04001000 == 0x10110",
+    "expect 0x04001008:2 == 0x108",
+    "expect 0x06200800 == 0x000102ED",
+    "expect 0x06200900 == 0x00810080",
+    "expect 0x05000400 == 0x08647C1F",
+    "expect 0x06208400 == 0x87964431",
+    "expect 0x0620A000 == 0xBAA87531",
+    # SCENE_TUTORIAL_GROW_CROPS: SubTutorialIkusei_Eng.bin
+    "call SceneRequest::begin 0x2f 0 -> == 1",
+    "step 150",
+    "shot 81-tutorial-ikusei",
+    "fingerprint tutorial-ikusei",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0x2f",
+    "expect [_ZN12SceneRequest8s_recordE+0xC] == 0x020DDD0C",
+    "expect 0x04001000 == 0x10110",
+    "expect 0x04001008:2 == 0x108",
+    "expect 0x06200800 == 0x00010000",
+    "expect 0x06200900 == 0x40810080",
+    "expect 0x05000400 == 0x084303E0",
+    "expect 0x06208400 == 0x89987664",
+    "expect 0x0620A000 == 0x66658765",
+    # SCENE_TUTORIAL_SHIPPING: SubTutorialSyukka_Eng.bin
+    "call SceneRequest::begin 0x30 0 -> == 1",
+    "step 150",
+    "shot 82-tutorial-syukka",
+    "fingerprint tutorial-syukka",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0x30",
+    "expect [_ZN12SceneRequest8s_recordE+0xC] == 0x020DDD0C",
+    "expect 0x04001000 == 0x10110",
+    "expect 0x04001008:2 == 0x108",
+    "expect 0x06200800 == 0x00010020",
+    "expect 0x06200900 == 0x10810080",
+    "expect 0x05000400 == 0x0C647C1F",
+    "expect 0x06208400 == 0x99BBBBB9",
+    "expect 0x0620A000 == 0x9B89A799",
+    # SCENE_TUTORIAL_GETTING_MATERIALS: SubTutorialSizai_Eng.bin
+    "call SceneRequest::begin 0x31 0 -> == 1",
+    "step 150",
+    "shot 83-tutorial-sizai",
+    "fingerprint tutorial-sizai",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0x31",
+    "expect [_ZN12SceneRequest8s_recordE+0xC] == 0x020DDD0C",
+    "expect 0x04001000 == 0x10110",
+    "expect 0x04001008:2 == 0x108",
+    "expect 0x06200800 == 0x10010000",
+    "expect 0x06200900 == 0x00810080",
+    "expect 0x05000400 == 0x086303E0",
+    "expect 0x06208400 == 0x66666632",
+    "expect 0x0620A000 == 0xA9987631",
+    # SCENE_TUTORIAL_ANIMAL_CARE: SubTutorialKatiku_Eng.bin
+    "call SceneRequest::begin 0x32 0 -> == 1",
+    "step 150",
+    "shot 84-tutorial-katiku",
+    "fingerprint tutorial-katiku",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0x32",
+    "expect [_ZN12SceneRequest8s_recordE+0xC] == 0x020DDD0C",
+    "expect 0x04001000 == 0x10110",
+    "expect 0x04001008:2 == 0x108",
+    "expect 0x06200800 == 0x400142E7",
+    "expect 0x06200900 == 0x10814080",
+    "expect 0x05000400 == 0x000003E0",
+    "expect 0x06208400 == 0x22222344",
+    "expect 0x0620A000 == 0x22222344",
+    # SCENE_TUTORIAL_FISHING: SubTutorialFishing_Eng.bin
+    "call SceneRequest::begin 0x33 0 -> == 1",
+    "step 150",
+    "shot 85-tutorial-fishing",
+    "fingerprint tutorial-fishing",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0x33",
+    "expect [_ZN12SceneRequest8s_recordE+0xC] == 0x020DDD0C",
+    "expect 0x04001000 == 0x10110",
+    "expect 0x04001008:2 == 0x108",
+    "expect 0x06200800 == 0x000102E6",
+    "expect 0x06200900 == 0x10810080",
+    "expect 0x05000400 == 0x086403E0",
+    "expect 0x06208400 == 0x44333346",
+    "expect 0x0620A000 == 0x44333346",
+    # back to the field: the picture is retired
+    "call SceneRequest::begin 0 0 -> == 1",
+    "step 150",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "expect [_ZN12SceneRequest8s_recordE+0xC] != 0x020DDD0C",
+    "fingerprint field-after",
+]

@@ -1,0 +1,52 @@
+# The residents' rows of the assets book (ui/assets_book/ShisanInhabitantLabel.cpp): which hearts each neighbor has, for a boy and for a
+# girl; those who can be married have hearts of their own. Tried are all who can be married, the two children and Karen. The page's
+# icon (ShisanShisanIcon.cpp) and its sound.
+save = "saves/IoH-newgame.sav"
+covers = ["src/ui/assets_book/ShisanInhabitantLabel.cpp", "src/ui/assets_book/ShisanShisanIcon.cpp"]
+
+steps = [
+    "step 120",
+    "touch 236 180 settle=150",
+    "touch 200 102 settle=400",
+    # The page's icon sounds as it is pressed.
+    "touch 144 56 held=4 settle=0",
+    "expect SOUND_SE:2 == 0x6D",
+    "step 308",
+    "expect SHISAN+0x18:1 == 0x6",
+    { each = "npc", do = [
+        "call GameState::inhabitant_state_set GAME_STATE {npc} 1",
+        "call GameState::inhabitant_friendship_set GAME_STATE {npc} 9000",
+    ], rows = [
+        "{NPC_MARK} | {NPC_CHELSEA} | {NPC_VAUGHN} | {NPC_ELLIOT} | {NPC_DENNY}",
+        "{NPC_SHEA} | {NPC_PIERRE} | {NPC_JULIA} | {NPC_NATALIE} | {NPC_LANNA}",
+        "{NPC_SABRINA} | {NPC_WITCH_PRINCESS} | {NPC_CHILD_A} | {NPC_CHILD_B} | {NPC_KAREN}",
+    ] },
+    # A boy: the hearts' picture of each neighbor. The other protagonist (0x9D) is Chelsea for him.
+    "call GameState::stat_set GAME_STATE {STAT_PLAYER_IS_GIRL} 0",
+    "call ShisanInhabitantLabel::set_inhabitant [[[SHISAN+0x20]+0x20]+0x1C] 0x9D",
+    "expect [[[SHISAN+0x20]+0x20]+0x1C]+0x13:1 == 2",
+    "expect [[[[SHISAN+0x20]+0x20]+0x1C]+0x30]+0x18 == 0xf8fab985",
+    { each = "npc image_key", do = [
+        "call ShisanInhabitantLabel::set_inhabitant [[[SHISAN+0x20]+0x20]+0x1C] {npc}",
+        "expect [[[[SHISAN+0x20]+0x20]+0x1C]+0x30]+0x18 == {image_key}",
+    ], rows = [
+        " 3  0xd582ae0d |  4  0xd582ae0d |  5  0xd582ae0d |  6  0xd582ae0d |  7  0xd582ae0d |  8  0xf8fab985",
+        " 9  0xf8fab985 | 10  0xf8fab985 | 11  0xf8fab985 | 12  0xf8fab985 | 13  0xd582ae0d | 14  0xd582ae0d",
+        "15  0xd582ae0d",
+    ] },
+    "step 2",
+    # A girl: the other protagonist is Mark, whom she can marry (Chelsea has no row in her book).
+    "call GameState::stat_set GAME_STATE {STAT_PLAYER_IS_GIRL} 1",
+    "call ShisanInhabitantLabel::set_inhabitant [[[SHISAN+0x20]+0x20]+0x1C] 0x9D",
+    "expect [[[SHISAN+0x20]+0x20]+0x1C]+0x13:1 == 1",
+    "expect [[[[SHISAN+0x20]+0x20]+0x1C]+0x30]+0x18 == 0xf8fab985",
+    { each = "npc image_key", do = [
+        "call ShisanInhabitantLabel::set_inhabitant [[[SHISAN+0x20]+0x20]+0x1C] {npc}",
+        "expect [[[[SHISAN+0x20]+0x20]+0x1C]+0x30]+0x18 == {image_key}",
+    ], rows = [
+        " 3  0xf8fab985 |  4  0xf8fab985 |  5  0xf8fab985 |  6  0xf8fab985 |  7  0xf8fab985 |  8  0xd582ae0d",
+        " 9  0xd582ae0d | 10  0xd582ae0d | 11  0xd582ae0d | 12  0xd582ae0d | 13  0xd582ae0d | 14  0xd582ae0d",
+        "15  0xd582ae0d",
+    ] },
+    "step 2",
+]

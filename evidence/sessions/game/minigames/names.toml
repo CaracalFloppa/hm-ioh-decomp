@@ -1,0 +1,30 @@
+[names]
+# The animal minigames (game/minigames/): the minigame, Minigame's singleton (countdown +0x20, progress +0x28, its
+# limit +0x2C), its pools by node kind (list.pools: pool i's entry at MG_POOLS + 8 * i, update flag +4), and the
+# first live node of the pools the minigames session reads (the minigames' pool enums); MINIGAME_SCENE, the scene that runs them.
+MINIGAME = "[_ZN9SingletonI8MinigameE10s_instanceE]"
+MINIGAME_SCENE = "[[[g_scene_pool_table+8]+4]+0xC]"
+MG_POOLS = "[MINIGAME+0x10]"
+PET_MODEL = "[[[MG_POOLS+0x10]+4]+0xC]"
+PET_HAND = "[[[MG_POOLS+0x18]+4]+0xC]"
+PET_ADVANCE = "[[[MG_POOLS+0x20]+4]+0xC]"
+PET_END_BUTTON = "[[[MG_POOLS+0x40]+4]+0xC]"
+CAN_ROW = "[[[MG_POOLS+0x20]+4]+0xC]"
+COW_BUTTON = "[[[MG_POOLS+0x28]+4]+0xC]"
+COW_MUSIC = "[[[MG_POOLS+0x30]+4]+0xC]"
+GOOD_ICON = "[[[MG_POOLS+0x38]+4]+0xC]"
+BAD_ICON = "[[[MG_POOLS+0x40]+4]+0xC]"
+SHEEP = "[[[MG_POOLS+0x10]+4]+0xC]"
+WOOL_TUFT = "[[[MG_POOLS+0x18]+4]+0xC]"
+# More of the minigames' nodes (the first live node of a pool, by the minigames' pool enums): petting's END row and
+# its closing effect pools (ONPU hearts, heart animations, KIRAKIRA), milking's text-offset hint, END row and
+# milking machine, shearing's KEMURI puffs; and the model list (system/render/model.hpp: its vector's count at +8).
+PET_END_ROW = "[[[MG_POOLS+0x8]+4]+0xC]"
+PET_ONPU = "[[[MG_POOLS+0x28]+4]+0xC]"
+PET_HEARTS = "[[[MG_POOLS+0x30]+4]+0xC]"
+PET_KIRA = "[[[MG_POOLS+0x38]+4]+0xC]"
+COW_OFFSET = "[[[MG_POOLS+0x8]+4]+0xC]"
+COW_END_ROW = "[[[MG_POOLS+0x10]+4]+0xC]"
+COW_MACHINE = "[[[MG_POOLS+0x18]+4]+0xC]"
+KEMURI = "[[[MG_POOLS+0x20]+4]+0xC]"
+MODELS = "[_ZN9SingletonI9ModelListE10s_instanceE]"

@@ -1,0 +1,163 @@
+# The frame loop (GameApp::run, docs/systems/main-loop-and-scenes.md): the frames counted, the lid with Wi-Fi up and the
+# soft reset. The Wi-Fi game has no connection here, so the word that says Wi-Fi is up is written; the lid's bit is
+# written over the one the ARM7 reports, just before the loop reads it. Without Wi-Fi the lid puts the console to
+# sleep until it is opened: not here, nothing would open it.
+save = "saves/IoH-newgame.sav"
+covers = ["src/main/FarmMain.cpp"]
+
+# Six frames whose update sleeps for so many milliseconds; 0x027ffc3c counts the V-blanks.
+blocks.six_frames_sleep = { takes = "ms", do = [
+    "write 0x027ffc3c 0",
+    "call OS_Sleep {ms}",
+    "call OS_Sleep {ms}",
+    "call OS_Sleep {ms}",
+    "call OS_Sleep {ms}",
+    "call OS_Sleep {ms}",
+    "call OS_Sleep {ms}",
+] }
+
+steps = [
+    "step 60",
+    # At power-on the sound system's second command, after the one that shares its memory with the ARM7, sets the master
+    # volume (SND_COMMAND_MASTER_VOLUME, 0x17): the loudest, 127.
+    "expect sCommandArray+0x1C == 0x17",
+    "expect sCommandArray+0x20 == 0x7F",
+    # Without Wi-Fi the voice chat, which belongs to the Wi-Fi game's overlay, is left alone, also when the field has
+    # used 67 cell files and more at once (the 67th place of g_cell_cache keeps its pointers after its file is let go).
+    "write 0x0210BAC8 0x02111111",
+    "write s_frame_count 0x100",
+    "step 8",
+    "expect s_frame_count == 0x104",
+    "expect 0x0210BAC8 == 0x02111111",
+    "expect GAME_STATE+0xC915:1 == 0",
+    # The V-blank handler, and one more frame counted for every two V-blanks.
+    "call OS_GetIrqFunction 1 -> == 0x0203b204",
+    "write s_frame_count 0x100",
+    "step 8",
+    "expect s_frame_count == 0x104",
+    # Two V-blanks for a frame. One that takes four and a bit (its update sleeps 70 ms) is not drawn and ends with the
+    # fifth, and the next starts without waiting for another: 30 for six, not 36.
+    "six_frames_sleep ms=12",
+    "expect 0x027ffc3c > 11",
+    "expect 0x027ffc3c < 15",
+    "six_frames_sleep ms=70",
+    "expect 0x027ffc3c > 28",
+    "expect 0x027ffc3c < 33",
+    # Every frame drawn brings the objects of both screens to the hardware.
+    "call MI_CpuCopy8 0x07000000 0x21f1c00 4",
+    "write 0x07000000 0x1234",
+    "step 8",
+    "call MI_CpuCopy8 0x07000000 0x21f1c04 4",
+    "expect 0x21f1c04 != 0x1234",
+    "call MI_CpuCopy8 0x07000400 0x21f1c00 4",
+    "write 0x07000400 0x1234",
+    "step 8",
+    "call MI_CpuCopy8 0x07000400 0x21f1c04 4",
+    "expect 0x21f1c04 != 0x1234",
+    # The soft reset takes all four buttons: none with three of them, none while a save is being written, none where the
+    # game forbids it.
+    "write s_frame_count 0x10000",
+    "key L+R+START held=4 settle=8",
+    "key L+R+SELECT held=4 settle=8",
+    "key L+START+SELECT held=4 settle=8",
+    "key R+START+SELECT held=4 settle=8",
+    "write save_job+0xC 1",
+    "key L+R+START+SELECT held=4 settle=8",
+    "write save_job+0xC 0",
+    "write soft_reset_allowed:1 0",
+    "key L+R+START+SELECT held=4 settle=8",
+    "write soft_reset_allowed:1 1",
+    "expect s_frame_count > 0x10000",
+    # The Wi-Fi game (WORLD_SCENE_WIFI_GAME), asked for as the telephone does. It has its own handler, which does the
+    # same.
+    "call SceneManager::request [_ZN9SingletonI12SceneManagerE10s_instanceE] 4",
+    "step 400",
+    "touch 4 4 settle=60",
+    "call OS_GetIrqFunction 1 -> == 0x0203b278",
+    "write s_frame_count 0x100",
+    "step 8",
+    "expect s_frame_count == 0x104",
+    # Two V-blanks for a frame. One that takes four and a bit (its update sleeps 70 ms) is not drawn and ends with the
+    # fifth, and the next starts without waiting for another: 30 for six, not 36.
+    "six_frames_sleep ms=12",
+    "expect 0x027ffc3c > 11",
+    "expect 0x027ffc3c < 15",
+    "six_frames_sleep ms=70",
+    "expect 0x027ffc3c > 28",
+    "expect 0x027ffc3c < 33",
+    # Every frame drawn brings the objects of both screens to the hardware.
+    "call MI_CpuCopy8 0x07000000 0x21f1c00 4",
+    "write 0x07000000 0x1234",
+    "step 8",
+    "call MI_CpuCopy8 0x07000000 0x21f1c04 4",
+    "expect 0x21f1c04 != 0x1234",
+    "call MI_CpuCopy8 0x07000400 0x21f1c00 4",
+    "write 0x07000400 0x1234",
+    "step 8",
+    "call MI_CpuCopy8 0x07000400 0x21f1c04 4",
+    "expect 0x21f1c04 != 0x1234",
+    # The lid closed for a frame with Wi-Fi up: only the screens go dark, and the voice chat waits 60 frames once they
+    # are lit again. The stylus's place, from the last touch, is forgotten as long as the lid is closed.
+    "write GAME_STATE+0xC915:1 1",
+    "write wifi_vchat_send_countdown 0",
+    "expect 0x04000304:2 == 0x20f",
+    "expect g_touch_x:2 != 0",
+    "call memset 0x027fffa9 0xAC 1",
+    "expect s_lid_closed:1 == 1",
+    "expect 0x04000304:2 == 0x20e",
+    "expect g_touch_x:2 == 0",
+    "call memset 0x027fffa9 0xAC 1",
+    "expect s_lid_closed:1 == 1",
+    "expect 0x04000304:2 == 0x20e",
+    "expect g_touch_x:2 == 0",
+    "expect wifi_vchat_send_countdown == 0",
+    "write 0x0400006c:2 0x4008",
+    "write 0x0400106c:2 0x4008",
+    "step 60",
+    "expect s_lid_closed:1 == 0",
+    "expect 0x04000304:2 == 0x20f",
+    "expect g_touch_x:2 != 0",
+    "expect wifi_vchat_send_countdown == 60",
+    "expect 0x0400006c:2 == 0",
+    "expect 0x0400106c:2 == 0",
+    # While a save is being written the lid does nothing by itself. Closed before, it stays so, and the stylus rests.
+    "write save_job+0xC 1",
+    "call memset 0x027fffa9 0xAC 1",
+    "expect s_lid_closed:1 == 0",
+    "expect 0x04000304:2 == 0x20f",
+    "expect g_touch_x:2 != 0",
+    "write s_lid_closed:1 1",
+    "step 4",
+    "expect s_lid_closed:1 == 1",
+    "expect 0x04000304:2 == 0x20f",
+    "expect g_touch_x:2 != 0",
+    "call memset 0x027fffa9 0xAC 1",
+    "expect s_lid_closed:1 == 1",
+    "expect 0x04000304:2 == 0x20f",
+    "expect g_touch_x:2 == 0",
+    "write wifi_vchat_send_countdown 0",
+    "write save_job+0xC 0",
+    "step 8",
+    "expect s_lid_closed:1 == 0",
+    "expect 0x04000304:2 == 0x20f",
+    "expect g_touch_x:2 != 0",
+    "expect wifi_vchat_send_countdown == 60",
+    "write GAME_STATE+0xC915:1 0",
+    # The Wi-Fi game forbids the soft reset. Allowed again, all four buttons start the game anew.
+    "write s_frame_count 0x10000",
+    "key L+R+START+SELECT held=4 settle=8",
+    "expect s_frame_count > 0x10000",
+    "expect soft_reset_allowed:1 == 0",
+    "write soft_reset_allowed:1 1",
+    "expect 0x04000002:1 == 1",
+    "expect 0x04001002:1 == 1",
+    "key L+R+START+SELECT held=2 settle=1",
+    # Both screens are off until the program is loaded again.
+    "expect 0x04000002:1 == 0",
+    "expect 0x04001002:1 == 0",
+    "step 600",
+    "expect s_frame_count < 0x1000",
+    "expect 0x04000304:2 == 0x20f",
+    "expect sCommandArray+0x1C == 0x17",
+    "expect sCommandArray+0x20 == 0x7F",
+]

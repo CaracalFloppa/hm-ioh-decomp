@@ -1,0 +1,48 @@
+# A save in the field (a game in slot 1): walks with the D-pad and stylus (entering another area), opens the in-game
+# menu and X menu. Overlays: the title's ov004 with ov008, ov001's hand-over, the field's ov002 with ov009.
+save = "saves/IoH-farm.sav"
+required_overlays = [1, 2, 4, 8, 9]
+min_samples = 500
+
+steps = [
+    # D-pad walking
+    "key DOWN held=60 settle=20",
+    "key LEFT held=90 settle=20",
+    "key UP held=120 settle=20",
+    "key RIGHT held=150 settle=20",
+    "key DOWN held=60 settle=20",
+    "shot 03-dpad",
+    # stylus walking: hold away from the player
+    "touch 128 30 held=60 settle=20",
+    "touch 230 96 held=60 settle=20",
+    "touch 128 170 held=60 settle=20",
+    "touch 20 96 held=60 settle=20",
+    "shot 04-stylus",
+    # A / Y / B / L / R in the field
+    "key A settle=90",
+    "key Y settle=90",
+    "key B settle=90",
+    "key L settle=90",
+    "key R settle=90",
+    "key A settle=90",
+    "shot 05-buttons",
+    # Menu button, look around, back out
+    "touch 236 180 settle=150",
+    "shot 06-menu",
+    "touch 128 60 settle=120",
+    "shot 07-menu-item",
+    "key B settle=90",
+    "touch 128 120 settle=120",
+    "key B settle=90",
+    "key B settle=90",
+    "touch 236 180 settle=150",
+    "key B settle=120",
+    "key X settle=120",
+    "shot 08-x",
+    "key B settle=120",
+    "key LEFT held=200 settle=20",
+    "key UP held=200 settle=20",
+    "key RIGHT held=100 settle=20",
+    "step 900",
+    "shot 09-end",
+]

@@ -1,0 +1,78 @@
+# The Tool Box's storage screen again (Script.bin 114), its rucksack trunk turned to the equipment page (the left arrow
+# wraps from the first rucksack page to it, page 3 of 4). The trunk's parts come from console_sprites.cpp: the page
+# digits (console_page_digit_sprite at x 132, 144 and 156, depth 5), the equipment title
+# (console_equip_title_sprite_create) and a cell's count digits (console_count_digit_sprite). The equipment cells are
+# BoxItemEquip's (the toolbar's four slots: the Hammer, Turbo Shoes, the Axe, the Hoe), StorageCells: a tap holds the
+# whole stack, a second tap moves it to the Tool Box (StorageCell::tap). The Turbo Shoes are refused ("You cannot put
+# this in the tool box": no move) and B lets go; the Hoe moves on its second tap and the Axe on A
+# (StorageCell::held_move_across), each to the Tool Box's first empty cell (page 1, slots 8 and 9). Rtn writes the cells back
+# (BoxItemEquip::stack_write): the toolbar's slots 2 and 3 are empty, the Tool Box holds both. The toolbar's slot 2
+# (the Axe) is selected before the screen opens, so the equipment page selects its cell (BoxItemEquip::on_select);
+# the Axe's move takes the selection with it, and nothing is selected at the close.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/rucksack/BoxItemEquip.cpp", "src/ui/rucksack/storage_cell.cpp", "src/ui/rucksack/console_sprites.cpp"]
+
+steps = [
+    "step 120",
+    "write [PLAYER+0x524] bytes:00000000646464002a000500",
+    "call GameState::rucksack_stack_store GAME_STATE [PLAYER+0x524] 0 0",
+    "write GAME_STATE+0x294 bytes:000000106464640003000100000000006464640073010100000000106464640002000100000000106464640001000100",
+    "write GAME_STATE+0x1F74:1 2",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_TOOL_BOX} 0 0 0 0 0 0 0",
+    "step 400",
+    "shot e0-tool-box",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 10",
+    "expect GAME_STATE+0x294+24+8:2 == 2",
+    "expect GAME_STATE+0x294+36+8:2 == 1",
+    "expect GAME_STATE+0x2C4+84+8:2 == 0xffff",
+    "expect GAME_STATE+0x2C4+96+8:2 == 0xffff",
+    # the rucksack trunk (the console's trunk, SCREEN+0x1C): its digits (+0x28..+0x30: x at +0x0C, depth at +0x18),
+    # its equipment title (+0x24), the Turnips' count digits (the first cell's +0x20)
+    "expect [[SCREEN+0x1C]+0x28]+0x0C == 0x84000",
+    "expect [[SCREEN+0x1C]+0x2C]+0x0C == 0x90000",
+    "expect [[SCREEN+0x1C]+0x30]+0x0C == 0x9c000",
+    "expect [[SCREEN+0x1C]+0x28]+0x18 == 0x5000",
+    "expect [SCREEN+0x1C]+0x24 != 0",
+    "expect [[[[[SCREEN+0x1C]+0x10]]+0x0C]]+0x20 != 0",
+    "expect [SCREEN+0x1C]+0x06:1 == 4",
+    "touch 8 48 settle=120",
+    "shot e1-equip-page",
+    "expect [SCREEN+0x1C]+0x05:1 == 3",
+    # the equipment page (the trunk's +0x1C): its cells' stacks (item id at +0x1C), loaded from the toolbar
+    "expect [[[[SCREEN+0x1C]+0x1C]+0x0C]]+0x1C:2 == 3",
+    "expect [[[[SCREEN+0x1C]+0x1C]+0x0C]+4]+0x1C:2 == 0x173",
+    "expect [[[[SCREEN+0x1C]+0x1C]+0x0C]+8]+0x1C:2 == 2",
+    "expect [[[[SCREEN+0x1C]+0x1C]+0x0C]+12]+0x1C:2 == 1",
+    # the Turbo Shoes held whole (ITEM_HOLD_ALL), then refused by the Tool Box
+    "touch 155 51 settle=60",
+    "shot e2-held",
+    "expect [[[[SCREEN+0x1C]+0x1C]+0x0C]+4]+0x0F:1 == 1",
+    "expect SCREEN+0x24 != 0",
+    "touch 155 51 settle=120",
+    "shot e3-refused",
+    "expect [[[[SCREEN+0x1C]+0x1C]+0x0C]+4]+0x1C:2 == 0x173",
+    "expect SCREEN+0x24 != 0",
+    "touch 128 25 settle=120",
+    "key B settle=60",
+    "expect SCREEN+0x24 == 0",
+    # the Hoe: held, then moved by a second tap
+    "touch 107 51 settle=60",
+    "touch 107 51 settle=120",
+    "shot e4-hoe-moved",
+    "expect [[[[SCREEN+0x1C]+0x1C]+0x0C]+12]+0x1C:2 == 0xffff",
+    # the Axe: held, then moved by A
+    "touch 131 75 settle=60",
+    "key A settle=120",
+    "shot e5-axe-moved",
+    "expect [[[[SCREEN+0x1C]+0x1C]+0x0C]+8]+0x1C:2 == 0xffff",
+    "expect [[[[SCREEN+0x1C]+0x1C]+0x0C]+4]+0x1C:2 == 0x173",
+    "touch 237 184 settle=400",
+    "shot e6-closed",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "expect GAME_STATE+0x294+12+8:2 == 0x173",
+    "expect GAME_STATE+0x294+24+8:2 == 0xffff",
+    "expect GAME_STATE+0x294+36+8:2 == 0xffff",
+    "expect GAME_STATE+0x2C4+84+8:2 == 1",
+    "expect GAME_STATE+0x2C4+96+8:2 == 2",
+    "expect GAME_STATE+0x1F74:1 == 0xff",
+]

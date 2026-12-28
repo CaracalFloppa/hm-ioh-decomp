@@ -1,0 +1,49 @@
+# Charlie's accessories (Script.bin 819; SCENE_SHOP_ACCESSORIES through ShopMain), started from the field. Twenty
+# Orichalc are put in the rucksack's twelfth slot first. "Make Accessories";
+# the H. Goddess Earrings row (5 Orichalc) picked twice; the
+# Orichalc from the Rucksack, the earrings to the Rucksack: 5 Orichalc taken, the earrings owned. Rtn, "If you wanna
+# make accessories, just let me know!": the screen fades out and the HUD is built again. The session stops in the
+# last fade-in, before 819's NPC_RECORD_TALK for Charlie, who is on no map here (see shop-general-store).
+save = "saves/IoH-farm.sav"
+covers = ["src/game/shops/ShopMain.cpp", "src/game/shops/ShopMainMenu.cpp", "src/game/shops/shop_button_widget.cpp",
+          "src/game/shops/shop_panel.cpp"]
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0x168 bytes:000000000000000034011400",
+    "call item_count_owned {ITEM_ORICHALC} -> == 20",
+    "call item_count_owned {ITEM_HARVEST_GODDESS_EARRINGS_S:x} -> == 0",
+    "expect GAME_STATE+0x64 == 314159",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SHOP_SCRIPT_CHARLIE} 0 0 0 0 0 0 0",
+    "step 300",
+    "shot 90-charlie",
+    "touch 128 128 settle=200",
+    "touch 128 96 settle=200",
+    "step 200",
+    "touch 128 96 settle=200",
+    "shot 91-list",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0x11",
+    "touch 100 45 settle=60",
+    "touch 100 45 settle=200",
+    "call ShopMain::selected_row_item_id SCREEN -> == 0x167",
+    "touch 128 96 settle=200",
+    "touch 128 80 settle=200",
+    "touch 128 80 settle=200",
+    "touch 128 96 settle=200",
+    "touch 128 96 settle=200",
+    "shot 92-anything-else",
+    "call item_count_owned {ITEM_ORICHALC} -> == 15",
+    "call item_count_owned {ITEM_HARVEST_GODDESS_EARRINGS_S:x} -> == 1",
+    "expect GAME_STATE+0x170:2 == 308",
+    "expect GAME_STATE+0x172:2 == 15",
+    "expect GAME_STATE+0x64 == 314159",
+    "touch 128 96 settle=200",
+    "touch 240 180 settle=200",
+    "shot 93-let-me-know",
+    "touch 128 96 settle=1",
+    "step 60",
+    "shot 94-field",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "expect PLAYER+0xC >= 0xCF2",
+    "expect PLAYER+0xC < 0xD0B",
+]

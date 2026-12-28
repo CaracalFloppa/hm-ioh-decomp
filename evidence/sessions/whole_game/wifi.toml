@@ -1,0 +1,39 @@
+# The player stands beside the house's telephone: the telephone takes the game to the Wi-Fi game (ov005 with ov008:
+# the save prompt, the two notices, the menu, the friend roster and its friend-code keypad), back to the field (ov002
+# with ov009), a soft reset to the title (ov004 with ov008) and its Nintendo Wi-Fi Connection setup utility (ov006
+# with ov008), whose exit resets to the title again.
+save = "saves/IoH-farm-phone.sav"
+required_overlays = [1, 2, 4, 5, 6, 8, 9]
+min_samples = 800
+
+steps = [
+    # The telephone beside the player: the Wi-Fi game (ov005, with ov008).
+    "touch 90 118 settle=200",
+    "touch 88 166 settle=600",       # "You must save your game": Yes (to the run's temporary battery)
+    "touch 128 167 settle=300",      # the notice that the mode saves by itself: Next
+    "touch 128 167 settle=300",      # the ESRB notice: Next
+    "shot 03-wifi-menu",
+    "touch 128 97 settle=300",       # Friend Roster
+    "touch 128 96 settle=200",       # a row
+    "touch 215 60 settle=300",       # Add: the friend-code keypad
+    "touch 100 118 settle=60",       # 1, 2, 3, then back one
+    "touch 128 118 settle=60",
+    "touch 156 118 settle=60",
+    "touch 128 136 settle=60",
+    "shot 04-keypad",
+    "touch 168 166 settle=300",      # Quit
+    "touch 238 182 settle=300",      # Rtn: the menu
+    "touch 128 160 settle=600",      # Quit: back to the field (ov002, with ov009)
+    "shot 05-field",
+    # A soft reset (L + R + START + SELECT) to the title (ov004, with ov008), and its Nintendo Wi-Fi Connection
+    # setup utility (ov006, with ov008).
+    "key L+R+START+SELECT held=10 settle=1600",
+    "touch 128 96 settle=120",
+    "touch 128 144 settle=900",
+    "shot 06-wfc",
+    "touch 128 98 settle=600",       # Nintendo Wi-Fi Connection Settings
+    "shot 07-wfc-settings",
+    "key B settle=300",
+    "key B settle=1500",             # the utility's exit resets the system: the title
+    "shot 08-title",
+]

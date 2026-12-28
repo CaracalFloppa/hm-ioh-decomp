@@ -1,0 +1,942 @@
+b64size kind:function(arm,size=0x38) addr:0x0216bd80
+DWCi_RankingSessionProgressCallback kind:function(arm,size=0x4) addr:0x0216bdb8
+DWCi_RankingSessionCompleteCallback kind:function(arm,size=0x20c) addr:0x0216bdbc
+my_randinit kind:function(arm,size=0x14) addr:0x0216bfc8
+my_rand kind:function(arm,size=0x40) addr:0x0216bfdc
+ranking_payload_encode kind:function(arm,size=0x144) addr:0x0216c01c
+DWCi_RankingSessionInitialize kind:function(arm,size=0x5c) addr:0x0216c160
+DWCi_RankingSessionProcess kind:function(arm,size=0x12c) addr:0x0216c1bc
+DWCi_RankingSessionCancel kind:function(arm,size=0x2c) addr:0x0216c2e8
+DWCi_RankingSessionShutdown kind:function(arm,size=0x70) addr:0x0216c314
+DWCi_RankingSessionGetResponse kind:function(arm,size=0x18) addr:0x0216c384
+DWCi_RankingSessionPutAsync kind:function(arm,size=0x244) addr:0x0216c39c
+DWCi_RankingSessionGetAsync kind:function(arm,size=0x250) addr:0x0216c5e0
+DWCi_RankingValidateKey kind:function(arm,size=0xfc) addr:0x0216c830
+vct_encode_adpcm kind:function(arm,size=0x60) addr:0x0216c92c
+vct_decode_adpcm kind:function(arm,size=0x80) addr:0x0216c98c
+vct_encode_adpcm_16 kind:function(arm,size=0x2b0) addr:0x0216ca0c local
+vct_decode_adpcm_16 kind:function(arm,size=0x280) addr:0x0216ccbc local
+vct_encode_adpcm_24 kind:function(arm,size=0x604) addr:0x0216cf3c local
+vct_decode_adpcm_24 kind:function(arm,size=0x53c) addr:0x0216d540 local
+vct_encode_adpcm_32 kind:function(arm,size=0x1f8) addr:0x0216da7c local
+vct_decode_adpcm_32 kind:function(arm,size=0x194) addr:0x0216dc74 local
+vct_flush_send_buffer kind:function(arm,size=0x128) addr:0x0216de08
+vct_decode_audio_buffer kind:function(arm,size=0xd4) addr:0x0216df30
+vct_handle_audio kind:function(arm,size=0x220) addr:0x0216e004
+vct_prepare_send_buffer kind:function(arm,size=0x2a0) addr:0x0216e224
+VCT_SetCodec kind:function(arm,size=0x84) addr:0x0216e4c4
+VCT_ReceiveAudio kind:function(arm,size=0x134) addr:0x0216e548
+VCTi_ReceiveAudioData kind:function(arm,size=0x274) addr:0x0216e67c local
+VCT_SendAudio kind:function(arm,size=0x118) addr:0x0216e8f0
+VCT_StopStreaming kind:function(arm,size=0xd0) addr:0x0216ea08
+VCT_StartStreaming kind:function(arm,size=0x178) addr:0x0216ead8
+vct_finish_audio kind:function(arm,size=0x14) addr:0x0216ec50
+vct_init_audio kind:function(arm,size=0x130) addr:0x0216ec64
+vct_remove_packet_from_decoder kind:function(arm,size=0x84) addr:0x0216ed94
+vct_get_packet_from_decoder kind:function(arm,size=0x38) addr:0x0216ee18
+vct_count_decoder_queue kind:function(arm,size=0x10) addr:0x0216ee50
+vct_top_decoder kind:function(arm,size=0x10) addr:0x0216ee60
+vct_insert_decoder kind:function(arm,size=0x80) addr:0x0216ee70
+vct_flush_all_decoder kind:function(arm,size=0x50) addr:0x0216eef0
+vct_flush_decoder kind:function(arm,size=0x50) addr:0x0216ef40
+vct_init_decoder kind:function(arm,size=0x3c) addr:0x0216ef90
+vct_decode_8bit_raw kind:function(arm,size=0x3c) addr:0x0216efcc
+vct_encode_8bit_raw kind:function(arm,size=0x2c) addr:0x0216f008
+vct_decode_g711_ulaw kind:function(arm,size=0x54) addr:0x0216f034
+vct_encode_g711_ulaw kind:function(arm,size=0xb8) addr:0x0216f088
+vct_count_audio_queue kind:function(arm,size=0x10) addr:0x0216f140
+vct_pop_audio_queue kind:function(arm,size=0x74) addr:0x0216f150
+vct_top_audio_queue kind:function(arm,size=0x48) addr:0x0216f1c4
+vct_insert_audio_queue kind:function(arm,size=0x130) addr:0x0216f20c
+vct_flush_all_audio_queue kind:function(arm,size=0x94) addr:0x0216f33c
+vct_flush_audio_queue kind:function(arm,size=0x50) addr:0x0216f3d0
+vct_init_audio_queue kind:function(arm,size=0x4c) addr:0x0216f420
+vct_calc_jitter_and_skew kind:function(arm,size=0x3bc) addr:0x0216f46c
+vct_update_sequence kind:function(arm,size=0xd0) addr:0x0216f828
+vct_init_sequence kind:function(arm,size=0x20) addr:0x0216f8f8
+vct_save_previous_buffer kind:function(arm,size=0x34) addr:0x0216f918
+vct_reset_stream kind:function(arm,size=0x2c) addr:0x0216f94c
+vct_init_stream kind:function(arm,size=0x8c) addr:0x0216f978
+vct_handle_notify kind:function(arm,size=0x148) addr:0x0216fa04 local
+vct_response_reject kind:function(arm,size=0x8c) addr:0x0216fb4c local
+vct_handle_ssp_server kind:function(arm,size=0x1b4) addr:0x0216fbd8 local
+vct_handle_ssp_client kind:function(arm,size=0x168) addr:0x0216fd8c local
+vct_find_session kind:function(arm,size=0x80) addr:0x0216fef4 local
+vct_check_send_state kind:function(arm,size=0x9c) addr:0x0216ff74 local
+vct_check_multisession kind:function(arm,size=0x4c) addr:0x02170010 local
+vct_check_recv_state kind:function(arm,size=0x108) addr:0x0217005c local
+vct_build_ssp_header kind:function(arm,size=0x48) addr:0x02170164 local
+vct_dispatch_session kind:function(arm,size=0xb4) addr:0x021701ac local
+vct_send_ssp kind:function(arm,size=0x50) addr:0x02170260 local
+vct_init_session kind:function(arm,size=0x44) addr:0x021702b0 local
+vct_send_notify kind:function(arm,size=0x40) addr:0x021702f4 local
+vct_send_notify_impl kind:function(arm,size=0xbc) addr:0x02170334 local
+vct_add_notify_aid_list kind:function(arm,size=0x24) addr:0x021703f0 local
+vct_response_impl kind:function(arm,size=0x44) addr:0x02170414 local
+vct_create_session_impl kind:function(arm,size=0x6c) addr:0x02170458 local
+vct_handle_ssp kind:function(arm,size=0x9c) addr:0x021704c4
+vct_check_timeout kind:function(arm,size=0xcc) addr:0x02170560
+vct_finish_ssp kind:function(arm,size=0x18) addr:0x0217062c
+vct_init_ssp kind:function(arm,size=0x134) addr:0x02170644
+VCT_RemoveConferenceClient kind:function(arm,size=0x64) addr:0x02170778
+VCT_AddConferenceClient kind:function(arm,size=0xb8) addr:0x021707dc
+vct_build_response_data kind:function(arm,size=0xc0) addr:0x02170894
+VCT_DeleteSession kind:function(arm,size=0xd0) addr:0x02170954
+VCT_CreateSession kind:function(arm,size=0x3c) addr:0x02170a24
+vct_free_packet_buffer kind:function(arm,size=0x38) addr:0x02170a60
+vct_alloc_packet_buffer kind:function(arm,size=0x48) addr:0x02170a98
+vct_cleanup_packet_buffer kind:function(arm,size=0x20) addr:0x02170ae0
+vct_init_packet_buffer kind:function(arm,size=0xe0) addr:0x02170b00
+vct_init_vad kind:function(arm,size=0x28) addr:0x02170be0
+VCTi_GetVADStatus kind:function(arm,size=0x20c) addr:0x02170c08
+VCT_ResetVAD kind:function(arm,size=0x5c) addr:0x02170e14
+vct_process_fir kind:function(arm,size=0x28) addr:0x02170e70
+DoFIRFilter kind:function(arm,size=0x268) addr:0x02170e98
+vct_set_speaker_samples kind:function(arm,size=0x18) addr:0x02171100
+InitFIRFilter kind:function(arm,size=0x8c) addr:0x02171118
+HPFFilter kind:function(arm,size=0x11c) addr:0x021711a4
+vct_mix_audio kind:function(arm,size=0x108) addr:0x021712c0
+VCTi_HandleData kind:function(arm,size=0x110) addr:0x021713c8
+VCT_HandleData kind:function(arm,size=0x74) addr:0x021714d8
+VCT_Main kind:function(arm,size=0x5c) addr:0x0217154c
+VCT_Cleanup kind:function(arm,size=0x38) addr:0x021715a8
+VCT_Init kind:function(arm,size=0x148) addr:0x021715e0
+_ZN10WifisystemC1Ev kind:function(arm,size=0x68) addr:0x02171728
+_ZN10WifisystemD1Ev kind:function(arm,size=0x24) addr:0x02171790
+_ZN10WifisystemD0Ev kind:function(arm,size=0x2c) addr:0x021717b4
+_ZN10Wifisystem6updateEv kind:function(arm,size=0x24) addr:0x021717e0
+_Z23wifi_vchat_frame_updatev kind:function(arm,size=0x2c) addr:0x02171804
+_Z10wifi_startv kind:function(arm,size=0x84) addr:0x02171830
+_Z19wifi_is_initializedv kind:function(arm,size=0x10) addr:0x021718b4
+_Z14wifi_mem_alloc12DWCAllocTypemi kind:function(arm,size=0xa0) addr:0x021718c4
+_Z13wifi_mem_free12DWCAllocTypePvm kind:function(arm,size=0x6c) addr:0x02171964
+_Z21wifi_account_is_validv kind:function(arm,size=0x28) addr:0x021719d0
+_Z18wifi_friend_statusiPc kind:function(arm,size=0x54) addr:0x021719f8
+_Z15wifi_rank_beginv kind:function(arm,size=0x2c) addr:0x02171a4c
+_Z16wifi_login_beginv kind:function(arm,size=0x2c) addr:0x02171a78
+_Z20wifi_room_host_beginv kind:function(arm,size=0x7c) addr:0x02171aa4
+_Z20wifi_room_join_begini kind:function(arm,size=0x8c) addr:0x02171b20
+_Z21wifi_rank_score_queuejhjPhj kind:function(arm,size=0x94) addr:0x02171bac
+_Z15wifi_rank_query13DWCRnkGetModemm kind:function(arm,size=0x74) addr:0x02171c40
+_Z19wifi_rank_rows_copyP10RankRecord kind:function(arm,size=0xf4) addr:0x02171cb4
+_Z21wifi_rank_place_storeP9StatEntry kind:function(arm,size=0x88) addr:0x02171da8
+_Z16wifi_rank_cancelv kind:function(arm,size=0x2c) addr:0x02171e30
+_Z17wifi_logout_beginv kind:function(arm,size=0x28) addr:0x02171e5c
+_Z19wifi_shutdown_beginv kind:function(arm,size=0x3c) addr:0x02171e84
+_Z15wifi_vchat_openv kind:function(arm,size=0x38) addr:0x02171ec0
+_Z16wifi_vchat_closev kind:function(arm,size=0x30) addr:0x02171ef8
+_Z15wifi_error_showv kind:function(arm,size=0xc8) addr:0x02171f28
+_Z14wifi_error_ackv kind:function(arm,size=0x14) addr:0x02171ff0
+_Z14wifi_state_getv kind:function(arm,size=0x10) addr:0x02172004
+_Z15wifi_link_levelv kind:function(arm,size=0xc) addr:0x02172014
+_Z11wifi_my_aidv kind:function(arm,size=0xc) addr:0x02172020
+_Z17wifi_state_updatev kind:function(arm,size=0x278) addr:0x0217202c
+_Z21wifi_state_inet_startv kind:function(arm,size=0x34) addr:0x021722a4
+_Z20wifi_state_inet_waitv kind:function(arm,size=0x2c) addr:0x021722d8
+_Z15wifi_state_idlev kind:function(arm,size=0x8) addr:0x02172304
+_Z16wifi_state_loginv kind:function(arm,size=0xd0) addr:0x0217230c
+_Z21wifi_state_login_waitv kind:function(arm,size=0x6c) addr:0x021723dc
+_Z20wifi_state_logged_inv kind:function(arm,size=0x10) addr:0x02172448
+_Z24wifi_state_match_anybodyv kind:function(arm,size=0x5c) addr:0x02172458
+_Z24wifi_state_match_friendsv kind:function(arm,size=0x78) addr:0x021724b4
+_Z22wifi_state_game_serverv kind:function(arm,size=0x5c) addr:0x0217252c
+_Z27wifi_state_game_server_joinv kind:function(arm,size=0x68) addr:0x02172588
+_Z21wifi_state_match_waitv kind:function(arm,size=0x6c) addr:0x021725f0
+_Z18wifi_state_matchedv kind:function(arm,size=0x78) addr:0x0217265c
+_Z28wifi_state_close_connectionsv kind:function(arm,size=0x14) addr:0x021726d4
+_Z17wifi_state_logoutv kind:function(arm,size=0x34) addr:0x021726e8
+_Z20wifi_state_rank_initv kind:function(arm,size=0x48) addr:0x0217271c
+_Z20wifi_state_rank_idlev kind:function(arm,size=0x8) addr:0x02172764
+_Z19wifi_state_rank_putv kind:function(arm,size=0x4c) addr:0x0217276c
+_Z24wifi_state_rank_put_waitv kind:function(arm,size=0xb8) addr:0x021727b8
+_Z25wifi_state_rank_get_startv kind:function(arm,size=0x44) addr:0x02172870
+_Z24wifi_state_rank_get_waitv kind:function(arm,size=0xb8) addr:0x021728b4
+_Z24wifi_state_rank_get_donev kind:function(arm,size=0x8) addr:0x0217296c
+_Z22wifi_state_rank_cancelv kind:function(arm,size=0x10) addr:0x02172974
+_Z20wifi_state_rank_stopv kind:function(arm,size=0x30) addr:0x02172984
+_Z20wifi_rank_result_getv kind:function(arm,size=0x10) addr:0x021729b4
+_Z19wifi_state_shutdownv kind:function(arm,size=0x84) addr:0x021729c4
+_Z27wifi_state_ingamesn_invalidv kind:function(arm,size=0x8) addr:0x02172a48
+_Z24wifi_state_error_messagev kind:function(arm,size=0x1c) addr:0x02172a50
+_Z22wifi_state_error_routev kind:function(arm,size=0xb8) addr:0x02172a6c
+_Z16wifi_error_checkv kind:function(arm,size=0x70) addr:0x02172b24
+_Z24wifi_error_message_buildv kind:function(arm,size=0x418) addr:0x02172b94
+_Z22wifi_error_message_getv kind:function(arm,size=0x10) addr:0x02172fac
+_Z24wifi_error_message_clearv kind:function(arm,size=0x2c) addr:0x02172fbc
+_Z25wifi_friends_changed_takev kind:function(arm,size=0x54) addr:0x02172fe8
+_Z19wifi_login_callback8DWCErroriPv kind:function(arm,size=0xb8) addr:0x0217303c
+_Z23wifi_user_send_callbackih kind:function(arm,size=0x4) addr:0x021730f4
+_Z23wifi_user_recv_callbackhPhi kind:function(arm,size=0xc8) addr:0x021730f8
+_Z31wifi_connection_closed_callback8DWCErroriihiPv kind:function(arm,size=0x58) addr:0x021731c0
+_Z29wifi_servers_updated_callback8DWCErroriPv kind:function(arm,size=0x24) addr:0x02173218
+_Z26wifi_buddy_friend_callbackiPv kind:function(arm,size=0x14) addr:0x0217323c
+_Z28wifi_friend_deleted_callbackiiPv kind:function(arm,size=0x14) addr:0x02173250
+_Z27wifi_friend_status_callbackihPKcPv kind:function(arm,size=0x4) addr:0x02173264
+_Z25wifi_eval_player_callbackiPv kind:function(arm,size=0xc) addr:0x02173268
+_Z21wifi_matched_callback8DWCErroriPv kind:function(arm,size=0x28) addr:0x02173274
+_Z33wifi_game_server_matched_callback8DWCErroriiiiPv kind:function(arm,size=0x9c) addr:0x0217329c
+_Z24wifi_new_client_callbackiPv kind:function(arm,size=0x4) addr:0x02173338
+_Z26wifi_recv_timeout_callbackh kind:function(arm,size=0x4c) addr:0x0217333c
+_Z21wifi_login_name_buildPhPt kind:function(arm,size=0xdc) addr:0x02173388
+_Z29wifi_player_name_take_changediPc kind:function(arm,size=0x40) addr:0x02173464
+_Z17wifi_datetime_jstP7RTCDateP7RTCTime kind:function(arm,size=0xfc) addr:0x021734a4
+_Z21wifi_name_packet_sendv kind:function(arm,size=0x70) addr:0x021735a0
+WH_ChangeSysState kind:function(arm,size=0x10) addr:0x02173610
+WH_SetError kind:function(arm,size=0x1c) addr:0x02173620
+WH_StateInSetParentParam kind:function(arm,size=0x40) addr:0x0217363c
+WH_StateOutSetParentParam kind:function(arm,size=0x64) addr:0x0217367c
+WH_StateInSetParentWEPKey kind:function(arm,size=0x60) addr:0x021736e0
+WH_StateOutSetParentWEPKey kind:function(arm,size=0x38) addr:0x02173740
+WH_StateInStartParent kind:function(arm,size=0x58) addr:0x02173778
+WH_StateOutStartParent kind:function(arm,size=0xf8) addr:0x021737d0
+WH_StateInStartParentMP kind:function(arm,size=0x94) addr:0x021738c8
+WH_StateOutStartParentMP kind:function(arm,size=0xe4) addr:0x0217395c
+WH_StateInStartParentKeyShare kind:function(arm,size=0x8) addr:0x02173a40
+WH_StateInEndParentKeyShare kind:function(arm,size=0x8) addr:0x02173a48
+WH_StateInEndParentMP kind:function(arm,size=0x30) addr:0x02173a50
+WH_StateOutEndParentMP kind:function(arm,size=0x30) addr:0x02173a80
+WH_StateInEndParent kind:function(arm,size=0x28) addr:0x02173ab0
+WH_StateOutEndParent kind:function(arm,size=0x24) addr:0x02173ad8
+WH_StartScan kind:function(arm,size=0x6c) addr:0x02173afc
+WH_StateInStartScan kind:function(arm,size=0xc8) addr:0x02173b68
+WH_StateOutStartScan kind:function(arm,size=0x100) addr:0x02173c30
+WH_EndScan kind:function(arm,size=0x2c) addr:0x02173d30
+WH_StateInEndScan kind:function(arm,size=0x28) addr:0x02173d5c
+WH_StateOutEndScan kind:function(arm,size=0x70) addr:0x02173d84
+WH_StateInSetChildWEPKey kind:function(arm,size=0x60) addr:0x02173df4
+WH_StateOutSetChildWEPKey kind:function(arm,size=0x38) addr:0x02173e54
+WH_StateInStartChild kind:function(arm,size=0x80) addr:0x02173e8c
+WH_StateOutStartChild kind:function(arm,size=0xdc) addr:0x02173f0c
+WH_StateInStartChildMP kind:function(arm,size=0x6c) addr:0x02173fe8
+WH_StateOutStartChildMP kind:function(arm,size=0xe4) addr:0x02174054
+WH_StateInStartChildKeyShare kind:function(arm,size=0x8) addr:0x02174138
+WH_StateInEndChildKeyShare kind:function(arm,size=0x8) addr:0x02174140
+WH_StateInEndChildMP kind:function(arm,size=0x30) addr:0x02174148
+WH_StateOutEndChildMP kind:function(arm,size=0x34) addr:0x02174178
+WH_StateInEndChild kind:function(arm,size=0x38) addr:0x021741ac
+WH_StateOutEndChild kind:function(arm,size=0x24) addr:0x021741e4
+WH_StateInReset kind:function(arm,size=0x30) addr:0x02174208
+WH_StateOutReset kind:function(arm,size=0x34) addr:0x02174238
+WH_StateOutEnd kind:function(arm,size=0x28) addr:0x0217426c
+WH_SetGgid kind:function(arm,size=0x10) addr:0x02174294
+WH_SetUserGameInfo kind:function(arm,size=0x14) addr:0x021742a4
+WH_ReadSignalLevel kind:function(arm,size=0xc) addr:0x021742b8
+WH_GetBitmap kind:function(arm,size=0x10) addr:0x021742c4
+WH_GetSystemState kind:function(arm,size=0x10) addr:0x021742d4
+WH_LogParent kind:function(arm,size=0x4) addr:0x021742e4
+WH_StartMeasureChannel kind:function(arm,size=0xc0) addr:0x021742e8
+WH_StateInMeasureChannel kind:function(arm,size=0x9c) addr:0x021743a8
+WH_StateOutMeasureChannel kind:function(arm,size=0xa8) addr:0x02174444
+WHi_MeasureChannel kind:function(arm,size=0x20) addr:0x021744ec
+WH_GetMeasureChannel kind:function(arm,size=0x2c) addr:0x0217450c
+SelectChannel kind:function(arm,size=0xdc) addr:0x02174538
+WH_Initialize kind:function(arm,size=0x54) addr:0x02174614
+WH_IndicateHandler kind:function(arm,size=0x20) addr:0x02174668
+WH_StateInInitialize kind:function(arm,size=0x44) addr:0x02174688
+WH_StateOutInitialize kind:function(arm,size=0x50) addr:0x021746cc
+WH_ParentConnect kind:function(arm,size=0xa4) addr:0x0217471c
+WH_ChildConnect kind:function(arm,size=0x8c) addr:0x021747c0
+WH_GetSharedDataAdr kind:function(arm,size=0x20) addr:0x0217484c
+WH_StepDS kind:function(arm,size=0x40) addr:0x0217486c
+WH_Reset kind:function(arm,size=0x1c) addr:0x021748ac
+WH_Finalize kind:function(arm,size=0xb8) addr:0x021748c8
+WH_End kind:function(arm,size=0x34) addr:0x02174980
+wm_entry_disable kind:function(arm,size=0x14) addr:0x021749b4
+_ZN14WmExchangeNodeC1Ev kind:function(arm,size=0x50) addr:0x021749c8
+_ZN14WmExchangeNodeD1Ev kind:function(arm,size=0x14) addr:0x02174a18
+_ZN14WmExchangeNodeD0Ev kind:function(arm,size=0x1c) addr:0x02174a2c
+_ZN14WmExchangeNode6updateEv kind:function(arm,size=0x2c) addr:0x02174a48
+_ZN14WmExchangeNode6vblankEv kind:function(arm,size=0xd0) addr:0x02174a74
+_Z20wm_scene_flags_clearv kind:function(arm,size=0x28) addr:0x02174b44
+_Z18wm_pump_enable_setb kind:function(arm,size=0x10) addr:0x02174b6c
+_Z23wm_scene_link_level_getv kind:function(arm,size=0x28) addr:0x02174b7c
+_Z18wm_scene_state_getv kind:function(arm,size=0x10) addr:0x02174ba4
+_Z24wm_parent_game_info_sendPK18WifiExchangePackett kind:function(arm,size=0x70) addr:0x02174bb4
+_Z14wm_child_beginv kind:function(arm,size=0x48) addr:0x02174c24
+_Z24wm_scene_row_change_takev kind:function(arm,size=0x1c) addr:0x02174c6c
+_Z16wm_scene_row_geti kind:function(arm,size=0x14) addr:0x02174c88
+_Z19wm_scan_peer_selecti kind:function(arm,size=0x64) addr:0x02174c9c
+_Z18wm_send_data_storePK18WifiExchangePacketj kind:function(arm,size=0x18) addr:0x02174d00
+_Z22wm_shared_data_row_getv kind:function(arm,size=0x24) addr:0x02174d18
+_Z21wm_scene_session_stopv kind:function(arm,size=0x10) addr:0x02174d3c
+_Z14wm_scene_closev kind:function(arm,size=0x24) addr:0x02174d4c
+_Z13wm_scene_stepv kind:function(arm,size=0x3ec) addr:0x02174d70
+_Z18wm_scene_state_set11WmFlowState kind:function(arm,size=0x18) addr:0x0217515c
+_Z16wm_session_startv kind:function(arm,size=0x68) addr:0x02175174
+_Z16wm_measure_beginv kind:function(arm,size=0xc) addr:0x021751dc
+_Z19wm_scene_scan_startv kind:function(arm,size=0x6c) addr:0x021751e8
+_Z18wm_scan_result_getjPh kind:function(arm,size=0x4c) addr:0x02175254
+_Z21wm_scene_ind_callbackPv kind:function(arm,size=0x1c) addr:0x021752a0
+_Z22wm_scene_scan_callbackP9WMBssDesc kind:function(arm,size=0x158) addr:0x021752bc
+_ZN8WifiGameC1Ev kind:function(arm,size=0x7e8) addr:0x02175414
+_ZN8WifiGameD0Ev kind:function(arm,size=0x1f0) addr:0x02175bfc
+_ZN8WifiGameD1Ev kind:function(arm,size=0x1e8) addr:0x02175dec
+_ZN8WifiGame6renderEv kind:function(arm,size=0x210) addr:0x02175fd4
+_ZN8WifiGame6vblankEv kind:function(arm,size=0x3c) addr:0x021761e4
+_ZN8WifiGame12display_initEv kind:function(arm,size=0x70) addr:0x02176220
+_ZN8WifiGame11lists_clearEv kind:function(arm,size=0x44) addr:0x02176290
+_ZN8WifiGame6updateEv kind:function(arm,size=0x1e2c) addr:0x021762d4
+_ZN8WifiGame17record_label_loadEiPc kind:function(arm,size=0x158) addr:0x02178100
+_ZN8WifiGame20exchange_page_updateEv kind:function(arm,size=0xc40) addr:0x02178258
+_ZN8WifiGame19records_page_updateEv kind:function(arm,size=0x14ec) addr:0x02178e98
+_ZN8WifiGame22voice_chat_page_updateEv kind:function(arm,size=0x514) addr:0x0217a384
+_ZN8WifiGame19connect_page_updateEv kind:function(arm,size=0xc74) addr:0x0217a898
+_ZN8WifiGame11error_resetEv kind:function(arm,size=0xc) addr:0x0217b50c
+_ZN8WifiGame12error_updateEv kind:function(arm,size=0x174) addr:0x0217b518
+_ZN8WifiGame21friendcode_result_setEi kind:function(arm,size=0x8) addr:0x0217b68c
+_ZN8WifiGame15save_needed_setEv kind:function(arm,size=0xc) addr:0x0217b694
+_ZN8WifiGame11choice_openEb kind:function(arm,size=0x28) addr:0x0217b6a0
+_ZN8WifiGame11choice_hideEv kind:function(arm,size=0xc) addr:0x0217b6c8
+_ZN8WifiGame12choice_resetEi kind:function(arm,size=0x7c) addr:0x0217b6d4
+_ZN8WifiGame13choice_updateEv kind:function(arm,size=0x14c) addr:0x0217b750
+_ZN8WifiGame9touch_hitEPKsii kind:function(arm,size=0x148) addr:0x0217b89c
+_ZN8WifiGame15touch_phase_getEi kind:function(arm,size=0x14) addr:0x0217b9e4
+_ZN8WifiGame25return_button_visible_setEb kind:function(arm,size=0x18) addr:0x0217b9f8
+_ZN8WifiGame14touch_releasedEi kind:function(arm,size=0x38) addr:0x0217ba10
+_ZN8WifiGame17panel_message_setEPKc kind:function(arm,size=0x18) addr:0x0217ba48
+_ZN8WifiGame19panel_message_clearEv kind:function(arm,size=0x18) addr:0x0217ba60
+_ZN8WifiGame11text_createEPKcsshh kind:function(arm,size=0x78) addr:0x0217ba78
+_ZN8WifiGame12text_releaseEi kind:function(arm,size=0x34) addr:0x0217baf0
+_ZN8WifiGame14text_slot_takeEv kind:function(arm,size=0x48) addr:0x0217bb24
+_ZN8WifiGame14message_createEiiishh kind:function(arm,size=0x8c) addr:0x0217bb6c
+_ZN8WifiGame15window_text_setEPciihh kind:function(arm,size=0x1b0) addr:0x0217bbf8
+_ZN8WifiGame16window_text_stepEv kind:function(arm,size=0x90) addr:0x0217bda8
+_ZN8WifiGame17window_text_clearEv kind:function(arm,size=0x44) addr:0x0217be38
+_ZN8WifiGame15records_collectEv kind:function(arm,size=0x2d4) addr:0x0217be7c
+_ZN8WifiGame26container_wonderful_pointsEii kind:function(arm,size=0xc0) addr:0x0217c150
+_ZN8WifiGame22weekly_rank_points_addEj kind:function(arm,size=0xc4) addr:0x0217c210
+_ZN8WifiGame19banned_word_in_nameEPc kind:function(arm,size=0x1a8) addr:0x0217c2d4
+_ZN10FriendcodeC1EP8WifiGame kind:function(arm,size=0x304) addr:0x0217c47c
+_ZN10FriendcodeD1Ev kind:function(arm,size=0xb8) addr:0x0217c780
+_ZN10FriendcodeD0Ev kind:function(arm,size=0xc0) addr:0x0217c838
+_ZN10Friendcode8code_getEv kind:function(arm,size=0x8) addr:0x0217c8f8
+_ZN10Friendcode6renderEv kind:function(arm,size=0xb4) addr:0x0217c900
+_ZN10Friendcode6vblankEv kind:function(arm,size=0x4) addr:0x0217c9b4
+_ZN10Friendcode6updateEv kind:function(arm,size=0x420) addr:0x0217c9b8
+_ZN10Friendcode9touch_hitEv kind:function(arm,size=0x20) addr:0x0217cdd8
+_ZN10Friendcode12groups_buildEv kind:function(arm,size=0x118) addr:0x0217cdf8
+_ZN10Friendcode12message_showE15FriendcodeError kind:function(arm,size=0x60) addr:0x0217cf10
+_ZN10FriendListC1EP8WifiGame kind:function(arm,size=0x724) addr:0x0217cf70
+_ZN10FriendListD1Ev kind:function(arm,size=0x138) addr:0x0217d694
+_ZN10FriendListD0Ev kind:function(arm,size=0x140) addr:0x0217d7cc
+_ZN10FriendList6renderEv kind:function(arm,size=0x54) addr:0x0217d90c
+_ZN10FriendList6vblankEv kind:function(arm,size=0x4) addr:0x0217d960
+_ZN10FriendList10result_getEv kind:function(arm,size=0x8) addr:0x0217d964
+_ZN10FriendList6updateEv kind:function(arm,size=0x6e8) addr:0x0217d96c
+_ZN10FriendList13scroll_updateEv kind:function(arm,size=0x178) addr:0x0217e054
+_ZN10FriendList9touch_hitEv kind:function(arm,size=0x2c) addr:0x0217e1cc
+_ZN10FriendList12rows_refreshEv kind:function(arm,size=0xc) addr:0x0217e1f8
+_ZN10FriendList14row_text_buildEv kind:function(arm,size=0x124) addr:0x0217e204
+_ZN10FriendList11roster_loadEv kind:function(arm,size=0x13c) addr:0x0217e328
+_Z25wifi_vchat_event_callbackh8VCTEventP11_VCTSessionPv kind:function(arm,size=0x58) addr:0x0217e464
+_Z24wifi_vchat_session_startv kind:function(arm,size=0xb8) addr:0x0217e4bc
+_Z20wifi_vchat_peer_syncv kind:function(arm,size=0x94) addr:0x0217e574
+_Z23wifi_vchat_session_stopv kind:function(arm,size=0x14) addr:0x0217e608
+_Z26wifi_mic_sampling_callback9MICResultPv kind:function(arm,size=0x4) addr:0x0217e61c
+_Z26wifi_vchat_stream_callback24NNSSndStrmCallbackStatusiPPvm16NNSSndStrmFormatS0_ kind:function(arm,size=0x124) addr:0x0217e620
+_Z15wifi_audio_initv kind:function(arm,size=0x30) addr:0x0217e744
+_Z23wifi_audio_stream_setupPFv24NNSSndStrmCallbackStatusiPPvm16NNSSndStrmFormatS0_ES0_m kind:function(arm,size=0xf4) addr:0x0217e774
+_Z15wifi_audio_freev kind:function(arm,size=0x1c) addr:0x0217e868
+_Z23wifi_audio_stream_startv kind:function(arm,size=0x14) addr:0x0217e884
+_Z22wifi_audio_stream_stopv kind:function(arm,size=0x18) addr:0x0217e898
+_ZN9ChatLobbyC1EP8WifiGame kind:function(arm,size=0x7d0) addr:0x0217e8b0
+_ZN9ChatLobbyD1Ev kind:function(arm,size=0x154) addr:0x0217f080
+_ZN9ChatLobbyD0Ev kind:function(arm,size=0x15c) addr:0x0217f1d4
+_ZN9ChatLobby6renderEv kind:function(arm,size=0xe0) addr:0x0217f330
+_ZN9ChatLobby6vblankEv kind:function(arm,size=0x4) addr:0x0217f410
+_ZN9ChatLobby10result_getEv kind:function(arm,size=0x8) addr:0x0217f414
+_ZN9ChatLobby17joined_friend_getEv kind:function(arm,size=0x8) addr:0x0217f41c
+_ZN9ChatLobby6updateEv kind:function(arm,size=0x760) addr:0x0217f424
+_ZN9ChatLobby12rows_refreshEv kind:function(arm,size=0xc) addr:0x0217fb84
+_ZN9ChatLobby14row_text_buildEv kind:function(arm,size=0xc4) addr:0x0217fb90
+_ZN9ChatLobby13scroll_updateEv kind:function(arm,size=0x130) addr:0x0217fc54
+_ZN9ChatLobby9touch_hitEv kind:function(arm,size=0x2c) addr:0x0217fd84
+_ZN9ChatLobby11friend_pollEi kind:function(arm,size=0x200) addr:0x0217fdb0
+_ZN13SubFriendListC1Ev kind:function(arm,size=0x308) addr:0x0217ffb0
+_ZN13SubFriendListD1Ev kind:function(arm,size=0xc0) addr:0x021802b8
+_ZN13SubFriendListD0Ev kind:function(arm,size=0xc8) addr:0x02180378
+_ZN13SubFriendList6updateEv kind:function(arm,size=0x20) addr:0x02180440
+_ZN13SubFriendList6renderEv kind:function(arm,size=0x40) addr:0x02180460
+_ZN13SubFriendList6vblankEv kind:function(arm,size=0xc0) addr:0x021804a0
+_ZN13SubFriendList11digits_loadEv kind:function(arm,size=0xd4) addr:0x02180560
+_ZN13SubFriendList11number_drawEv kind:function(arm,size=0xa0) addr:0x02180634
+_ZN13SubFriendList11friend_showEi kind:function(arm,size=0x1d0) addr:0x021806d4
+_ZN13SubFriendList15code_text_buildEi kind:function(arm,size=0xdc) addr:0x021808a4
+_ZThn20_N13SubFriendListD0Ev kind:function(arm,size=0x10) addr:0x02180980 weak
+_ZThn20_N13SubFriendListD1Ev kind:function(arm,size=0x10) addr:0x02180990 weak
+_ZThn28_N13SubFriendListD0Ev kind:function(arm,size=0x10) addr:0x021809a0 weak
+_ZThn28_N13SubFriendListD1Ev kind:function(arm,size=0x10) addr:0x021809b0 weak
+_ZThn32_N13SubFriendListD0Ev kind:function(arm,size=0x10) addr:0x021809c0 weak
+_ZThn32_N13SubFriendListD1Ev kind:function(arm,size=0x10) addr:0x021809d0 weak
+_ZN12SubVChatRoomC1Ev kind:function(arm,size=0x2f8) addr:0x021809e0
+_ZN12SubVChatRoomD1Ev kind:function(arm,size=0xa8) addr:0x02180cd8
+_ZN12SubVChatRoomD0Ev kind:function(arm,size=0xb0) addr:0x02180d80
+_ZN12SubVChatRoom6updateEv kind:function(arm,size=0x100) addr:0x02180e30
+_ZN12SubVChatRoom6renderEv kind:function(arm,size=0x40) addr:0x02180f30
+_ZN12SubVChatRoom6vblankEv kind:function(arm,size=0x124) addr:0x02180f70
+_ZN12SubVChatRoom12sprites_loadEv kind:function(arm,size=0x198) addr:0x02181094
+_ZN12SubVChatRoom12sprites_drawEv kind:function(arm,size=0xc0) addr:0x0218122c
+_ZN12SubVChatRoom6bg_setEj kind:function(arm,size=0xc) addr:0x021812ec
+_ZN12SubVChatRoom11antenna_setEbii kind:function(arm,size=0x10) addr:0x021812f8
+_ZN12SubVChatRoom14voice_chat_setEb kind:function(arm,size=0x64) addr:0x02181308
+_ZN12SubVChatRoom19message_visible_setEb kind:function(arm,size=0x1c) addr:0x0218136c
+_ZN12SubVChatRoom11message_setEPKc kind:function(arm,size=0x64) addr:0x02181388
+_ZN12SubVChatRoom13message_clearEv kind:function(arm,size=0x50) addr:0x021813ec
+_ZN12SubVChatRoom13names_refreshEv kind:function(arm,size=0x2c) addr:0x0218143c
+_ZN12SubVChatRoom9name_showEi kind:function(arm,size=0x16c) addr:0x02181468
+_ZThn20_N12SubVChatRoomD0Ev kind:function(arm,size=0x10) addr:0x021815d4 weak
+_ZThn20_N12SubVChatRoomD1Ev kind:function(arm,size=0x10) addr:0x021815e4 weak
+_ZThn28_N12SubVChatRoomD0Ev kind:function(arm,size=0x10) addr:0x021815f4 weak
+_ZThn28_N12SubVChatRoomD1Ev kind:function(arm,size=0x10) addr:0x02181604 weak
+_ZThn32_N12SubVChatRoomD0Ev kind:function(arm,size=0x10) addr:0x02181614 weak
+_ZThn32_N12SubVChatRoomD1Ev kind:function(arm,size=0x10) addr:0x02181624 weak
+@11006 kind:data(byte[17]) addr:0x02181634 local
+cAdpcmIndexTable2 kind:data(any) addr:0x02181648 local
+cAdpcmIndexTable3 kind:data(any) addr:0x0218164c local
+cAdpcmIndexTable4 kind:data(any) addr:0x02181654 local
+cAdpcmStepSizeTable kind:data(byte[178]) addr:0x02181664 local
+sCodecInfo kind:data(byte[10]) addr:0x02181718 local
+sTransceiverBalance kind:data(byte[21]) addr:0x02181724 local
+sRequestEvent kind:data(byte[5]) addr:0x0218173c local
+sResponseEvent kind:data(byte[6]) addr:0x02181744 local
+sRecvState kind:data(byte[66]) addr:0x0218174c local
+sTransRecvState kind:data(byte[66]) addr:0x02181790 local
+sSendState kind:data(byte[66]) addr:0x021817d4 local
+sTransSendState kind:data(byte[66]) addr:0x02181818 local
+s_name_magic kind:data(any) addr:0x0218185c local
+s_sjis_unicode kind:data(any) addr:0x02181860 local
+@13004 kind:data(any) addr:0x021818a4 local
+@13328 kind:data(any) addr:0x021818b8 local
+wm_scene_scan_bssid kind:data(byte[6]) addr:0x021818c4
+return_button_cells kind:data(any) addr:0x021818cc local
+return_button_tiles kind:data(any) addr:0x021818e0 local
+console_bins kind:data(any) addr:0x021818f4 local
+return_button_anims kind:data(any) addr:0x02181908 local
+s_choice_rects kind:data(any) addr:0x0218191c local
+return_button_rect kind:data(any) addr:0x02181934 local
+@12804 kind:data(byte[43]) addr:0x0218193c local
+@13158 kind:data(any) addr:0x02181968 local
+@13160 kind:data(any) addr:0x0218197c local
+@13163 kind:data(any) addr:0x02181990 local
+@13165 kind:data(any) addr:0x021819a4 local
+@13655 kind:data(any) addr:0x021819b8 local
+@13662 kind:data(any) addr:0x021819cc local
+@13669 kind:data(any) addr:0x021819e0 local
+@18614 kind:data(any) addr:0x021819f4 local
+@15315 kind:data(byte[16]) addr:0x021819fa local
+s_sprite_pos kind:data(byte[14]) addr:0x02181a0c local
+s_paths kind:data(any) addr:0x02181a1c local
+s_key_rects kind:data(any) addr:0x02181a30 local
+@10699 kind:data(byte[23]) addr:0x02181aa0 local
+s_paths kind:data(any) addr:0x02181ab8 local
+s_rects kind:data(any) addr:0x02181acc local
+@11189 kind:data(byte[1]) addr:0x02181b1c local
+s_paths kind:data(any) addr:0x02181b20 local
+s_rects kind:data(any) addr:0x02181b34 local
+s_paths kind:data(any) addr:0x02181b6c local
+@10091 kind:data(any) addr:0x02181b80 local
+@10058 kind:data(any) addr:0x02181b8c local
+s_name_pos kind:data(any) addr:0x02181b94 local
+s_member_x kind:data(any) addr:0x02181b9c local
+s_paths kind:data(any) addr:0x02181ba4 local
+g_gamestats_server_url kind:data(any) addr:0x02181bc0
+g_session kind:data(any) addr:0x02181bc4
+@11041 kind:data(byte[7]) addr:0x02181c28 local
+@11042 kind:data(byte[7]) addr:0x02181c30 local
+@11135 kind:data(byte[39]) addr:0x02181c38 local
+@11136 kind:data(byte[33]) addr:0x02181c60 local
+@11239 kind:data(byte[7]) addr:0x02181c84 local
+@11240 kind:data(byte[41]) addr:0x02181c8c local
+@11241 kind:data(byte[6]) addr:0x02181cb8 local
+@11242 kind:data(any) addr:0x02181cc0 local
+@11243 kind:data(any) addr:0x02181cd4 local
+@11244 kind:data(byte[1]) addr:0x02181cf0 local
+@11292 kind:data(any) addr:0x02181cf4 local
+sEnableVAD kind:data(any) addr:0x02181d08 local
+ulaw_segment kind:data(any) addr:0x02181d0c local
+sTransceiverLimit kind:data(any) addr:0x02181d2c local
+sVADInfo kind:data(any) addr:0x02181d34 local
+sImpulseResponse kind:data(any) addr:0x02181d44
+@12129 kind:data(byte[3]) addr:0x02181d54 local
+@12130 kind:data(byte[3]) addr:0x02181d58 local
+s_status_texts kind:data(any) addr:0x02181d5c local
+s_accent_codes kind:data(any) addr:0x02181d64 local
+s_accent_unicode kind:data(any) addr:0x02181d68 local
+_ZTV10Wifisystem kind:data(word[7]) addr:0x02181de4
+@12238 kind:data(any) addr:0x02181e00 local
+@12328 kind:data(byte[13]) addr:0x02181e14 local
+@12348 kind:data(byte[13]) addr:0x02181e24 local
+@12505 kind:data(any) addr:0x02181e34 local
+@12634 kind:data(byte[13]) addr:0x02181e48 local
+@12635 kind:data(byte[7]) addr:0x02181e58 local
+@12731 kind:data(byte[65]) addr:0x02181e60 local
+@12999 kind:data(byte[14]) addr:0x02181ea4 local
+@13000 kind:data(byte[17]) addr:0x02181eb4 local
+@13001 kind:data(byte[14]) addr:0x02181ec8 local
+@13002 kind:data(byte[17]) addr:0x02181ed8 local
+@13003 kind:data(byte[19]) addr:0x02181eec local
+@13028 kind:data(byte[21]) addr:0x02181f00 local
+@13151 kind:data(byte[13]) addr:0x02181f18 local
+@13256 kind:data(byte[63]) addr:0x02181f28 local
+@13362 kind:data(byte[13]) addr:0x02181f68 local
+_ZTV14WmExchangeNode kind:data(word[7]) addr:0x02181f78
+@11900 kind:data(byte[14]) addr:0x02181f94 local
+@11902 kind:data(byte[14]) addr:0x02181fa4 local
+@11901 kind:data(byte[14]) addr:0x02181fb4 local
+@11903 kind:data(byte[21]) addr:0x02181fc4 local
+@11905 kind:data(byte[21]) addr:0x02181fdc local
+@11904 kind:data(byte[21]) addr:0x02181ff4 local
+dog_cell_names kind:data(any) addr:0x0218200c local
+saving_texts kind:data(any) addr:0x02182024 local
+_ZTV8WifiGame kind:data(word[7]) addr:0x02182030
+@11906 kind:data(byte[34]) addr:0x0218205c local
+@11907 kind:data(byte[34]) addr:0x02182080 local
+@11908 kind:data(byte[34]) addr:0x021820a4 local
+@11909 kind:data(byte[34]) addr:0x021820c8 local
+@11910 kind:data(byte[34]) addr:0x021820ec local
+@11914 kind:data(any) addr:0x02182110 local
+@11915 kind:data(any) addr:0x0218213c local
+@11916 kind:data(any) addr:0x02182168 local
+@11921 kind:data(any) addr:0x02182194 local
+@11924 kind:data(any) addr:0x021821c0 local
+@11917 kind:data(any) addr:0x021821ec local
+@11918 kind:data(any) addr:0x02182218 local
+@11922 kind:data(any) addr:0x02182244 local
+@11911 kind:data(any) addr:0x02182270 local
+@11919 kind:data(any) addr:0x0218229c local
+@11912 kind:data(any) addr:0x021822c8 local
+@11913 kind:data(any) addr:0x021822f4 local
+@11920 kind:data(any) addr:0x02182320 local
+@11923 kind:data(any) addr:0x0218234c local
+@11925 kind:data(any) addr:0x02182378 local
+@12341 kind:data(byte[31]) addr:0x021823a4 local
+@12342 kind:data(byte[31]) addr:0x021823c4 local
+@12343 kind:data(byte[18]) addr:0x021823e4 local
+@12344 kind:data(byte[18]) addr:0x021823f8 local
+@12345 kind:data(byte[18]) addr:0x0218240c local
+@12346 kind:data(byte[18]) addr:0x02182420 local
+@12347 kind:data(byte[18]) addr:0x02182434 local
+@12348 kind:data(byte[18]) addr:0x02182448 local
+@12349 kind:data(byte[15]) addr:0x0218245c local
+@12350 kind:data(byte[18]) addr:0x0218246c local
+@12351 kind:data(byte[15]) addr:0x02182480 local
+@12352 kind:data(byte[15]) addr:0x02182490 local
+@12353 kind:data(byte[15]) addr:0x021824a0 local
+@12354 kind:data(byte[18]) addr:0x021824b0 local
+@12355 kind:data(byte[15]) addr:0x021824c4 local
+@12356 kind:data(byte[15]) addr:0x021824d4 local
+@12357 kind:data(any) addr:0x021824e4 local
+@12358 kind:data(byte[14]) addr:0x0218250c local
+@12359 kind:data(byte[14]) addr:0x0218251c local
+@12360 kind:data(byte[18]) addr:0x0218252c local
+@12361 kind:data(byte[18]) addr:0x02182540 local
+@12362 kind:data(byte[18]) addr:0x02182554 local
+@12363 kind:data(byte[18]) addr:0x02182568 local
+@12364 kind:data(byte[18]) addr:0x0218257c local
+@12365 kind:data(byte[18]) addr:0x02182590 local
+@12366 kind:data(byte[18]) addr:0x021825a4 local
+@12367 kind:data(byte[18]) addr:0x021825b8 local
+@12368 kind:data(any) addr:0x021825cc local
+@12369 kind:data(any) addr:0x021825e4 local
+@12370 kind:data(any) addr:0x021825fc local
+@12371 kind:data(any) addr:0x02182614 local
+@12372 kind:data(any) addr:0x0218262c local
+@12373 kind:data(any) addr:0x02182644 local
+@12374 kind:data(any) addr:0x0218265c local
+@12375 kind:data(any) addr:0x02182674 local
+@12376 kind:data(byte[18]) addr:0x0218268c local
+@12758 kind:data(byte[22]) addr:0x021826a0 local
+@12759 kind:data(byte[23]) addr:0x021826b8 local
+@12760 kind:data(any) addr:0x021826d0 local
+@13594 kind:data(byte[19]) addr:0x021826e8 local
+@13642 kind:data(byte[2]) addr:0x021826fc local
+@13643 kind:data(byte[2]) addr:0x02182700 local
+@13650 kind:data(byte[7]) addr:0x02182704 local
+@13651 kind:data(byte[11]) addr:0x0218270c local
+@13652 kind:data(byte[7]) addr:0x02182718 local
+@13653 kind:data(any) addr:0x02182720 local
+@13654 kind:data(byte[7]) addr:0x02182728 local
+@13657 kind:data(byte[5]) addr:0x02182730 local
+@13658 kind:data(byte[9]) addr:0x02182738 local
+@13659 kind:data(byte[7]) addr:0x02182744 local
+@13660 kind:data(any) addr:0x0218274c local
+@13661 kind:data(any) addr:0x02182754 local
+@13664 kind:data(byte[5]) addr:0x0218275c local
+@13665 kind:data(byte[9]) addr:0x02182764 local
+@13666 kind:data(any) addr:0x02182770 local
+@13667 kind:data(byte[5]) addr:0x02182778 local
+@13668 kind:data(byte[7]) addr:0x02182780 local
+@14337 kind:data(byte[19]) addr:0x02182788 local
+@15018 kind:data(byte[19]) addr:0x0218279c local
+@10259 kind:data(any) addr:0x021827b0 local
+@10260 kind:data(any) addr:0x021827c4 local
+@10250 kind:data(byte[22]) addr:0x021827d8 local
+@10248 kind:data(byte[22]) addr:0x021827f0 local
+@10258 kind:data(byte[23]) addr:0x02182808 local
+@10252 kind:data(byte[23]) addr:0x02182820 local
+@10254 kind:data(byte[23]) addr:0x02182838 local
+@10256 kind:data(byte[23]) addr:0x02182850 local
+@10264 kind:data(byte[31]) addr:0x02182868 local
+@10261 kind:data(byte[31]) addr:0x02182888 local
+@10262 kind:data(byte[31]) addr:0x021828a8 local
+@10263 kind:data(byte[31]) addr:0x021828c8 local
+@10265 kind:data(byte[31]) addr:0x021828e8 local
+@10247 kind:data(byte[35]) addr:0x02182908 local
+@10249 kind:data(byte[35]) addr:0x0218292c local
+@10255 kind:data(byte[39]) addr:0x02182950 local
+@10257 kind:data(byte[39]) addr:0x02182978 local
+@10251 kind:data(byte[39]) addr:0x021829a0 local
+@10253 kind:data(byte[39]) addr:0x021829c8 local
+s_sprite_tiles kind:data(any) addr:0x021829f0 local
+_ZTV10Friendcode kind:data(word[7]) addr:0x02182a28
+@10386 kind:data(any) addr:0x02182a54 local
+@10387 kind:data(any) addr:0x02182a68 local
+@10388 kind:data(any) addr:0x02182a7c local
+@10389 kind:data(byte[30]) addr:0x02182a9c local
+@10390 kind:data(byte[22]) addr:0x02182abc local
+@10391 kind:data(byte[17]) addr:0x02182ad4 local
+@10392 kind:data(byte[29]) addr:0x02182ae8 local
+@10393 kind:data(byte[30]) addr:0x02182b08 local
+@10394 kind:data(byte[29]) addr:0x02182b28 local
+@10395 kind:data(byte[29]) addr:0x02182b48 local
+@10396 kind:data(byte[29]) addr:0x02182b68 local
+@10397 kind:data(byte[17]) addr:0x02182b88 local
+@10398 kind:data(byte[29]) addr:0x02182b9c local
+@10399 kind:data(byte[29]) addr:0x02182bbc local
+@10400 kind:data(byte[30]) addr:0x02182bdc local
+@10401 kind:data(byte[17]) addr:0x02182bfc local
+@10300 kind:data(byte[31]) addr:0x02182c10 local
+@10302 kind:data(byte[31]) addr:0x02182c30 local
+@10301 kind:data(byte[31]) addr:0x02182c50 local
+@10304 kind:data(byte[31]) addr:0x02182c70 local
+@10303 kind:data(byte[31]) addr:0x02182c90 local
+@10630 kind:data(byte[19]) addr:0x02182cb0 local
+@10631 kind:data(byte[19]) addr:0x02182cc4 local
+@10632 kind:data(byte[19]) addr:0x02182cd8 local
+@10633 kind:data(byte[19]) addr:0x02182cec local
+@10634 kind:data(byte[19]) addr:0x02182d00 local
+@10635 kind:data(byte[19]) addr:0x02182d14 local
+@10636 kind:data(byte[19]) addr:0x02182d28 local
+@10637 kind:data(byte[19]) addr:0x02182d3c local
+@10638 kind:data(byte[19]) addr:0x02182d50 local
+@10639 kind:data(byte[19]) addr:0x02182d64 local
+@10640 kind:data(byte[19]) addr:0x02182d78 local
+@10641 kind:data(byte[19]) addr:0x02182d8c local
+@10642 kind:data(byte[19]) addr:0x02182da0 local
+@10643 kind:data(byte[19]) addr:0x02182db4 local
+@10644 kind:data(byte[19]) addr:0x02182dc8 local
+@10645 kind:data(byte[19]) addr:0x02182ddc local
+@10646 kind:data(byte[19]) addr:0x02182df0 local
+@10647 kind:data(byte[19]) addr:0x02182e04 local
+@10648 kind:data(byte[19]) addr:0x02182e18 local
+@10649 kind:data(byte[19]) addr:0x02182e2c local
+@10650 kind:data(byte[19]) addr:0x02182e40 local
+@10651 kind:data(byte[19]) addr:0x02182e54 local
+@10652 kind:data(byte[19]) addr:0x02182e68 local
+@10653 kind:data(byte[19]) addr:0x02182e7c local
+@10654 kind:data(byte[19]) addr:0x02182e90 local
+@10655 kind:data(byte[19]) addr:0x02182ea4 local
+@10656 kind:data(byte[19]) addr:0x02182eb8 local
+@10657 kind:data(byte[19]) addr:0x02182ecc local
+@10658 kind:data(byte[19]) addr:0x02182ee0 local
+@10659 kind:data(byte[19]) addr:0x02182ef4 local
+@10660 kind:data(byte[19]) addr:0x02182f08 local
+@10661 kind:data(byte[19]) addr:0x02182f1c local
+@10662 kind:data(byte[19]) addr:0x02182f30 local
+@10663 kind:data(byte[19]) addr:0x02182f44 local
+@10664 kind:data(byte[19]) addr:0x02182f58 local
+@10665 kind:data(byte[19]) addr:0x02182f6c local
+@10666 kind:data(byte[19]) addr:0x02182f80 local
+@10667 kind:data(byte[19]) addr:0x02182f94 local
+@10668 kind:data(byte[19]) addr:0x02182fa8 local
+@10669 kind:data(byte[19]) addr:0x02182fbc local
+@10670 kind:data(byte[19]) addr:0x02182fd0 local
+@10671 kind:data(byte[19]) addr:0x02182fe4 local
+@10672 kind:data(byte[19]) addr:0x02182ff8 local
+@10673 kind:data(byte[19]) addr:0x0218300c local
+@10674 kind:data(byte[19]) addr:0x02183020 local
+@10675 kind:data(byte[19]) addr:0x02183034 local
+@10676 kind:data(byte[19]) addr:0x02183048 local
+@10677 kind:data(byte[19]) addr:0x0218305c local
+@10678 kind:data(byte[19]) addr:0x02183070 local
+@10679 kind:data(byte[19]) addr:0x02183084 local
+@10680 kind:data(byte[19]) addr:0x02183098 local
+@10681 kind:data(byte[19]) addr:0x021830ac local
+@10682 kind:data(byte[19]) addr:0x021830c0 local
+@10683 kind:data(byte[19]) addr:0x021830d4 local
+@11288 kind:data(byte[13]) addr:0x021830e8 local
+_ZTV10FriendList kind:data(word[7]) addr:0x021830f8
+s_mic_start_pending kind:data(any) addr:0x02183124 local
+s_unk_02183128 kind:data(any) addr:0x02183128 local
+@10285 kind:data(byte[31]) addr:0x0218312c local
+@10287 kind:data(byte[31]) addr:0x0218314c local
+@10286 kind:data(byte[31]) addr:0x0218316c local
+@10289 kind:data(byte[31]) addr:0x0218318c local
+@10288 kind:data(byte[31]) addr:0x021831ac local
+@10652 kind:data(byte[18]) addr:0x021831cc local
+@10653 kind:data(byte[18]) addr:0x021831e0 local
+@10654 kind:data(byte[18]) addr:0x021831f4 local
+@10655 kind:data(byte[18]) addr:0x02183208 local
+@10656 kind:data(byte[18]) addr:0x0218321c local
+@10657 kind:data(byte[18]) addr:0x02183230 local
+@10658 kind:data(byte[23]) addr:0x02183244 local
+@10659 kind:data(byte[18]) addr:0x0218325c local
+@10660 kind:data(byte[23]) addr:0x02183270 local
+@10661 kind:data(byte[18]) addr:0x02183288 local
+@10662 kind:data(byte[22]) addr:0x0218329c local
+@10663 kind:data(byte[18]) addr:0x021832b4 local
+@10664 kind:data(byte[22]) addr:0x021832c8 local
+@10665 kind:data(byte[18]) addr:0x021832e0 local
+@10666 kind:data(byte[23]) addr:0x021832f4 local
+@10667 kind:data(byte[18]) addr:0x0218330c local
+@10668 kind:data(byte[23]) addr:0x02183320 local
+@10669 kind:data(byte[18]) addr:0x02183338 local
+@10670 kind:data(byte[22]) addr:0x0218334c local
+@10671 kind:data(byte[18]) addr:0x02183364 local
+@10672 kind:data(byte[22]) addr:0x02183378 local
+@10673 kind:data(byte[18]) addr:0x02183390 local
+@10674 kind:data(byte[18]) addr:0x021833a4 local
+@10675 kind:data(byte[18]) addr:0x021833b8 local
+@10676 kind:data(byte[18]) addr:0x021833cc local
+@10677 kind:data(byte[18]) addr:0x021833e0 local
+@10678 kind:data(byte[18]) addr:0x021833f4 local
+@10679 kind:data(byte[18]) addr:0x02183408 local
+@10680 kind:data(byte[18]) addr:0x0218341c local
+@10681 kind:data(byte[18]) addr:0x02183430 local
+@10682 kind:data(byte[18]) addr:0x02183444 local
+@10683 kind:data(byte[18]) addr:0x02183458 local
+@10684 kind:data(byte[18]) addr:0x0218346c local
+@10685 kind:data(byte[18]) addr:0x02183480 local
+@10686 kind:data(byte[18]) addr:0x02183494 local
+@10687 kind:data(byte[18]) addr:0x021834a8 local
+@10688 kind:data(byte[18]) addr:0x021834bc local
+@10689 kind:data(byte[18]) addr:0x021834d0 local
+@10690 kind:data(byte[18]) addr:0x021834e4 local
+@10691 kind:data(byte[18]) addr:0x021834f8 local
+@10692 kind:data(byte[18]) addr:0x0218350c local
+@10693 kind:data(byte[18]) addr:0x02183520 local
+@10694 kind:data(byte[18]) addr:0x02183534 local
+@10695 kind:data(byte[18]) addr:0x02183548 local
+@10696 kind:data(byte[18]) addr:0x0218355c local
+@10697 kind:data(byte[18]) addr:0x02183570 local
+@10698 kind:data(byte[18]) addr:0x02183584 local
+@10699 kind:data(byte[18]) addr:0x02183598 local
+@10700 kind:data(byte[18]) addr:0x021835ac local
+@10701 kind:data(byte[18]) addr:0x021835c0 local
+@10702 kind:data(byte[18]) addr:0x021835d4 local
+@10703 kind:data(byte[18]) addr:0x021835e8 local
+@10704 kind:data(byte[18]) addr:0x021835fc local
+@10705 kind:data(byte[18]) addr:0x02183610 local
+@11522 kind:data(any) addr:0x02183624 local
+_ZTV9ChatLobby kind:data(word[7]) addr:0x02183638
+@9858 kind:data(byte[34]) addr:0x02183664 local
+@9857 kind:data(byte[34]) addr:0x02183688 local
+@9856 kind:data(byte[34]) addr:0x021836ac local
+@9855 kind:data(byte[34]) addr:0x021836d0 local
+@9859 kind:data(byte[34]) addr:0x021836f4 local
+@9895 kind:data(byte[23]) addr:0x02183718 local
+@9896 kind:data(byte[22]) addr:0x02183730 local
+@9897 kind:data(byte[22]) addr:0x02183748 local
+@9898 kind:data(byte[22]) addr:0x02183760 local
+@9899 kind:data(byte[22]) addr:0x02183778 local
+@9900 kind:data(byte[22]) addr:0x02183790 local
+@9901 kind:data(byte[22]) addr:0x021837a8 local
+@9902 kind:data(byte[23]) addr:0x021837c0 local
+@9903 kind:data(byte[23]) addr:0x021837d8 local
+@9904 kind:data(byte[23]) addr:0x021837f0 local
+@9905 kind:data(byte[23]) addr:0x02183808 local
+@10056 kind:data(byte[23]) addr:0x02183820 local
+@10057 kind:data(byte[23]) addr:0x02183838 local
+@10019 kind:data(byte[23]) addr:0x02183850 local
+@10059 kind:data(byte[23]) addr:0x02183868 local
+@10088 kind:data(byte[27]) addr:0x02183880 local
+@10089 kind:data(byte[27]) addr:0x0218389c local
+@10090 kind:data(byte[27]) addr:0x021838b8 local
+@10095 kind:data(byte[13]) addr:0x021838d4 local
+@10096 kind:data(byte[17]) addr:0x021838e4 local
+@10099 kind:data(byte[7]) addr:0x021838f8 local
+@10100 kind:data(byte[7]) addr:0x02183900 local
+@10101 kind:data(byte[7]) addr:0x02183908 local
+@10102 kind:data(byte[7]) addr:0x02183910 local
+@10103 kind:data(any) addr:0x02183918 local
+s_ranch_suffix$10098 kind:data(any) addr:0x02183920 local
+_ZTV13SubFriendList kind:data(word[20]) addr:0x02183934
+@12209 kind:data(byte[15]) addr:0x02183994 local
+@12211 kind:data(byte[21]) addr:0x021839a4 local
+@12213 kind:data(byte[21]) addr:0x021839bc local
+@12214 kind:data(byte[21]) addr:0x021839d4 local
+@12212 kind:data(byte[21]) addr:0x021839ec local
+@12210 kind:data(byte[22]) addr:0x02183a04 local
+s_backgrounds kind:data(any) addr:0x02183a1c local
+_ZTV12SubVChatRoom kind:data(word[20]) addr:0x02183a34
+@12215 kind:data(byte[33]) addr:0x02183a94 local
+@12218 kind:data(byte[33]) addr:0x02183ab8 local
+@12216 kind:data(byte[33]) addr:0x02183adc local
+@12217 kind:data(byte[33]) addr:0x02183b00 local
+@12219 kind:data(byte[33]) addr:0x02183b24 local
+@12253 kind:data(byte[22]) addr:0x02183b48 local
+@12254 kind:data(byte[21]) addr:0x02183b60 local
+@12255 kind:data(byte[21]) addr:0x02183b78 local
+@12256 kind:data(byte[21]) addr:0x02183b90 local
+@12257 kind:data(byte[21]) addr:0x02183ba8 local
+@12258 kind:data(byte[21]) addr:0x02183bc0 local
+@12259 kind:data(byte[21]) addr:0x02183bd8 local
+@12260 kind:data(byte[21]) addr:0x02183bf0 local
+@12261 kind:data(byte[21]) addr:0x02183c08 local
+@12450 kind:data(byte[30]) addr:0x02183c20 local
+@12451 kind:data(byte[30]) addr:0x02183c40 local
+@12452 kind:data(any) addr:0x02183c60 local
+@12453 kind:data(any) addr:0x02183c78 local
+@12454 kind:data(byte[21]) addr:0x02183c90 local
+@12455 kind:data(byte[21]) addr:0x02183ca8 local
+@12456 kind:data(byte[21]) addr:0x02183cc0 local
+@12457 kind:data(byte[21]) addr:0x02183cd8 local
+@12602 kind:data(byte[7]) addr:0x02183cf0 local
+@12604 kind:data(byte[7]) addr:0x02183cf8 local
+s_local_seed kind:bss addr:0x02183d00
+sAudioSequence kind:bss(size=0x2) addr:0x02183d04 local
+sBitmap kind:bss addr:0x02183d08 local
+sChangeVAD kind:bss addr:0x02183d0c local
+sAudioPacketSize kind:bss addr:0x02183d10 local
+sAdpcmState kind:bss addr:0x02183d14 local
+sMarker kind:bss addr:0x02183d18 local
+sEnableEchoCancel kind:bss addr:0x02183d1c local
+sCodec kind:bss addr:0x02183d20 local
+sNumStream kind:bss addr:0x02183d24 local
+sAudioDataSize kind:bss addr:0x02183d28 local
+sVADStatus kind:bss addr:0x02183d2c local
+sAudioSession kind:bss addr:0x02183d30 local
+sStream kind:bss addr:0x02183d3c local
+sMixBuffer kind:bss(size=0x440) addr:0x02183ef8 local
+sSendInfo kind:bss addr:0x02184340 local
+sHead kind:bss addr:0x02184c18 local
+sTail kind:bss addr:0x02184c1c local
+sCount kind:bss addr:0x02184c20 local
+sIntr kind:bss addr:0x02184c2c local
+sHead kind:bss addr:0x02184c30 local
+sCount kind:bss addr:0x02184c3c local
+sTail kind:bss addr:0x02184c48 local
+sNumOfNotifyAID kind:bss addr:0x02184c54 local
+sNotifyAID kind:bss addr:0x02184c58 local
+sTransTalkTime kind:bss addr:0x02184c5c local
+sSession kind:bss addr:0x02184c64 local
+sIntr kind:bss addr:0x02184ca8 local
+sFreeBuffer kind:bss addr:0x02184cac
+sBuffer kind:bss addr:0x02184cb0
+sNoiseThreshold kind:bss addr:0x02184cb4 local
+sIndex kind:bss addr:0x02184cb8 local
+sLostCount kind:bss addr:0x02184cbc local
+E2scales kind:bss addr:0x02184cc0 local
+shift$8586 kind:bss(size=0x2) addr:0x02184cd0 local
+sCounterIn kind:bss addr:0x02184cd4 local
+sCounterOut kind:bss addr:0x02184cd8 local
+prevIn$8535 kind:bss addr:0x02184cdc local
+prevOut$8536 kind:bss addr:0x02184ce0 local
+sH kind:bss addr:0x02184ce4 local
+sTap kind:bss addr:0x02184cfc local
+sSpkBuffer kind:bss addr:0x02184d14 local
+sDelayLine kind:bss addr:0x02185154 local
+count$10827 kind:bss addr:0x02186154 local
+sRecvPerFrame kind:bss addr:0x02186158 local
+initialized kind:bss addr:0x0218615c local
+vct kind:bss addr:0x02186160
+s_initialized kind:bss addr:0x02186178 local
+wifi_silent_shutdown kind:bss addr:0x02186179
+s_request kind:bss addr:0x0218617a local
+s_matched kind:bss addr:0x0218617b local
+s_vchat_open kind:bss addr:0x0218617c local
+s_connected kind:bss addr:0x0218617d local
+s_match_failed kind:bss addr:0x0218617e local
+s_logged_in kind:bss addr:0x0218617f local
+s_friends_changed kind:bss addr:0x02186180 local
+s_rank_ready kind:bss addr:0x02186181 local
+s_name_send_timer kind:bss addr:0x02186182 local
+s_rank_result kind:bss addr:0x02186184 local
+s_rank_timeout kind:bss addr:0x02186188 local
+s_match_timeout kind:bss addr:0x0218618c local
+s_is_game_client kind:bss addr:0x02186190 local
+s_frames kind:bss addr:0x02186194 local
+s_profile_id kind:bss addr:0x02186198 local
+s_state kind:bss addr:0x0218619c local
+s_inet kind:bss addr:0x021861a0 local
+s_error kind:bss addr:0x021861ac local
+s_rank_put_category kind:bss addr:0x021861bc local
+s_rank_score kind:bss addr:0x021861c0 local
+s_rank_record kind:bss addr:0x021861c4 local
+s_login_name kind:bss addr:0x021861d4 local
+s_names kind:bss addr:0x021861f4 local
+s_friend_statuses kind:bss addr:0x02186228 local
+s_rank_mode kind:bss addr:0x02186264 local
+s_rank_get_category kind:bss addr:0x02186268 local
+s_rank_get kind:bss addr:0x0218626c local
+unk_0218627C kind:bss addr:0x0218627c
+s_friends_match kind:bss addr:0x0218637c local
+wifi_alloc_table kind:bss addr:0x0218718c
+s_recv_buffers kind:bss addr:0x0218918c local
+kana_count$13317 kind:bss(size=0x1) addr:0x0218d18c local
+_ZGVkana_count$13317 kind:bss addr:0x0218d190 local
+unk_0218D194 kind:bss addr:0x0218d194
+s_name_changed kind:bss addr:0x0218d198 local
+s_friend_indices kind:bss addr:0x0218d19c local
+s_name_packet kind:bss addr:0x0218d1bc local
+unk_0218D1CC kind:bss addr:0x0218d1cc
+s_dwc_work kind:bss addr:0x0218d3c0 local
+sConnectBitmap kind:bss addr:0x0218dac0
+sChannelIndex kind:bss addr:0x0218dac2 local
+sChannelBusyRatio kind:bss addr:0x0218dac4 local
+sMyAid kind:bss addr:0x0218dac6 local
+sAutoConnectFlag kind:bss addr:0x0218dac8 local
+sChannelBitmap kind:bss addr:0x0218daca local
+sChannel kind:bss addr:0x0218dacc local
+sUnknown0E kind:bss addr:0x0218dace local
+sJudgeAcceptFunc kind:bss addr:0x0218dad0 local
+sChildWEPKeyGenerator kind:bss addr:0x0218dad4 local
+sReceiverFunc kind:bss addr:0x0218dad8 local
+sErrCode kind:bss addr:0x0218dadc local
+sRecvBufferSize kind:bss addr:0x0218dae0 local
+sConnectMode kind:bss addr:0x0218dae4 local
+sParentWEPKeyGenerator kind:bss addr:0x0218dae8 local
+sRand kind:bss addr:0x0218daec local
+sScanCallback kind:bss addr:0x0218daf0 local
+sUnknown34 kind:bss addr:0x0218daf4 local
+sSendBufferSize kind:bss addr:0x0218daf8 local
+sSysState kind:bss addr:0x0218dafc local
+sWEPKey kind:bss(size=0x14) addr:0x0218db00
+sScanParam kind:bss addr:0x0218db20
+sParentParam kind:bss addr:0x0218db40
+sBssDesc kind:bss addr:0x0218db80
+sDataSet kind:bss addr:0x0218dc40
+sWMDataSharingInfo kind:bss addr:0x0218de40
+sWMKeySetBuf kind:bss addr:0x0218e660 local
+sConnectionSsid kind:bss(size=0x18) addr:0x0218ee80 local
+sSendBuffer kind:bss addr:0x0218eea0
+sRecvBuffer kind:bss addr:0x0218ef00
+sWmBuffer kind:bss addr:0x0218f000
+s_wait kind:bss addr:0x0218ff00 local
+s_tgid kind:bss addr:0x0218ff02 local
+s_wm_event kind:bss addr:0x0218ff04 local
+s_child_connected kind:bss addr:0x0218ff08 local
+s_wm_in_use kind:bss addr:0x0218ff0c local
+s_pump_enable kind:bss addr:0x0218ff10 local
+s_peer_index kind:bss addr:0x0218ff14 local
+s_peer_timeouts kind:bss(size=0x6) addr:0x0218ff18 local
+s_peer_in_use kind:bss(size=0xc) addr:0x0218ff20 local
+s_scene kind:bss addr:0x0218ff40 local
+s_game_info_packet kind:bss addr:0x021903c0 local
+banned_word_count kind:bss(size=0x2) addr:0x02190430 local
+unk_04$12765 kind:bss addr:0x02190434 local
+unk_08$16868 kind:bss addr:0x02190438 local
+save_frames$16869 kind:bss addr:0x0219043c local
+saving_frame$16870 kind:bss addr:0x02190440 local
+line_frame$16871 kind:bss(size=0x1) addr:0x02190444 local
+unk_18$16872 kind:bss addr:0x02190448 local
+s_peer_mask kind:bss addr:0x0219044c local
+s_unk_02190450 kind:bss addr:0x02190450 local
+s_unk_02190454 kind:bss addr:0x02190454 local
+s_mic_param kind:bss addr:0x02190458 local
+s_peers kind:bss addr:0x02190474 local
+s_stream kind:bss addr:0x021904bc local
+s_mic_late kind:bss(size=0x4) addr:0x02190518 local
+s_mic_buffer kind:bss addr:0x02190520 local
+s_stream_buffer kind:bss addr:0x02190da0 local
+s_vchat_work kind:bss addr:0x02192720 local

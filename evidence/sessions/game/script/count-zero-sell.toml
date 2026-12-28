@@ -1,0 +1,37 @@
+# The shop sell of a held stack of 0 (Script.bin 818, "Sell Item I'm Holding"): the price is the stack's count times
+# the sell price, and TOOL_USE_UP takes the stack's own count, so a stack of 0 is offered for 0 G ("I'll pay you 0G
+# for Turnip (0)"), sold for nothing, and its slot is cleared: no wrap.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/script/field_scene_commands.cpp", "src/system/text/MsgSelect.cpp"]
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0x294+12 bytes:00000000646464002a000200",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "key A settle=120",
+    "write GAME_STATE+0x294+12 bytes:00000000646464002a000000",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "expect GAME_STATE+0xBC:2 == 0",
+    "expect GAME_STATE+0x64 == 314159",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SHOP_SCRIPT_CHEN} 0 0 0 0 0 0 0",
+    "step 300",
+    { each = "x y settle", do = [
+        "touch {x} {y} settle={settle}",
+    ], rows = [
+        "128   96  300 | 128  176   60 | 128  176   60 | 128  176   60 | 128  176   60 | 128  176   60 | 128  176   60",
+        "128  176   60 | 128  176   60 | 128  176   60 | 128  176   60 | 128  176   60 | 128  176   60 | 128  176   60",
+        "128  176   60 | 128  176   60 | 128  176   60 | 128  176   60 | 128  176   60 | 128  176   60",
+        "100  155   60 | 100  155  200",
+    ] },
+    "shot x1-deal",
+    "fingerprint x1-deal",
+    "touch 128 108 settle=200",
+    "shot x2-sold",
+    "fingerprint x2-sold",
+    "expect GAME_STATE+0x64 == 314159",
+    "expect GAME_STATE+0x294+20:2 == 0xffff",
+    "expect GAME_STATE+0x294+22:2 == 0",
+    "expect GAME_STATE+0x1F74:1 == 0xff",
+]

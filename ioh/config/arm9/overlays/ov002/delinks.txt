@@ -1,0 +1,636 @@
+    .text       start:0x0216bd80 end:0x0219ed04 kind:code align:32
+    .rodata     start:0x0219ed04 end:0x0219f2b8 kind:rodata align:4
+    .ctor       start:0x0219f2b8 end:0x0219f2b8 kind:rodata align:4
+    .data       start:0x0219f2c0 end:0x021a7264 kind:data align:32
+    .bss        start:0x021a7280 end:0x021a72a4 kind:bss align:32
+
+src/game/calendar/Calendar.cpp:
+    complete
+    .text start:0x0216bd80 end:0x0216c294
+    .data start:0x0219f2c0 end:0x0219f3d4
+
+src/ui/rucksack/BoxTrunkEquip.cpp:
+    complete
+    .text start:0x0216c294 end:0x0216c3b8
+    .data start:0x0219f3d4 end:0x0219f40c
+
+src/game/calendar/CalendarDay.cpp:
+    complete
+    .text start:0x0216c3b8 end:0x0216cebc
+    .data start:0x0219f40c end:0x0219f53c
+
+src/ui/rucksack/drag_block.cpp:
+    complete
+    .text start:0x0216cebc end:0x0216d2b4
+    .data start:0x0219f53c end:0x0219f550
+
+src/ui/rucksack/item_circle.cpp:
+    complete
+    .text start:0x0216d2b4 end:0x0216d52c
+    .data start:0x0219f550 end:0x0219f6a0
+
+src/game/cooking/Cook.cpp:
+    complete
+    .text start:0x0216d52c end:0x0216e628
+    .rodata start:0x0219ed04 end:0x0219ed18
+    .data start:0x0219f6a0 end:0x0219f8fc
+
+src/game/cooking/CookArrow.cpp:
+    complete
+    .text start:0x0216e628 end:0x0216e8c8
+    .data start:0x0219f8fc end:0x0219f934
+
+src/game/cooking/CookWindow.cpp:
+    complete
+    .text start:0x0216e8c8 end:0x0216f528
+    .data start:0x0219f934 end:0x0219fa10
+
+src/game/cooking/CookButton.cpp:
+    complete
+    .text start:0x0216f528 end:0x0216f89c
+    .data start:0x0219fa10 end:0x0219fb00
+
+src/game/cooking/cook_restores.cpp:
+    complete
+    .text start:0x0216f89c end:0x0216fa1c
+
+src/game/cooking/CookUtil.cpp:
+    complete
+    .text start:0x0216fa1c end:0x021706d8
+    .rodata start:0x0219ed18 end:0x0219ed30
+    .data start:0x0219fb00 end:0x0219fb64
+    .bss start:0x021a7280 end:0x021a7290
+
+src/game/cooking/BoxCook.cpp:
+    complete
+    .text start:0x021706d8 end:0x02170d70
+    .rodata start:0x0219ed30 end:0x0219ed44
+    .data start:0x0219fb64 end:0x0219fd24
+
+src/game/cooking/BoxCookButton.cpp:
+    complete
+    .text start:0x02170d70 end:0x021710e4
+    .data start:0x0219fd24 end:0x0219fe1c
+
+src/game/cooking/cook_pane.cpp:
+    complete
+    .text start:0x021710e4 end:0x02171680
+    .data start:0x0219fe1c end:0x0219feb4
+
+src/game/cooking/BoxItemCookRuck.cpp:
+    complete
+    .text start:0x02171680 end:0x02171854
+    .data start:0x0219feb4 end:0x0219ff38
+
+src/game/cooking/BoxItemCookEquip.cpp:
+    complete
+    .text start:0x02171854 end:0x02171ab8
+    .data start:0x0219ff38 end:0x0219ffc0
+
+src/game/cooking/BoxItemCookFridge.cpp:
+    complete
+    .text start:0x02171ab8 end:0x02171c88
+    .data start:0x0219ffc0 end:0x021a0048
+
+src/game/cooking/BoxItemCook.cpp:
+    complete
+    .text start:0x02171c88 end:0x021721fc
+    .data start:0x021a0048 end:0x021a0148
+
+src/game/cooking/cook_cell.cpp:
+    complete
+    .text start:0x021721fc end:0x0217257c
+    .data start:0x021a0148 end:0x021a01e0
+
+src/game/cooking/BoxCookChange.cpp:
+    complete
+    .text start:0x0217257c end:0x02172708
+    .data start:0x021a01e0 end:0x021a021c
+
+src/game/cooking/BoxTrunkCook.cpp:
+    complete
+    .text start:0x02172708 end:0x02172f18
+    .rodata start:0x0219ed44 end:0x0219ed58
+    .data start:0x021a021c end:0x021a052c
+
+src/ui/assets_book/ShisanCook.cpp:
+    complete
+    .text start:0x02172f18 end:0x02173234
+    .rodata start:0x0219ed58 end:0x0219ed6c
+    .data start:0x021a052c end:0x021a063c
+
+src/ui/assets_book/shisan_cook_background.cpp:
+    complete
+    .text start:0x02173234 end:0x0217338c
+    .data start:0x021a063c end:0x021a068c
+
+src/ui/assets_book/ShisanCookLabel.cpp:
+    complete
+    .text start:0x0217338c end:0x02173adc
+    .data start:0x021a068c end:0x021a070c
+
+src/ui/assets_book/ShisanCookList.cpp:
+    complete
+    .text start:0x02173adc end:0x021742ec
+    .data start:0x021a070c end:0x021a0750
+
+src/ui/assets_book/ShisanCookMenuTab.cpp:
+    complete
+    .text start:0x021742ec end:0x02174778
+    .data start:0x021a0750 end:0x021a0bb8
+
+src/ui/assets_book/ShisanCookMenu.cpp:
+    complete
+    .text start:0x02174778 end:0x02174b98
+    .data start:0x021a0bb8 end:0x021a0cf4
+
+src/ui/assets_book/ShisanFish.cpp:
+    complete
+    .text start:0x02174b98 end:0x02174dd0
+    .rodata start:0x0219ed6c end:0x0219ed80
+    .data start:0x021a0cf4 end:0x021a0e04
+
+src/ui/assets_book/ShisanBuildCard.cpp:
+    complete
+    .text start:0x02174dd0 end:0x02175840
+    .data start:0x021a0e04 end:0x021a0ed8
+
+src/ui/assets_book/shisan_syushi_list.cpp:
+    complete
+    .text start:0x02175840 end:0x02175d14
+    .data start:0x021a0ed8 end:0x021a0ef4
+
+src/ui/assets_book/ShisanSyushiLabel.cpp:
+    complete
+    .text start:0x02175d14 end:0x0217654c
+    .data start:0x021a0ef4 end:0x021a1028
+
+src/ui/assets_book/ShisanInhabitantList.cpp:
+    complete
+    .text start:0x0217654c end:0x02176c0c
+    .data start:0x021a1028 end:0x021a1090
+
+src/ui/assets_book/shisan_inhabitant_background.cpp:
+    complete
+    .text start:0x02176c0c end:0x02176e1c
+    .data start:0x021a1090 end:0x021a111c
+
+src/ui/assets_book/ShisanInhabitantLabel.cpp:
+    complete
+    .text start:0x02176e1c end:0x02177c88
+    .rodata start:0x0219ed80 end:0x0219ed90
+    .data start:0x021a111c end:0x021a1364
+    .bss start:0x021a7290 end:0x021a729c
+
+src/ui/assets_book/shisan_syushi_background.cpp:
+    complete
+    .text start:0x02177c88 end:0x02177f48
+    .data start:0x021a1364 end:0x021a1414
+
+src/ui/assets_book/ShisanSyushi.cpp:
+    complete
+    .text start:0x02177f48 end:0x02178124
+    .rodata start:0x0219ed90 end:0x0219eda4
+    .data start:0x021a1414 end:0x021a1510
+
+src/ui/assets_book/ShisanBuild.cpp:
+    complete
+    .text start:0x02178124 end:0x02178468
+    .rodata start:0x0219eda4 end:0x0219edb8
+    .data start:0x021a1510 end:0x021a1660
+
+src/ui/assets_book/shisan_build_background.cpp:
+    complete
+    .text start:0x02178468 end:0x021786ac
+    .data start:0x021a1660 end:0x021a1760
+
+src/ui/assets_book/ShisanInhabitant.cpp:
+    complete
+    .text start:0x021786ac end:0x02178a1c
+    .rodata start:0x0219edb8 end:0x0219edcc
+    .data start:0x021a1760 end:0x021a1944
+
+src/ui/assets_book/ShisanFishList.cpp:
+    complete
+    .text start:0x02178a1c end:0x02179034
+    .data start:0x021a1944 end:0x021a1978
+
+src/ui/assets_book/shisan_cursor.cpp:
+    complete
+    .text start:0x02179034 end:0x021794b8
+    .data start:0x021a1978 end:0x021a1c74
+
+src/ui/assets_book/ShisanFishLabel.cpp:
+    complete
+    .text start:0x021794b8 end:0x02179d58
+    .data start:0x021a1c74 end:0x021a1d14
+
+src/ui/assets_book/shisan_fish_background.cpp:
+    complete
+    .text start:0x02179d58 end:0x02179f84
+    .data start:0x021a1d14 end:0x021a1d8c
+
+src/ui/assets_book/ShisanMineral.cpp:
+    complete
+    .text start:0x02179f84 end:0x0217a324
+    .rodata start:0x0219edcc end:0x0219ede0
+    .data start:0x021a1d8c end:0x021a1ebc
+
+src/ui/assets_book/shisan_mineral_list.cpp:
+    complete
+    .text start:0x0217a324 end:0x0217a844
+    .data start:0x021a1ebc end:0x021a1f00
+
+src/ui/assets_book/ShisanArrow.cpp:
+    complete
+    .text start:0x0217a844 end:0x0217ab58
+    .data start:0x021a1f00 end:0x021a1f3c
+
+src/ui/assets_book/shisan_list_base.cpp:
+    complete
+    .text start:0x0217ab58 end:0x0217aca8
+    .data start:0x021a1f3c end:0x021a1f58
+
+src/ui/assets_book/shisan_mineral_background.cpp:
+    complete
+    .text start:0x0217aca8 end:0x0217ae48
+    .data start:0x021a1f58 end:0x021a1ff0
+
+src/ui/assets_book/ShisanMineralLabel.cpp:
+    complete
+    .text start:0x0217ae48 end:0x0217b3d4
+    .data start:0x021a1ff0 end:0x021a208c
+
+src/ui/assets_book/shisan_animal_background.cpp:
+    complete
+    .text start:0x0217b3d4 end:0x0217b5c0
+    .data start:0x021a208c end:0x021a20d8
+
+src/ui/assets_book/ShisanAnimalMenu.cpp:
+    complete
+    .text start:0x0217b5c0 end:0x0217b8ac
+    .data start:0x021a20d8 end:0x021a2120
+
+src/ui/assets_book/ShisanAnimalMenuTab.cpp:
+    complete
+    .text start:0x0217b8ac end:0x0217bee4
+    .data start:0x021a2120 end:0x021a23cc
+
+src/ui/rucksack/suteki_background.cpp:
+    complete
+    .text start:0x0217bee4 end:0x0217c054
+    .rodata start:0x0219ede0 end:0x0219edf4
+    .data start:0x021a23cc end:0x021a2510
+
+src/ui/assets_book/ShisanAnimal.cpp:
+    complete
+    .text start:0x0217c054 end:0x0217cad4
+    .rodata start:0x0219edf4 end:0x0219ee18
+    .data start:0x021a2510 end:0x021a2cd0
+
+src/ui/rucksack/BoxSutekiWeapon.cpp:
+    complete
+    .text start:0x0217cad4 end:0x0217d650
+    .data start:0x021a2cd0 end:0x021a2ef0
+
+src/ui/assets_book/ShisanAnimalList.cpp:
+    complete
+    .text start:0x0217d650 end:0x0217de50
+    .data start:0x021a2ef0 end:0x021a2f44
+
+src/ui/assets_book/ShisanAnimalLabel.cpp:
+    complete
+    .text start:0x0217de50 end:0x0217f094
+    .data start:0x021a2f44 end:0x021a33a8
+
+src/ui/rucksack/BoxItemSuteki.cpp:
+    complete
+    .text start:0x0217f094 end:0x0217f684
+    .data start:0x021a33a8 end:0x021a3458
+
+src/ui/rucksack/RuckItemEquip.cpp:
+    complete
+    .text start:0x0217f684 end:0x0217fa6c
+    .data start:0x021a3458 end:0x021a34dc
+
+src/ui/rucksack/console_background.cpp:
+    complete
+    .text start:0x0217fa6c end:0x0217fc70
+    .data start:0x021a34dc end:0x021a3540
+
+src/ui/rucksack/BoxBase.cpp:
+    complete
+    .text start:0x0217fc70 end:0x0217ffec
+    .rodata start:0x0219ee18 end:0x0219ee20
+    .data start:0x021a3540 end:0x021a35c4
+
+src/ui/rucksack/suteki_cell.cpp:
+    complete
+    .text start:0x0217ffec end:0x02180294
+    .data start:0x021a35c4 end:0x021a362c
+
+src/ui/rucksack/BoxItemSutekiRuck.cpp:
+    complete
+    .text start:0x02180294 end:0x02180468
+    .data start:0x021a362c end:0x021a36b0
+
+src/ui/rucksack/BoxItemSutekiEquip.cpp:
+    complete
+    .text start:0x02180468 end:0x021806fc
+    .data start:0x021a36b0 end:0x021a3734
+
+src/ui/rucksack/BoxTrunkRuck.cpp:
+    complete
+    .text start:0x021806fc end:0x02180a98
+    .data start:0x021a3734 end:0x021a376c
+
+src/ui/rucksack/ruck_cell.cpp:
+    complete
+    .text start:0x02180a98 end:0x02180d7c
+    .data start:0x021a376c end:0x021a37d8
+
+src/ui/rucksack/ConsolePage.cpp:
+    complete
+    .text start:0x02180d7c end:0x021810ec
+    .data start:0x021a37d8 end:0x021a380c
+
+src/ui/rucksack/ruck_drag_cell.cpp:
+    complete
+    .text start:0x021810ec end:0x02181334
+    .data start:0x021a380c end:0x021a3890
+
+src/ui/rucksack/ConsoleTrunk.cpp:
+    complete
+    .text start:0x02181334 end:0x021818d8
+    .rodata start:0x0219ee20 end:0x0219ee28
+    .data start:0x021a3890 end:0x021a38e0
+
+src/ui/rucksack/ConsoleArrow.cpp:
+    complete
+    .text start:0x021818d8 end:0x02181c08
+    .data start:0x021a38e0 end:0x021a39ac
+
+src/ui/rucksack/BoxSuteki.cpp:
+    complete
+    .text start:0x02181c08 end:0x021825e4
+    .rodata start:0x0219ee28 end:0x0219ee78
+    .data start:0x021a39ac end:0x021a3ac0
+
+src/ui/rucksack/ConsoleBase.cpp:
+    complete
+    .text start:0x021825e4 end:0x02182f98
+    .data start:0x021a3ac0 end:0x021a3c14
+
+src/ui/rucksack/box_drag_cell.cpp:
+    complete
+    .text start:0x02182f98 end:0x02183130
+    .data start:0x021a3c14 end:0x021a3c94
+
+src/ui/rucksack/item_cell.cpp:
+    complete
+    .text start:0x02183130 end:0x02184384
+    .rodata start:0x0219ee78 end:0x0219ee7c
+    .data start:0x021a3c94 end:0x021a3cfc
+
+src/ui/rucksack/console_return_button.cpp:
+    complete
+    .text start:0x02184384 end:0x02184580
+    .data start:0x021a3cfc end:0x021a3d20
+
+src/ui/rucksack/BoxPageRuck.cpp:
+    complete
+    .text start:0x02184580 end:0x02184af8
+    .data start:0x021a3d20 end:0x021a3d54
+
+src/ui/rucksack/BoxItem.cpp:
+    complete
+    .text start:0x02184af8 end:0x02184f50
+    .data start:0x021a3d54 end:0x021a3e34
+
+src/ui/rucksack/storage_cell.cpp:
+    complete
+    .text start:0x02184f50 end:0x02185248
+    .data start:0x021a3e34 end:0x021a3ea0
+
+src/ui/rucksack/BoxPage.cpp:
+    complete
+    .text start:0x02185248 end:0x02185714
+    .data start:0x021a3ea0 end:0x021a3ed0
+
+src/ui/rucksack/box_trunk_storage.cpp:
+    complete
+    .text start:0x02185714 end:0x02185f30
+    .rodata start:0x0219ee7c end:0x0219ee90
+    .data start:0x021a3ed0 end:0x021a4218
+    .bss start:0x021a729c end:0x021a72a4
+
+src/ui/rucksack/BoxItemRuck.cpp:
+    complete
+    .text start:0x02185f30 end:0x02186114
+    .data start:0x021a4218 end:0x021a4298
+
+src/ui/rucksack/BoxItemEquip.cpp:
+    complete
+    .text start:0x02186114 end:0x021863a8
+    .data start:0x021a4298 end:0x021a431c
+
+src/ui/rucksack/equip_page.cpp:
+    complete
+    .text start:0x021863a8 end:0x021868c4
+    .data start:0x021a431c end:0x021a4338
+
+src/game/calendar/calendar_title.cpp:
+    complete
+    .text start:0x021868c4 end:0x02186d34
+    .data start:0x021a4338 end:0x021a45cc
+
+src/ui/assets_book/ShisanMenuIcon.cpp:
+    complete
+    .text start:0x02186d34 end:0x021871e8
+    .data start:0x021a45cc end:0x021a4914
+
+src/system/filesystem/xbb_arc_entry.cpp:
+    complete
+    .text start:0x021871e8 end:0x021872f4
+    .data start:0x021a4914 end:0x021a4930
+
+src/system/filesystem/XbbArcManager.cpp:
+    complete
+    .text start:0x021872f4 end:0x02187584
+    .data start:0x021a4930 end:0x021a49a4
+
+src/ui/rucksack/RuckItem.cpp:
+    complete
+    .text start:0x02187584 end:0x02187900
+    .data start:0x021a49a4 end:0x021a4a24
+
+src/ui/rucksack/BoxTool.cpp:
+    complete
+    .text start:0x02187900 end:0x02187c58
+    .data start:0x021a4a24 end:0x021a4ad4
+
+src/ui/rucksack/RuckButton.cpp:
+    complete
+    .text start:0x02187c58 end:0x02187f94
+    .data start:0x021a4ad4 end:0x021a4c48
+
+src/ui/assets_book/shisan_syukka_list.cpp:
+    complete
+    .text start:0x02187f94 end:0x021885dc
+    .data start:0x021a4c48 end:0x021a4d34
+
+src/ui/assets_book/ShisanSyukkaLabel.cpp:
+    complete
+    .text start:0x021885dc end:0x02188e90
+    .data start:0x021a4d34 end:0x021a4e18
+
+src/ui/assets_book/ShisanSyukkaMenuTab.cpp:
+    complete
+    .text start:0x02188e90 end:0x021892b4
+    .data start:0x021a4e18 end:0x021a5110
+
+src/ui/assets_book/shisan_return_button.cpp:
+    complete
+    .text start:0x021892b4 end:0x02189464
+    .data start:0x021a5110 end:0x021a5134
+
+src/game/calendar/calendar_return_button.cpp:
+    complete
+    .text start:0x02189464 end:0x02189618
+    .data start:0x021a5134 end:0x021a5158
+
+src/system/text/FontManager.cpp:
+    complete
+    .text start:0x02189618 end:0x02189834
+    .data start:0x021a5158 end:0x021a51a8
+
+src/ui/assets_book/ShisanSyukkaMenu.cpp:
+    complete
+    .text start:0x02189834 end:0x02189c00
+    .data start:0x021a51a8 end:0x021a5240
+
+src/ui/assets_book/ShisanShisan.cpp:
+    complete
+    .text start:0x02189c00 end:0x0218a200
+    .rodata start:0x0219ee90 end:0x0219eea4
+    .data start:0x021a5240 end:0x021a5328
+
+src/ui/assets_book/shisan_shisan_background.cpp:
+    complete
+    .text start:0x0218a200 end:0x0218a43c
+    .rodata start:0x0219eea4 end:0x0219eeb8
+    .data start:0x021a5328 end:0x021a53e4
+
+src/ui/assets_book/ShisanShisanIcon.cpp:
+    complete
+    .text start:0x0218a43c end:0x0218acb4
+    .rodata start:0x0219eeb8 end:0x0219eee0
+    .data start:0x021a53e4 end:0x021a5884
+
+src/ui/assets_book/ShisanSyukka.cpp:
+    complete
+    .text start:0x0218acb4 end:0x0218ae1c
+    .rodata start:0x0219eee0 end:0x0219eef4
+    .data start:0x021a5884 end:0x021a5984
+
+src/ui/assets_book/shisan_syukka_background.cpp:
+    complete
+    .text start:0x0218ae1c end:0x0218afa0
+    .data start:0x021a5984 end:0x021a59d4
+
+src/ui/assets_book/ShisanMain.cpp:
+    complete
+    .text start:0x0218afa0 end:0x0218b944
+    .data start:0x021a59d4 end:0x021a5acc
+
+src/ui/assets_book/ShisanBasePart.cpp:
+    complete
+    .text start:0x0218b944 end:0x0218bc18
+    .data start:0x021a5acc end:0x021a5b58
+
+src/system/text/FontNode.cpp:
+    complete
+    .text start:0x0218bc18 end:0x0218c2e0
+    .data start:0x021a5b58 end:0x021a5bb0
+
+src/ui/assets_book/ShisanMenu.cpp:
+    complete
+    .text start:0x0218c2e0 end:0x0218c630
+    .data start:0x021a5bb0 end:0x021a5c3c
+
+src/game/field/Game.cpp:
+    complete
+    .text start:0x0218c630 end:0x0218f244
+    .rodata start:0x0219eef4 end:0x0219ef0c
+    .data start:0x021a5c3c end:0x021a5c9c
+
+src/ui/name_entry/input_birthday_button.cpp:
+    complete
+    .text start:0x0218f244 end:0x0218f3b8
+    .data start:0x021a5c9c end:0x021a5cd0
+
+src/ui/name_entry/InputBirthdaySeason.cpp:
+    complete
+    .text start:0x0218f3b8 end:0x0218f640
+    .data start:0x021a5cd0 end:0x021a5e00
+
+src/ui/name_entry/InputBirthdayDay.cpp:
+    complete
+    .text start:0x0218f640 end:0x0218f9f8
+    .data start:0x021a5e00 end:0x021a5e50
+
+src/game/npcs/Inhabitant.cpp:
+    complete
+    .text start:0x0218f9f8 end:0x0219093c
+    .rodata start:0x0219ef0c end:0x0219f164
+    .data start:0x021a5e50 end:0x021a5f5c
+
+src/ui/name_entry/input_birthday_bg.cpp:
+    complete
+    .text start:0x0219093c end:0x02190b6c
+    .data start:0x021a5f5c end:0x021a5fd4
+
+src/ui/name_entry/input_birthday_ok.cpp:
+    complete
+    .text start:0x02190b6c end:0x02190dc4
+    .data start:0x021a5fd4 end:0x021a6048
+
+src/ui/name_entry/InputBirthday.cpp:
+    complete
+    .text start:0x02190dc4 end:0x02191460
+    .rodata start:0x0219f164 end:0x0219f178
+    .data start:0x021a6048 end:0x021a6228
+
+src/game/items/Item.cpp:
+    complete
+    .text start:0x02191460 end:0x02192414
+    .data start:0x021a6228 end:0x021a62a8
+
+src/ui/name_entry/input_birthday_date.cpp:
+    complete
+    .text start:0x02192414 end:0x02192958
+    .data start:0x021a62a8 end:0x021a62b8
+
+src/game/field/field_object.cpp:
+    complete
+    .text start:0x02192958 end:0x02192a98
+    .rodata start:0x0219f178 end:0x0219f180
+    .data start:0x021a62b8 end:0x021a62f0
+
+src/game/field/map3d@02192a98.cpp:
+    complete
+    .text start:0x02192a98 end:0x02197568
+    .rodata start:0x0219f180 end:0x0219f26c
+    .data start:0x021a62f0 end:0x021a6ce0
+
+src/ui/rucksack/ruck.cpp:
+    complete
+    .text start:0x02197568 end:0x021979d8
+    .rodata start:0x0219f26c end:0x0219f278
+    .data start:0x021a6ce0 end:0x021a6d44
+
+src/game/field/ground@021979d8.cpp:
+    complete
+    .text start:0x021979d8 end:0x0219ed04
+    .rodata start:0x0219f278 end:0x0219f2b8
+    .data start:0x021a6d44 end:0x021a7264

@@ -1,0 +1,109 @@
+# The same with goods from Chen in place of the seeds, by way of a stack of 0 in the hand. The new game of title-opening
+# (Spring 3, 6:00).
+#   1. Two Seaweed out of slot X, both laid into the rucksack from another page of the Tool Box (as in tool-box-dup):
+#      the hand has Seaweed x 0, slot X is empty and still selected.
+#   2. By stylus from the house over the Ranch and W.Town into Chen's store: the 0 survives three doors.
+#   3. 30 Oil bought to "Equipped" lands in the empty slot X. The shop builds the toolbar's icons again
+#      (SCRIPT_CMD_TOOLBAR_REFRESH) and not the hand.
+#   4. The Rucksack opened and closed (FieldScene::player_toolbar_rebuild): Seaweed x 30 in the hand. Dragged onto the
+#      farmer it joins the two real ones: 32, and the Oil is gone.
+# Set: the Tool Box, the two Seaweed (their grades from two mornings' play), the 1,500 G, and the Tool Box's event,
+# started by hand because the box stands in the house only when the map is loaded with it. The rest is input.
+save = "saves/IoH-newgame.sav"
+covers = ["src/game/player/player_base.cpp", "src/game/items/item_helpers.cpp", "src/ui/rucksack/BoxItemEquip.cpp",
+          "src/ui/rucksack/item_cell.cpp", "src/game/shops/ShopMain.cpp"]
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0x64 1500",
+    "call GameState::stat_set GAME_STATE {STAT_TOOL_BOX_OWNED} 1",
+    "write GAME_STATE+0x294 bytes:00000000be64c70046000200",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "key X settle=120",
+    "expect GAME_STATE+0xBA:2 == 0x46",
+    "expect GAME_STATE+0xBC:2 == 2",
+    "expect GAME_STATE+0x1F74:1 == 0",
+    # 1. the equipment page, one held; the rucksack page, a free cell twice; Rtn
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_TOOL_BOX} 0 0 0 0 0 0 0",
+    "step 400",
+    "touch 8 48 settle=120",
+    "touch 131 26 settle=60",
+    "touch 8 48 settle=120",
+    "touch 25 75 settle=60",
+    "touch 25 75 settle=60",
+    "touch 237 184 settle=400",
+    "shot c1-zero",
+    "expect GAME_STATE+0xBA:2 == 0x46",
+    "expect GAME_STATE+0xBC:2 == 0",
+    "expect GAME_STATE+0x1F74:1 == 0",
+    "expect GAME_STATE+0x294+8:2 == 0xffff",
+    "expect GAME_STATE+0xE4+0x48+8:2 == 0x46",
+    "expect GAME_STATE+0xE4+0x48+10:2 == 2",
+    # 2. out of the house
+    "touch 106 159 held=34 settle=0",
+    "touch 124 186 held=30 settle=0",
+    "step 150",
+    # over the Ranch
+    "touch 48 115 held=100 settle=0",
+    "touch 48 97 held=14 settle=0",
+    "touch 48 96 held=84 settle=0",
+    "touch 51 130 held=112 settle=0",
+    "touch 134 51 held=16 settle=0",
+    "touch 128 184 held=12 settle=0",
+    "step 130",
+    # W.Town, to the store's door
+    "touch 115 184 held=332 settle=0",
+    "touch 94 62 held=12 settle=0",
+    "touch 45 114 held=30 settle=0",
+    "touch 60 54 held=20 settle=0",
+    "step 180",
+    "expect GAME_STATE+0x44:2 == 18",
+    # up to the counter
+    "touch 206 90 held=54 settle=0",
+    "step 10",
+    "expect GAME_STATE+0xBA:2 == 0x46",
+    "expect GAME_STATE+0xBC:2 == 0",
+    "expect GAME_STATE+0x1F74:1 == 0",
+    # 3. Chen: the greeting, Oil, three tens up (the number stops at what 1,500 G pays), Buy, "Equipped"
+    "touch 135 19 held=5 settle=160",
+    "key A held=4 settle=300",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0x10",
+    "touch 100 107 settle=60",
+    "touch 100 107 settle=120",
+    "touch 188 65 settle=30",
+    "touch 188 65 settle=30",
+    "touch 188 65 settle=30",
+    "touch 80 140 settle=150",
+    "shot c2-where",
+    "touch 128 129 settle=150",
+    "expect GAME_STATE+0x64 == 0",
+    "expect GAME_STATE+0x294+8:2 == 0x60",
+    "expect GAME_STATE+0x294+10:2 == 30",
+    "key A settle=120",
+    "key A settle=120",
+    # Rtn, "Come again!"
+    "touch 240 180 settle=150",
+    "key A settle=300",
+    "expect GAME_STATE+0xBA:2 == 0x46",
+    "expect GAME_STATE+0xBC:2 == 0",
+    # 4. Menu, Rucksack, Rtn: Oil in the slot, Seaweed in the hand, one count for both; the grades stay the hand's
+    "touch 236 180 settle=120",
+    "touch 200 62 settle=200",
+    "touch 236 180 settle=250",
+    "shot c3-thirty",
+    "expect GAME_STATE+0xBA:2 == 0x46",
+    "expect GAME_STATE+0xBC:2 == 30",
+    "expect GAME_STATE+0x294+8:2 == 0x60",
+    # the drag from the item down onto the farmer
+    "touch 128 60 held=4 settle=0",
+    "touch 128 85 held=3 settle=0",
+    "touch 128 100 held=3 settle=120",
+    "shot c4-stored",
+    "expect GAME_STATE+0xBA:2 == 0xffff",
+    "expect GAME_STATE+0x1F74:1 == 0xff",
+    "expect GAME_STATE+0x294+8:2 == 0xffff",
+    "expect GAME_STATE+0xE4+0x48+8:2 == 0x46",
+    "expect GAME_STATE+0xE4+0x48+10:2 == 32",
+    "call item_count_owned {ITEM_OIL:x} -> == 0",
+]

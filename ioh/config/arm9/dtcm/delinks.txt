@@ -1,0 +1,10 @@
+    .data       start:0x027e0000 end:0x027e0060 kind:data align:32
+    .bss        start:0x027e0060 end:0x027e0068 kind:bss align:32
+
+src/lib/nitro/os/os_irqTable@027e0000.c:
+    complete
+    .data start:0x027e0000 end:0x027e0058
+
+src/lib/nitro/os/os_irqHandler@027e0060.c:
+    complete
+    .bss start:0x027e0060 end:0x027e0068

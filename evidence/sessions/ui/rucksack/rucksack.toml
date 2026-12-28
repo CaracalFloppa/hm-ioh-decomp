@@ -1,0 +1,79 @@
+# The rucksack (ui/rucksack/ruck.cpp, SCENE_RUCK): the field menu's Rucksack row requests it. Five Turnips go into
+# the rucksack's first slot and the toolbar's last slot is emptied first; Stamina and Fullness are set to 10 once
+# the screen is open (lower, before it, the tired player takes no menu tap). A tap holds one Turnip (ITEM_HOLD_ONE)
+# and the eat button eats it: Stamina +3, Fullness +2 (the catalog's 3 and 2 at quality, size and freshness 100);
+# the cell stays held. Two taps on the empty third slot drop one Turnip there, then join one more to it. GameState
+# still has five in the first slot: the cells work on copies. R holds the whole stack (ITEM_HOLD_ALL), and a tap on
+# it moves the two Turnips to the equipment page's empty slot, which reaches GameState's toolbar at once
+# (Ruck::contents_changed). The third slot's two are held one at a time and dropped on the discard button: the
+# first throws one away and leaves the last one held whole (count_decrement), the second throws that away.
+# A press held on the second slot's stack starts a drag (BoxDragCell / RuckDragCell / DragBlock), and letting go
+# over the fourth slot moves the stack there. The page arrows step to page 2 of 3 and back. Rtn closes the screen:
+# the pages write their cells back (the first and third slots empty, the second's stack in the fourth).
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/rucksack/ruck.cpp", "src/ui/rucksack/RuckItem.cpp", "src/ui/rucksack/RuckItemEquip.cpp",
+          "src/ui/rucksack/RuckButton.cpp", "src/ui/rucksack/ruck_cell.cpp", "src/ui/rucksack/BoxTrunkEquip.cpp",
+          "src/ui/rucksack/equip_page.cpp", "src/ui/rucksack/item_circle.cpp", "src/ui/rucksack/item_cell.cpp",
+          "src/ui/rucksack/BoxTrunkRuck.cpp", "src/ui/rucksack/BoxPageRuck.cpp", "src/ui/rucksack/ConsoleBase.cpp",
+          "src/ui/rucksack/ConsolePage.cpp", "src/ui/rucksack/ConsoleTrunk.cpp",
+          "src/ui/rucksack/console_return_button.cpp", "src/ui/rucksack/ConsoleArrow.cpp",
+          "src/ui/rucksack/box_drag_cell.cpp", "src/ui/rucksack/ruck_drag_cell.cpp",
+          "src/ui/rucksack/drag_block.cpp", "src/ui/rucksack/console_background.cpp", "src/ui/SubItemDetail.cpp",
+          "src/game/items/ItemDataBase.cpp"]
+
+steps = [
+    "step 120",
+    "write [PLAYER+0x524] bytes:00000000646464002a000500",
+    "call GameState::rucksack_stack_store GAME_STATE [PLAYER+0x524] 0 0",
+    "write GAME_STATE+0x294+36 bytes:0000000000000000ffff0000",
+    "touch 236 180 settle=150",
+    "touch 200 62 settle=400",
+    "shot 70-rucksack",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 2",
+    "write GAME_STATE+0x58:2 10",
+    "write GAME_STATE+0x5C:2 10",
+    # eat one
+    "touch 25 36 settle=60",
+    "touch 20 122 settle=200",
+    "shot 71-eaten",
+    "expect GAME_STATE+0x58:2 == 13",
+    "expect GAME_STATE+0x5C:2 == 12",
+    # one dropped on the empty third slot, then one more joined to it
+    "touch 107 36 settle=60",
+    "touch 107 36 settle=60",
+    "shot 72-dropped",
+    "expect GAME_STATE+0xE4+10:2 == 5",
+    "expect GAME_STATE+0xE4+24+8:2 == 0xffff",
+    # the whole stack to the equipment page
+    "key R settle=30",
+    "touch 25 36 settle=200",
+    "shot 73-equipped",
+    "expect GAME_STATE+0x294+36+8:2 == 0x2a",
+    "expect GAME_STATE+0x294+36+10:2 == 2",
+    # the third slot's two thrown away one at a time
+    "touch 107 36 settle=60",
+    "touch 20 155 settle=200",
+    "shot 74-discard-one",
+    "touch 20 155 settle=200",
+    "shot 75-discard-last",
+    # a drag: the second slot's stack pressed, moved to the fourth slot while still touched, let go there
+    "touch 66 36 held=20 settle=0",
+    "touch 100 36 held=4 settle=0",
+    "touch 148 36 held=10 settle=60",
+    "shot 76-dragged",
+    # the page arrows: the next page, then back
+    "touch 248 62 settle=120",
+    "shot 77-page-2",
+    "touch 8 62 settle=120",
+    "shot 78-page-1",
+    # Rtn
+    "touch 237 184 settle=400",
+    "shot 79-closed",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "expect GAME_STATE+0xE4+8:2 == 0xffff",
+    "expect GAME_STATE+0xE4+24+8:2 == 0xffff",
+    "expect GAME_STATE+0x294+36+10:2 == 2",
+    "call item_count_owned {ITEM_TURNIP:x} -> == 2",
+    "expect GAME_STATE+0xE4+12+8:2 == 0xffff",
+    "expect GAME_STATE+0xE4+36+10:2 == 5",
+]

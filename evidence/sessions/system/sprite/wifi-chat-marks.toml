@@ -1,0 +1,30 @@
+# The Wi-Fi game's upper screen with the voice chat on: a mark for each member, in the member's own color.
+# WIFI_VCHAT_OPEN turns the chat on after a connection, which the emulator has none of; the call is its own, and the
+# member bits stand for the four players DWC_GetAIDBitmap would give.
+save = "saves/IoH-farm-phone.sav"
+covers = ["src/system/sprite/sprite_engine.cpp"]
+
+steps = [
+    # The telephone, the save prompt's Yes and the two notices.
+    "touch 90 118 settle=200",
+    "touch 88 166 settle=600",
+    "touch 128 167 settle=300",
+    "touch 128 167 settle=300",
+    "call SubVChatRoom::voice_chat_set [[[g_object_manager+0xDC]+4]+0xC] 1",
+    "step 2",
+    "expect sub_oam_shadow+0:2 == 0xC0",
+    "write [[[g_object_manager+0xDC]+4]+0xC]+0x170:2 0xF",
+    "step 4",
+    # Each mark's two objects: its place, its characters and its palette, 1 to 4.
+    "expect sub_oam_shadow+0 == 0x80408000",
+    "expect sub_oam_shadow+4:2 == 0x1420",
+    "expect sub_oam_shadow+8 == 0x40508000",
+    "expect sub_oam_shadow+12:2 == 0x1428",
+    "expect sub_oam_shadow+16 == 0x80a88000",
+    "expect sub_oam_shadow+20:2 == 0x2420",
+    "expect sub_oam_shadow+28:2 == 0x2428",
+    "expect sub_oam_shadow+36:2 == 0x3420",
+    "expect sub_oam_shadow+44:2 == 0x3428",
+    "expect sub_oam_shadow+52:2 == 0x4420",
+    "expect sub_oam_shadow+60:2 == 0x4428",
+]

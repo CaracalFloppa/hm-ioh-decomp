@@ -1,0 +1,45 @@
+# An Item on the farm and thrown onto the shipping bin. On a map up to MAP_RICE_FIELD_AREA the hand's Item is built
+# with variant 1, and an Alexandrite (item 0x139) loads its second picture too (Item::Item) and draws that one
+# (Item::render). A throw released on the bin is aimed at the bin's locator (Player::throw_target_point_get),
+# and the landing starts the bin's event with the item's stack (Item::land) instead of the inhabitants' penalty, so
+# STAT_ITEMS_THROWN stays as it was. The Item goes when its life runs out, with both pictures.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/items/Item.cpp"]
+
+steps = [
+    "step 120",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_EXIT_WEST_TOWN_TO_RANCH} 0 0 0 0 0 0 0",
+    "step 900",
+    "expect GAME_STATE+0x44 == 8",
+    # two Alexandrites in toolbar slot 1, the player just below the bin (the bin's locator is at (43.75, 0, 137.5))
+    "write GAME_STATE+0x294+12 bytes:000000006464640039010200",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "write GAME_STATE+0x38 0x2BC00",
+    "write GAME_STATE+0x40 0x99800",
+    "step 60",
+    "key A settle=120",
+    "fingerprint isb-held",
+    # The hand's Item (the pool's newest): following the player, variant 1, its second picture placed and drawn at
+    # (128, 66), the first left where the constructor put it.
+    "expect GAME_STATE+0x1F74:1 == 1",
+    "expect [[[g_object_manager+0x88]+4]+8]+0x58 == 1",
+    "expect [[[g_object_manager+0x88]+4]+8]+0x55:1 == 1",
+    "expect [[[g_object_manager+0x88]+4]+8]+0x38 != 0",
+    "expect [[[[g_object_manager+0x88]+4]+8]+0x38]+0x78 == 0x2bc00",
+    "expect [[[[g_object_manager+0x88]+4]+8]+0x38]+0x84:2 == 0x80",
+    "expect [[[[g_object_manager+0x88]+4]+8]+0x38]+0x86:2 == 0x42",
+    "expect [[[[g_object_manager+0x88]+4]+8]+0x34]+0x84:2 == 0x80",
+    "expect [[[[g_object_manager+0x88]+4]+8]+0x34]+0x86:2 == 0x70",
+    "call GameState::stat_get GAME_STATE {STAT_ITEMS_THROWN} -> == 0x7",
+    # dragged from the hand and released on the bin
+    "touch 128 66 held=10 settle=0",
+    "touch 128 58 held=3 settle=0",
+    "touch 128 50 held=3 settle=0",
+    "touch 128 42 held=10 settle=3",
+    "step 20",
+    "call GameState::stat_get GAME_STATE {STAT_ITEMS_THROWN} -> == 0x7",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 1",
+    "step 200",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    "fingerprint isb-done",
+]

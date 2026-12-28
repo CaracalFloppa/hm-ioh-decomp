@@ -1,0 +1,53 @@
+# The toolbar's count digits above 99 (PlayerEquipmentIcon::count_digits_place). The digit bank's 20 sequences are the
+# ten digits in white and again in red, so from 100 to 199 the tens digit draws in red and the hundreds are lost:
+# 100 reads "00" (a red 0), 150 "50" (a red 5), 199 "99" (a red 9), and the game runs on. Slot B's two digit cells
+# show which sequence each bound: the tens cell red 0 / 5 / 9 (sequences 10, 15, 19), not the white one ten before,
+# and the units cell 0 / 0 / 9; there is no third cell for the hundreds. 200 asks for sequence 20,
+# which the bank has not, and the ARM9 aborts. Slot B is written directly: no retail path makes a toolbar stack above
+# 99 except the takes from a stack of 0, which give 65535.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/field/PlayerEquipmentIcon.cpp"]
+data_abort = "NNS_G2dResetAnimCtrlState+0x20"
+
+steps = [
+    "step 120",
+    "call NNS_G2dGetAnimSequenceByIdx [[[FIELD+0x7A4]+0x438]+0x4C] 10 -> != 0",
+    "call NNS_G2dGetAnimSequenceByIdx [[[FIELD+0x7A4]+0x438]+0x4C] 19 -> != 0",
+    "call NNS_G2dGetAnimSequenceByIdx [[[FIELD+0x7A4]+0x438]+0x4C] 20 -> == 0",
+    "write GAME_STATE+0x294+24 bytes:00000000646464002a006400",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "write s_frame_count 0",
+    "step 30",
+    "shot d1-100",
+    "fingerprint d1-100",
+    "expect s_frame_count > 0",
+    "call memcmp [[[[FIELD+0x7A4]+0x43C]+0x50]+0x1C] [[[[FIELD+0x7A4]+0x43C]+0x4C]+4]+0xa0 16 -> == 0",
+    "call memcmp [[[[FIELD+0x7A4]+0x43C]+0x50]+0x1C] [[[[FIELD+0x7A4]+0x43C]+0x4C]+4]+0x0 16 -> != 0",
+    "call memcmp [[[[FIELD+0x7A4]+0x44C]+0x50]+0x1C] [[[[FIELD+0x7A4]+0x44C]+0x4C]+4]+0x0 16 -> == 0",
+    "write GAME_STATE+0x294+24 bytes:00000000646464002a009600",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "write s_frame_count 0",
+    "step 30",
+    "shot d2-150",
+    "fingerprint d2-150",
+    "expect s_frame_count > 0",
+    "call memcmp [[[[FIELD+0x7A4]+0x43C]+0x50]+0x1C] [[[[FIELD+0x7A4]+0x43C]+0x4C]+4]+0xf0 16 -> == 0",
+    "call memcmp [[[[FIELD+0x7A4]+0x43C]+0x50]+0x1C] [[[[FIELD+0x7A4]+0x43C]+0x4C]+4]+0x50 16 -> != 0",
+    "call memcmp [[[[FIELD+0x7A4]+0x44C]+0x50]+0x1C] [[[[FIELD+0x7A4]+0x44C]+0x4C]+4]+0x0 16 -> == 0",
+    "write GAME_STATE+0x294+24 bytes:00000000646464002a00c700",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "write s_frame_count 0",
+    "step 30",
+    "shot d3-199",
+    "fingerprint d3-199",
+    "expect s_frame_count > 0",
+    "call memcmp [[[[FIELD+0x7A4]+0x43C]+0x50]+0x1C] [[[[FIELD+0x7A4]+0x43C]+0x4C]+4]+0x130 16 -> == 0",
+    "call memcmp [[[[FIELD+0x7A4]+0x43C]+0x50]+0x1C] [[[[FIELD+0x7A4]+0x43C]+0x4C]+4]+0x90 16 -> != 0",
+    "call memcmp [[[[FIELD+0x7A4]+0x44C]+0x50]+0x1C] [[[[FIELD+0x7A4]+0x44C]+0x4C]+4]+0x90 16 -> == 0",
+    "write GAME_STATE+0x294+24 bytes:00000000646464002a00c800",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "write s_frame_count 0",
+    "step 120",
+    "expect s_frame_count == 0",
+    "fingerprint d4-frozen",
+]

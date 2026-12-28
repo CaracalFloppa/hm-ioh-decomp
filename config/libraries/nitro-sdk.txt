@@ -1,0 +1,449 @@
+src/lib/nitro/DGTi_hash2_arm4_small.s
+  from libraries/dgt/asm/sha1s-arm4cw.s
+  + // SHA-1 message-block transform, verbatim NitroSDK source:
+  + //   libraries/dgt/asm/sha1s-arm4cw.s  (DGTi_hash2_arm4_small)
+  + //
+  + // Contract:
+  + //   r0 = DGTHash2Context *ctx  (h0..h4 at +0x00, Nl/Nh/num, data at +0x20)
+  + //   r1 = 4-aligned message block pointer
+  + //   r2 = byte length, processed as ceil(len/64) blocks (do/while len -= 64 > 0)
+  + //   Reads the block big-endian, runs 80 SHA-1 rounds and adds the compressed
+  + //   values back into ctx->h0..h4.  Note: the SDK reloads the original state per
+  + //   block but reuses the un-added working registers across iterations, so with
+  + //   len > 64 the chaining is the SDK's own behavior, not textbook SHA-1.
+  + //
+  + // Verified byte-identical to retail with mwasmarm 1.0b23:
+  + //   mwasmarm -proc arm5TE -i vendor/nitro-sdk/include ...
+  + //   assembled .text = 20-byte pool + 640-byte function == retail.
+  + // This function is hand-written assembly; it cannot be reproduced from C.
+  +
+  = 1-2
+  + 	.global data_0202166c
+  + data_0202166c:
+  = 3-232
+
+src/lib/nitro/GX_SendFifo48B.c
+  from libraries/gx/src/gxasm.c
+  = 1
+  = 3-16
+
+src/lib/nitro/GX_SendFifo64B.c
+  from libraries/gx/src/gxasm.c
+  = 1
+  = 16-42
+
+src/lib/nitro/MATH_CountPopulation.c
+  from libraries/math/src/math.c
+  = 1-2
+  = 53-65
+
+src/lib/nitro/OS_GetDTCMAddress.c
+  from libraries/os/src/os_tcm.c
+  = 1-3
+  = 67-68
+  = 80-86
+
+src/lib/nitro/VEC_Add.c
+  from libraries/fx/src/fx_vec.c
+  = 1-5
+  = 7-16
+
+src/lib/nitro/VEC_CrossProduct.c
+  from libraries/fx/src/fx_vec.c
+  = 1-5
+  = 73-88
+
+src/lib/nitro/VEC_Distance.c
+  from libraries/fx/src/fx_vec.c
+  = 1-5
+  = 230-251
+
+src/lib/nitro/VEC_DotProduct.c
+  from libraries/fx/src/fx_vec.c
+  = 1-5
+  = 53-59
+
+src/lib/nitro/VEC_Mag.c
+  from libraries/fx/src/fx_vec.c
+  = 1-5
+  = 112-130
+
+src/lib/nitro/VEC_MultAdd.c
+  from libraries/fx/src/fx_vec.c
+  = 1-5
+  = 208-217
+
+src/lib/nitro/VEC_Normalize.c
+  from libraries/fx/src/fx_vec.c
+  = 1-5
+  = 151-178
+
+src/lib/nitro/VEC_Subtract.c
+  from libraries/fx/src/fx_vec.c
+  = 1-5
+  = 18-27
+
+src/lib/nitro/card/card_backup.c
+  from libraries/card/src/card_backup.c
+
+src/lib/nitro/card/card_common.c
+  from libraries/card/src/card_common.c
+
+src/lib/nitro/card/card_pullOut.c
+  from libraries/card/src/card_pullOut.c
+
+src/lib/nitro/card/card_request.c
+  from libraries/card/src/card_request.c
+
+src/lib/nitro/card/card_rom.c
+  from libraries/card/src/card_rom.c
+
+src/lib/nitro/card/card_spi.c
+  from libraries/card/src/card_spi.c
+
+src/lib/nitro/cp_context.c
+  from libraries/cp/src/cp_context.c
+
+src/lib/nitro/ctrdg/ctrdg.c
+  from libraries/ctrdg/src/ctrdg.c
+
+src/lib/nitro/ctrdg/ctrdg_proc.c
+  from libraries/ctrdg/src/ctrdg_proc.c
+
+src/lib/nitro/ctrdg/ctrdg_task.c
+  from libraries/ctrdg/src/ctrdg_task.c
+
+src/lib/nitro/dgt/hash1.c
+  from libraries/dgt/src/hash1.c
+
+src/lib/nitro/dgt/hash2.c
+  from libraries/dgt/src/hash2.c
+  = 1-3
+  + #include <string.h>
+  = 4-311
+
+src/lib/nitro/dgt/hmac.c
+  from libraries/dgt/src/hmac.c
+
+src/lib/nitro/fs/fs_archive.c
+  from libraries/fs/src/fs_archive.c
+
+src/lib/nitro/fs/fs_command.c
+  from libraries/fs/src/fs_command.c
+
+src/lib/nitro/fs/fs_command_default.c
+  from libraries/fs/src/fs_command_default.c
+
+src/lib/nitro/fs/fs_file.c
+  from libraries/fs/src/fs_file.c
+
+src/lib/nitro/fs/fs_overlay.c
+  from libraries/fs/src/fs_overlay.c
+
+src/lib/nitro/fs/fs_rom.c
+  from libraries/fs/src/fs_rom.c
+
+src/lib/nitro/fx/fx.c
+  from libraries/fx/src/fx.c
+
+src/lib/nitro/fx/fx_atanidx.c
+  from libraries/fx/src/fx_atanidx.c
+
+src/lib/nitro/fx/fx_cp.c
+  from libraries/fx/src/fx_cp.c
+
+src/lib/nitro/fx/fx_mtx33.c
+  from libraries/fx/src/fx_mtx33.c
+
+src/lib/nitro/fx/fx_mtx43.c
+  from libraries/fx/src/fx_mtx43.c
+
+src/lib/nitro/fx/fx_mtx44.c
+  from libraries/fx/src/fx_mtx44.c
+
+src/lib/nitro/fx/fx_sincos.c
+  from libraries/fx/src/fx_sincos.c
+
+src/lib/nitro/gx/g2.c
+  from libraries/gx/src/g2.c
+
+src/lib/nitro/gx/g3_util.c
+  from libraries/gx/src/g3_util.c
+
+src/lib/nitro/gx/g3imm.c
+  from libraries/gx/src/g3imm.c
+
+src/lib/nitro/gx/g3x.c
+  from libraries/gx/src/g3x.c
+
+src/lib/nitro/gx/gx.c
+  from libraries/gx/src/gx.c
+
+src/lib/nitro/gx/gx_bgcnt.c
+  from libraries/gx/src/gx_bgcnt.c
+
+src/lib/nitro/gx/gx_load2d.c
+  from libraries/gx/src/gx_load2d.c
+
+src/lib/nitro/gx/gx_load3d.c
+  from libraries/gx/src/gx_load3d.c
+
+src/lib/nitro/gx/gx_vramcnt.c
+  from libraries/gx/src/gx_vramcnt.c
+
+src/lib/nitro/gx/gxstate.c
+  from libraries/gx/src/gxstate.c
+
+src/lib/nitro/init/crt0.c
+  from libraries/init/src/crt0.c
+
+src/lib/nitro/math/checksum.c
+  from libraries/math/src/checksum.c
+  = 1-11
+  + 		sum += (*(const u8 *)input << 8);
+  + 		input = (const u8 *)input + 1;
+  = 13-19
+  + 			sum += *(const u16 *)input;
+  + 			input = (const u16 *)input + 1;
+  = 21-27
+  + 		sum += *(const u16 *)input;
+  + 		input = (const u16 *)input + 1;
+  = 29-72
+  + 		sum += *(const u8 *)input;
+  + 		input = (const u8 *)input + 1;
+  = 74-79
+  + 			sum += *(const u16 *)input;
+  + 			input = (const u16 *)input + 1;
+  = 81-87
+  + 		sum += *(const u16 *)input;
+  + 		input = (const u16 *)input + 1;
+  = 89-123
+
+src/lib/nitro/math/crc.c
+  from libraries/math/src/crc.c
+
+src/lib/nitro/math/dgt.c
+  from libraries/math/src/dgt.c
+
+src/lib/nitro/mb/mb_block.c
+  from libraries/mb/src/mb_block.c
+
+src/lib/nitro/mb/mb_cache.c
+  from libraries/mb/src/mb_cache.c
+
+src/lib/nitro/mb/mb_common.c
+  from libraries/mb/src/mb_common.c
+
+src/lib/nitro/mb/mb_fileinfo.c
+  from libraries/mb/src/mb_fileinfo.c
+
+src/lib/nitro/mb/mb_gameinfo.c
+  from libraries/mb/src/mb_gameinfo.c
+
+src/lib/nitro/mb/mb_parent.c
+  from libraries/mb/src/mb_parent.c
+  = 1-317
+  + 		mbc = NULL;
+  = 319-780
+
+src/lib/nitro/mb/mb_task.c
+  from libraries/mb/src/mb_task.c
+
+src/lib/nitro/mb/mb_wm_base.c
+  from libraries/mb/src/mb_wm_base.c
+
+src/lib/nitro/mi/mi_dma.c
+  from libraries/mi/src/mi_dma.c
+
+src/lib/nitro/mi/mi_dma_card.c
+  from libraries/mi/src/mi_dma_card.c
+
+src/lib/nitro/mi/mi_dma_gxcommand.c
+  from libraries/mi/src/mi_dma_gxcommand.c
+
+src/lib/nitro/mi/mi_init.c
+  from libraries/mi/src/mi_init.c
+
+src/lib/nitro/mi/mi_memory.c
+  from libraries/mi/src/mi_memory.c
+
+src/lib/nitro/mi/mi_swap.c
+  from libraries/mi/src/mi_swap.c
+
+src/lib/nitro/mi/mi_uncompress.c
+  from libraries/mi/src/mi_uncompress.c
+
+src/lib/nitro/mi/mi_wram.c
+  from libraries/mi/src/mi_wram.c
+
+src/lib/nitro/os/os_alarm.c
+  from libraries/os/src/os_alarm.c
+
+src/lib/nitro/os/os_arena.c
+  from libraries/os/src/os_arena.c
+
+src/lib/nitro/os/os_cache.c
+  from libraries/os/src/os_cache.c
+
+src/lib/nitro/os/os_context.c
+  from libraries/os/src/os_context.c
+
+src/lib/nitro/os/os_emulator.c
+  from libraries/os/src/os_emulator.c
+
+src/lib/nitro/os/os_entropy.c
+  from libraries/os/src/os_entropy.c
+
+src/lib/nitro/os/os_exception.c
+  from libraries/os/src/os_exception.c
+
+src/lib/nitro/os/os_init.c
+  from libraries/os/src/os_init.c
+
+src/lib/nitro/os/os_interrupt.c
+  from libraries/os/src/os_interrupt.c
+
+src/lib/nitro/os/os_irqHandler.c
+  from libraries/os/src/os_irqHandler.c
+  + /* NitroSDK os_irqHandler.c (vendor/nitro-sdk/libraries/os/src/os_irqHandler.c), linked in pieces: OS_IrqHandler and
+  +  * OS_IrqHandler_ThreadSwitch in the ITCM, OSi_IrqThreadQueue in the DTCM and OS_WaitIrq in main RAM; OS_WaitAnyIrq is
+  +  * dead-stripped. IoH's ITCM handlers are this file's SP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS form of the asm (each
+  +  * conditional instruction is a branch around an unconditional one; 0x68 / 0x17C bytes instead of 0x58 / 0x15C), which
+  +  * the SDK's flags select. */
+  = 1-326
+
+src/lib/nitro/os/os_irqTable.c
+  from libraries/os/src/os_irqTable.c
+
+src/lib/nitro/os/os_message.c
+  from libraries/os/src/os_message.c
+
+src/lib/nitro/os/os_mutex.c
+  from libraries/os/src/os_mutex.c
+
+src/lib/nitro/os/os_ownerInfo.c
+  from libraries/os/src/os_ownerInfo.c
+
+src/lib/nitro/os/os_printf.c
+  from libraries/os/src/os_printf.c
+
+src/lib/nitro/os/os_protectionRegion.c
+  from libraries/os/src/os_protectionRegion.c
+
+src/lib/nitro/os/os_protectionUnit.c
+  from libraries/os/src/os_protectionUnit.c
+
+src/lib/nitro/os/os_reset.c
+  from libraries/os/src/os_reset.c
+
+src/lib/nitro/os/os_spinLock.c
+  from libraries/os/src/os_spinLock.c
+
+src/lib/nitro/os/os_system.c
+  from libraries/os/src/os_system.c
+
+src/lib/nitro/os/os_terminate_proc.c
+  from libraries/os/src/os_terminate_proc.c
+
+src/lib/nitro/os/os_thread.c
+  from libraries/os/src/os_thread.c
+
+src/lib/nitro/os/os_tick.c
+  from libraries/os/src/os_tick.c
+
+src/lib/nitro/os/os_timer.c
+  from libraries/os/src/os_timer.c
+
+src/lib/nitro/os/os_valarm.c
+  from libraries/os/src/os_valarm.c
+
+src/lib/nitro/os/os_vramExclusive.c
+  from libraries/os/src/os_vramExclusive.c
+
+src/lib/nitro/pxi/pxi_fifo.c
+  from libraries/pxi/src/pxi_fifo.c
+
+src/lib/nitro/pxi/pxi_init.c
+  from libraries/pxi/src/pxi_init.c
+
+src/lib/nitro/rtc/convert.c
+  from libraries/rtc/src/convert.c
+
+src/lib/nitro/rtc/external.c
+  from libraries/rtc/src/external.c
+
+src/lib/nitro/rtc/internal.c
+  from libraries/rtc/src/internal.c
+
+src/lib/nitro/snd/snd_alarm.c
+  from libraries/snd/src/snd_alarm.c
+
+src/lib/nitro/snd/snd_bank.c
+  from libraries/snd/src/snd_bank.c
+
+src/lib/nitro/snd/snd_command.c
+  from libraries/snd/src/snd_command.c
+  + /* IoH's revision of NitroSDK 4.2's snd_command.c (vendor/nitro-sdk libraries/snd/src/snd_command.c, the
+  +  * ntrtwl/NitroSDK reconstruction), from retail's bytes: SND_FlushCommand's retry loop tests the reserved list with
+  +  * `!sReserveList`, where the vendored file says `sReserveList == NULL`. With the NULL comparison mwcc keeps the 0
+  +  * it compares with in a register it shares with SND_COMMAND_NOBLOCK; retail compares with an immediate and shares
+  +  * that register with PXI_SendWordByFifo's FALSE instead. */
+  = 1-252
+  +             if (!sReserveList) {
+  = 254-776
+
+src/lib/nitro/snd/snd_interface.c
+  from libraries/snd/src/snd_interface.c
+
+src/lib/nitro/snd/snd_main.c
+  from libraries/snd/src/snd_main.c
+
+src/lib/nitro/snd/snd_util.c
+  from libraries/snd/src/snd_util.c
+
+src/lib/nitro/snd/snd_work.c
+  from libraries/snd/src/snd_work.c
+
+src/lib/nitro/spi/mic.c
+  from libraries/spi/src/mic.c
+
+src/lib/nitro/spi/pm.c
+  from libraries/spi/src/pm.c
+  = 1-37
+  + static BOOL PMi_Lock(void);
+  + static void PMi_WaitBusy(void);
+  + static void PMi_DummyCallback(u32 result, void * arg);
+  = 41-916
+
+src/lib/nitro/spi/tp.c
+  from libraries/spi/src/tp.c
+
+src/lib/nitro/std/std_sprintf.c
+  from libraries/std/src/std_sprintf.c
+
+src/lib/nitro/std/std_string.c
+  from libraries/std/src/std_string.c
+
+src/lib/nitro/wm/wm_dcf.c
+  from libraries/wm/src/wm_dcf.c
+
+src/lib/nitro/wm/wm_ds.c
+  from libraries/wm/src/wm_ds.c
+
+src/lib/nitro/wm/wm_etc.c
+  from libraries/wm/src/wm_etc.c
+
+src/lib/nitro/wm/wm_ks.c
+  from libraries/wm/src/wm_ks.c
+
+src/lib/nitro/wm/wm_mp.c
+  from libraries/wm/src/wm_mp.c
+
+src/lib/nitro/wm/wm_standard.c
+  from libraries/wm/src/wm_standard.c
+
+src/lib/nitro/wm/wm_sync.c
+  from libraries/wm/src/wm_sync.c
+
+src/lib/nitro/wm/wm_system.c
+  from libraries/wm/src/wm_system.c

@@ -1,0 +1,51 @@
+# Items joined to a stack by hand on the refrigerator's rucksack page (ItemCell::stack_merge): a Milk on three, whose
+# grades are averaged by the counts, a Turnip on 99, where none fits, and
+# one of fifty Turnips on 60.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/rucksack/item_cell.cpp", "src/game/items/item_helpers.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::rucksack_clear GAME_STATE",
+    "call GameState::refrigerator_clear GAME_STATE",
+    "write GAME_STATE+0xE4 bytes:00000000645a50004f000300",
+    "write GAME_STATE+0xE4+12 bytes:00000000503c0a004f000100",
+    "write GAME_STATE+0xE4+24 bytes:00000000646464002a003c00",
+    "write GAME_STATE+0xE4+36 bytes:00000000646464002a003200",
+    "write GAME_STATE+0xE4+48 bytes:00000000646464002a006300",
+    "write GAME_STATE+0xE4+60 bytes:000000000a0a0a002a000100",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_REFRIGERATOR} 0 0 0 0 0 0 0",
+    "step 400",
+    "shot m1-refrigerator",
+    "fingerprint m1-refrigerator",
+    # The second cell's Milk held, then put on the first cell's three.
+    "touch 68 36 settle=60",
+    "expect [RUCK_CELLS+4]+0x0F:1 != 0",
+    "shot m2-held",
+    "fingerprint m2-held",
+    "touch 28 36 settle=60",
+    "shot m3-four",
+    "fingerprint m3-four",
+    "expect [RUCK_CELLS]+0x18 == 0x3f535f",
+    "expect [RUCK_CELLS]+0x1C:2 == 0x4f",
+    "expect [RUCK_CELLS]+0x1E:2 == 4",
+    "expect [RUCK_CELLS+4]+0x1C:2 == 0xffff",
+    "expect SCREEN+0x24 == 0",
+    # The sixth cell's Turnip on the fifth's 99: it doesn't fit, and is put down.
+    "touch 228 36 settle=60",
+    "touch 188 36 settle=60",
+    "shot m4-full",
+    "fingerprint m4-full",
+    "expect [RUCK_CELLS+16]+0x18 == 0x646464",
+    "expect [RUCK_CELLS+16]+0x1E:2 == 99",
+    "expect [RUCK_CELLS+20]+0x1E:2 == 1",
+    "expect SCREEN+0x24 == 0",
+    # One of the fourth cell's Turnips on the third. The rest stays held.
+    "touch 148 36 settle=60",
+    "touch 108 36 settle=60",
+    "shot m5-one-more",
+    "fingerprint m5-one-more",
+    "expect [RUCK_CELLS+8]+0x1E:2 == 61",
+    "expect [RUCK_CELLS+12]+0x1E:2 == 49",
+    "expect SCREEN+0x24 != 0",
+]

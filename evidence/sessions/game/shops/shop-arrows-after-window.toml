@@ -1,0 +1,35 @@
+# The shop list's arrows after the amount window has closed (game/shops/ShopMain.cpp, mode_set): both take a press again.
+save = "saves/IoH-newgame.sav"
+covers = ["src/game/shops/ShopMain.cpp"]
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0x64 12345",
+    "call SceneRequest::begin 0x10 0 -> == 1",
+    "step 200",
+    "call ShopMain::rows_build SCREEN",
+    "step 4",
+    "call ShopMain::mode_set SCREEN 0",
+    "step 4",
+    "expect [SCREEN+0x4C]+0x20:1 == 0x7",
+    "expect [SCREEN+0x50]+0x20:1 == 0x1",
+    "touch 128 176 held=4 settle=30",
+    "touch 128 176 held=4 settle=30",
+    "expect SCREEN+0x25E:1 == 2",
+    "expect [SCREEN+0x4C]+0x20:1 == 0x1",
+    "expect [SCREEN+0x50]+0x20:1 == 0x1",
+    # The amount window over the list: the list's arrows are off; back in the list both work again.
+    "call ShopMain::mode_set SCREEN 1",
+    "expect [SCREEN+0x4C]+0x20:1 == 0x3",
+    "expect [SCREEN+0x50]+0x20:1 == 0x3",
+    "step 30",
+    "call ShopMain::mode_set SCREEN 0",
+    "expect [SCREEN+0x4C]+0x20:1 == 0x1",
+    "expect [SCREEN+0x50]+0x20:1 == 0x1",
+    "step 4",
+    "touch 128 14 held=4 settle=30",
+    "expect SCREEN+0x25E:1 == 1",
+    "fingerprint up-again",
+    "touch 128 176 held=4 settle=30",
+    "expect SCREEN+0x25E:1 == 2",
+]

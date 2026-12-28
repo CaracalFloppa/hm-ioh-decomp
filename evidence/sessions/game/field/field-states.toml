@@ -1,0 +1,141 @@
+# The field's rules that read the game's stats, with the stats changed: the farm's buildings not built and built,
+# Gannon not come, present and away, Chelsea's ship, and the collapse with Chelsea's disillusionment set up, one
+# condition at a time undone. Then a script camera built in scratch
+# memory, the seed's and the mine's ground sprites made and read back, the mine's tile classes, the current map and
+# the render time put back by the field's frame, and the Witch Princess's gift milestone reached. Then the stable
+# room's pet food bins read back, and the forage pickups' select context over two fields' tables: types, items,
+# pickups, the near searches around each record, touches, and the tools' consume at every strength.
+# The same records spread apart for the near searches' edges, and the summit's sky on a fine and a rainy day
+# cross-faded through every day phase.
+# Last, the forest's lights with Nathan and Alisa away and the Witch Princess married to the player, the drizzle's
+# light, the clock's pause on a field scene of its own, and crop stages in and out of season.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/field/map3d_object_rules.cpp", "src/game/player/player_collapse_handle.cpp",
+          "src/game/field/scene_camera.cpp", "src/game/field/crop_data.cpp", "src/game/field/Game.cpp",
+          "src/game/mines/mine_tables.cpp", "src/game/field/forage_manager.cpp",
+          "src/game/field/summit_sky.cpp"]
+
+# The first forage record within 3 units of a point (index_near), or -1.
+blocks.forage_index_near_is = { takes = "x z index", do = [
+    "write 0x021F2C00 {x}",
+    "write 0x021F2C00+4 0x0",
+    "write 0x021F2C00+8 {z}",
+    "call _ZN13ForageManager10index_nearEP7VecFx32 [0x0216b8ac] 0x021F2C00 -> == {index}",
+] }
+
+# Whether something near the point blocks a step (breakable_near), and the x that it writes: its own, or what was
+# there before.
+blocks.breakable_near_is = { takes = "x_before found x", do = [
+    "write 0x021F2C00+0x10 {x_before}",
+    "call _ZN13ForageManager14breakable_nearEP7VecFx32S1_ [0x0216b8ac] 0x021F2C00 0x021F2C00+0x10 -> == {found}",
+    "expect 0x021F2C00+0x10 == {x}",
+] }
+
+# Whether something near the point blocks a step (breakable_near), and the place that it writes over 0x5A bytes or
+# zeros.
+blocks.breakable_near_writes = { takes = "before found x y z", do = [
+    "write 0x021F2C00+0x10 {before}",
+    "write 0x021F2C00+0x14 {before}",
+    "write 0x021F2C00+0x18 {before}",
+    "call _ZN13ForageManager14breakable_nearEP7VecFx32S1_ [0x0216b8ac] 0x021F2C00 0x021F2C00+0x10 -> == {found}",
+    "expect 0x021F2C00+0x10 == {x}",
+    "expect 0x021F2C00+0x14 == {y}",
+    "expect 0x021F2C00+0x18 == {z}",
+] }
+
+steps = [
+    "step 120",
+    # A Fall day with drizzle (the last sleep in Fall too), and the random numbers from a seed of this session.
+    "write GAME_STATE+0xC:1 2",
+    "write GAME_STATE+0xE0:1 2",
+    "write GAME_STATE+0x18 4",
+    "call rand_seed_set 0x220427f2",
+    # The mine floor of the start as the session starts.
+    "fingerprint fs-01-mine",
+    "call GameState::stat_get GAME_STATE {STAT_BARN_BUILT} -> == 0x1",
+    "call GameState::stat_get GAME_STATE {STAT_COOP_BUILT} -> == 0x1",
+    "call GameState::stat_get GAME_STATE {STAT_MAKER_SHED_BUILT} -> == 0x1",
+    "call GameState::stat_get GAME_STATE {STAT_GREENHOUSE_BUILT} -> == 0x1",
+    "call GameState::stat_set GAME_STATE {STAT_BARN_BUILT:x} 0",
+    { across = "object 0 1 2 3 4 5 6 7 8 9 10 11", do = [
+        "call map_object_variant_get 8 {object} -> == {map_object_variant}",
+    ], rows = [
+        "0x3  0x0  0x2  0xffffffff  0xffffffff  0x2  0x2  0x1  0x1  0x1  0x0  0x0",
+    ] },
+    "call GameState::stat_set GAME_STATE {STAT_BARN_BUILT:x} 1",
+    { across = "object 0 1 2 3 4 5 6 7 8 9 10 11", do = [
+        "call map_object_variant_get 8 {object} -> == {map_object_variant}",
+    ], rows = [
+        "0x3  0x0  0x2  0x2  0x2  0x2  0x2  0x1  0x1  0x1  0x0  0x0",
+    ] },
+    "call GameState::stat_set GAME_STATE {STAT_COOP_BUILT:x} 0",
+    "call map_object_variant_get 8 0 -> == 0x3",
+    "call map_object_variant_get 8 1 -> == 0x0",
+    "call map_object_variant_get 8 2 -> == 0x2",
+    "call map_object_variant_get 8 3 -> == 0x2",
+    "call map_object_variant_get 8 4 -> == 0x2",
+    "call map_object_variant_get 8 5 -> == 0xffffffff",
+    "call map_object_variant_get 8 6 -> == 0xffffffff",
+    "call map_object_variant_get 8 7 -> == 0x1",
+    "call map_object_variant_get 8 8 -> == 0x1",
+    "call map_object_variant_get 8 9 -> == 0x1",
+    "call map_object_variant_get 8 10 -> == 0x0",
+    "call map_object_variant_get 8 11 -> == 0x0",
+    { each = "id                         value  map_object_variant_7  map_object_variant_9", do = [
+        "call GameState::stat_set GAME_STATE {id} {value}",
+        "call map_object_variant_get 8 0 -> == 0x3",
+        "call map_object_variant_get 8 1 -> == 0x0",
+        "call map_object_variant_get 8 2 -> == 0x2",
+        "call map_object_variant_get 8 3 -> == 0x2",
+        "call map_object_variant_get 8 4 -> == 0x2",
+        "call map_object_variant_get 8 5 -> == 0x2",
+        "call map_object_variant_get 8 6 -> == 0x2",
+        "call map_object_variant_get 8 7 -> == {map_object_variant_7}",
+        "call map_object_variant_get 8 8 -> == 0x1",
+        "call map_object_variant_get 8 9 -> == {map_object_variant_9}",
+        "call map_object_variant_get 8 10 -> == 0x0",
+        "call map_object_variant_get 8 11 -> == 0x0",
+    ], rows = [
+        "{STAT_COOP_BUILT:x}            1                   0x1                   0x1",
+        "{STAT_MAKER_SHED_BUILT:x}      0            0xffffffff                   0x1",
+        "{STAT_MAKER_SHED_BUILT:x}      1                   0x1                   0x1",
+        "{STAT_GREENHOUSE_BUILT:x}      0                   0x1            0xffffffff",
+        "{STAT_GREENHOUSE_BUILT:x}      1                   0x1                   0x1",
+        "{STAT_RICE_PADDY_FOUND:x}      0                   0x1                   0x1",
+        "{STAT_RICE_PADDY_FOUND:x}      1                   0x1                   0x1",
+    ] },
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_GANNON} 0",
+    "call map_object_variant_get 3 10 -> == 0x0",
+    "call map_object_variant_get 3 13 -> == 0xffffffff",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_GANNON} 1",
+    "call map_object_variant_get 3 10 -> == 0xffffffff",
+    "call map_object_variant_get 3 13 -> == 0x0",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_GANNON} 2",
+    "call map_object_variant_get 3 10 -> == 0xffffffff",
+    "call map_object_variant_get 3 13 -> == 0x0",
+    { across = "chelsea_state/object 0/0 1/0 2/0 0/1 1/1 2/1 0/2 1/2 2/2 0/3 1/3 2/3 0/4 1/4 2/4 0/5 1/5 2/5", do = [
+        "call GameState::inhabitant_state_set GAME_STATE {NPC_CHELSEA} {chelsea_state}",
+        "call map_object_variant_get 5 {object} -> == {map_object_variant}",
+    ], rows = [
+        "0x0  0x0  0x0  0x0  0x0  0x0  0x0  0x0  0x0  0x1  0x1  0x1  0xffffffff  0x0  0x0  0x0  0x0  0x0",
+    ] },
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_PLAYER} 0",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_MARK} 0",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_VAUGHN} 0",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_CHELSEA} 1",
+    "call GameState::inhabitant_friendship_set GAME_STATE {NPC_CHELSEA} 40000",
+    "call GameState::stat_set GAME_STATE 0x72 1",
+    "call GameState::stat_set GAME_STATE 0x73 0",
+    "call GameState::stat_set GAME_STATE 0x7a 0",
+    "write GAME_STATE+0x58:2 0",
+    "call player_collapse_handle",
+    "write GAME_STATE+0x58:2 100",
+    "call GameState::pending_events_empty GAME_STATE -> == 0x1",
+    "call GameState::pending_event_pop GAME_STATE 0x021F2800 0x021F2804 -> == {EVENT_NONE:x}",
+    "call GameState::pending_event_pop GAME_STATE 0x021F2800 0x021F2804 -> == {EVENT_NONE:x}",
+    "write GAME_STATE+0x58:2 0",
+    "call player_collapse_handle",
+    "write GAME_STATE+0x58:2 100",
+    "call GameState::pending_events_empty GAME_STATE -> == 0x0",
+]
+# It goes on in field-states.2.toml.

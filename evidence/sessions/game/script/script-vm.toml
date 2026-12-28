@@ -1,0 +1,68 @@
+# The field's script player (game/script/DSFarmScriptPlayer.hpp, the ScriptVm base) runs three small scripts the
+# session writes into its event buffer and starts with ScriptVm::parse, as start_event would, after the map's setup
+# script (EVENT_MAP_ENTRY) ran on loading the save. Each is a RIFF "SCR " segment with one CODE chunk:
+#   1. push8 6, push8 7, mul, dup, popvar 0, call SET_SCRIPT_BYTE, end: the script byte and var 0 are 42, seven
+#      instructions ran, the stack was at most 2 deep, the command went through FieldScene::dispatch's groups to
+#      DSFarmScriptPlayer::dispatch;
+#   2. push8 1, push8 0, div, push8 5, call SET_SCRIPT_BYTE, end: the division by zero ends the script after its
+#      third instruction, so the byte stays 42;
+#   3. push8 30, call WAIT_UPDATES, push8 9, call SET_SCRIPT_BYTE, end: the field ticks the player on its update,
+#      every second frame. The tick in the parse call's frame runs the script up to the wait; the 31st tick after
+#      it, 62 frames on, ends the wait without stepping; the tick after that, frame 64, sets the byte to 9 and
+#      ends the script. Each frame of those is checked, so a different tick rate or wait length fails here.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/script/script_vm.cpp", "src/game/script/DSFarmScriptPlayer.cpp"]
+
+steps = [
+    "step 120",
+    "shot 10-field",
+    # The chain reaches the FieldScene (its vtable pointer) and its player is idle.
+    "expect FIELD == 0x021a5c54",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    "expect PLAYER+0x4 == 0",
+    # 1. arithmetic, a variable and a command through both dispatchers
+    # The script: SET_SCRIPT_BYTE
+    "write [PLAYER+0x524] bytes:524946462100000053435220434f444515000000000000002306230709151400000000210f00000020",
+    "call ScriptVm::parse PLAYER [PLAYER+0x524] 0 -> == 1",
+    "step 3",
+    "expect PLAYER+0x4 == 0",
+    "expect PLAYER+0x528:1 == 42",
+    "expect PLAYER+0x1c0 == 42",
+    "expect PLAYER+0x358 == 7",
+    "expect PLAYER+0x35c:1 == 2",
+    # 2. a division by zero ends the script
+    # The script: SET_SCRIPT_BYTE
+    "write [PLAYER+0x524] bytes:524946461d00000053435220434f44451100000000000000230123000a2305210f00000020",
+    "call ScriptVm::parse PLAYER [PLAYER+0x524] 0 -> == 1",
+    "step 3",
+    "expect PLAYER+0x4 == 0",
+    "expect PLAYER+0x358 == 3",
+    "expect PLAYER+0x528:1 == 42",
+    # 3. a wait holds the script, then it runs on
+    # The script: WAIT_UPDATES, SET_SCRIPT_BYTE
+    "write [PLAYER+0x524] bytes:524946461f00000053435220434f44451300000000000000231e21030000002309210f00000020",
+    "call ScriptVm::parse PLAYER [PLAYER+0x524] 0 -> == 1",
+    # The call's frame ticks the player once: the script ran up to the wait (wait_updates 30, updates_waited 0).
+    "expect PLAYER+0x510 == 30",
+    "expect PLAYER+0x50c == 0",
+    "expect PLAYER+0x4 == 1",
+    # 61 frames on, 30 ticks have counted the wait up to 30; the script still waits.
+    "step 61",
+    "expect PLAYER+0x510 == 30",
+    "expect PLAYER+0x50c == 30",
+    "expect PLAYER+0x4 == 1",
+    # Frame 62: the 31st tick ends the wait without stepping.
+    "step 1",
+    "expect PLAYER+0x510 == 0xffffffff",
+    "expect PLAYER+0x50c == 0",
+    "expect PLAYER+0x528:1 == 42",
+    "step 1",
+    "expect PLAYER+0x528:1 == 42",
+    "expect PLAYER+0x4 == 1",
+    # Frame 64: the next tick runs the rest of the script.
+    "step 1",
+    "expect PLAYER+0x528:1 == 9",
+    "expect PLAYER+0x4 == 0",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    "shot 11-after",
+]

@@ -1,0 +1,139 @@
+    .text       start:0x0216bd80 end:0x02181634 kind:code align:32
+    .rodata     start:0x02181634 end:0x02181bb8 kind:rodata align:4
+    .ctor       start:0x02181bb8 end:0x02181bb8 kind:rodata align:4
+    .data       start:0x02181bc0 end:0x02183d00 kind:data align:32
+    .bss        start:0x02183d00 end:0x021a68e0 kind:bss align:32
+
+src/lib/wifi/dwc_ranksession.c:
+    complete
+    .text start:0x0216bd80 end:0x0216c92c
+    .rodata start:0x02181634 end:0x02181648
+    .data start:0x02181bc0 end:0x02181d08
+    .bss start:0x02183d00 end:0x02183d04
+
+src/lib/vchat/adpcm.c:
+    complete
+    .text start:0x0216c92c end:0x0216de08
+    .rodata start:0x02181648 end:0x02181718
+
+src/lib/vchat/audio.c:
+    complete
+    .text start:0x0216de08 end:0x0216ed94
+    .rodata start:0x02181718 end:0x0218173c
+    .data start:0x02181d08 end:0x02181d0c
+    .bss start:0x02183d04 end:0x02184c18
+
+src/lib/vchat/decoder.c:
+    complete
+    .text start:0x0216ed94 end:0x0216efcc
+    .bss start:0x02184c18 end:0x02184c2c
+
+src/lib/vchat/g711.c:
+    complete
+    .text start:0x0216efcc end:0x0216f140
+    .data start:0x02181d0c end:0x02181d2c
+
+src/lib/vchat/queue.c:
+    complete
+    .text start:0x0216f140 end:0x0216f46c
+    .bss start:0x02184c2c end:0x02184c54
+
+src/lib/vchat/stream.c:
+    complete
+    .text start:0x0216f46c end:0x0216fa04
+
+src/lib/vchat/ssp.c:
+    complete
+    .text start:0x0216fa04 end:0x02170a60
+    .rodata start:0x0218173c end:0x0218185c
+    .data start:0x02181d2c end:0x02181d34
+    .bss start:0x02184c54 end:0x02184ca8
+
+src/lib/vchat/udp_buffer.c:
+    complete
+    .text start:0x02170a60 end:0x02170be0
+    .bss start:0x02184ca8 end:0x02184cb4
+
+src/lib/vchat/vad.c:
+    complete
+    .text start:0x02170be0 end:0x02170e70
+    .data start:0x02181d34 end:0x02181d44
+    .bss start:0x02184cb4 end:0x02184cd0
+
+src/lib/vchat/fir.c:
+    complete
+    .text start:0x02170e70 end:0x021712c0
+    .data start:0x02181d44 end:0x02181d54
+    .bss start:0x02184cd0 end:0x02186154
+
+src/lib/vchat/mixer.c:
+    complete
+    .text start:0x021712c0 end:0x021713c8
+
+src/lib/vchat/vct_main.c:
+    complete
+    .text start:0x021713c8 end:0x02171728
+    .bss start:0x02186154 end:0x02186178
+
+src/game/wifi/Wifisystem.cpp:
+    complete
+    .text start:0x02171728 end:0x02173610
+    .rodata start:0x0218185c end:0x021818c4
+    .data start:0x02181d54 end:0x02181f78
+    .bss start:0x02186178 end:0x0218dac0
+
+src/lib/wifi/wh/wh.c:
+    complete
+    .text start:0x02173610 end:0x021749c8
+    .bss start:0x0218dac0 end:0x0218ff00
+
+src/game/wifi/wm_exchange_node.cpp:
+    complete
+    .text start:0x021749c8 end:0x02175414
+    .rodata start:0x021818c4 end:0x021818cc
+    .data start:0x02181f78 end:0x02181f94
+    .bss start:0x0218ff00 end:0x02190430
+
+src/game/wifi/WifiGame.cpp:
+    complete
+    .text start:0x02175414 end:0x0217c47c
+    .rodata start:0x021818cc end:0x02181a0c
+    .data start:0x02181f94 end:0x021827b0
+    .bss start:0x02190430 end:0x0219044c
+
+src/game/wifi/Friendcode.cpp:
+    complete
+    .text start:0x0217c47c end:0x0217cf70
+    .rodata start:0x02181a0c end:0x02181ab8
+    .data start:0x021827b0 end:0x02182c10
+
+src/game/wifi/FriendList.cpp:
+    complete
+    .text start:0x0217cf70 end:0x0217e464
+    .rodata start:0x02181ab8 end:0x02181b1c
+    .data start:0x02182c10 end:0x02183124
+
+src/game/wifi/wifi_voice_chat.cpp:
+    complete
+    .text start:0x0217e464 end:0x0217e8b0
+    .rodata start:0x02181b1c end:0x02181b20
+    .data start:0x02183124 end:0x0218312c
+    .bss start:0x0219044c end:0x021a68e0
+
+src/game/wifi/ChatLobby.cpp:
+    complete
+    .text start:0x0217e8b0 end:0x0217ffb0
+    .rodata start:0x02181b20 end:0x02181b6c
+    .data start:0x0218312c end:0x02183664
+
+src/game/wifi/SubFriendList.cpp:
+    complete
+    .text start:0x0217ffb0 end:0x021809e0
+    .rodata start:0x02181b6c end:0x02181b94
+    .data start:0x02183664 end:0x02183994
+
+src/game/wifi/SubVChatRoom.cpp:
+    complete
+    .text start:0x021809e0 end:0x02181634
+    .rodata start:0x02181b94 end:0x02181bb8
+    .data start:0x02183994 end:0x02183d00

@@ -1,0 +1,83 @@
+# The dig's coins (game/player/player_base.cpp): a found coin stack goes into the hand and the ring gets ITEM_RAISE,
+# IDLE, a 10-frame WAIT and PUT_IN, which turns the coins into money. action_ring_queue_command refuses ACTION_THROW
+# while the ring runs, but ACTION_CANCEL passes that gate and clears the ring, PUT_IN with it. PlayerUser
+# queues it on an L / R press whenever a touch has left action_state set (Player + 0x254, a PlayerTapState; 11 is
+# none); while the player is busy only interact_event_find sets one (6, a touch on a named interact target).
+# The session writes what the dig leaves: the coins in the hand (GameState + 0xB2) and the four entries in the ring
+# (Player + 0x484, read and write indexes at + 0x54C).
+#   1. The control: 500 coins from the dig's four ring entries become money (1000 -> 1500) and leave the hand empty.
+#   2. The same with action_state 6, as a touch on an interact target leaves it, and L pressed during the ring: the
+#      coins stay in the hand, no money is added, the player is free again and the ring now takes a throw. The
+#      mines have no interact targets, so in retail nothing sets action_state while the coins are held.
+#   3. L during the ring with action_state none: the ring runs on and the coins become money (1500 -> 2000).
+#   4. The map of the start is a mine floor (shot 41-held). With the coins held and the ring running (its WAIT made 120
+#      frames, so the player stays busy), touch_press_handler is run for a touch at twelve points over the bottom
+#      screen, rocks included: none sets action_state, so an L press would find nothing to drop (2000 -> 2500).
+save = "saves/IoH-farm.sav"
+covers = ["src/game/player/player_base.cpp", "src/game/player/PlayerUser.cpp"]
+
+steps = [
+    "step 120",
+    "expect [FIELD+0x7A4]+0x254 == 11",
+    "call Player::action_busy [FIELD+0x7A4] -> == 0",
+    # 1. the control
+    "write GAME_STATE+0x64 1000",
+    "write GAME_STATE+0xB2 bytes:00000000646464008701f401",
+    "write [FIELD+0x7A4]+0x484 bytes:0a00000000000000ffffffff00000000ffffffff3100000000000000ffffffff00000000ffffffff380000000a000000ffffffff00000000ffffffff3d00000000000000ffffffff00000000ffffffff",
+    "write [FIELD+0x7A4]+0x54C:2 0x0400",
+    "step 2",
+    "call Player::action_busy [FIELD+0x7A4] -> == 1",
+    "call Player::action_ring_queue_command [FIELD+0x7A4] 0x0C 0 0 0xFFFFFFFF 0 0xFFFFFFFF -> == 0",
+    "step 200",
+    "shot 40-put-in",
+    "expect GAME_STATE+0x64 == 1500",
+    "expect GAME_STATE+0xBA:2 == 0xffff",
+    "call Player::action_busy [FIELD+0x7A4] -> == 0",
+    # 2. a touch's action_state and L during the ring
+    "write GAME_STATE+0xB2 bytes:00000000646464008701f401",
+    "write [FIELD+0x7A4]+0x484 bytes:0a00000000000000ffffffff00000000ffffffff3100000000000000ffffffff00000000ffffffff380000000a000000ffffffff00000000ffffffff3d00000000000000ffffffff00000000ffffffff",
+    "write [FIELD+0x7A4]+0x54C:2 0x0400",
+    "step 2",
+    "write [FIELD+0x7A4]+0x254 6",
+    "key L held=2 settle=200",
+    "shot 41-held",
+    "expect [FIELD+0x7A4]+0x254 == 11",
+    "expect GAME_STATE+0x64 == 1500",
+    "expect GAME_STATE+0xBA:2 == 0x187",
+    "expect GAME_STATE+0xBC:2 == 500",
+    "call Player::action_busy [FIELD+0x7A4] -> == 0",
+    "call Player::action_ring_queue_command [FIELD+0x7A4] 0x0C 0 0 0xFFFFFFFF 0 0xFFFFFFFF -> == 1",
+    "step 120",
+    "shot 42-thrown",
+    "expect GAME_STATE+0xBA:2 == 0xffff",
+    "expect GAME_STATE+0x64 == 1500",
+    # 3. L during the ring with no touch state: nothing is dropped, the coins become money
+    "step 60",
+    "write GAME_STATE+0xB2 bytes:00000000646464008701f401",
+    "write [FIELD+0x7A4]+0x484 bytes:0a00000000000000ffffffff00000000ffffffff3100000000000000ffffffff00000000ffffffff380000000a000000ffffffff00000000ffffffff3d00000000000000ffffffff00000000ffffffff",
+    "write [FIELD+0x7A4]+0x54C:2 0x0400",
+    "step 2",
+    "expect [FIELD+0x7A4]+0x254 == 11",
+    "key L held=2 settle=200",
+    "expect GAME_STATE+0x64 == 2000",
+    "expect GAME_STATE+0xBA:2 == 0xffff",
+    # 4. the touch dispatcher on this mine floor while the coins are held: no touch sets a state
+    "write GAME_STATE+0xB2 bytes:00000000646464008701f401",
+    "write [FIELD+0x7A4]+0x484 bytes:0a00000000000000ffffffff00000000ffffffff3100000000000000ffffffff00000000ffffffff3800000078000000ffffffff00000000ffffffff3d00000000000000ffffffff00000000ffffffff",
+    "write [FIELD+0x7A4]+0x54C:2 0x0400",
+    "step 2",
+    { each = "g_touch_y", across = "g_touch_x 32 96 160 224", do = [
+        "write g_touch_x:2 {g_touch_x}",
+        "write g_touch_y:2 {g_touch_y}",
+        "call PlayerUser::touch_press_handler [FIELD+0x7A4]",
+        "expect [FIELD+0x7A4]+0x254 == 11",
+    ], rows = [
+        "       40",
+        "      100",
+        "      160",
+    ] },
+    "call Player::action_busy [FIELD+0x7A4] -> == 1",
+    "step 300",
+    "expect GAME_STATE+0x64 == 2500",
+    "expect GAME_STATE+0xBA:2 == 0xffff",
+]

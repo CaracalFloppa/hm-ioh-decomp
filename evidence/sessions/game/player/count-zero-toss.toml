@@ -1,0 +1,59 @@
+# A stack of 0 in a toolbar slot (the storage screens' duplication, fridge-dup): the toolbar's takes decrement before
+# they test for 0 (Player::held_item_toss_update and the eat, give, sow and TOOL_USE_UP takes), so a take from it
+# wraps the u16 count. Thrown (a drag from the hand off the player), slot A holds 65535 Milks, and the toolbar's
+# count digits ask for tens digit 6553: NNS_G2dGetAnimSequenceByIdx returns none, NNS_G2dSetCellAnimationSequence
+# binds it and NNS_G2dResetAnimCtrlState reads the sequence through the null pointer. Address 2 is in no protection
+# region, so the ARM9 data-aborts (melonDS logs it) and the game freezes. The same throw from a stack of 2 runs on.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/player/player_base.cpp", "src/ui/field/PlayerEquipmentIcon.cpp", "src/game/items/Item.cpp"]
+data_abort = "NNS_G2dResetAnimCtrlState+0x20"
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0x294+12 bytes:00000000646464004f000200",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "key A settle=120",
+    # 1. The control: a throw from the stack of 2 leaves 1 in the slot and 1 in the hand, and the game runs on.
+    "touch 128 63 held=10 settle=0",
+    "touch 110 55 held=3 settle=0",
+    "touch 90 45 held=3 settle=0",
+    "touch 60 35 held=10 settle=200",
+    "shot c0-control",
+    "fingerprint c0-control",
+    "expect GAME_STATE+0x294+22:2 == 1",
+    "expect GAME_STATE+0xBA:2 == 0x4f",
+    "expect GAME_STATE+0xBC:2 == 1",
+    "write s_frame_count 0",
+    "step 60",
+    "expect s_frame_count > 0",
+    # The DS BIOS hands an ARM9 abort to the vector the SDK keeps here: OSi_ExceptionHandler (OS_InitException).
+    "expect 0x027FFD9C == 0x0201B884",
+    # The slot's count digits (PlayerEquipmentIcon::count_digits_place): the tens digit's bank has 20 sequences, so a
+    # tens digit of 20 or more finds none.
+    "expect [[[FIELD+0x7A4]+0x438]+0x4C]:2 == 20",
+    "call NNS_G2dGetAnimSequenceByIdx [[[FIELD+0x7A4]+0x438]+0x4C] 19 -> != 0",
+    "call NNS_G2dGetAnimSequenceByIdx [[[FIELD+0x7A4]+0x438]+0x4C] 6553 -> == 0",
+    # 2. Slot A down to 0 and the toolbar restored: the hand holds the Milk with a count of 0 (the duplication's close).
+    "write GAME_STATE+0x294+12 bytes:00000000646464004f000000",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "expect GAME_STATE+0xBA:2 == 0x4f",
+    "expect GAME_STATE+0xBC:2 == 0",
+    "expect GAME_STATE+0x1F74:1 == 1",
+    "touch 128 63 held=10 settle=0",
+    "touch 110 55 held=3 settle=0",
+    "touch 90 45 held=3 settle=0",
+    "touch 60 35 held=10 settle=200",
+    "shot c1-thrown",
+    "fingerprint c1-thrown",
+    "expect GAME_STATE+0x294+20:2 == 0x4f",
+    "expect GAME_STATE+0x294+22:2 == 0xffff",
+    # The tens digit was bound to no sequence and the ARM9 stopped: no frame runs after it.
+    "expect [[[FIELD+0x7A4]+0x438]+0x50]+0x1C == 0",
+    "write s_frame_count 0",
+    "step 120",
+    "shot c2-frozen",
+    "fingerprint c2-frozen",
+    "expect s_frame_count == 0",
+]

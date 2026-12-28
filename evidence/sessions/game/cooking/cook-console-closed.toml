@@ -1,0 +1,55 @@
+# The cook screen's console opened, used and left again. Before it opens the heap's free top (HeapHeader at
+# [g_heap_base]+4: the bytes left, then the space at +0x14) is filled with 0x5A, so a member a constructor leaves unset
+# holds that and not the zeros of a fresh heap. The toolbar's selected slot is the empty fourth one: its cell drops the
+# selection on the equipment page's first frame (BoxItemCookEquip::deselect; EquipPage::selected_slot +0x10), and a
+# selected slot with Turnips in it keeps it. The Cucumber is in the pot when Cancel closes the console, which deletes
+# the pages, the cells with their check sprites and the buttons, and builds the recipe list again.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/cooking/BoxCookChange.cpp", "src/game/cooking/cook_cell.cpp",
+          "src/game/cooking/BoxItemCookEquip.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::recipe_known_set GAME_STATE 99 1",
+    "write [PLAYER+0x524] bytes:00000000646464002a000500",
+    "call GameState::rucksack_stack_store GAME_STATE [PLAYER+0x524] 0 0",
+    "call GameState::toolbar_stack_store GAME_STATE [PLAYER+0x524] 0 0",
+    "write [PLAYER+0x524] bytes:00000000646464002c000500",
+    "call GameState::rucksack_stack_store GAME_STATE [PLAYER+0x524] 0 3",
+    "write [PLAYER+0x524] bytes:0000000000000000ffff0000",
+    "call GameState::toolbar_stack_store GAME_STATE [PLAYER+0x524] 0 3",
+    "call GameState::toolbar_slot_selected_set GAME_STATE 3",
+    "call MI_CpuFill8 [g_heap_base]+0x18 0x5A [[g_heap_base]+4]",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_KITCHEN} 0 0 0 0 0 0 0",
+    "step 120",
+    "touch 128 76 settle=400",
+    "touch 100 97 settle=200",
+    "touch 100 97 settle=200",
+    "touch 128 144 settle=300",
+    "fingerprint cc-console",
+    "expect COOK_BOX+0x4D:1 == 0",
+    "expect [COOK_BOX+0x5C]+0xE:1 == 1",
+    "expect [COOK_BOX+0x5C]+0x22:1 == 0",
+    "expect [COOK_TRUNK+0x20]+0x10:1 == 3",
+    "touch 148 36 settle=30",
+    "expect COOK_SLOTS+0x9C:1 == 1",
+    "fingerprint cc-cucumber",
+    # The equipment page: the empty slot's selection goes, the Turnips' (selected by hand) stays.
+    "call BoxTrunkCook::turn COOK_TRUNK 0",
+    "call BoxTrunkCook::turn COOK_TRUNK 0",
+    "call BoxTrunkCook::turn COOK_TRUNK 0",
+    "step 30",
+    "expect COOK_TRUNK+0x5:1 == 3",
+    "shot cc-equipment",
+    "fingerprint cc-equipment",
+    "expect [COOK_TRUNK+0x20]+0x10:1 == 0xFF",
+    "call ItemCell::selected_set COOK_EQUIP_CELLS 1",
+    "step 4",
+    "expect [COOK_TRUNK+0x20]+0x10:1 == 0",
+    "call ItemCell::selected_get COOK_EQUIP_CELLS -> == 1",
+    "fingerprint cc-turnips-selected",
+    # Cancel: the console closes over the recipe list.
+    "touch 187 163 settle=300",
+    "shot cc-list",
+    "fingerprint cc-list",
+]

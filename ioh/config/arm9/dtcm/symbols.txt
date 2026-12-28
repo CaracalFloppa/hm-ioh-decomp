@@ -1,0 +1,3 @@
+SDK_AUTOLOAD_DTCM_START kind:data(word[22]) addr:0x027e0000
+OS_IRQTable kind:data(word[22]) addr:0x027e0000
+OSi_IrqThreadQueue kind:bss addr:0x027e0060

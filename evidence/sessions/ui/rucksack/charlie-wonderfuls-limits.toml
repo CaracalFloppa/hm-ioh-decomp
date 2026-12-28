@@ -1,0 +1,163 @@
+# Charlie's counter on tools the session fits itself, in a rucksack and a toolbar it fills to the last cell: a Sickle with
+# every color at its limit but Purple (53 Wonderfuls, 3 slots and five for each of 10 Indigos: none free), and a
+# Watering Can with three Oranges, two Yellows, a Green and two Purples of 8 slots, 200 of water in it.
+#   1. The trunks: a Turnip is no tool. The Sickle's view: red digits on the colors at their limit and on the count. Its
+#      Indigo stays (four slots would be missing), nothing more fits, a Green comes off into the last empty cell, then
+#      nothing else has room; a Blue is at its limit, and the Green goes back with its glitter.
+#   2. The Watering Can's view: slots without a Wonderful take no press; an Orange off leaves the water at 150; an
+#      Indigo fitted adds its five slots.
+#   3. The limit of each color for each tool (is_at_limit): at it and one below.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/rucksack/BoxSuteki.cpp", "src/ui/rucksack/BoxSutekiWeapon.cpp", "src/ui/rucksack/BoxItemSuteki.cpp",
+          "src/ui/rucksack/suteki_background.cpp", "src/ui/rucksack/suteki_cell.cpp",
+          "src/ui/rucksack/BoxItemSutekiRuck.cpp", "src/ui/rucksack/BoxItemSutekiEquip.cpp",
+          "src/ui/rucksack/BoxTrunkEquip.cpp", "src/ui/rucksack/BoxBase.cpp",
+          "src/ui/rucksack/console_background.cpp", "src/ui/rucksack/BoxPageRuck.cpp",
+          "src/ui/rucksack/BoxTrunkRuck.cpp", "src/ui/rucksack/ConsoleBase.cpp", "src/ui/rucksack/ConsolePage.cpp",
+          "src/ui/rucksack/ConsoleTrunk.cpp", "src/ui/rucksack/console_return_button.cpp",
+          "src/ui/rucksack/item_cell.cpp", "src/ui/rucksack/ConsoleArrow.cpp", "src/ui/rucksack/item_circle.cpp",
+          "src/ui/SubItemDetail.cpp", "src/ui/item_detail_base.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::rucksack_clear GAME_STATE",
+    "call GameState::toolbar_clear GAME_STATE",
+    "call GameState::stat_set GAME_STATE {STAT_RUCKSACK_PAGES:x} 1",
+    "write GAME_STATE+0xE4 bytes:c0ff913a50463c00000001004200328050463cc80400010000000000646464005f01020000000000646464006401010000000000646464002a00020000000000646464005e01010000000000646464002a00010000000000646464002a00010000000000646464002a00010000000000646464002a00010000000000646464002a000100",
+    "write GAME_STATE+0x294 bytes:0000003050463c00030001000000003050463c00010001000000003050463c00020001000000003050463c0006000100",
+    "write GAME_STATE+0x1F74:1 1",
+    # the heap's free top filled first: a member the screen forgets to clear shows
+    "call MI_CpuFill8 [g_heap_base]+0x18 0x5A [[g_heap_base]+4]",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SHOP_SCRIPT_CHARLIE} 0 0 0 0 0 0 0",
+    "step 300",
+    "touch 128 94 settle=200",
+    "touch 128 128 settle=200",
+    "step 300",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 15",
+    "shot a0-trunks",
+    "fingerprint trunks",
+    # 1. a Turnip chosen: no tool
+    "touch 188 36 settle=100",
+    "shot a1-no-tool",
+    "fingerprint no-tool",
+    "expect SCREEN+0x4C:1 == 0",
+    "touch 128 25 settle=100",
+    "expect SCREEN+0x24 == 0",
+    # the Sickle
+    "touch 28 36 settle=100",
+    "fingerprint tool-chosen",
+    "expect SCREEN+0x4C:1 == 1",
+    "touch 128 25 settle=200",
+    "expect SCREEN+0x4C:1 == 2",
+    "shot a2-sickle",
+    "fingerprint sickle",
+    { each = "tool", across = "wonderful/is_at_limit 0x161/1 0x161/0 0x162/1 0x162/0", do = [
+        "call BoxItemSuteki::is_at_limit {tool} {wonderful} {count} -> == {is_at_limit}",
+    ], rows = [
+        "   0   1  0  9  8",
+        "   1   1  0  9  8",
+        "   2   7  6  9  8",
+        "   3   7  6  9  8",
+        "   4   5  4  5  4",
+        "   6  10  9  3  2",
+        "   7  10  9  9  8",
+        "   8  10  9  9  8",
+    ] },
+    "call BoxItemSuteki::is_at_limit 0 0x15e 15 -> == 1",
+    "call BoxItemSuteki::is_at_limit 0 0x15e 14 -> == 0",
+    "call BoxItemSuteki::is_at_limit 0 0x15f 3 -> == 1",
+    "call BoxItemSuteki::is_at_limit 0 0x15f 2 -> == 0",
+    { across = "tool/wonderful/count 0/0x160/15 0/0x160/14 0/0x163/50 0/0x163/49 0/0x164/10 0/0x164/9 5/0x161/1 5/0x162/9 0/0x165/1", do = [
+        "call BoxItemSuteki::is_at_limit {tool} {wonderful} {count} -> == {is_at_limit}",
+    ], rows = [
+        "1  0  1  0  1  0  0  0  0",
+    ] },
+    # the background: the details keep showing the Sickle
+    "touch 200 140 settle=60",
+    "fingerprint sickle-background",
+    # its Indigo asked for: it cannot come off now
+    "touch 187 164 settle=100",
+    "shot a3-indigo-stays",
+    "fingerprint indigo-stays",
+    "expect SCREEN+0x4C:1 == 2",
+    "touch 128 25 settle=100",
+    # Purple has none fitted: no press
+    "touch 187 123 settle=60",
+    "expect SCREEN+0x12:1 == 1",
+    # a Green offered: no slot is free
+    "touch 107 36 settle=100",
+    "fingerprint holds-no-more",
+    "touch 128 25 settle=100",
+    # a Green off, into the last empty cell
+    "touch 59 123 settle=160",
+    "shot a4-remove-prompt",
+    "fingerprint remove-prompt",
+    "expect SCREEN+0x4C:1 == 6",
+    "touch 128 108 settle=80",
+    "shot a5-green-off",
+    "fingerprint green-off",
+    "step 60",
+    "fingerprint green-off-still",
+    "expect [SCREEN+0x54]+0x08:1 == 0x80",
+    "expect [RUCK_CELLS+44]+0x1C:2 == 0x15f",
+    # no room for another
+    "touch 91 123 settle=100",
+    "fingerprint remove-no-room",
+    "touch 128 25 settle=100",
+    # a Blue offered: one slot is free, but Blue is at its limit
+    "touch 228 36 settle=100",
+    "fingerprint wont-get-anywhere",
+    "touch 128 25 settle=100",
+    # the Green asked for and kept back, then fitted again
+    "touch 228 76 settle=160",
+    "fingerprint fit-prompt",
+    "touch 128 146 settle=100",
+    "fingerprint fit-no",
+    "touch 228 76 settle=160",
+    "touch 128 108 settle=80",
+    "shot a6-green-on",
+    "fingerprint green-on",
+    "step 60",
+    "fingerprint green-on-still",
+    "expect [SCREEN+0x54]+0x08:1 == 0xc0",
+    # B, and back to the trunks
+    "key B settle=120",
+    "fingerprint anything-else",
+    "touch 128 25 settle=200",
+    "fingerprint trunks-again",
+    "expect SCREEN+0x4C:1 == 0",
+    # 2. the Watering Can
+    "touch 68 36 settle=100",
+    "touch 128 25 settle=200",
+    "shot b0-watering-can",
+    "fingerprint watering-can",
+    "touch 28 123 settle=60",
+    "expect SCREEN+0x4C:1 == 2",
+    "expect SCREEN+0x24 == 0",
+    "touch 155 123 settle=160",
+    "fingerprint orange-prompt",
+    "touch 128 108 settle=80",
+    "shot b1-orange-off",
+    "fingerprint orange-off",
+    "expect [SCREEN+0x54]+0x0F:1 == 150",
+    "step 60",
+    # the Indigo fitted
+    "touch 148 36 settle=160",
+    "touch 128 108 settle=80",
+    "shot b2-indigo-on",
+    "fingerprint indigo-on",
+    "step 60",
+    "fingerprint indigo-on-still",
+    "key B settle=120",
+    "touch 128 25 settle=200",
+    "fingerprint trunks-last",
+    # B leaves Charlie's console: a last word, then the cells are written back and every part is freed. The session stops
+    # in the fade-in, before event 819's NPC_RECORD_TALK for Charlie, who is on no map here
+    "key B settle=300",
+    "shot b3-left",
+    "fingerprint left",
+    "touch 128 25 settle=40",
+    "shot b4-closed",
+    "fingerprint closed",
+    "expect GAME_STATE+0xE4+12+7:1 == 150",
+]

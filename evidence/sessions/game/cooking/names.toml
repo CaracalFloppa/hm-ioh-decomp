@@ -1,0 +1,16 @@
+[names]
+# The cook screen's console (game/cooking/BoxCook.hpp): the first live node of pool 14; its trunk (BoxTrunkCook),
+# the recipe pane's six slots (CookPane::slots, BoxItemCook 0x54 B each), the first rucksack page's cells
+# (BoxItemCookRuck, 0x50 B each) and the equipment page's (BoxItemCookEquip, 0x50 B each).
+COOK_BOX = "[[[g_object_manager+0x38]+4]+0xC]"
+COOK_TRUNK = "[COOK_BOX+0x1C]"
+COOK_SLOTS = "[[COOK_BOX+0x54]+4]"
+COOK_RUCK_CELLS = "[[[COOK_TRUNK+0x10]]+0x10]"
+COOK_EQUIP_CELLS = "[[COOK_TRUNK+0x20]+0x14]"
+# The cook screen's make-count window (Cook::window, CookWindow).
+COOK_WINDOW = "[SCREEN+0x1C]"
+# The make-count window's count label (CookWindow's texts[COOK_TEXT_ONES], a FontNode) and its first glyph sprite.
+COUNT_LABEL = "[COOK_WINDOW+0x44]"
+COUNT_GLYPH = "[COUNT_LABEL+0x1C]"
+# Its title label (texts[COOK_TEXT_TITLE], a string FontNode).
+TITLE_LABEL = "[COOK_WINDOW+0x40]"

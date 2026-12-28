@@ -1,0 +1,120 @@
+[blocks]
+# He is made ready for an action: no tool charged or about to be used, the ring empty, nothing held up or picked,
+# standing and facing left.
+farmer_ready_set = { do = [
+    "write FARMER+0x5fd:1 0",
+    "write FARMER+0x608 {ACTION_NONE:x}",
+    "write FARMER+0x60c:1 0",
+    "write FARMER+0x365:1 0",
+    "write FARMER+0x224 {PLAYER_ANIM_IDLE:x}",
+    "write FARMER+0x5d4 0",
+    "write FARMER+0x5ff:1 0",
+    "write GAME_STATE+0xb0:1 0",
+    "write GAME_STATE+0xc7b9:1 0",
+    "write FARMER+0x54c:1 0",
+    "write FARMER+0x54d:1 0",
+    "write FARMER+0x550:1 0",
+    "write FARMER+0x554 0xffffffff",
+    "write FARMER+0x558 0",
+    "write FARMER+0x55c {EVENT_NONE:x}",
+    "write FARMER+0x560 0",
+    "write FARMER+0x551:1 0",
+    "write FARMER+0x362:1 0",
+    "call memset FARMER+0x484 0x5a 0xc8",
+    "write FARMER+0x566:1 0",
+    "write FARMER+0x480:1 0",
+    "write FARMER+0x470:1 0",
+    "write FARMER+0x5d0:1 0",
+    "write FARMER+0x5d1:1 0",
+    "write FARMER+0x46c 0",
+    "write FARMER+0x224 {PLAYER_ANIM_IDLE:x}",
+    "write FARMER+0x350:1 9",
+    "write GAME_STATE+0xb0:1 0",
+    "call Player::set_facing_direction FARMER 2",
+    "expect FARMER+0x11:1 == 2",
+] }
+
+# He stands and turns to one of the 8 ways of set_facing_direction (2: left).
+farmer_face = { takes = "direction", do = [
+    "write FARMER+0x224 {PLAYER_ANIM_IDLE:x}",
+    "write FARMER+0x350:1 9",
+    "write GAME_STATE+0xb0:1 0",
+    "call Player::set_facing_direction FARMER {direction}",
+    "expect FARMER+0x11:1 == {direction}",
+] }
+
+# A swing begins with the tool in the item stack at 0x021F2B00. The colors are how many Wonderfuls of each are fitted:
+# Blue makes it wider, Red longer, Yellow stronger, Orange brings more from the ground and spares a can's water.
+# `water` is what the can holds, `tool` is 00 the Sickle, 01 the Hoe, 02 the Axe, 03 the Hammer, 04 the Watering Can
+# (all of these in hex). `direction` is where he faces: 0 down, 1 left, 2 up, 3 right.
+tool_swings = { takes = "blue red orange yellow water tool direction charged", do = [
+    "write 0x021F2B00 bytes:00{blue}{red}{orange}{yellow}00000000{water}{tool}000100",
+    "call PlayerToolSwing::begin 0x021F2A00 0x021F2B10 0x021F2B00 {direction} {charged}",
+] }
+
+# What the swing took over: its own copy of the tool's 12 bytes (an uncharged swing drops the Wonderfuls it doesn't
+# use), where the tool itself is, the direction, and two flags of a byte each: charged, and above it no Yellow
+# Wonderful.
+swing_holds = { takes = "wonderfuls grades_and_water item_and_count tool_at direction flags", do = [
+    "expect 0x021F2A00+0x8 == {wonderfuls}",
+    "expect 0x021F2A00+0xc == {grades_and_water}",
+    "expect 0x021F2A00+0x10 == {item_and_count}",
+    "expect 0x021F2A00+0x14 == {tool_at}",
+    "expect 0x021F2A00+0x24 == {direction}",
+    "expect 0x021F2A00+0x28:2 == {flags}",
+] }
+
+# One frame of the swing: the checksum of all squares after it (`size` bytes: 0x2a3c the ranch, 0xcc0 a greenhouse,
+# 0x7bc the rice field), and whether the swing goes on.
+frame_leaves = { takes = "size squares running", do = [
+    "call PlayerToolSwing::tick 0x021F2A00 [FIELD+0x7AC]",
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [[FIELD+0x7AC]+0x24] {size} -> == {squares}",
+    "call PlayerToolSwing::is_running 0x021F2A00 -> == {running}",
+] }
+
+# One frame of the swing, and whether it goes on.
+frame_passes = { takes = "running", do = [
+    "call PlayerToolSwing::tick 0x021F2A00 [FIELD+0x7AC]",
+    "call PlayerToolSwing::is_running 0x021F2A00 -> == {running}",
+] }
+
+# The swing's goods are taken, and there are none: the item stacks at 0x021F2B20 keep the 0xee written before.
+# `answer` is 0, or below 0 when the Sickle touched a grain it couldn't reap (YieldFlushResult says why). `record`
+# counts the swings that did some work so far, for the Worker of the Week.
+swing_gave_nothing = { takes = "answer record", do = [
+    "write 0x021F2B20 bytes:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "call PlayerToolSwing::yield_flush 0x021F2A00 0x021F2B20 -> == {answer}",
+    "expect 0x021F2B20+0x8 == 0xeeeeeeee",
+    "call RecordsObject::stat_bank_get [_ZN9SingletonI13RecordsObjectE10s_instanceE] 5 -> == {record}",
+] }
+
+# The swing's goods are taken: one item stack. `grades` are its quality, size and freshness from the low byte on,
+# `item` has the item in its low half and the count in the high one. `record` counts the swings that did some work so
+# far, for the Worker of the Week.
+swing_gave_one_stack = { takes = "grades item record", do = [
+    "write 0x021F2B20 bytes:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "call PlayerToolSwing::yield_flush 0x021F2A00 0x021F2B20 -> == 1",
+    "expect 0x021F2B20+0x4 == {grades}",
+    "expect 0x021F2B20+0x8 == {item}",
+    "expect 0x021F2B20+0x14 == 0xeeeeeeee",
+    "call RecordsObject::stat_bank_get [_ZN9SingletonI13RecordsObjectE10s_instanceE] 5 -> == {record}",
+] }
+
+# Each square gets the object that draws what is on it. The ground, held still for the test (0x44), goes on for that
+# moment, and no square has a place on the screen after it.
+squares_drawn_anew = { do = [
+    "write [FIELD+0x7AC]+0x44:1 0",
+    "call crop_season_gfx_load",
+    "call ground_object_others_gfx_load",
+    "call ground_object_tree_gfx_load",
+    "call ground_object_mushroom_gfx_load",
+    "call ground_object_break_gfx_load",
+    "call Ground::objects_create [FIELD+0x7AC]",
+    "call crop_season_gfx_release",
+    "call ground_object_others_gfx_release",
+    "call ground_object_tree_gfx_release",
+    "call ground_object_mushroom_gfx_release",
+    "call ground_object_break_gfx_release",
+    "write [FIELD+0x7AC]+0x44:1 1",
+    "call memset [[FIELD+0x7AC]+0x40] 0x80 3604",
+] }

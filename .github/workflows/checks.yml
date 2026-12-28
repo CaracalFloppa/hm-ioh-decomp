@@ -1,0 +1,39 @@
+# The checks that need no ROM. The others say that they were skipped. No ROM, nothing unpacked from one and no built game
+# is ever downloaded, cached or uploaded here.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  without-rom:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      # Ubuntu 24.04 has GCC 13 for ARM, and the game needs 15.
+      ARM_GCC: https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: GCC for ARM
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLO --retry 3 "$ARM_GCC"
+          curl -fsSL --retry 3 "$ARM_GCC.sha256asc" | sha256sum -c -
+          mkdir arm-gcc && tar -xf arm-gnu-toolchain-*.tar.xz -C arm-gcc --strip-components=1
+          echo "$RUNNER_TEMP/arm-gcc/bin" >> "$GITHUB_PATH"
+      - run: pip install --quiet -r requirements.txt
+      - run: kiloflop setup --without-rom
+      - run: ninja check

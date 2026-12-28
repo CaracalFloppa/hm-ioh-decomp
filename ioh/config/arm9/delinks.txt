@@ -1,0 +1,2449 @@
+    .text       start:0x02000000 end:0x020c0788 kind:code align:32
+    .exceptix   start:0x020c0788 end:0x020c0788 kind:rodata align:4
+    .init       start:0x020c0788 end:0x020c18b0 kind:code align:4
+    .rodata.before_strtold start:0x020c18b0 end:0x020c6b3c kind:rodata align:4
+    .rodata.strtold start:0x020c6b3c end:0x020c6b4c kind:rodata align:4
+    .rodata.after_strtold start:0x020c6b4c end:0x020ce638 kind:rodata align:4
+    .ctor       start:0x020ce638 end:0x020ce664 kind:rodata align:4
+    .data       start:0x020ce680 end:0x020e0244 kind:data align:32
+    .bss        start:0x020e0260 end:0x0216bd70 kind:bss align:32
+
+src/lib/nitro/libsyscall.s:
+    complete
+    .text start:0x02000000 end:0x02000800
+
+src/lib/nitro/init/crt0.c:
+    complete
+    .text start:0x02000800 end:0x02000c88
+
+src/main/global_objects@02000c88.cpp:
+    complete
+    .text start:0x02000c88 end:0x02000ca0
+
+src/lib/nns/fnd/list.c:
+    complete
+    .text start:0x02000ca0 end:0x02000e78
+
+src/lib/nns/fnd/heapcommon.c:
+    complete
+    .text start:0x02000e78 end:0x02000f9c
+    .bss start:0x020e0260 end:0x020e0270
+
+src/lib/nns/fnd/expheap.c:
+    complete
+    .text start:0x02000f9c end:0x02001544
+
+src/lib/nns/fnd/frameheap.c:
+    complete
+    .text start:0x02001544 end:0x020017c4
+
+src/lib/nns/g2d/load/g2d_NAN_load.c:
+    complete
+    .text start:0x020017c4 end:0x02001974
+
+src/lib/nns/g2d/load/g2d_NOB_load.c:
+    complete
+    .text start:0x02001974 end:0x02001aa4
+
+src/lib/nns/g2d/load/g2d_NCG_load.c:
+    complete
+    .text start:0x02001aa4 end:0x02001af0
+
+src/lib/nns/g2d/load/g2d_NCL_load.c:
+    complete
+    .text start:0x02001af0 end:0x02001b88
+
+src/lib/nns/g2d/load/g2d_Load.c:
+    complete
+    .text start:0x02001b88 end:0x02001c18
+
+src/lib/nns/NNS_G2dSetupSoftwareSpriteCamera.c:
+    complete
+    .text start:0x02001c18 end:0x02001c88
+
+src/lib/nns/g2d/g2d_Animation.c:
+    complete
+    .text start:0x02001c88 end:0x02002024
+
+src/lib/nns_ioh/g2d/g2d_OAM.c:
+    complete
+    .text start:0x02002024 end:0x0200268c
+    .rodata.before_strtold start:0x020c18b0 end:0x020c18e0
+    .data start:0x020ce680 end:0x020ce694
+    .bss start:0x020e0270 end:0x020e1234
+
+src/lib/nns/g2d/g2d_PaletteTable.c:
+    complete
+    .text start:0x0200268c end:0x02002698
+
+src/lib/nns/g2d/g2d_Image.c:
+    complete
+    .text start:0x02002698 end:0x02003144
+
+src/lib/nns/g2d/g2d_SRTControl.c:
+    complete
+    .text start:0x02003144 end:0x020031e0
+
+src/lib/nns/g2d/g2d_CellAnimation.c:
+    complete
+    .text start:0x020031e0 end:0x020033e8
+
+src/lib/nns/g2d/g2d_Renderer.c:
+    complete
+    .text start:0x020033e8 end:0x02004894
+    .data start:0x020ce694 end:0x020ce6b4
+    .bss start:0x020e1234 end:0x020e21cc
+
+src/lib/nns/g2d/internal/g2di_Mtx32.c:
+    complete
+    .text start:0x02004894 end:0x020049b8
+
+src/lib/nns/g2d/g2d_CellTransferManager.c:
+    complete
+    .text start:0x020049b8 end:0x02004cc4
+    .rodata.before_strtold start:0x020c18e0 end:0x020c18ec
+    .bss start:0x020e21cc end:0x020e21d8
+
+src/lib/nns/g2d/g2d_OamSoftwareSpriteDraw.c:
+    complete
+    .text start:0x02004cc4 end:0x020051c0
+    .rodata.before_strtold start:0x020c18ec end:0x020c197c
+    .data start:0x020ce6b4 end:0x020ce6b8
+    .bss start:0x020e21d8 end:0x020e21f4
+
+src/lib/nns/g2d/g2d_RendererCore.c:
+    complete
+    .text start:0x020051c0 end:0x02005fd4
+    .rodata.before_strtold start:0x020c197c end:0x020c199c
+    .bss start:0x020e21f4 end:0x020e21f8
+
+src/lib/nns/g2d/g2d_Font.c:
+    complete
+    .text start:0x02005fd4 end:0x02006308
+
+src/lib/nns/g2d/g2d_CharCanvas.c:
+    complete
+    .text start:0x02006308 end:0x020075fc
+    .rodata.before_strtold start:0x020c199c end:0x020c1a2c
+
+src/lib/nns/g2d/g2d_TextCanvas.c:
+    complete
+    .text start:0x020075fc end:0x02007a1c
+
+src/lib/nns/g2d/load/g2d_NFT_load.c:
+    complete
+    .text start:0x02007a1c end:0x02007c4c
+
+src/lib/nns/g2d/internal/g2di_BitReader.c:
+    complete
+    .text start:0x02007c4c end:0x02007cac
+
+src/lib/nns/NNSi_G2dSplitCharUTF16.cpp:
+    complete
+    .text start:0x02007cac end:0x02007cc0
+
+src/lib/nns_ioh/g3d/kernel.c:
+    complete
+    .text start:0x02007cc0 end:0x020086e8
+
+src/lib/nns_ioh/g3d/glbstate.c:
+    complete
+    .text start:0x020086e8 end:0x02008ad4
+    .bss start:0x020e21f8 end:0x020e245c
+
+src/lib/nns_ioh/g3d/anm.c:
+    complete
+    .text start:0x02008ad4 end:0x02008eec
+    .data start:0x020ce6b8 end:0x020ce72c
+
+src/lib/nns/g3d/sbc.c:
+    complete
+    .text start:0x02008eec end:0x0200b47c
+    .rodata.before_strtold start:0x020c1a2c end:0x020c1a70
+    .data start:0x020ce754 end:0x020ce8d4
+    .bss start:0x020e245c end:0x020e5160
+
+src/lib/nns_ioh/g3d/cgtool.c:
+    complete
+    .data start:0x020ce72c end:0x020ce754
+
+src/lib/nns/g3d/gecom.c:
+    complete
+    .text start:0x0200b47c end:0x0200b694
+    .bss start:0x020e5160 end:0x020e516c
+
+src/lib/nns_ioh/g3d/util.c:
+    complete
+    .text start:0x0200b694 end:0x0200bc38
+
+src/lib/nns_ioh/g3d/model.c:
+    complete
+    .text start:0x0200bc38 end:0x0200be3c
+
+src/lib/nns/NNS_G3dGetResDataByName.cpp:
+    complete
+    .text start:0x0200be3c end:0x0200bf78
+
+src/lib/nns/NNS_G3dGetResDictIdxByName.cpp:
+    complete
+    .text start:0x0200bf78 end:0x0200c098
+
+src/lib/nns/g3d/binres/res_struct_accessor.c:
+    complete
+    .text start:0x0200c098 end:0x0200c0e8
+
+src/lib/nns_ioh/g3d/binres/res_struct_accessor_anm.c:
+    complete
+    .text start:0x0200c0e8 end:0x0200c1fc
+
+src/lib/nns/g3d/anm/nsbca.c:
+    complete
+    .text start:0x0200c1fc end:0x0200d770
+    .rodata.before_strtold start:0x020c1a70 end:0x020c1a94
+
+src/lib/nns_ioh/g3d/anm/nsbma.c:
+    complete
+    .text start:0x0200d770 end:0x0200db28
+
+src/lib/nns_ioh/g3d/anm/nsbta.c:
+    complete
+    .text start:0x0200db28 end:0x0200def4
+
+src/lib/nns_ioh/g3d/anm/nsbtp.c:
+    complete
+    .text start:0x0200def4 end:0x0200e120
+
+src/lib/nns/g3d/anm/nsbva.c:
+    complete
+    .text start:0x0200e120 end:0x0200e1a4
+
+src/lib/nns/g3d/cgtool/basic.c:
+    complete
+    .text start:0x0200e1a4 end:0x0200e260
+
+src/lib/nns/g3d/cgtool/maya.c:
+    complete
+    .text start:0x0200e260 end:0x0200ea58
+    .data start:0x020ce8d4 end:0x020ce8f4
+
+src/lib/nns/g3d/cgtool/si3d.c:
+    complete
+    .text start:0x0200ea58 end:0x0200ef6c
+
+src/lib/nns/g3d/cgtool/3dsmax.c:
+    complete
+    .text start:0x0200ef6c end:0x0200f5b0
+    .data start:0x020ce8f4 end:0x020ce914
+
+src/lib/nns/g3d/cgtool/xsi.c:
+    complete
+    .text start:0x0200f5b0 end:0x0200fc18
+    .data start:0x020ce914 end:0x020ce934
+
+src/lib/nns_ioh/gfd/gfd_TexVramMan.c:
+    complete
+    .text start:0x0200fc18 end:0x0200fc28
+    .data start:0x020ce934 end:0x020ce93c
+
+src/lib/nns_ioh/gfd/gfd_PlttVramMan.c:
+    complete
+    .text start:0x0200fc28 end:0x0200fc38
+    .data start:0x020ce93c end:0x020ce944
+
+src/lib/nns/gfd/VramTransferMan/gfd_VramTransferManager.c:
+    complete
+    .text start:0x0200fc38 end:0x020100f0
+    .rodata.before_strtold start:0x020c1a94 end:0x020c1b24
+    .bss start:0x020e516c end:0x020e5180
+
+src/lib/nns_ioh/gfd/VramManager/gfdi_LinkedListVramMan_Common.c:
+    complete
+    .text start:0x020100f0 end:0x020104ac
+
+src/lib/nns_ioh/gfd/VramManager/gfd_LinkedListTexVramMan.c:
+    complete
+    .text start:0x020104ac end:0x0201082c
+    .rodata.before_strtold start:0x020c1b24 end:0x020c1b54
+    .bss start:0x020e5180 end:0x020e519c
+
+src/lib/nns_ioh/gfd/VramManager/gfd_LinkedListPlttVramMan.c:
+    complete
+    .text start:0x0201082c end:0x020109e8
+    .bss start:0x020e519c end:0x020e51b0
+
+src/lib/nns/snd/main.c:
+    complete
+    .text start:0x020109e8 end:0x02010af0
+    .bss start:0x020e51b0 end:0x020e75c0
+
+src/lib/nns/snd/resource_mgr.c:
+    complete
+    .text start:0x02010af0 end:0x02010c08
+    .bss start:0x020e75c0 end:0x020e75cc
+
+src/lib/nns_ioh/snd/player.c:
+    complete
+    .text start:0x02010c08 end:0x02011414
+    .bss start:0x020e75cc end:0x020e7ea4
+
+src/lib/nns/snd/stream.c:
+    complete
+    .text start:0x02011414 end:0x02011a34
+    .bss start:0x020e7ea4 end:0x020e7f74
+
+src/lib/nns/snd/capture.c:
+    complete
+    .text start:0x02011a34 end:0x02011ca8
+    .bss start:0x020e7f74 end:0x020e8570
+
+src/lib/nns_ioh/snd/sndarc.c:
+    complete
+    .text start:0x02011ca8 end:0x02012454
+    .bss start:0x020e8570 end:0x020e8574
+
+src/lib/nns/snd/heap.c:
+    complete
+    .text start:0x02012454 end:0x020127c0
+
+src/lib/nns/snd/sndarc_loader.c:
+    complete
+    .text start:0x020127c0 end:0x020131e0
+    .bss start:0x020e8574 end:0x020e85b0
+
+src/lib/nns/snd/sndarc_player.c:
+    complete
+    .text start:0x020131e0 end:0x02013504
+
+src/lib/nns_ioh/snd/sndarc_stream.c:
+    complete
+    .text start:0x02013504 end:0x02014c34
+    .rodata.before_strtold start:0x020c1b54 end:0x020c1c18
+    .bss start:0x020e85b0 end:0x020e9420
+
+src/lib/nns/snd/seqdata.c:
+    complete
+    .text start:0x02014c34 end:0x02014c74
+
+src/lib/nns/snd/fader.c:
+    complete
+    .text start:0x02014c74 end:0x02014d18
+
+src/lib/nitro/fx/fx_mtx33.c:
+    complete
+    .text start:0x02014d18 end:0x02015038
+
+src/lib/nitro/fx/fx_mtx43.c:
+    complete
+    .text start:0x02015038 end:0x020158d0
+
+src/lib/nitro/fx/fx_mtx44.c:
+    complete
+    .text start:0x020158d0 end:0x020162e8
+
+src/lib/nitro/fx/fx_cp.c:
+    complete
+    .text start:0x020162e8 end:0x02016494
+
+src/lib/nitro/VEC_Add.c:
+    complete
+    .text start:0x02016494 end:0x020164c8
+
+src/lib/nitro/VEC_Subtract.c:
+    complete
+    .text start:0x020164c8 end:0x020164fc
+
+src/lib/nitro/VEC_DotProduct.c:
+    complete
+    .text start:0x020164fc end:0x02016538
+
+src/lib/nitro/VEC_CrossProduct.c:
+    complete
+    .text start:0x02016538 end:0x020165bc
+
+src/lib/nitro/VEC_Distance.c:
+    complete
+    .text start:0x02016790 end:0x0201680c
+
+src/lib/nitro/fx/fx_sincos.c:
+    complete
+    .rodata.before_strtold start:0x020c1c18 end:0x020c5c18
+
+src/lib/nitro/fx/fx_atanidx.c:
+    complete
+    .text start:0x0201680c end:0x020169b4
+    .rodata.before_strtold start:0x020c5c18 end:0x020c5d1c
+
+src/lib/nitro/fx/fx.c:
+    complete
+    .text start:0x020169b4 end:0x020169f4
+
+src/lib/nitro/gx/gx.c:
+    complete
+    .text start:0x020169f4 end:0x02016d5c
+    .data start:0x020ce944 end:0x020ce94c
+    .bss start:0x020e9420 end:0x020e9424
+
+src/lib/nitro/gx/gxstate.c:
+    complete
+    .text start:0x02016d5c end:0x02016dbc
+    .bss start:0x020e9424 end:0x020e9440
+
+src/lib/nitro/gx/gx_vramcnt.c:
+    complete
+    .text start:0x02016dbc end:0x02017e0c
+
+src/lib/nitro/gx/gx_bgcnt.c:
+    complete
+    .text start:0x02017e0c end:0x0201827c
+
+src/lib/nitro/gx/g2.c:
+    complete
+    .text start:0x0201827c end:0x02018304
+
+src/lib/nitro/gx/g3imm.c:
+    complete
+    .text start:0x02018304 end:0x02018374
+
+src/lib/nitro/gx/g3x.c:
+    complete
+    .text start:0x02018374 end:0x02018884
+
+src/lib/nitro/gx/g3_util.c:
+    complete
+    .text start:0x02018884 end:0x020188e8
+
+src/lib/nitro/gx/gx_load2d.c:
+    complete
+    .text start:0x020188e8 end:0x02019568
+    .bss start:0x020e9440 end:0x020e945c
+
+src/lib/nitro/gx/gx_load3d.c:
+    complete
+    .text start:0x02019568 end:0x020199dc
+    .rodata.before_strtold start:0x020c5d1c end:0x020c5d8c
+    .bss start:0x020e945c end:0x020e947c
+
+src/lib/nitro/os/os_irqTable@02019a90.c:
+    complete
+    .text start:0x02019a90 end:0x02019b9c
+    .data start:0x020ce94c end:0x020ce95c
+    .bss start:0x020e947c end:0x020e94dc
+
+src/lib/nitro/os/os_interrupt.c:
+    complete
+    .text start:0x02019b9c end:0x02019e44
+
+src/lib/nitro/os/os_spinLock.c:
+    complete
+    .text start:0x02019e44 end:0x0201a1f8
+    .bss start:0x020e94dc end:0x020e94e0
+
+src/lib/nitro/os/os_printf.c:
+    complete
+    .text start:0x0201a1f8 end:0x0201a26c
+
+src/lib/nitro/os/os_thread.c:
+    complete
+    .text start:0x0201a26c end:0x0201ad5c
+    .bss start:0x020e94e0 end:0x020e975c
+
+src/lib/nitro/os/os_context.c:
+    complete
+    .text start:0x0201ad5c end:0x0201ae70
+
+src/lib/nitro/os/os_emulator.c:
+    complete
+    .text start:0x0201ae70 end:0x0201ae90
+    .data start:0x020ce95c end:0x020ce960
+
+src/lib/nitro/os/os_message.c:
+    complete
+    .text start:0x0201ae90 end:0x0201b108
+
+src/lib/nitro/os/os_mutex.c:
+    complete
+    .text start:0x0201b108 end:0x0201b2f8
+
+src/lib/nitro/os/os_cache.c:
+    complete
+    .text start:0x0201b2f8 end:0x0201b3f4
+
+src/lib/nitro/os/os_init.c:
+    complete
+    .text start:0x0201b3f4 end:0x0201b45c
+
+src/lib/nitro/os/os_arena.c:
+    complete
+    .text start:0x0201b45c end:0x0201b7bc
+    .bss start:0x020e975c end:0x020e9764
+
+src/lib/nitro/os/os_protectionUnit.c:
+    complete
+    .text start:0x0201b7d0 end:0x0201b7f0
+
+src/lib/nitro/os/os_protectionRegion.c:
+    complete
+    .text start:0x0201b7f0 end:0x0201b814
+
+src/lib/nitro/os/os_exception.c:
+    complete
+    .text start:0x0201b814 end:0x0201ba28
+    .bss start:0x020e9764 end:0x020e9810
+
+src/lib/nitro/os/os_timer.c:
+    complete
+    .text start:0x0201ba28 end:0x0201ba44
+    .bss start:0x020e9810 end:0x020e9814
+
+src/lib/nitro/os/os_tick.c:
+    complete
+    .text start:0x0201ba44 end:0x0201bbe4
+    .bss start:0x020e9814 end:0x020e9824
+
+src/lib/nitro/os/os_alarm.c:
+    complete
+    .text start:0x0201bbe4 end:0x0201bff0
+    .bss start:0x020e9824 end:0x020e9830
+
+src/lib/nitro/os/os_valarm.c:
+    complete
+    .text start:0x0201bff0 end:0x0201c038
+    .bss start:0x020e9830 end:0x020e9844
+
+src/lib/nitro/os/os_system.c:
+    complete
+    .text start:0x0201c038 end:0x0201c0e4
+
+src/lib/nitro/os/os_ownerInfo.c:
+    complete
+    .text start:0x0201c254 end:0x0201c2f4
+
+src/lib/nitro/os/os_vramExclusive.c:
+    complete
+    .text start:0x0201c2f4 end:0x0201c3b8
+    .bss start:0x020e9848 end:0x020e9860
+
+src/lib/nitro/os/os_entropy.c:
+    complete
+    .text start:0x0201c3b8 end:0x0201c488
+
+src/lib/nitro/os/os_terminate_proc.c:
+    complete
+    .text start:0x0201c488 end:0x0201c4a4
+
+src/lib/nitro/mi/mi_wram.c:
+    complete
+    .text start:0x0201c4a4 end:0x0201c4b4
+
+src/lib/nitro/mi/mi_dma_gxcommand.c:
+    complete
+    .text start:0x0201c928 end:0x0201cc10
+    .bss start:0x020e9860 end:0x020e9880
+
+src/lib/nitro/mi/mi_memory.c:
+    complete
+    .text start:0x0201cc10 end:0x0201d044
+
+src/lib/nitro/mi/mi_swap.c:
+    complete
+    .text start:0x0201d044 end:0x0201d04c
+
+src/lib/nitro/mi/mi_uncompress.c:
+    complete
+    .text start:0x0201d04c end:0x0201d14c
+
+src/lib/nitro/mi/mi_dma_card.c:
+    complete
+    .text start:0x0201d14c end:0x0201d1c0
+
+src/lib/nitro/mi/mi_init.c:
+    complete
+    .text start:0x0201d1c0 end:0x0201d1d8
+
+src/lib/nitro/snd/snd_interface.c:
+    complete
+    .text start:0x0201d1d8 end:0x0201d590
+
+src/lib/nitro/snd/snd_main.c:
+    complete
+    .text start:0x0201d590 end:0x0201d5f0
+    .bss start:0x020e9880 end:0x020e989c
+
+src/lib/nitro/snd/snd_command.c:
+    complete
+    .text start:0x0201d5f0 end:0x0201dd00
+    .bss start:0x020e989c end:0x020eb380
+
+src/lib/nitro/snd/snd_alarm.c:
+    complete
+    .text start:0x0201dd00 end:0x0201ddc4
+    .bss start:0x020eb380 end:0x020eb3e0
+
+src/lib/nitro/snd/snd_work.c:
+    complete
+    .text start:0x0201ddc4 end:0x0201de94
+    .bss start:0x020eb3e0 end:0x020eb3e4
+
+src/lib/nitro/snd/snd_util.c:
+    complete
+    .text start:0x0201de94 end:0x0201df04
+    .rodata.before_strtold start:0x020c5d8c end:0x020c6860
+
+src/lib/nitro/snd/snd_bank.c:
+    complete
+    .text start:0x0201df04 end:0x0201e2f8
+
+src/lib/nitro/pxi/pxi_init.c:
+    complete
+    .text start:0x0201e2f8 end:0x0201e304
+
+src/lib/nitro/pxi/pxi_fifo.c:
+    complete
+    .text start:0x0201e304 end:0x0201e614
+    .bss start:0x020eb3e4 end:0x020eb468
+
+src/lib/nitro/fs/fs_command.c:
+    complete
+    .text start:0x0201e614 end:0x0201e800
+
+src/lib/nitro/fs/fs_command_default.c:
+    complete
+    .text start:0x0201e800 end:0x0201f1a0
+    .rodata.before_strtold start:0x020c6860 end:0x020c6884
+    .data start:0x020ce960 end:0x020ce964
+
+src/lib/nitro/fs/fs_archive.c:
+    complete
+    .text start:0x0201f1a0 end:0x0201fd10
+    .bss start:0x020eb468 end:0x020eb478
+
+src/lib/nitro/fs/fs_file.c:
+    complete
+    .text start:0x0201fd10 end:0x02020288
+    .bss start:0x020eb478 end:0x020eb47c
+
+src/lib/nitro/fs/fs_rom.c:
+    complete
+    .text start:0x02020288 end:0x020204e0
+    .data start:0x020ce964 end:0x020ce968
+    .bss start:0x020eb47c end:0x020eb4f0
+
+src/lib/nitro/fs/fs_overlay.c:
+    complete
+    .text start:0x020204e0 end:0x02020b0c
+    .rodata.before_strtold start:0x020c6884 end:0x020c68c4
+    .data start:0x020ce968 end:0x020ce970
+
+src/lib/nitro/dgt/hash1.c:
+    complete
+    .text start:0x02020b0c end:0x02021080
+    .data start:0x020ce970 end:0x020ceb34
+
+src/lib/nitro/dgt/hash2.c:
+    complete
+    .text start:0x02021080 end:0x020214b4
+    .rodata.before_strtold start:0x020c68c4 end:0x020c6918
+    .data start:0x020ceb34 end:0x020cec50
+
+src/lib/nitro/dgt/hmac.c:
+    complete
+    .text start:0x020214b4 end:0x0202166c
+
+src/lib/nitro/spi/tp.c:
+    complete
+    .text start:0x0202197c end:0x02022314
+    .bss start:0x020eb4f0 end:0x020eb52c
+
+src/lib/nitro/spi/mic.c:
+    complete
+    .text start:0x02022314 end:0x020227d0
+    .bss start:0x020eb52c end:0x020eb54c
+
+src/lib/nitro/spi/pm.c:
+    complete
+    .text start:0x020227d0 end:0x0202346c
+    .bss start:0x020eb54c end:0x020eb5b8
+
+src/lib/nitro/rtc/external.c:
+    complete
+    .text start:0x0202346c end:0x02023cc8
+    .bss start:0x020eb5b8 end:0x020eb5e8
+
+src/lib/nitro/rtc/internal.c:
+    complete
+    .text start:0x02023cc8 end:0x02023d30
+
+src/lib/nitro/rtc/convert.c:
+    complete
+    .text start:0x02023d30 end:0x02024108
+    .data start:0x020cec50 end:0x020cec80
+
+src/lib/nitro/card/card_common.c:
+    complete
+    .text start:0x02024108 end:0x02024488
+    .bss start:0x020eb5e8 end:0x020ebca0
+
+src/lib/nitro/card/card_spi.c:
+    complete
+    .text start:0x02024488 end:0x020247d0
+
+src/lib/nitro/card/card_backup.c:
+    complete
+    .text start:0x020247d0 end:0x02024c48
+
+src/lib/nitro/card/card_rom.c:
+    complete
+    .text start:0x02024c48 end:0x0202533c
+    .data start:0x020cec80 end:0x020cec84
+    .bss start:0x020ebca0 end:0x020ebee0
+
+src/lib/nitro/card/card_request.c:
+    complete
+    .text start:0x0202533c end:0x02025514
+
+src/lib/nitro/card/card_pullOut.c:
+    complete
+    .text start:0x02025514 end:0x020256e0
+    .bss start:0x020ebee0 end:0x020ebee8
+
+src/lib/nitro/wm/wm_system.c:
+    complete
+    .text start:0x020256e0 end:0x02026040
+    .bss start:0x020ebee8 end:0x020ec9a0
+
+src/lib/nitro/wm/wm_sync.c:
+    complete
+    .text start:0x02026040 end:0x0202675c
+    .data start:0x020cec84 end:0x020cec88
+
+src/lib/nitro/wm/wm_standard.c:
+    complete
+    .text start:0x0202675c end:0x02026f80
+
+src/lib/nitro/wm/wm_mp.c:
+    complete
+    .text start:0x02026f80 end:0x0202739c
+
+src/lib/nitro/wm/wm_dcf.c:
+    complete
+    .text start:0x0202739c end:0x02027574
+
+src/lib/nitro/wm/wm_ds.c:
+    complete
+    .text start:0x02027574 end:0x020280f4
+
+src/lib/nitro/wm/wm_ks.c:
+    complete
+    .text start:0x020280f4 end:0x0202811c
+
+src/lib/nitro/wm/wm_etc.c:
+    complete
+    .text start:0x0202811c end:0x02028438
+    .bss start:0x020ec9a0 end:0x020eca20
+
+src/lib/nitro/mb/mb_parent.c:
+    complete
+    .text start:0x02028438 end:0x02029814
+    .data start:0x020cec88 end:0x020cec8c
+    .bss start:0x020eca20 end:0x020eca24
+
+src/lib/nitro/mb/mb_fileinfo.c:
+    complete
+    .text start:0x02029814 end:0x0202a4f8
+    .rodata.before_strtold start:0x020c6918 end:0x020c693c
+    .data start:0x020cec8c end:0x020cec94
+    .bss start:0x020eca24 end:0x020eca28
+
+src/lib/nitro/mb/mb_common.c:
+    complete
+    .text start:0x0202a4f8 end:0x0202a57c
+
+src/lib/nitro/mb/mb_gameinfo.c:
+    complete
+    .text start:0x0202a57c end:0x0202adb8
+    .bss start:0x020eca28 end:0x020f24d0
+
+src/lib/nitro/mb/mb_wm_base.c:
+    complete
+    .text start:0x0202adb8 end:0x0202cafc
+    .data start:0x020cec94 end:0x020cecb8
+    .bss start:0x020f24d0 end:0x020f2520
+
+src/lib/nitro/mb/mb_cache.c:
+    complete
+    .text start:0x0202cafc end:0x0202cc10
+
+src/lib/nitro/mb/mb_task.c:
+    complete
+    .text start:0x0202cc10 end:0x0202cf9c
+    .bss start:0x020f2520 end:0x020f2524
+
+src/lib/nitro/mb/mb_block.c:
+    complete
+    .text start:0x0202cf9c end:0x0202d2b0
+    .bss start:0x020f2524 end:0x020f2538
+
+src/lib/nitro/ctrdg/ctrdg.c:
+    complete
+    .text start:0x0202d2b0 end:0x0202d5c8
+    .bss start:0x020f2538 end:0x020f2540
+
+src/lib/nitro/ctrdg/ctrdg_proc.c:
+    complete
+    .text start:0x0202d5c8 end:0x0202d920
+    .bss start:0x020f2540 end:0x020f2708
+
+src/lib/nitro/ctrdg/ctrdg_task.c:
+    complete
+    .text start:0x0202d920 end:0x0202dab0
+    .bss start:0x020f2708 end:0x020f2b30
+
+src/lib/nitro/math/dgt.c:
+    complete
+    .text start:0x0202daf4 end:0x0202db34
+
+src/lib/nitro/math/crc.c:
+    complete
+    .text start:0x0202db34 end:0x0202ddd8
+
+src/lib/nitro/math/checksum.c:
+    complete
+    .text start:0x0202ddd8 end:0x0202de8c
+
+src/lib/msl/abort_exit_ARM.c:
+    complete
+    .text start:0x0202de8c end:0x0202e024
+    .bss start:0x020f2b30 end:0x020f2c40
+
+src/lib/msl/critical_regions_NITRO.c:
+    complete
+    .bss start:0x020f2c40 end:0x020f2d60
+
+src/lib/msl/math_ARM.c:
+    complete
+    .text start:0x0202e024 end:0x0202e03c
+
+src/lib/msl/ansi_files.c:
+    complete
+    .text start:0x0202e03c end:0x0202e130
+    .data start:0x020cecb8 end:0x020ced9c
+    .bss start:0x020f2d60 end:0x020f3060
+
+src/lib/msl/errno.c:
+    complete
+    .bss start:0x020f3060 end:0x020f3064
+
+src/lib/msl/arith.c:
+    complete
+    .text start:0x0202e130 end:0x0202e148
+
+src/lib/msl/ctype.c:
+    complete
+    .rodata.before_strtold start:0x020c693c end:0x020c6b3c
+
+src/lib/msl/assert.c:
+    complete
+    .text start:0x0202e148 end:0x0202e184
+    .data start:0x020ced9c end:0x020cedd4
+
+src/lib/msl/float.c:
+    complete
+    .data start:0x020cedd4 end:0x020cede4
+
+src/lib/msl/locale/locale.c:
+    complete
+    .data start:0x020cede4 end:0x020cf000
+
+src/lib/msl/buffer_io.c:
+    complete
+    .text start:0x0202e184 end:0x0202e2d0
+
+src/lib/msl/direct_io.c:
+    complete
+    .text start:0x0202e2d0 end:0x0202e9d4
+
+src/lib/msl/file_io.c:
+    complete
+    .text start:0x0202e9d4 end:0x0202ec78
+
+src/lib/msl/file_pos.c:
+    complete
+    .text start:0x0202ec78 end:0x0202f148
+
+src/lib/msl/mbstring.c:
+    complete
+    .text start:0x0202f148 end:0x0202f228
+
+src/lib/msl/mem.c:
+    complete
+    .text start:0x0202f228 end:0x0202f340
+
+src/lib/msl/mem_funcs.c:
+    complete
+    .text start:0x0202f340 end:0x0202f3f0
+
+src/lib/msl/printf.c:
+    complete
+    .text start:0x0202f3f0 end:0x02031668
+    .data start:0x020cf000 end:0x020cf040
+
+src/lib/msl/qsort.c:
+    complete
+    .text start:0x02031668 end:0x020317cc
+
+src/lib/msl/rand.c:
+    complete
+    .text start:0x020317cc end:0x02031810
+    .data start:0x020cf040 end:0x020cf044
+
+src/lib/msl/scanf.c:
+    complete
+    .text start:0x02031810 end:0x02031894
+
+src/lib/msl/signal.c:
+    complete
+    .text start:0x02031894 end:0x020319c4
+    .bss start:0x020f3064 end:0x020f3080
+
+src/lib/msl/string.c:
+    complete
+    .text start:0x020319c4 end:0x02031e70
+
+src/lib/msl/strtold.c:
+    complete
+    .text start:0x02031e70 end:0x020331ac
+    .rodata.strtold start:0x020c6b3c end:0x020c6b4c
+
+src/lib/msl/strtoul.c:
+    complete
+    .text start:0x020331ac end:0x02033708
+
+src/lib/msl/wchar_io.c:
+    complete
+    .text start:0x02033708 end:0x0203377c
+
+src/lib/msl/wstring.c:
+    complete
+    .text start:0x0203377c end:0x02033798
+
+src/lib/msl/e_pow.c:
+    complete
+    .text start:0x02033798 end:0x02034920
+    .rodata.after_strtold start:0x020c6b4c end:0x020c6b7c
+
+src/lib/msl/s_copysign.c:
+    complete
+    .text start:0x02034920 end:0x02034948
+
+src/lib/msl/s_fabs.c:
+    complete
+    .text start:0x02034948 end:0x02034968
+
+src/lib/msl/s_frexp.c:
+    complete
+    .text start:0x02034968 end:0x02034a24
+
+src/lib/msl/s_ldexp.c:
+    complete
+    .text start:0x02034a24 end:0x02034c70
+
+src/lib/msl/w_pow.c:
+    complete
+    .text start:0x02034c70 end:0x02034c7c
+
+src/lib/msl/ansi_fp.c:
+    complete
+    .text start:0x02034c7c end:0x02036098
+    .data start:0x020cf044 end:0x020cf180
+
+src/lib/msl/math_api.c:
+    complete
+    .text start:0x02036098 end:0x020361b0
+
+src/lib/msl/math_sun.c:
+    complete
+    .text start:0x020361b0 end:0x020361dc
+
+src/lib/msl/extras.c:
+    complete
+    .text start:0x020361dc end:0x02036268
+
+src/lib/msl/ios.cpp:
+    complete
+    .text start:0x02036268 end:0x020363b0
+    .data start:0x020cf180 end:0x020cf2bc
+
+src/lib/msl/locale.cpp:
+    complete
+    .text start:0x020363b0 end:0x02036428
+    .data start:0x020cf2bc end:0x020cf36c
+
+src/lib/msl/msl_thread.cpp:
+    complete
+    .text start:0x02036428 end:0x02036848
+    .data start:0x020cf36c end:0x020cf3b8
+
+src/lib/runtime/d_add.s:
+    complete
+    .text start:0x02036848 end:0x02036b60
+
+src/lib/runtime/d_dtof.s:
+    complete
+    .text start:0x02036b60 end:0x02036c64
+
+src/lib/runtime/d_dtoi.s:
+    complete
+    .text start:0x02036c64 end:0x02036cbc
+
+src/lib/runtime/d_dtoull.s:
+    complete
+    .text start:0x02036cbc end:0x02036d48
+
+src/lib/runtime/d_itod.s:
+    complete
+    .text start:0x02036d48 end:0x02036dc4
+
+src/lib/runtime/d_mul.s:
+    complete
+    .text start:0x02036dc4 end:0x02037128
+
+src/lib/runtime/d_sqrt.s:
+    complete
+    .text start:0x02037128 end:0x020372c4
+
+src/lib/runtime/d_sub.s:
+    complete
+    .text start:0x020372c4 end:0x02037690
+
+src/lib/runtime/f_add.s:
+    complete
+    .text start:0x02037690 end:0x020378ac
+
+src/lib/msl/func_020378ac.c:
+    complete
+    .text start:0x020378ac end:0x020378b4
+
+src/lib/runtime/f_cmp.s:
+    complete
+    .text start:0x020378b4 end:0x02037d2c
+
+src/lib/runtime/f_div.s:
+    complete
+    .text start:0x02037d2c end:0x020380f0
+
+src/lib/runtime/f_ftod.s:
+    complete
+    .text start:0x020380f0 end:0x02038174
+
+src/lib/runtime/f_ftoi.s:
+    complete
+    .text start:0x02038174 end:0x020381a8
+
+src/lib/runtime/f_ftou.s:
+    complete
+    .text start:0x020381a8 end:0x020381e8
+
+src/lib/runtime/f_itof.s:
+    complete
+    .text start:0x020381e8 end:0x020382e0
+
+src/lib/runtime/f_mul.s:
+    complete
+    .text start:0x020382e0 end:0x020384c0
+
+src/lib/runtime/f_sub.s:
+    complete
+    .text start:0x020384c0 end:0x02038744
+
+src/lib/runtime/ll_div.s:
+    complete
+    .text start:0x02038744 end:0x0203894c
+
+src/lib/runtime/ll_mul.s:
+    complete
+    .text start:0x0203894c end:0x0203896c
+
+src/lib/runtime/s32_div_f.s:
+    complete
+    .text start:0x0203896c end:0x02038b78
+
+src/lib/runtime/u32_div_f.s:
+    complete
+    .text start:0x02038b78 end:0x02038d5c
+
+src/lib/runtime/d_div.s:
+    complete
+    .text start:0x02038d5c end:0x020392b8
+
+src/lib/runtime/ieee_status/_fp_init.c:
+    complete
+    .text start:0x020392b8 end:0x020392bc
+
+src/lib/runtime/semihosted_console_io/__close_console.c:
+    complete
+    .text start:0x02039378 end:0x02039380
+
+src/lib/runtime/CompressedNumbers.cpp:
+    complete
+    .text start:0x02039380 end:0x02039498
+
+src/lib/runtime/ExceptionHandler.cpp:
+    complete
+    .text start:0x02039498 end:0x0203a8a8
+    .data start:0x020cf3b8 end:0x020cf444
+
+src/lib/runtime/StaticInitializers.cpp:
+    complete
+    .text start:0x0203a8a8 end:0x0203a918
+    .bss start:0x020f3080 end:0x020f3084
+
+src/lib/runtime/cxxabi_alloc.cpp:
+    complete
+    .text start:0x0203a918 end:0x0203acb8
+
+src/lib/runtime/cxxabi_ptmf.cpp:
+    complete
+    .rodata.after_strtold start:0x020c6b7c end:0x020c6b84
+
+src/lib/runtime/cxxabi_rtti.cpp:
+    complete
+    .text start:0x0203acb8 end:0x0203ad60
+    .data start:0x020cf444 end:0x020cf678
+
+src/lib/runtime/MWException.cpp:
+    complete
+    .text start:0x0203ad60 end:0x0203af78
+    .data start:0x020cf678 end:0x020cf680
+
+src/lib/runtime/ExceptionHandlerTS.cpp:
+    complete
+    .text start:0x0203af78 end:0x0203b188
+
+src/lib/msl/_ExitProcess.c:
+    complete
+    .text start:0x0203b188 end:0x0203b194
+
+src/main/global_objects@0203b194.cpp:
+    complete
+    .text start:0x0203b194 end:0x0203b1c0
+    .init start:0x020c0788 end:0x020c09d0
+    .ctor start:0x020ce638 end:0x020ce63c
+    .bss start:0x020f3084 end:0x02107ad4
+
+src/main/FarmMain.cpp:
+    complete
+    .text start:0x0203b1c0 end:0x0203bac0
+    .data start:0x020cf680 end:0x020cf6e8
+    .bss start:0x02107ad4 end:0x02107c10
+
+src/system/render/gx_display_init.cpp:
+    complete
+    .text start:0x0203bac0 end:0x0203bd58
+    .bss start:0x02107c10 end:0x02107c18
+
+src/system/heap/memory_manager.c:
+    complete
+    .text start:0x0203bd58 end:0x0203c17c
+    .data start:0x020cf6e8 end:0x020cf700
+    .bss start:0x02107c18 end:0x02107c20
+
+src/system/filesystem/File.cpp:
+    complete
+    .text start:0x0203c17c end:0x0203c474
+    .data start:0x020cf700 end:0x020cf730
+    .bss start:0x02107c20 end:0x02107c28
+
+src/system/input/input_touch_init.cpp:
+    complete
+    .text start:0x0203c474 end:0x0203c4a4
+
+src/system/input/input.cpp:
+    complete
+    .text start:0x0203c4a4 end:0x0203c788
+    .bss start:0x02107c28 end:0x02107c80
+
+src/system/heap/Memory.cpp:
+    complete
+    .text start:0x0203c788 end:0x0203c8b0
+    .data start:0x020cf730 end:0x020cf750
+    .bss start:0x02107c80 end:0x02107c88
+
+src/system/sprite/cellVramTrans.cpp:
+    complete
+    .text start:0x0203c8b0 end:0x0203caa8
+    .data start:0x020cf750 end:0x020cf7a0
+    .bss start:0x02107c88 end:0x02107c8c
+
+src/system/sprite/sprite@0203caa8.cpp:
+    complete
+    .text start:0x0203caa8 end:0x0203e0cc
+    .data start:0x020cf7a0 end:0x020cf878
+    .bss start:0x02107c90 end:0x02107ca4
+
+src/system/sprite/sprite@0203e0cc.cpp:
+    complete
+    .text start:0x0203e0cc end:0x0203e0e0
+
+src/system/sprite/sprite@0203e0e0.cpp:
+    complete
+    .text start:0x0203e0e0 end:0x0203e20c
+
+src/system/sprite/sprite@0203e20c.cpp:
+    complete
+    .text start:0x0203e20c end:0x0203e270
+
+src/system/sprite/sprite@0203e270.cpp:
+    complete
+    .text start:0x0203e270 end:0x0203e2b4
+
+src/system/sprite/sprite@0203e2b4.cpp:
+    complete
+    .text start:0x0203e2b4 end:0x0203e2fc
+
+src/system/sprite/sprite@0203e2fc.cpp:
+    complete
+    .text start:0x0203e2fc end:0x0203e31c
+
+src/system/render/texture_size.cpp:
+    complete
+    .text start:0x0203e31c end:0x0203e464
+    .rodata.after_strtold start:0x020c6b84 end:0x020c6bc4
+    .data start:0x020cf878 end:0x020cf898
+
+src/system/sprite/cell.cpp:
+    complete
+    .text start:0x0203e464 end:0x0203ec0c
+    .data start:0x020cf898 end:0x020cf908
+
+src/system/render/widget_list@0203ec0c.cpp:
+    complete
+    .text start:0x0203ec0c end:0x0203eef0
+    .data start:0x020cf908 end:0x020cf928
+    .bss start:0x02107ca8 end:0x02107cb0
+
+src/system/render/widget_list@0203eef0.cpp:
+    complete
+    .text start:0x0203eef0 end:0x0203ef04
+
+src/system/render/widget_list@0203ef04.cpp:
+    complete
+    .text start:0x0203ef04 end:0x0203ef50
+
+src/system/render/widget_renderer.cpp:
+    complete
+    .text start:0x0203ef50 end:0x0203f01c
+    .bss start:0x02107cb8 end:0x02107cc0
+
+src/system/filesystem/loader.cpp:
+    complete
+    .text start:0x0203f01c end:0x02041448
+    .init start:0x020c09d0 end:0x020c0b48
+    .ctor start:0x020ce63c end:0x020ce640
+    .data start:0x020cf928 end:0x020cf9c8
+    .bss start:0x02107cc0 end:0x02115108
+
+src/game/script/DSFarmScriptPlayer@02041448.cpp:
+    complete
+    .text start:0x02041448 end:0x0204144c
+
+src/game/script/DSFarmScriptPlayer@0204144c.cpp:
+    complete
+    .text start:0x0204144c end:0x020423b4
+    .rodata.after_strtold start:0x020c6c0c end:0x020c6c10
+    .data start:0x020cf9c8 end:0x020cfa24
+
+src/game/script/script_vm@020423b4.cpp:
+    complete
+    .text start:0x020423b4 end:0x020423b8
+    .data start:0x020cfa24 end:0x020cfa5c
+
+src/game/script/script_vm@020423b8.cpp:
+    complete
+    .text start:0x020423b8 end:0x02043250
+
+src/system/filesystem/resource_bank@02043250.cpp:
+    complete
+    .text start:0x02043250 end:0x020432ac
+    .data start:0x020cfa5c end:0x020cfbf4
+
+src/system/filesystem/resource_bank@020432ac.cpp:
+    complete
+    .text start:0x020432ac end:0x020437f0
+
+src/system/filesystem/resource_bank@020437f0.cpp:
+    complete
+    .text start:0x020437f0 end:0x0204383c
+
+src/system/filesystem/resource_bank@0204383c.cpp:
+    complete
+    .text start:0x0204383c end:0x02043880
+
+src/system/filesystem/resource_bank@02043880.cpp:
+    complete
+    .text start:0x02043880 end:0x02043894
+
+src/system/filesystem/resource_bank@02043894.cpp:
+    complete
+    .text start:0x02043894 end:0x02043898
+
+src/system/filesystem/resource_bank@02043898.cpp:
+    complete
+    .text start:0x02043898 end:0x0204389c
+
+src/system/filesystem/resource_bank@0204389c.cpp:
+    complete
+    .text start:0x0204389c end:0x020438b0
+
+src/system/filesystem/resource_bank@020438b0.cpp:
+    complete
+    .text start:0x020438b0 end:0x020438b4
+
+src/system/filesystem/resource_bank@020438b4.cpp:
+    complete
+    .text start:0x020438b4 end:0x020438b8
+
+src/system/filesystem/resource_bank@020438b8.cpp:
+    complete
+    .text start:0x020438b8 end:0x020438cc
+
+src/system/filesystem/resource_bank@020438cc.cpp:
+    complete
+    .text start:0x020438cc end:0x020438d0
+
+src/system/filesystem/resource_bank@020438d0.cpp:
+    complete
+    .text start:0x020438d0 end:0x020438dc
+
+src/system/filesystem/resource_bank@020438dc.cpp:
+    complete
+    .text start:0x020438dc end:0x020438ec
+
+src/system/filesystem/resource_bank@020438ec.cpp:
+    complete
+    .text start:0x020438ec end:0x020438fc
+
+src/system/filesystem/resource_bank@020438fc.cpp:
+    complete
+    .text start:0x020438fc end:0x02043904
+
+src/system/filesystem/resource_bank@02043904.cpp:
+    complete
+    .text start:0x02043904 end:0x02043910
+
+src/system/filesystem/resource_bank@02043910.cpp:
+    complete
+    .text start:0x02043910 end:0x02043920
+
+src/system/filesystem/resource_bank@02043920.cpp:
+    complete
+    .text start:0x02043920 end:0x02043930
+
+src/system/filesystem/resource_bank@02043930.cpp:
+    complete
+    .text start:0x02043930 end:0x02043938
+
+src/system/filesystem/resource_bank@02043938.cpp:
+    complete
+    .text start:0x02043938 end:0x02043b7c
+
+src/system/text/Font.cpp:
+    complete
+    .text start:0x02043b90 end:0x02044608
+    .init start:0x020c0b48 end:0x020c0b88
+    .ctor start:0x020ce640 end:0x020ce644
+    .data start:0x020cfbf4 end:0x020cfe98
+    .bss start:0x02115108 end:0x021151a4
+
+src/system/render/model@02044608.cpp:
+    complete
+    .text start:0x02044608 end:0x02044e10
+    .data start:0x020cfe98 end:0x020cff88
+    .bss start:0x021151a4 end:0x021151a8
+
+src/system/render/model@02044e10.cpp:
+    complete
+    .text start:0x02044e10 end:0x02044e5c
+
+src/system/debug/debug_print.cpp:
+    complete
+    .text start:0x02044e5c end:0x02045164
+    .data start:0x020cff88 end:0x020d0080
+
+src/system/debug/debug_assert_ctx.cpp:
+    complete
+    .text start:0x02045164 end:0x020454ac
+    .init start:0x020c0b88 end:0x020c0bbc
+    .ctor start:0x020ce644 end:0x020ce648
+    .data start:0x020d0080 end:0x020d00a8
+    .bss start:0x021151ac end:0x021151d0
+
+src/system/objects/object_node.cpp:
+    complete
+    .text start:0x020454ac end:0x02045870
+    .data start:0x020d00a8 end:0x020d00d4
+    .bss start:0x021151d0 end:0x021151d8
+
+src/system/scene/scene_manager@02045870.cpp:
+    complete
+    .text start:0x02045870 end:0x02045c68
+    .data start:0x020d00d4 end:0x020d0134
+    .bss start:0x021151d8 end:0x02115200
+
+src/system/scene/scene_manager@02045c68.cpp:
+    complete
+    .text start:0x02045c68 end:0x02045c88
+
+src/system/scene/scene_manager@02045c88.cpp:
+    complete
+    .text start:0x02045c88 end:0x02045cac
+
+src/system/scene/scene_manager@02045cac.cpp:
+    complete
+    .text start:0x02045cac end:0x02045d04
+
+src/game/game_state/game_state.cpp:
+    complete
+    .text start:0x02045d04 end:0x02049424
+    .rodata.after_strtold start:0x020c6c10 end:0x020c6cf4
+    .data start:0x020d0134 end:0x020d02f0
+    .bss start:0x02115204 end:0x02115214
+
+src/game/calendar/game_clock.cpp:
+    complete
+    .text start:0x02049424 end:0x02049b90
+    .bss start:0x02115218 end:0x02115244
+    .rodata.after_strtold start:0x020c6cf4 end:0x020c6d14
+
+src/game/calendar/weather.cpp:
+    complete
+    .text start:0x02049c84 end:0x02049fcc
+    .rodata.after_strtold start:0x020c6d14 end:0x020c6e3c
+
+src/game/script/field_scene_commands@02049fcc.cpp:
+    complete
+    .text start:0x02049fcc end:0x020550b0
+    .rodata.after_strtold start:0x020c6e3c end:0x020c708c
+    .data start:0x020d02f4 end:0x020d053c
+
+src/game/script/field_scene_commands@020550b0.cpp:
+    complete
+    .text start:0x020550b0 end:0x02056f4c
+
+src/system/sound/sound.cpp:
+    complete
+    .text start:0x02056f4c end:0x02057530
+    .bss start:0x02115244 end:0x02165334
+
+src/system/sprite/screen_entries_copy.cpp:
+    complete
+    .text start:0x02057530 end:0x02057578
+    .bss start:0x02165334 end:0x02169340
+
+src/system/sprite/unknown_class.cpp:
+    complete
+    .text start:0x02057578 end:0x020575c8
+    .init start:0x020c0bbc end:0x020c0be8
+    .ctor start:0x020ce648 end:0x020ce64c
+    .data start:0x020d053c end:0x020d054c
+    .bss start:0x02169340 end:0x02169380
+
+src/system/sprite/sprite_engine.cpp:
+    complete
+    .text start:0x020575c8 end:0x02057f44
+    .rodata.after_strtold start:0x020c708c end:0x020c70bc
+    .bss start:0x02169380 end:0x0216a12c
+
+src/system/sprite/sprite_transfer_queue_append.cpp:
+    complete
+    .text start:0x02057f44 end:0x02057f80
+    .bss start:0x0216a12c end:0x0216a3b8
+
+src/system/sprite/sprite_obj_char_shift_get.cpp:
+    complete
+    .text start:0x02057f80 end:0x0205801c
+
+src/system/filesystem/xbb_table.cpp:
+    complete
+    .text start:0x0205801c end:0x02058270
+    .data start:0x020d054c end:0x020d055c
+
+src/system/sprite/brightness_fade.cpp:
+    complete
+    .text start:0x020582d4 end:0x020587bc
+    .bss start:0x0216a3b8 end:0x0216a3dc
+
+src/game/field/ground_object.cpp:
+    complete
+    .text start:0x020587bc end:0x02059ac0
+    .data start:0x020d055c end:0x020d05e4
+    .bss start:0x0216a3dc end:0x0216a3e4
+
+src/game/npcs/schedule.cpp:
+    complete
+    .text start:0x02059ac0 end:0x0205a888
+    .rodata.after_strtold start:0x020c70bc end:0x020c70d8
+    .data start:0x020d05e4 end:0x020d0634
+
+src/game/field/crop_data.cpp:
+    complete
+    .text start:0x0205a888 end:0x0205c1f8
+    .rodata.after_strtold start:0x020c70d8 end:0x020c7250
+    .data start:0x020d0634 end:0x020d106c
+    .bss start:0x0216a3e4 end:0x0216a448
+
+src/system/save/save_backup.cpp:
+    complete
+    .text start:0x0205c1f8 end:0x0205c74c
+    .rodata.after_strtold start:0x020c7250 end:0x020c726c
+    .bss start:0x0216a448 end:0x0216a45c
+
+src/game/player/PlayerMotion.cpp:
+    complete
+    .text start:0x0205c74c end:0x0205d72c
+    .rodata.after_strtold start:0x020c726c end:0x020c72b8
+    .data start:0x020d106c end:0x020d16a4
+
+src/game/player/motion@0205d72c.cpp:
+    complete
+    .text start:0x0205d72c end:0x0205e20c
+    .data start:0x020d16a4 end:0x020d1734
+
+src/game/player/motion@0205e20c.cpp:
+    complete
+    .text start:0x0205e20c end:0x0205e218
+
+src/game/animals/animal_behavior@0205e218.cpp:
+    complete
+    .text start:0x0205e218 end:0x020601fc
+    .init start:0x020c0be8 end:0x020c0c38
+    .ctor start:0x020ce64c end:0x020ce650
+    .rodata.after_strtold start:0x020c72b8 end:0x020c736c
+    .data start:0x020d1734 end:0x020d19e0
+    .bss start:0x0216a45c end:0x0216a4d4
+
+src/game/animals/animal_behavior@020601fc.cpp:
+    complete
+    .text start:0x020601fc end:0x0206171c
+
+src/game/animals/animal_behavior@0206171c.cpp:
+    complete
+    .text start:0x0206171c end:0x02061d60
+
+src/game/npcs/InhabitantManager.cpp:
+    complete
+    .text start:0x02061d60 end:0x020638f4
+    .rodata.after_strtold start:0x020c736c end:0x020c74fc
+    .data start:0x020d19e0 end:0x020d1a38
+
+src/game/calendar/EffectWeather.cpp:
+    complete
+    .text start:0x020638f4 end:0x02064024
+    .rodata.after_strtold start:0x020c74fc end:0x020c7514
+    .data start:0x020d1a38 end:0x020d1ae4
+
+src/game/calendar/festival_calendar.cpp:
+    complete
+    .text start:0x02064024 end:0x020646dc
+
+src/game/calendar/birthday.cpp:
+    complete
+    .text start:0x020646dc end:0x02064990
+    .rodata.after_strtold start:0x020c7514 end:0x020c7554
+    .data start:0x020d1ae4 end:0x020d1ae8
+
+src/game/game_state/game_stat_bank_get.cpp:
+    complete
+    .text start:0x02064990 end:0x02064a00
+
+src/game/game_state/game_stat_limits.cpp:
+    complete
+    .text start:0x02064a00 end:0x02064b20
+    .rodata.after_strtold start:0x020c7554 end:0x020c7bd0
+
+src/game/game_state/game_stats_daily_refresh.cpp:
+    complete
+    .text start:0x02064b20 end:0x02066e10
+    .data start:0x020d1ae8 end:0x020d1aec
+
+src/game/npcs/gift_reaction.cpp:
+    complete
+    .text start:0x02066e10 end:0x02066ebc
+    .rodata.after_strtold start:0x020c7bd0 end:0x020cb8e0
+
+src/system/filesystem/file_cache.cpp:
+    complete
+    .text start:0x02066ebc end:0x020671f4
+    .init start:0x020c0c38 end:0x020c0c98
+    .ctor start:0x020ce650 end:0x020ce654
+    .data start:0x020d1aec end:0x020d1b5c
+    .bss start:0x0216a4d4 end:0x0216b7ec
+
+src/game/items/item_containers.cpp:
+    complete
+    .text start:0x020671f4 end:0x02068718
+    .init start:0x020c0c98 end:0x020c0ccc
+    .ctor start:0x020ce654 end:0x020ce658
+    .data start:0x020d1b5c end:0x020d1c3c
+    .rodata.after_strtold start:0x020cb8e0 end:0x020cb924
+
+src/game/items/container_slots.cpp:
+    complete
+    .text start:0x02068718 end:0x020688b0
+
+src/ui/item_detail_base.cpp:
+    complete
+    .text start:0x020688b0 end:0x020688dc
+    .data start:0x020d1c3c end:0x020d1c4c
+
+src/ui/sub_bg_scroll.cpp:
+    complete
+    .text start:0x020688dc end:0x020689b8
+    .data start:0x020d1c4c end:0x020d1c64
+
+src/system/text/text_tables.cpp:
+    complete
+    .data start:0x020d1c64 end:0x020d1db4
+
+src/game/items/item_helpers.cpp:
+    complete
+    .text start:0x020689b8 end:0x02068b58
+
+src/ui/rucksack/console_sprites.cpp:
+    complete
+    .text start:0x02068b58 end:0x02068de4
+    .rodata.after_strtold start:0x020cb924 end:0x020cb99c
+    .data start:0x020d1db4 end:0x020d25a4
+
+src/ui/name_entry/InputScreenKeyMode.cpp:
+    complete
+    .text start:0x02068de4 end:0x0206907c
+    .data start:0x020d25a4 end:0x020d2624
+
+src/system/input/TouchManager.cpp:
+    complete
+    .text start:0x0206907c end:0x0206935c
+    .data start:0x020d2624 end:0x020d2650
+
+src/system/input/touch_manager_row.cpp:
+    complete
+    .text start:0x0206935c end:0x02069480
+    .data start:0x020d2650 end:0x020d266c
+
+src/ui/name_entry/InputScreenDispChar.cpp:
+    complete
+    .text start:0x02069480 end:0x02069a88
+    .data start:0x020d266c end:0x020d2748
+
+src/system/objects/ManageList.cpp:
+    complete
+    .text start:0x02069a88 end:0x02069f14
+    .data start:0x020d2748 end:0x020d27a0
+
+src/ui/name_entry/InputScreenKeyBoardChar.cpp:
+    complete
+    .text start:0x02069f14 end:0x0206a240
+    .data start:0x020d27a0 end:0x020d27e8
+
+src/system/text/MsgTalk.cpp:
+    complete
+    .text start:0x0206a240 end:0x0206ae08
+    .data start:0x020d27e8 end:0x020d289c
+
+src/game/npcs/AppearData.cpp:
+    complete
+    .text start:0x0206ae08 end:0x0206cd60
+    .rodata.after_strtold start:0x020cb99c end:0x020cb9bc
+    .data start:0x020d289c end:0x020d2918
+
+src/game/wifi/friend_roster.cpp:
+    complete
+    .text start:0x0206cd60 end:0x0206d4f0
+    .data start:0x020d2918 end:0x020d2948
+    .bss start:0x0216b7ec end:0x0216b7f0
+
+src/game/animals/animal_manager.cpp:
+    complete
+    .text start:0x0206d4f0 end:0x0206f074
+    .rodata.after_strtold start:0x020cb9bc end:0x020cc43c
+    .data start:0x020d2948 end:0x020d29f0
+    .bss start:0x0216b7f0 end:0x0216b7f8
+
+src/ui/sub_screen_base.cpp:
+    complete
+    .text start:0x0206f074 end:0x0206f42c
+    .data start:0x020d29f0 end:0x020d2a04
+
+src/game/calendar/SubCalendar.cpp:
+    complete
+    .text start:0x0206f42c end:0x0206fc74
+    .data start:0x020d2a04 end:0x020d2aec
+
+src/system/text/SubFontManager.cpp:
+    complete
+    .text start:0x0206fc74 end:0x020700bc
+    .data start:0x020d2aec end:0x020d2d24
+
+src/ui/SubItemDetail.cpp:
+    complete
+    .text start:0x020700bc end:0x0207314c
+    .rodata.after_strtold start:0x020cc43c end:0x020cc590
+    .data start:0x020d2d24 end:0x020d3fd8
+
+src/ui/sprite_screen.cpp:
+    complete
+    .text start:0x0207314c end:0x0207325c
+    .data start:0x020d3fd8 end:0x020d3fe8
+
+src/ui/assets_book/SubShisanMain.cpp:
+    complete
+    .text start:0x0207325c end:0x02074390
+    .data start:0x020d3fe8 end:0x020d4498
+    .rodata.after_strtold start:0x020cc590 end:0x020cc5a4
+
+src/ui/field/PlayerEquipmentIcon.cpp:
+    complete
+    .text start:0x02074390 end:0x0207517c
+    .rodata.after_strtold start:0x020cc5a4 end:0x020cc5b4
+    .init start:0x020c0ccc end:0x020c10bc
+    .ctor start:0x020ce658 end:0x020ce65c
+    .data start:0x020d4498 end:0x020d4604
+
+src/game/player/PlayerUser.cpp:
+    complete
+    .text start:0x0207517c end:0x02079494
+    .data start:0x020d4604 end:0x020d4660
+
+src/game/player/player_base@02079494.cpp:
+    complete
+    .text start:0x02079494 end:0x02084250
+    .rodata.after_strtold start:0x020cc5b4 end:0x020cc714
+    .data start:0x020d4660 end:0x020d4724
+    .bss start:0x0216b800 end:0x0216b82c
+
+src/game/player/player_base@02084250.cpp:
+    complete
+    .text start:0x02084250 end:0x02084270
+
+src/system/render/Effect.cpp:
+    complete
+    .text start:0x02084270 end:0x020848e4
+    .data start:0x020d4724 end:0x020d4760
+
+src/system/render/effect_manager.cpp:
+    complete
+    .text start:0x020848e4 end:0x020853b0
+    .rodata.after_strtold start:0x020cc714 end:0x020cc754
+    .data start:0x020d4760 end:0x020d516c
+    .bss start:0x0216b82c end:0x0216b830
+
+src/game/animals/field_actor.cpp:
+    complete
+    .text start:0x020853b0 end:0x020856ec
+    .data start:0x020d516c end:0x020d51a4
+
+src/game/animals/field_actor_step.cpp:
+    complete
+    .text start:0x020856ec end:0x020863f4
+    .rodata.after_strtold start:0x020cc754 end:0x020cc854
+
+src/game/npcs/inhabitant_of_model.cpp:
+    complete
+    .text start:0x02087444 end:0x0208748c
+    .rodata.after_strtold start:0x020cc858 end:0x020cc930
+
+src/ui/field/PlayerMenuIcon.cpp:
+    complete
+    .text start:0x0208748c end:0x02088fe8
+    .rodata.after_strtold start:0x020cc930 end:0x020cc9a8
+    .data start:0x020d51c0 end:0x020d53b4
+
+src/ui/assets_book/SubAnimal.cpp:
+    complete
+    .text start:0x02088fe8 end:0x02089a1c
+    .rodata.after_strtold start:0x020cc9a8 end:0x020cc9f8
+    .data start:0x020d53b4 end:0x020d57a0
+
+src/ui/assets_book/SubBalance.cpp:
+    complete
+    .text start:0x02089a1c end:0x0208a17c
+    .rodata.after_strtold start:0x020cc9f8 end:0x020cca34
+    .data start:0x020d57a0 end:0x020d5a40
+
+src/game/development/SubExtension.cpp:
+    complete
+    .text start:0x0208a17c end:0x0208bd80
+    .data start:0x020d5a40 end:0x020d6a90
+
+src/ui/assets_book/SubFishing.cpp:
+    complete
+    .text start:0x0208bd80 end:0x0208c5d4
+    .rodata.after_strtold start:0x020cca34 end:0x020cca98
+    .data start:0x020d6a90 end:0x020d6df4
+
+src/ui/assets_book/SubInhabitant.cpp:
+    complete
+    .text start:0x0208c5d4 end:0x0208c9e4
+    .data start:0x020d6df4 end:0x020d6ee0
+
+src/ui/assets_book/SubMine.cpp:
+    complete
+    .text start:0x0208c9e4 end:0x0208cf00
+    .rodata.after_strtold start:0x020cca98 end:0x020ccaac
+    .data start:0x020d6ee0 end:0x020d7080
+
+src/game/cooking/SubRecipe.cpp:
+    complete
+    .text start:0x0208cf00 end:0x0208d8f4
+    .data start:0x020d7080 end:0x020d72b8
+
+src/game/field/scene_camera.cpp:
+    complete
+    .text start:0x0208d8f4 end:0x0208e010
+    .rodata.after_strtold start:0x020ccaac end:0x020ccadc
+    .data start:0x020d72b8 end:0x020d72d4
+
+src/system/text/MessageManager.cpp:
+    complete
+    .text start:0x0208e010 end:0x0208e680
+    .data start:0x020d72d4 end:0x020d74e8
+    .bss start:0x0216b844 end:0x0216b854
+
+src/system/text/Msg.cpp:
+    complete
+    .text start:0x0208e680 end:0x0208f4d8
+    .data start:0x020d74e8 end:0x020d755c
+
+src/system/text/MsgCharacter.cpp:
+    complete
+    .text start:0x0208f4d8 end:0x0208ff1c
+    .rodata.after_strtold start:0x020ccadc end:0x020ccae4
+    .data start:0x020d755c end:0x020d771c
+
+src/system/text/MsgSelect.cpp:
+    complete
+    .text start:0x0208ff1c end:0x02090858
+    .data start:0x020d771c end:0x020d77e0
+
+src/system/text/text_window.cpp:
+    complete
+    .text start:0x02090858 end:0x02090bc8
+    .rodata.after_strtold start:0x020ccae4 end:0x020ccb44
+    .data start:0x020d77e0 end:0x020d7918
+
+src/game/field/door_open.cpp:
+    complete
+    .text start:0x02090bc8 end:0x020913d4
+
+src/game/npcs/npc_places.cpp:
+    complete
+    .text start:0x020913d4 end:0x0209149c
+    .rodata.after_strtold start:0x020ccb44 end:0x020ccc5c
+
+src/game/player/player_tool_swing.cpp:
+    complete
+    .text start:0x0209149c end:0x0209515c
+    .data start:0x020d7918 end:0x020d7950
+
+src/game/items/ItemDataBase.cpp:
+    complete
+    .text start:0x0209515c end:0x020955e8
+    .data start:0x020d7950 end:0x020d7a50
+
+src/game/development/BuildSchedule.cpp:
+    complete
+    .text start:0x02095754 end:0x02095bac
+    .rodata.after_strtold start:0x020ccc5c end:0x020ccc7c
+    .data start:0x020d7a50 end:0x020d7ab0
+
+src/game/development/build_schedule_stats.cpp:
+    complete
+    .text start:0x02095bac end:0x02095f98
+    .rodata.after_strtold start:0x020ccc7c end:0x020ccce8
+
+src/game/development/build_schedule_conditions.cpp:
+    complete
+    .text start:0x02095f98 end:0x02096480
+
+src/ui/name_entry/input_screen_ok.cpp:
+    complete
+    .text start:0x02096480 end:0x020966b8
+    .data start:0x020d7ab0 end:0x020d7b34
+
+src/ui/name_entry/input_screen_keyboard.cpp:
+    complete
+    .text start:0x020966b8 end:0x02096cc0
+    .data start:0x020d7b34 end:0x020d8164
+
+src/ui/name_entry/InputScreenDisp.cpp:
+    complete
+    .text start:0x02096cc0 end:0x02097690
+    .data start:0x020d8164 end:0x020d81c0
+
+src/ui/name_entry/input_screen_bg.cpp:
+    complete
+    .text start:0x02097690 end:0x02097808
+    .data start:0x020d81c0 end:0x020d8200
+
+src/ui/name_entry/InputScreen.cpp:
+    complete
+    .text start:0x02097808 end:0x02097db4
+    .data start:0x020d8200 end:0x020d830c
+
+src/ui/menu_widget.cpp:
+    complete
+    .text start:0x02097db4 end:0x0209804c
+    .data start:0x020d830c end:0x020d8330
+
+src/system/sprite/bitmap_to_tiles.cpp:
+    complete
+    .text start:0x0209804c end:0x02098224
+
+src/game/fishing/FishDataBase.cpp:
+    complete
+    .text start:0x02098224 end:0x0209869c
+    .data start:0x020d8330 end:0x020d8430
+
+src/game/milestones/pedometer_milestone_check.cpp:
+    complete
+    .text start:0x0209869c end:0x02098718
+    .rodata.after_strtold start:0x020ccce8 end:0x020ccd00
+
+src/game/milestones/shipping_milestone_check.cpp:
+    complete
+    .text start:0x02098718 end:0x020987e8
+    .rodata.after_strtold start:0x020ccd00 end:0x020ccd18
+
+src/game/milestones/fish_book_milestone_check.cpp:
+    complete
+    .text start:0x020987e8 end:0x0209887c
+    .rodata.after_strtold start:0x020ccd18 end:0x020ccd30
+
+src/game/milestones/offering_milestone_check.cpp:
+    complete
+    .text start:0x0209887c end:0x02098904
+    .rodata.after_strtold start:0x020ccd30 end:0x020ccd4c
+
+src/game/milestones/completion_checks.cpp:
+    complete
+    .text start:0x02098904 end:0x02098aac
+
+src/game/milestones/thrown_item_milestone_check.cpp:
+    complete
+    .text start:0x02098aac end:0x02098b34
+    .rodata.after_strtold start:0x020ccd4c end:0x020ccd68
+
+src/game/milestones/collapse_milestone_check.cpp:
+    complete
+    .text start:0x02098b34 end:0x02098bc4
+    .rodata.after_strtold start:0x020ccd68 end:0x020ccd84
+
+src/game/milestones/witch_princess_gift_milestone_check.cpp:
+    complete
+    .text start:0x02098bc4 end:0x02098c44
+    .rodata.after_strtold start:0x020ccd84 end:0x020ccda0
+
+src/game/player/player_collapse_handle.cpp:
+    complete
+    .text start:0x02098c44 end:0x02098d2c
+
+src/game/shops/ShopMain.cpp:
+    complete
+    .text start:0x02098d2c end:0x0209e630
+    .rodata.after_strtold start:0x020ccda0 end:0x020cce20
+    .data start:0x020d8430 end:0x020d98ec
+
+src/game/game_state/game_state_record_banks.cpp:
+    complete
+    .text start:0x0209e630 end:0x0209e8e4
+
+src/game/script/script_item_list.cpp:
+    complete
+    .text start:0x0209e8e4 end:0x0209ebb0
+    .data start:0x020d98ec end:0x020d994c
+
+src/game/animals/script_actor.cpp:
+    complete
+    .text start:0x0209ebb0 end:0x0209ec08
+    .data start:0x020d994c end:0x020d99b8
+
+src/system/save/save_data.cpp:
+    complete
+    .text start:0x0209ec08 end:0x0209f660
+    .rodata.after_strtold start:0x020cce20 end:0x020cce30
+    .data start:0x020d99b8 end:0x020d9a54
+    .bss start:0x0216b85c end:0x0216b878
+
+src/game/animals/pool_base.cpp:
+    complete
+    .text start:0x0209f660 end:0x0209f68c
+    .data start:0x020d9a54 end:0x020d9a64
+
+src/game/animals/script_actor_pool@0209f68c.cpp:
+    complete
+    .text start:0x0209f68c end:0x020a010c
+    .data start:0x020d9a64 end:0x020d9b20
+
+src/game/animals/script_actor_pool@020a010c.cpp:
+    complete
+    .text start:0x020a010c end:0x020a0114
+
+src/game/animals/script_actor_pool@020a0114.cpp:
+    complete
+    .text start:0x020a0114 end:0x020a01b0
+
+src/game/field/map_forage_tables.cpp:
+    complete
+    .text start:0x020a01b0 end:0x020a0590
+
+src/game/development/StructureData.cpp:
+    complete
+    .text start:0x020a0590 end:0x020a11f4
+    .rodata.after_strtold start:0x020cce30 end:0x020ccf7c
+    .data start:0x020d9b20 end:0x020d9c34
+    .bss start:0x0216b878 end:0x0216b8a0
+
+src/game/development/Structure.cpp:
+    complete
+    .text start:0x020a11f4 end:0x020a14c8
+    .data start:0x020d9c34 end:0x020d9cc0
+
+src/system/sprite/fade_overlay.cpp:
+    complete
+    .text start:0x020a14c8 end:0x020a17b0
+    .data start:0x020d9cc0 end:0x020d9d10
+    .bss start:0x0216b8a0 end:0x0216b8a4
+
+src/system/sprite/screen_fade.cpp:
+    complete
+    .text start:0x020a17b0 end:0x020a1a5c
+    .data start:0x020d9d10 end:0x020d9d48
+
+src/game/field/forage_manager.cpp:
+    complete
+    .text start:0x020a1a5c end:0x020a2458
+    .data start:0x020d9d48 end:0x020d9d68
+    .bss start:0x0216b8ac end:0x0216b8b8
+
+src/game/shops/ShopMainMenu.cpp:
+    complete
+    .text start:0x020a2458 end:0x020a324c
+    .rodata.after_strtold start:0x020ccf7c end:0x020ccf9c
+    .data start:0x020d9d68 end:0x020d9f1c
+
+src/game/shops/shop_enlarge_row.cpp:
+    complete
+    .text start:0x020a324c end:0x020a3774
+    .rodata.after_strtold start:0x020ccf9c end:0x020ccfa4
+    .data start:0x020d9f1c end:0x020d9fe0
+
+src/game/shops/shop_arrow_widget.cpp:
+    complete
+    .text start:0x020a3774 end:0x020a3b6c
+    .data start:0x020d9fe0 end:0x020da004
+
+src/game/shops/shop_button_widget.cpp:
+    complete
+    .text start:0x020a3b6c end:0x020a3f0c
+    .data start:0x020da004 end:0x020da028
+
+src/game/animals/animal_record.cpp:
+    complete
+    .text start:0x020a3f0c end:0x020a8034
+    .rodata.after_strtold start:0x020ccfa4 end:0x020cd11c
+    .init start:0x020c10bc end:0x020c1878
+    .ctor start:0x020ce65c end:0x020ce660
+    .data start:0x020da028 end:0x020da544
+    .bss start:0x0216b8b8 end:0x0216bd0c
+
+src/game/fishing/fish_catch.cpp:
+    complete
+    .text start:0x020a8034 end:0x020a8628
+    .rodata.after_strtold start:0x020cd11c end:0x020cd12c
+
+src/game/animals/script_idle_actor.cpp:
+    complete
+    .text start:0x020a8628 end:0x020a86cc
+    .data start:0x020da544 end:0x020da5b0
+
+src/ui/field/SubEvent.cpp:
+    complete
+    .text start:0x020a86cc end:0x020a8d80
+    .data start:0x020da5b0 end:0x020dab90
+
+src/game/animals/actor_shadow.cpp:
+    complete
+    .text start:0x020a8d80 end:0x020a9268
+    .data start:0x020dab90 end:0x020dac98
+
+src/game/animals/animal_actor.cpp:
+    complete
+    .text start:0x020a9268 end:0x020aa060
+    .rodata.after_strtold start:0x020cd12c end:0x020cda2c
+    .data start:0x020dac98 end:0x020dad04
+
+src/game/script/Properties.cpp:
+    complete
+    .text start:0x020aa060 end:0x020aa578
+    .data start:0x020dad04 end:0x020dadc0
+
+src/game/animals/wild_dog_actor.cpp:
+    complete
+    .text start:0x020aa578 end:0x020aa8b4
+    .data start:0x020dadc0 end:0x020dae3c
+
+src/ui/title/Staffroll.cpp:
+    complete
+    .text start:0x020aa8b4 end:0x020aaecc
+    .rodata.after_strtold start:0x020cda2c end:0x020cda44
+    .data start:0x020dae3c end:0x020daf8c
+
+src/game/animals/wild_dog_target_pool@020aaecc.cpp:
+    complete
+    .text start:0x020aaecc end:0x020ab3a8
+    .data start:0x020daf8c end:0x020db048
+
+src/ui/diary/Diary.cpp:
+    complete
+    .text start:0x020ab3a8 end:0x020aca40
+    .rodata.after_strtold start:0x020cda44 end:0x020cda58
+    .data start:0x020db048 end:0x020db490
+    .bss start:0x0216bd0c end:0x0216bd14
+
+src/game/animals/dog_actor_base.cpp:
+    complete
+    .text start:0x020aca40 end:0x020acd34
+    .data start:0x020db490 end:0x020db560
+
+src/ui/diary/diary_return_button.cpp:
+    complete
+    .text start:0x020acd34 end:0x020acf00
+    .data start:0x020db560 end:0x020db584
+
+src/ui/diary/DiaryButton.cpp:
+    complete
+    .text start:0x020acf00 end:0x020ad390
+    .rodata.after_strtold start:0x020cda58 end:0x020cda84
+    .data start:0x020db584 end:0x020db64c
+
+src/ui/diary/DiaryLabel.cpp:
+    complete
+    .text start:0x020ad390 end:0x020ade24
+    .data start:0x020db64c end:0x020db770
+
+src/game/animals/dog_actor.cpp:
+    complete
+    .text start:0x020ade24 end:0x020ae484
+    .data start:0x020db770 end:0x020db7ec
+
+src/ui/diary/diary_message_row.cpp:
+    complete
+    .text start:0x020ae484 end:0x020ae6c0
+    .data start:0x020db7ec end:0x020db85c
+
+src/game/minigames/minigame_scene.cpp:
+    complete
+    .text start:0x020ae6c0 end:0x020aec20
+    .rodata.after_strtold start:0x020cda84 end:0x020cda9c
+    .data start:0x020db85c end:0x020db878
+
+src/game/field/map3d_object_rules.cpp:
+    complete
+    .text start:0x020aec20 end:0x020b06c4
+
+src/system/objects/object_pool_list@020b06c4.cpp:
+    complete
+    .text start:0x020b06c4 end:0x020b0b6c
+    .data start:0x020db878 end:0x020db8d8
+
+src/system/objects/object_pool_list@020b0b6c.cpp:
+    complete
+    .text start:0x020b0b6c end:0x020b0be0
+
+src/system/objects/object_pool_list@020b0be0.cpp:
+    complete
+    .text start:0x020b0be0 end:0x020b0bf8
+
+src/game/wifi/RankingDisp.cpp:
+    complete
+    .text start:0x020b0bf8 end:0x020b37f4
+    .rodata.after_strtold start:0x020cda9c end:0x020cdbc4
+    .data start:0x020db8d8 end:0x020dc78c
+    .bss start:0x0216bd14 end:0x0216bd1c
+
+src/game/mines/mine_tables.cpp:
+    complete
+    .text start:0x020b37f4 end:0x020b40c4
+    .rodata.after_strtold start:0x020cdbc4 end:0x020cdc2c
+    .data start:0x020dc78c end:0x020dc91c
+    .bss start:0x0216bd1c end:0x0216bd2c
+
+src/game/minigames/nadenade_minigame.cpp:
+    complete
+    .text start:0x020b40c4 end:0x020b44f8
+    .rodata.after_strtold start:0x020cdc2c end:0x020cdce8
+    .data start:0x020dc91c end:0x020dcaa0
+
+src/game/minigames/cow_minigame.cpp:
+    complete
+    .text start:0x020b44f8 end:0x020b49a4
+    .rodata.after_strtold start:0x020cdce8 end:0x020cdda0
+    .data start:0x020dcaa0 end:0x020dcc08
+
+src/ui/diary/SubDiary.cpp:
+    complete
+    .text start:0x020b49a4 end:0x020b58a4
+    .rodata.after_strtold start:0x020cdda0 end:0x020cddc8
+    .data start:0x020dcc08 end:0x020dcf2c
+
+src/game/minigames/words_node.cpp:
+    complete
+    .text start:0x020b58a4 end:0x020b5d8c
+    .data start:0x020dcf2c end:0x020dcf4c
+
+src/game/npcs/ActionPattern.cpp:
+    complete
+    .text start:0x020b5d8c end:0x020b5f0c
+    .rodata.after_strtold start:0x020cddc8 end:0x020cdde8
+    .data start:0x020dcf4c end:0x020dcf7c
+
+src/game/minigames/SubSheep.cpp:
+    complete
+    .text start:0x020b5f0c end:0x020b6a54
+    .rodata.after_strtold start:0x020cdde8 end:0x020cdf00
+    .data start:0x020dcf7c end:0x020dd514
+
+src/game/npcs/npc_schedule_follower.cpp:
+    complete
+    .text start:0x020b6a54 end:0x020b6f14
+    .rodata.after_strtold start:0x020cdf00 end:0x020cdf10
+    .data start:0x020dd514 end:0x020dd530
+
+src/game/npcs/npc_goto.cpp:
+    complete
+    .text start:0x020b6f14 end:0x020b728c
+    .data start:0x020dd530 end:0x020dd54c
+
+src/ui/name_entry/SubNameBirth.cpp:
+    complete
+    .text start:0x020b728c end:0x020b7a00
+    .rodata.after_strtold start:0x020cdf10 end:0x020ce028
+    .data start:0x020dd54c end:0x020ddbe8
+
+src/game/npcs/npc_action_pattern_walker.cpp:
+    complete
+    .text start:0x020b7a00 end:0x020b7d5c
+    .data start:0x020ddbe8 end:0x020ddc04
+
+src/game/shops/shop_panel.cpp:
+    complete
+    .text start:0x020b7d5c end:0x020b895c
+    .data start:0x020ddc04 end:0x020ddc14
+
+src/ui/field/SubTutorial.cpp:
+    complete
+    .text start:0x020b895c end:0x020b8bb8
+    .data start:0x020ddc14 end:0x020de0d0
+
+src/game/minigames/SubCow.cpp:
+    complete
+    .text start:0x020b8bb8 end:0x020b98e0
+    .rodata.after_strtold start:0x020ce028 end:0x020ce078
+    .data start:0x020de0d0 end:0x020de6c0
+    .bss start:0x0216bd2c end:0x0216bd34
+
+src/game/field/summit_sky.cpp:
+    complete
+    .text start:0x020b98e0 end:0x020b9d5c
+    .data start:0x020de6c0 end:0x020de830
+
+src/ui/title/OpeningScreen.cpp:
+    complete
+    .text start:0x020b9d5c end:0x020b9f2c
+    .data start:0x020de830 end:0x020de904
+
+src/game/animals/critter.cpp:
+    complete
+    .text start:0x020b9f2c end:0x020baa00
+    .rodata.after_strtold start:0x020ce078 end:0x020ce0a8
+    .data start:0x020de904 end:0x020debf4
+
+src/game/npcs/npc_model.cpp:
+    complete
+    .text start:0x020baa00 end:0x020bab80
+    .rodata.after_strtold start:0x020ce0a8 end:0x020ce378
+    .data start:0x020debf4 end:0x020df57c
+    .bss start:0x0216bd34 end:0x0216bd44
+
+src/game/field/triangle_collision@020ce378.cpp:
+    complete
+    .rodata.after_strtold start:0x020ce378 end:0x020ce398
+
+src/game/animals/Egg.cpp:
+    complete
+    .text start:0x020bab80 end:0x020bae74
+    .rodata.after_strtold start:0x020ce398 end:0x020ce3bc
+    .data start:0x020df57c end:0x020df5f0
+
+src/game/npcs/npc_walk_behavior.cpp:
+    complete
+    .text start:0x020bae74 end:0x020bb054
+    .data start:0x020df5f0 end:0x020df60c
+
+src/game/animals/egg_record.cpp:
+    complete
+    .text start:0x020bb054 end:0x020bb208
+    .rodata.after_strtold start:0x020ce3bc end:0x020ce3c8
+
+src/game/game_state/records_object.cpp:
+    complete
+    .text start:0x020bb208 end:0x020bbd9c
+    .rodata.after_strtold start:0x020ce3c8 end:0x020ce52c
+    .data start:0x020df60c end:0x020df62c
+
+src/game/game_state/game_state_item_storage.cpp:
+    complete
+    .text start:0x020bbd9c end:0x020bca5c
+    .rodata.after_strtold start:0x020ce52c end:0x020ce574
+
+src/ui/field/MiniMap.cpp:
+    complete
+    .text start:0x020bca5c end:0x020be794
+    .rodata.after_strtold start:0x020ce574 end:0x020ce608
+    .data start:0x020df62c end:0x020dfa1c
+    .init start:0x020c1878 end:0x020c18b0
+    .ctor start:0x020ce660 end:0x020ce664
+    .bss start:0x0216bd44 end:0x0216bd70
+
+src/game/field/tool_range_grid.cpp:
+    complete
+    .text start:0x020be794 end:0x020bf068
+    .data start:0x020dfa1c end:0x020dfa80
+
+src/ui/title/language_back.cpp:
+    complete
+    .text start:0x020bf068 end:0x020bf548
+    .rodata.after_strtold start:0x020ce608 end:0x020ce610
+    .data start:0x020dfa80 end:0x020dfbec
+
+src/ui/title/LanguageLabel.cpp:
+    complete
+    .text start:0x020bf548 end:0x020bf750
+    .rodata.after_strtold start:0x020ce610 end:0x020ce638
+    .data start:0x020dfbec end:0x020dfc28
+
+src/ui/title/LanguageMain.cpp:
+    complete
+    .text start:0x020bf750 end:0x020bfae0
+    .data start:0x020dfc28 end:0x020dfcb8
+
+src/ui/title/LanguageWindow.cpp:
+    complete
+    .text start:0x020bfae0 end:0x020bfeb4
+    .data start:0x020dfcb8 end:0x020dff38
+
+src/ui/title/LanguageButton.cpp:
+    complete
+    .text start:0x020bfeb4 end:0x020c028c
+    .data start:0x020dff38 end:0x020e004c
+
+src/lib/nitro/cp_context.c:
+    complete
+    .text start:0x02021900 end:0x0202197c
+
+src/lib/nitro/VEC_Mag.c:
+    complete
+    .text start:0x020165bc end:0x0201661c
+
+src/lib/nitro/VEC_Normalize.c:
+    complete
+    .text start:0x0201661c end:0x02016734
+
+src/lib/nitro/VEC_MultAdd.c:
+    complete
+    .text start:0x02016734 end:0x02016790
+
+src/lib/nitro/MATH_CountPopulation.c:
+    complete
+    .text start:0x0202dab0 end:0x0202daf4
+
+src/lib/nitro/OS_GetDTCMAddress.c:
+    complete
+    .text start:0x0201b7bc end:0x0201b7d0
+
+src/lib/nitro/GX_SendFifo48B.c:
+    complete
+    .text start:0x020199dc end:0x02019a00
+
+src/lib/nitro/GX_SendFifo64B.c:
+    complete
+    .text start:0x02019a00 end:0x02019a1c
+
+src/lib/nitro/os/os_reset@0201c0e4.c:
+    complete
+    .text start:0x0201c0e4 end:0x0201c254
+    .bss start:0x020e9844 end:0x020e9848
+
+src/lib/nitro/mi/mi_dma@0201c4b4.c:
+    complete
+    .text start:0x0201c4b4 end:0x0201c928
+
+src/lib/nitro/os/os_irqHandler@02019a1c.c:
+    complete
+    .text start:0x02019a1c end:0x02019a90
+
+src/lib/runtime/semihosted_console_io/__write_console.c:
+    complete
+    .text start:0x02039344 end:0x02039378
+
+src/system/filesystem/xbb_name_hash.cpp:
+    complete
+    .text start:0x02058270 end:0x020582d4
+
+src/game/field/scene_request.cpp:
+    complete
+    .text start:0x020863f4 end:0x02087444
+    .data start:0x020d51a4 end:0x020d51c0
+    .bss start:0x0216b834 end:0x0216b844
+
+src/lib/nitro/DGTi_hash2_arm4_small.s:
+    complete
+    .text start:0x0202166c end:0x02021900
+
+src/game/script/min_u32.cpp:
+    complete
+    .text start:0x02043b7c end:0x02043b90
+
+src/lib/runtime/semihosted_console_io/sys_exit.c:
+    complete
+    .text start:0x020392e4 end:0x020392f4
+
+src/lib/runtime/semihosted_console_io/sys_writec.c:
+    complete
+    .text start:0x020392bc end:0x020392d0
+
+src/lib/runtime/semihosted_console_io/sys_readc.c:
+    complete
+    .text start:0x020392d0 end:0x020392e4
+
+src/lib/runtime/semihosted_console_io/__read_console.c:
+    complete
+    .text start:0x020392f4 end:0x02039344
+
+src/system/math/triangle_test.cpp:
+    complete
+    .text start:0x020955e8 end:0x02095754
+
+src/ui/title/LicenseLogo.cpp:
+    complete
+    .text start:0x020c028c end:0x020c0524
+    .data start:0x020e004c end:0x020e014c
+
+src/ui/title/NATLogo.cpp:
+    complete
+    .text start:0x020c0524 end:0x020c0788
+    .data start:0x020e014c end:0x020e0244
+
+src/system/math/random.cpp:
+    complete
+    .text start:0x02049b90 end:0x02049c84
+    .data start:0x020d02f0 end:0x020d02f4

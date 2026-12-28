@@ -1,0 +1,262 @@
+common/nns_include_ioh/nnsys/g3d/binres/res_struct_accessor_inline.h
+  from include/nnsys/g3d/binres/res_struct_accessor_inline.h
+  + /* res_struct_accessor_inline.h as IoH's older NitroSystem had it: the vendored 071126 copy without the resource
+  +  * accessors' NULL / range checks (NNS_G3dGetResDataByIdx, NNS_G3dGetNodeInfo, NNS_G3dGetMat, NNS_G3dGetShp and the
+  +  * node / material / shape ...DataByIdx). IoH's g3d/sbc.c compiles to retail's bytes with it. */
+  = 1-27
+  +     NNS_G3D_ASSERT(idx < dict->numEntry);
+  = 14 indent 4 spaces
+  +
+  = 15 indent 4 spaces
+  = 32 indent 4 spaces
+  = 36-161
+  = 163 indent 4 spaces
+  = 166-182
+  = 184 indent 4 spaces
+  = 187-193
+  = 195 indent 4 spaces
+  = 198-277
+  = 279 indent 4 spaces
+  = 208 indent 4 spaces
+  = 282 indent 4 spaces
+  = 287-293
+  = 295 indent 4 spaces
+  = 208 indent 4 spaces
+  = 298 indent 4 spaces
+  = 303-309
+  = 311 indent 4 spaces
+  = 208 indent 4 spaces
+  = 314 indent 4 spaces
+  = 319-421
+
+src/lib/nns/NNS_G3dGetResDictIdxByName.cpp
+  from libraries/g3d/src/binres/res_struct_accessor.c
+  + /* NitroSystem G3D binres/res_struct_accessor.c, NNS_G3dGetResDictIdxByName, as the older G3D IoH links: no NULL
+  +  * `name` check, and its NNS_G3dGetResNameByIdx inline has no NULL or range check. The rest of the file
+  +  * (NNS_G3dGetMdlSet, NNS_G3dGetTex) is the current version: src/lib/nns/g3d/binres/res_struct_accessor.c. */
+  = 1
+  + #include "common/g3d_res_inline_old.hpp"
+  = 2
+  + extern "C" int NNS_G3dGetResDictIdxByName(const NNSG3dResDict *dict, const NNSG3dResName *name)
+  + {
+  = 10-11
+  +         const NNSG3dResName *n;
+  = 13-18
+  +             n = res_name_by_idx(dict, idx);
+  +             if (n->val[0] == v0 && n->val[1] == v1 && n->val[2] == v2 && n->val[3] == v3) {
+  = 78-81
+  +         const NNSG3dResName *n;
+  +         const NNSG3dResDictTreeNode *treeBase;
+  +         const NNSG3dResDictTreeNode *p, *x;
+  = 31-38
+  +                 x = treeBase +
+  +                     *(&x->idxLeft + ((name->val[x->refBit >> 5] >> (x->refBit & 31)) & 1));
+  = 42-43
+  +             n = res_name_by_idx(dict, x->idxEntry);
+  +
+  +             if (n->val[0] == name->val[0] && n->val[1] == name->val[1] &&
+  +                 n->val[2] == name->val[2] && n->val[3] == name->val[3]) {
+  = 104-109
+
+src/lib/nns/fnd/expheap.c
+  from libraries/fnd/src/expheap.c
+
+src/lib/nns/fnd/frameheap.c
+  from libraries/fnd/src/frameheap.c
+
+src/lib/nns/fnd/heapcommon.c
+  from libraries/fnd/src/heapcommon.c
+
+src/lib/nns/fnd/list.c
+  from libraries/fnd/src/list.c
+
+src/lib/nns/g2d/g2d_Animation.c
+  from libraries/g2d/src/g2d_Animation.c
+
+src/lib/nns/g2d/g2d_CellAnimation.c
+  from libraries/g2d/src/g2d_CellAnimation.c
+
+src/lib/nns/g2d/g2d_CellTransferManager.c
+  from libraries/g2d/src/g2d_CellTransferManager.c
+
+src/lib/nns/g2d/g2d_CharCanvas.c
+  from libraries/g2d/src/g2d_CharCanvas.c
+
+src/lib/nns/g2d/g2d_Font.c
+  from libraries/g2d/src/g2d_Font.c
+
+src/lib/nns/g2d/g2d_Image.c
+  from libraries/g2d/src/g2d_Image.c
+
+src/lib/nns/g2d/g2d_OamSoftwareSpriteDraw.c
+  from libraries/g2d/src/g2d_OamSoftwareSpriteDraw.c
+
+src/lib/nns/g2d/g2d_PaletteTable.c
+  from libraries/g2d/src/g2d_PaletteTable.c
+
+src/lib/nns/g2d/g2d_Renderer.c
+  from libraries/g2d/src/g2d_Renderer.c
+
+src/lib/nns/g2d/g2d_RendererCore.c
+  from libraries/g2d/src/g2d_RendererCore.c
+
+src/lib/nns/g2d/g2d_SRTControl.c
+  from libraries/g2d/src/g2d_SRTControl.c
+
+src/lib/nns/g2d/g2d_TextCanvas.c
+  from libraries/g2d/src/g2d_TextCanvas.c
+
+src/lib/nns/g2d/internal/g2di_BitReader.c
+  from libraries/g2d/src/internal/g2di_BitReader.c
+
+src/lib/nns/g2d/internal/g2di_Mtx32.c
+  from libraries/g2d/src/internal/g2di_Mtx32.c
+
+src/lib/nns/g2d/load/g2d_Load.c
+  from libraries/g2d/src/load/g2d_Load.c
+
+src/lib/nns/g2d/load/g2d_NAN_load.c
+  from libraries/g2d/src/load/g2d_NAN_load.c
+
+src/lib/nns/g2d/load/g2d_NCG_load.c
+  from libraries/g2d/src/load/g2d_NCG_load.c
+
+src/lib/nns/g2d/load/g2d_NCL_load.c
+  from libraries/g2d/src/load/g2d_NCL_load.c
+
+src/lib/nns/g2d/load/g2d_NFT_load.c
+  from libraries/g2d/src/load/g2d_NFT_load.c
+
+src/lib/nns/g2d/load/g2d_NOB_load.c
+  from libraries/g2d/src/load/g2d_NOB_load.c
+
+src/lib/nns/g3d/anm/nsbca.c
+  from libraries/g3d/src/anm/nsbca.c
+  + /* IoH's revision of NitroSystem g3d/anm/nsbca.c, older than the vendored 071126 file: where getRotData_ and
+  +  * getRotDataEx_ take a single key frame and getRotDataByIdx_ reports no cross product, the 071126 version adds an
+  +  * else branch that normalizes row 2 (G3D_NORMALIZE_ROT_MTX); IoH's has no such branch. Otherwise the vendored file as
+  +  * it is. Reconstructed from retail (src/lib/nns/IMPORT.md). */
+  = 1-1026
+  = 1031-1073
+  = 1078-1222
+
+src/lib/nns/g3d/anm/nsbva.c
+  from libraries/g3d/src/anm/nsbva.c
+
+src/lib/nns/g3d/binres/res_struct_accessor.c
+  from libraries/g3d/src/binres/res_struct_accessor.c
+
+src/lib/nns/g3d/cgtool/3dsmax.c
+  from libraries/g3d/src/cgtool/3dsmax.c
+
+src/lib/nns/g3d/cgtool/basic.c
+  from libraries/g3d/src/cgtool/basic.c
+
+src/lib/nns/g3d/cgtool/maya.c
+  from libraries/g3d/src/cgtool/maya.c
+
+src/lib/nns/g3d/cgtool/si3d.c
+  from libraries/g3d/src/cgtool/si3d.c
+
+src/lib/nns/g3d/cgtool/xsi.c
+  from libraries/g3d/src/cgtool/xsi.c
+
+src/lib/nns/g3d/gecom.c
+  from libraries/g3d/src/gecom.c
+
+src/lib/nns/g3d/sbc.c
+  from libraries/g3d/src/sbc.c
+
+src/lib/nns/gfd/VramTransferMan/gfd_VramTransferManager.c
+  from libraries/gfd/src/VramTransferMan/gfd_VramTransferManager.c
+
+src/lib/nns/snd/capture.c
+  from libraries/snd/src/capture.c
+
+src/lib/nns/snd/fader.c
+  from libraries/snd/src/fader.c
+
+src/lib/nns/snd/heap.c
+  from libraries/snd/src/heap.c
+
+src/lib/nns/snd/main.c
+  from libraries/snd/src/main.c
+
+src/lib/nns/snd/resource_mgr.c
+  from libraries/snd/src/resource_mgr.c
+
+src/lib/nns/snd/seqdata.c
+  from libraries/snd/src/seqdata.c
+
+src/lib/nns/snd/sndarc_loader.c
+  from libraries/snd/src/sndarc_loader.c
+
+src/lib/nns/snd/sndarc_player.c
+  from libraries/snd/src/sndarc_player.c
+
+src/lib/nns/snd/stream.c
+  from libraries/snd/src/stream.c
+
+src/lib/nns_ioh/g2d/g2d_OAM.c
+  from libraries/g2d/src/g2d_OAM.c
+  + /* IoH's revision of NitroSystem g2d/g2d_OAM.c, older than the vendored 071126 file (src/lib/nns/g2d/): DoReserveArea_
+  +  * fills (to - from) halfwords of the reservation table where 071126 fills (to - from + 1)
+  +  * (NNS_G2dGetNewManagerInstance, retail: `sub r4, r2, r1` ... `lsl r2, r4, #1` into MI_CpuFill16). Otherwise the
+  +  * vendored file as it is (src/lib/nns/IMPORT.md). */
+  = 1-150
+  +     MI_CpuFill16(pResvTblHead + from, ownerGUID, sizeof(u16) * (u32)(to - from));
+  = 152-845
+
+src/lib/nns_ioh/gfd/VramManager/gfd_LinkedListPlttVramMan.c
+  from libraries/gfd/src/VramManager/gfd_LinkedListPlttVramMan.c
+  + /* IoH's revision of NitroSystem gfd/VramManager/gfd_LinkedListPlttVramMan.c, older than the vendored 071126 file
+  +  * (src/lib/nns/gfd/VramManager/): NNS_GfdResetLnkPlttVramState ends without the NNSi_GfdMergeAllFreeBlocks call, as
+  +  * in Pokemon Ranger: Shadows of Almia's decomp (Kuruyia/pokeranger2, NitroSystem_patch/0003). Otherwise the vendored
+  +  * file as it is (src/lib/nns/IMPORT.md). */
+  = 1-145
+  + }
+
+src/lib/nns_ioh/gfd/VramManager/gfd_LinkedListTexVramMan.c
+  from libraries/gfd/src/VramManager/gfd_LinkedListTexVramMan.c
+  + /* IoH's revision of NitroSystem gfd/VramManager/gfd_LinkedListTexVramMan.c, older than the vendored 071126 file
+  +  * (src/lib/nns/gfd/VramManager/): NNS_GfdResetLnkTexVramState ends without the two NNSi_GfdMergeAllFreeBlocks calls,
+  +  * as in Pokemon Ranger: Shadows of Almia's decomp (Kuruyia/pokeranger2, NitroSystem_patch/0003). Otherwise the
+  +  * vendored file as it is (src/lib/nns/IMPORT.md). */
+  = 1-269
+  + }
+
+src/lib/nns_ioh/gfd/VramManager/gfdi_LinkedListVramMan_Common.c
+  from libraries/gfd/src/VramManager/gfdi_LinkedListVramMan_Common.c
+  + /* IoH's revision of NitroSystem gfd/VramManager/gfdi_LinkedListVramMan_Common.c, older than the vendored 071126 file
+  +  * (src/lib/nns/gfd/VramManager/): NNSi_GfdFreeLnkVram merges the freed region with its free neighbors in its own
+  +  * loop, reading the region through a pointer and writing the merged bounds to a second region, instead of calling
+  +  * TryToMergeBlockRegion_ (in retail no TryToMergeBlockRegion_ or NNSi_GfdMergeAllFreeBlocks is linked and the Reset
+  +  * functions do not call it). The name newRegion is ours. Pokemon Ranger: Shadows of Almia's decomp
+  +  * (Kuruyia/pokeranger2, NitroSystem_patch/0004) reconstructs the same loop for its 2008 NitroSystem. Otherwise the
+  +  * vendored file as it is (src/lib/nns/IMPORT.md). */
+  = 1-316
+  +                 NNSiGfdLnkMemRegion * pRegion = &region;
+  +                 NNSiGfdLnkMemRegion newRegion = *pRegion;
+  = 109 indent 16 spaces
+  = 110 indent 16 spaces
+  +
+  = 113 indent 16 spaces
+  = 114 indent 20 spaces
+  = 115
+  = 116 indent 20 spaces
+  +                         newRegion.end = GetBlockEndAddr_(pCursor);
+  = 118 indent 24 spaces
+  = 119 indent 24 spaces
+  +                     }
+  +
+  = 123 indent 20 spaces
+  +                         newRegion.start = pCursor->addr;
+  = 118 indent 24 spaces
+  = 119 indent 24 spaces
+  +                     }
+  +
+  = 130 indent 20 spaces
+  = 327-328
+  = 319-323
+  +                         InitBlockFromRegion_(pNewFreeBlk, &newRegion);
+  = 325-333

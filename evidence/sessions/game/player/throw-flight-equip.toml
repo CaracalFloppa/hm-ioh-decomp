@@ -1,0 +1,53 @@
+# The one selection change that is not tested against the player being busy: a release of a slot's button or stylus
+# (PlayerUser::slot_key_release, touch_release_handler's PLAYER_TAP_SLOT_TOUCH) picks a tool-equip item (a tool, a potion
+# or seeds, stack_uses_tool_equip) with PLAYER_EXEC_EQUIP and no busy test. Its press must still find the
+# player free (slot_key_press, touch_press_handler), and after a throw none does: slot B holds 99 Turnip Seeds,
+# and B pressed on the throw's release frame (the release's mode skips the keys), on the frame after it (the throw has
+# made the player busy) or slot B tapped on the frame after leaves slot A selected, so a feeder's return can only land
+# on the stack the item came from. Free again, the same button picks the seeds.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/player/PlayerUser.cpp", "src/game/player/player_base.cpp", "src/game/items/Item.cpp"]
+
+steps = [
+    "step 120",
+    # past the first round number of things thrown away, so the Witch Princess does not congratulate him
+    "call GameState::stat_set GAME_STATE {STAT_THROWN_ITEM_RANK:x} 1",
+    "call GameState::stat_set GAME_STATE {STAT_ITEMS_THROWN:x} 20",
+    "write GAME_STATE+0x294+12 bytes:00000000646464004f000400",
+    "write GAME_STATE+0x294+24 bytes:00000000646464000d006300",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "key A settle=120",
+    "expect GAME_STATE+0x1F74:1 == 1",
+    "touch 128 63 held=10 settle=0",
+    "touch 110 55 held=3 settle=0",
+    "touch 90 45 held=3 settle=0",
+    "touch 60 35 held=10 settle=0",
+    "key B held=4 settle=60",
+    "expect GAME_STATE+0x1F74:1 == 1",
+    "expect GAME_STATE+0x294+22:2 == 3",
+    "step 120",
+    "call Player::action_busy [FIELD+0x7A4] -> == 0",
+    "touch 128 63 held=10 settle=0",
+    "touch 110 55 held=3 settle=0",
+    "touch 90 45 held=3 settle=0",
+    "touch 60 35 held=10 settle=1",
+    "key B held=4 settle=60",
+    "expect GAME_STATE+0x1F74:1 == 1",
+    "expect GAME_STATE+0x294+22:2 == 2",
+    "step 120",
+    "call Player::action_busy [FIELD+0x7A4] -> == 0",
+    "touch 128 63 held=10 settle=0",
+    "touch 110 55 held=3 settle=0",
+    "touch 90 45 held=3 settle=0",
+    "touch 60 35 held=10 settle=1",
+    "touch 38 170 held=4 settle=60",
+    "expect GAME_STATE+0x1F74:1 == 1",
+    "expect GAME_STATE+0x294+22:2 == 1",
+    "expect GAME_STATE+0x294+34:2 == 99",
+    "step 120",
+    "call Player::action_busy [FIELD+0x7A4] -> == 0",
+    "key B held=4 settle=60",
+    "expect GAME_STATE+0x1F74:1 == 2",
+    "expect GAME_STATE+0x294+32:2 == 0x0d",
+]

@@ -1,0 +1,14 @@
+src/lib/wifi/nitro-wifi/libraries/ssl/src/biginteger.c
+  from libraries/ssl/src/biginteger.c
+
+src/lib/wifi/nitro-wifi/libraries/ssl/src/md5.c
+  from libraries/ssl/src/md5.c
+
+src/lib/wifi/nitro-wifi/libraries/ssl/src/rc4.c
+  from libraries/ssl/src/rc4.c
+
+src/lib/wifi/nitro-wifi/libraries/ssl/src/sha1.c
+  from libraries/ssl/src/sha1.c
+
+src/lib/wifi/nitro-wifi/libraries/ssl/src/ssl.c
+  from libraries/ssl/src/ssl.c

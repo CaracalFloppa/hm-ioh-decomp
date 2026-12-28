@@ -1,0 +1,34 @@
+# "Sell Item I'm Holding" at the general store (Script.bin 818): two Turnips from the selected toolbar slot. The question
+# names them and their price; after "Sell." the money has gone up by it, and the slot is empty and no longer selected.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/script/field_scene_commands.cpp", "src/system/text/MsgSelect.cpp"]
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0x294+12 bytes:00000000646464002a000200",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "key A settle=120",
+    "expect GAME_STATE+0xBC:2 == 2",
+    "expect GAME_STATE+0x64 == 314159",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SHOP_SCRIPT_CHEN} 0 0 0 0 0 0 0",
+    "step 300",
+    # Through the greeting to the menu, then its third choice.
+    "touch 128 96 settle=300",
+    { each = "x y settle", do = [
+        "touch {x} {y} settle={settle}",
+    ], rows = [
+        "128 176 60 | 128 176 60 | 128 176 60 | 128 176 60 | 128 176 60 | 128 176 60 | 128 176 60 | 128 176 60 | 128 176 60",
+        "128 176 60 | 128 176 60 | 128 176 60 | 128 176 60 | 128 176 60 | 128 176 60 | 128 176 60 | 128 176 60 | 128 176 60",
+        "128 176 60 | 100 155 60 | 100 155 200",
+    ] },
+    "shot x1-deal",
+    "fingerprint x1-deal",
+    "touch 128 108 settle=200",
+    "shot x2-sold",
+    "fingerprint x2-sold",
+    "expect GAME_STATE+0x64 == 314231",
+    "expect GAME_STATE+0x294+20:2 == 0xffff",
+    "expect GAME_STATE+0x294+22:2 == 0",
+    "expect GAME_STATE+0x1F74:1 == 0xff",
+]

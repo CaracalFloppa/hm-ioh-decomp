@@ -1,0 +1,654 @@
+    .text       start:0x021a72c0 end:0x021f54b4 kind:code align:32
+    .rodata     start:0x021f54b4 end:0x021f5918 kind:rodata align:4
+    .ctor       start:0x021f5918 end:0x021f5918 kind:rodata align:4
+    .data       start:0x021f5920 end:0x021fb6a0 kind:data align:32
+    .bss        start:0x021fb6a0 end:0x021feac0 kind:bss align:32
+
+src/lib/wifi/nitro-wifi/libraries/cps/src/network.c:
+    complete
+    .text start:0x021a72c0 end:0x021abf1c
+    .data start:0x021f5920 end:0x021f5944
+    .bss start:0x021fb6a0 end:0x021fcee0
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_startup.c:
+    complete
+    .text start:0x021abf1c end:0x021ac190
+    .data start:0x021f5944 end:0x021f5948
+    .bss start:0x021fcee0 end:0x021fcf20
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_command.c:
+    complete
+    .text start:0x021ac190 end:0x021ac4c4
+    .bss start:0x021fcf20 end:0x021fcf44
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_create.c:
+    complete
+    .text start:0x021ac4c4 end:0x021ac81c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_bind.c:
+    complete
+    .text start:0x021ac81c end:0x021aca50
+    .data start:0x021f5948 end:0x021f594c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_read.c:
+    complete
+    .text start:0x021aca50 end:0x021ad2b0
+    .bss start:0x021fcf44 end:0x021fcf4c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_write.c:
+    complete
+    .text start:0x021ad2b0 end:0x021ad950
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_shutdown.c:
+    complete
+    .text start:0x021ad950 end:0x021ada2c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_close.c:
+    complete
+    .text start:0x021ada2c end:0x021adda4
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_cleanup.c:
+    complete
+    .text start:0x021adda4 end:0x021adf6c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_resolve.c:
+    complete
+    .text start:0x021adf6c end:0x021ae104
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_poll.c:
+    complete
+    .text start:0x021ae104 end:0x021ae21c
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_misc.c:
+    complete
+    .text start:0x021ae21c end:0x021ae228
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_list.c:
+    complete
+    .text start:0x021ae228 end:0x021ae338
+    .bss start:0x021fcf4c end:0x021fcf54
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/socl_const.c:
+    complete
+    .data start:0x021f594c end:0x021f5994
+
+src/lib/wifi/nitro-wifi/libraries/soc/src/soc.c:
+    complete
+    .text start:0x021ae338 end:0x021aeb58
+    .data start:0x021f5994 end:0x021f59a0
+    .bss start:0x021fcf54 end:0x021fd0e0
+
+src/lib/wifi/nitro-wifi/libraries/ssl/src/ssl.c:
+    complete
+    .text start:0x021aeb58 end:0x021b1ccc
+    .rodata start:0x021f54b4 end:0x021f54bc
+    .data start:0x021f59a0 end:0x021f5a10
+    .bss start:0x021fd0e0 end:0x021fd26c
+
+src/lib/wifi/nitro-wifi/libraries/ssl/src/md5.c:
+    complete
+    .text start:0x021b1ccc end:0x021b2280
+    .data start:0x021f5a10 end:0x021f5b90
+
+src/lib/wifi/nitro-wifi/libraries/ssl/src/sha1.c:
+    complete
+    .text start:0x021b2280 end:0x021b2b7c
+    .data start:0x021f5b90 end:0x021f5bd0
+
+src/lib/wifi/nitro-wifi/libraries/ssl/src/rc4.c:
+    complete
+    .text start:0x021b2b7c end:0x021b2c5c
+
+src/lib/wifi/nitro-wifi/libraries/ssl/src/biginteger.c:
+    complete
+    .text start:0x021b2c5c end:0x021b3aa8
+
+src/lib/wifi/nitro-wifi/libraries/stubs/md5/src/dummy_md5.c:
+    complete
+    .text start:0x021b3aa8 end:0x021b3acc
+
+src/lib/wifi/nitro-wifi/libraries/wcm/src/system.c:
+    complete
+    .text start:0x021b3acc end:0x021b5c38
+    .rodata start:0x021f54bc end:0x021f54e4
+    .bss start:0x021fd26c end:0x021fd270
+
+src/lib/wifi/nitro-wifi/libraries/wcm/src/aplist.c:
+    complete
+    .text start:0x021b5c38 end:0x021b60b8
+
+src/lib/wifi/nitro-wifi/libraries/wcm/src/cpsif.c:
+    complete
+    .text start:0x021b60b8 end:0x021b64c4
+    .bss start:0x021fd270 end:0x021fd29c
+
+src/lib/wifi/nitro-wifi/libraries/wcm/src/util.c:
+    complete
+    .text start:0x021b64c4 end:0x021b6648
+    .bss start:0x021fd29c end:0x021fd2b0
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/dwc_ac.c:
+    complete
+    .text start:0x021b6648 end:0x021b6d78
+    .bss start:0x021fd2b0 end:0x021fd2c4
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/beacon.c:
+    complete
+    .text start:0x021b6d78 end:0x021b72f4
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/callback.c:
+    complete
+    .text start:0x021b72f4 end:0x021b7380
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/connect.c:
+    complete
+    .text start:0x021b7380 end:0x021b78c0
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/close.c:
+    complete
+    .text start:0x021b78c0 end:0x021b7a08
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/error.c:
+    complete
+    .text start:0x021b7a08 end:0x021b7c38
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/makelist.c:
+    complete
+    .text start:0x021b7c38 end:0x021b8040
+    .rodata start:0x021f54e4 end:0x021f5500
+    .data start:0x021f5bd0 end:0x021f5bdc
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/retry.c:
+    complete
+    .text start:0x021b8040 end:0x021b811c
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/search.c:
+    complete
+    .text start:0x021b811c end:0x021b88ec
+    .rodata start:0x021f5500 end:0x021f5534
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/start.c:
+    complete
+    .text start:0x021b88ec end:0x021b8974
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/test.c:
+    complete
+    .text start:0x021b8974 end:0x021b8e30
+    .rodata start:0x021f5534 end:0x021f558c
+    .data start:0x021f5bdc end:0x021f5be8
+
+src/lib/wifi/nitro-dwc/libraries/ac/src/shop_usb.c:
+    complete
+    .text start:0x021b8e30 end:0x021b93e4
+    .rodata start:0x021f558c end:0x021f55c8
+    .data start:0x021f5be8 end:0x021f5c68
+
+src/lib/wifi/nitro-dwc/libraries/account/src/dwc_init.c:
+    complete
+    .text start:0x021b93e4 end:0x021b9470
+
+src/lib/wifi/nitro-dwc/libraries/account/src/dwc_account.c:
+    complete
+    .text start:0x021b9470 end:0x021b9ff8
+    .data start:0x021f5c68 end:0x021f5c9c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_auth.c:
+    complete
+    .text start:0x021b9ff8 end:0x021bae1c
+    .data start:0x021f5c9c end:0x021f5dcc
+    .bss start:0x021fd2c4 end:0x021fd2e4
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_cal.c:
+    complete
+    .text start:0x021bae1c end:0x021bb430
+    .data start:0x021f5dcc end:0x021f5ecc
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_http.c:
+    complete
+    .text start:0x021bb430 end:0x021bc7d0
+    .data start:0x021f5ecc end:0x021f6158
+    .bss start:0x021fd2e4 end:0x021fd2e8
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_netcheck.c:
+    complete
+    .text start:0x021bc7d0 end:0x021bda38
+    .data start:0x021f6158 end:0x021f630c
+    .bss start:0x021fd2e8 end:0x021fd364
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_nastime.c:
+    complete
+    .text start:0x021bda38 end:0x021bdc54
+    .data start:0x021f630c end:0x021f638c
+    .bss start:0x021fd364 end:0x021fd378
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/util_base64.c:
+    complete
+    .text start:0x021bdc54 end:0x021bdf48
+    .data start:0x021f638c end:0x021f63d4
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_cybertrust_globalsign.c:
+    complete
+    .data start:0x021f63d4 end:0x021f6520
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_cybertrust_baltimore.c:
+    complete
+    .data start:0x021f6520 end:0x021f6670
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_cybertrust_gteglroot.c:
+    complete
+    .data start:0x021f6670 end:0x021f6758
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_cybertrust_gteroot.c:
+    complete
+    .data start:0x021f6758 end:0x021f681c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_nas_self.c:
+    complete
+    .data start:0x021f681c end:0x021f6904
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_thawte_premiumserver.c:
+    complete
+    .data start:0x021f6904 end:0x021f6a24
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_thawte_server.c:
+    complete
+    .data start:0x021f6a24 end:0x021f6b3c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_verisign_c3pcag2v2.c:
+    complete
+    .data start:0x021f6b3c end:0x021f6c68
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_verisign_c3pcag3v2.c:
+    complete
+    .data start:0x021f6c68 end:0x021f6e1c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_verisign_pca3ssv4.c:
+    complete
+    .data start:0x021f6e1c end:0x021f6ef8
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_verisign_secureserver.c:
+    complete
+    .data start:0x021f6ef8 end:0x021f6fd4
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_globalsign_rootcar2.c:
+    complete
+    .data start:0x021f6fd4 end:0x021f711c
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_error.c:
+    complete
+    .text start:0x021bdf48 end:0x021be094
+    .bss start:0x021fd378 end:0x021fd380
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_memfunc.c:
+    complete
+    .text start:0x021be094 end:0x021be234
+    .bss start:0x021fd380 end:0x021fd388
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_connectinet.c:
+    complete
+    .text start:0x021be234 end:0x021be668
+    .data start:0x021f711c end:0x021f7188
+    .bss start:0x021fd388 end:0x021fd38c
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_nasfunc.c:
+    complete
+    .text start:0x021be668 end:0x021be750
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_common.c:
+    complete
+    .text start:0x021be750 end:0x021bea10
+    .data start:0x021f7188 end:0x021f7194
+    .bss start:0x021fd38c end:0x021fd3a4
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_main.c:
+    complete
+    .text start:0x021bea10 end:0x021c05a0
+    .data start:0x021f7194 end:0x021f71ac
+    .bss start:0x021fd3a4 end:0x021fd52c
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_login.c:
+    complete
+    .text start:0x021c05a0 end:0x021c1048
+    .data start:0x021f71ac end:0x021f71b0
+    .bss start:0x021fd52c end:0x021fd538
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_friend.c:
+    complete
+    .text start:0x021c1048 end:0x021c2974
+    .data start:0x021f71b0 end:0x021f71c8
+    .bss start:0x021fd538 end:0x021fd54c
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_match.c:
+    complete
+    .text start:0x021c2974 end:0x021cab34
+    .rodata start:0x021f55c8 end:0x021f55e0
+    .data start:0x021f71c8 end:0x021f7300
+    .bss start:0x021fd54c end:0x021fdcc4
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_reliable.c:
+    complete
+    .text start:0x021cab34 end:0x021cad94
+    .bss start:0x021fdcc4 end:0x021fdccc
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_transport.c:
+    complete
+    .text start:0x021cad94 end:0x021cb92c
+    .data start:0x021f7300 end:0x021f7304
+    .bss start:0x021fdccc end:0x021fdcd0
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_ghttp.c:
+    complete
+    .text start:0x021cb92c end:0x021cbf78
+    .bss start:0x021fdcd0 end:0x021fdcd8
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_ranking.c:
+    complete
+    .text start:0x021cbf78 end:0x021cc828
+    .data start:0x021f7304 end:0x021f7324
+    .bss start:0x021fdcd8 end:0x021fdce8
+
+src/lib/wifi/nitro-dwc/libraries/bm/src/dwc_backup.c:
+    complete
+    .text start:0x021cc828 end:0x021cd41c
+    .bss start:0x021fdce8 end:0x021fdd40
+
+src/lib/wifi/nitro-dwc/libraries/bm/src/dwc_bm_init.c:
+    complete
+    .text start:0x021cd41c end:0x021cd8d0
+    .rodata start:0x021f55e0 end:0x021f55e4
+
+src/lib/wifi/nitro-dwc/libraries/bm/src/util_wifiidtool.c:
+    complete
+    .text start:0x021cd8d0 end:0x021cdf08
+    .rodata start:0x021f55e4 end:0x021f55fc
+
+src/lib/wifi/gamespy/src/GameSpy/darray.c:
+    complete
+    .text start:0x021cdf08 end:0x021ce434
+
+src/lib/wifi/gamespy/src/GameSpy/hashtable.c:
+    complete
+    .text start:0x021ce434 end:0x021ce954
+    .data start:0x021f7324 end:0x021f73dc
+
+src/lib/wifi/gamespy/src/GameSpy/md5c.c:
+    complete
+    .text start:0x021ce954 end:0x021ce9fc
+    .rodata start:0x021f55fc end:0x021f5610
+
+src/lib/wifi/gamespy/src/GameSpy/nonport.c:
+    complete
+    .text start:0x021ce9fc end:0x021cf634
+    .rodata start:0x021f5610 end:0x021f561c
+    .data start:0x021f73dc end:0x021f74c8
+    .bss start:0x021fdd40 end:0x021fddb8
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsAvailable.c:
+    complete
+    .text start:0x021cf634 end:0x021cf9e4
+    .data start:0x021f74c8 end:0x021f74f0
+    .bss start:0x021fddb8 end:0x021fde94
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsCrypt.c:
+    complete
+    .text start:0x021cf9e4 end:0x021cfb0c
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsLargeInt.c:
+    complete
+    .text start:0x021cfb0c end:0x021d10c0
+    .bss start:0x021fde94 end:0x021fdf24
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsRC4.c:
+    complete
+    .text start:0x021d10c0 end:0x021d122c
+    .data start:0x021f74f0 end:0x021f7518
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsSHA1.c:
+    complete
+    .text start:0x021d122c end:0x021d1778
+    .rodata start:0x021f561c end:0x021f562c
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsSSL.c:
+    complete
+    .rodata start:0x021f562c end:0x021f5648
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsUdpEngine.c:
+    complete
+    .text start:0x021d1778 end:0x021d27f0
+    .bss start:0x021fdf24 end:0x021fdf60
+
+src/lib/wifi/gamespy/src/GameSpy/common/gsXML.c:
+    complete
+    .text start:0x021d27f0 end:0x021d2800
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpBuffer.c:
+    complete
+    .text start:0x021d2800 end:0x021d32c4
+    .data start:0x021f7518 end:0x021f769c
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpCallbacks.c:
+    complete
+    .text start:0x021d32c4 end:0x021d3430
+    .data start:0x021f769c end:0x021f7704
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpCommon.c:
+    complete
+    .text start:0x021d3430 end:0x021d37f4
+    .data start:0x021f7704 end:0x021f770c
+    .bss start:0x021fdf60 end:0x021fdf68
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpConnection.c:
+    complete
+    .text start:0x021d37f4 end:0x021d3fa8
+    .data start:0x021f770c end:0x021f7850
+    .bss start:0x021fdf68 end:0x021fdf78
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpEncryption.c:
+    complete
+    .text start:0x021d3fa8 end:0x021d5f08
+    .data start:0x021f7850 end:0x021f7a24
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpMain.c:
+    complete
+    .text start:0x021d5f08 end:0x021d64a4
+    .data start:0x021f7a24 end:0x021f7ad4
+    .bss start:0x021fdf78 end:0x021fdf7c
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpPost.c:
+    complete
+    .text start:0x021d64a4 end:0x021d7f1c
+    .rodata start:0x021f5648 end:0x021f564c
+    .data start:0x021f7ad4 end:0x021f80bc
+    .bss start:0x021fdf7c end:0x021fdf90
+
+src/lib/wifi/gamespy/src/GameSpy/ghttp/ghttpProcess.c:
+    complete
+    .text start:0x021d7f1c end:0x021d9874
+    .rodata start:0x021f564c end:0x021f5660
+    .data start:0x021f80bc end:0x021f82c0
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gp.c:
+    complete
+    .text start:0x021d9874 end:0x021da5d8
+    .data start:0x021f82c0 end:0x021f8420
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpi.c:
+    complete
+    .text start:0x021da5d8 end:0x021daec4
+    .data start:0x021f8420 end:0x021f860c
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiBuddy.c:
+    complete
+    .text start:0x021daec4 end:0x021dcf50
+    .data start:0x021f860c end:0x021f8838
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiBuffer.c:
+    complete
+    .text start:0x021dcf50 end:0x021dda38
+    .data start:0x021f8838 end:0x021f8a20
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiCallback.c:
+    complete
+    .text start:0x021dda38 end:0x021ddfa4
+    .data start:0x021f8a20 end:0x021f8af8
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiConnect.c:
+    complete
+    .text start:0x021ddfa4 end:0x021df6d0
+    .data start:0x021f8af8 end:0x021f8f7c
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiInfo.c:
+    complete
+    .text start:0x021df6d0 end:0x021e14e8
+    .data start:0x021f8f7c end:0x021f92bc
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiKeys.c:
+    complete
+    .text start:0x021e14e8 end:0x021e1a80
+    .data start:0x021f92bc end:0x021f9304
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiOperation.c:
+    complete
+    .text start:0x021e1a80 end:0x021e219c
+    .data start:0x021f9304 end:0x021f93c0
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiPeer.c:
+    complete
+    .text start:0x021e219c end:0x021e35a0
+    .data start:0x021f93c0 end:0x021f9508
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiProfile.c:
+    complete
+    .text start:0x021e35a0 end:0x021e3d64
+    .data start:0x021f9508 end:0x021f9590
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiSearch.c:
+    complete
+    .text start:0x021e3d64 end:0x021e6600
+    .data start:0x021f9590 end:0x021f9a10
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiTransfer.c:
+    complete
+    .text start:0x021e6600 end:0x021e6728
+    .data start:0x021f9a10 end:0x021f9a40
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiUnique.c:
+    complete
+    .text start:0x021e6728 end:0x021e6930
+    .data start:0x021f9a40 end:0x021f9a90
+
+src/lib/wifi/gamespy/src/GameSpy/GP/gpiUtility.c:
+    complete
+    .text start:0x021e6930 end:0x021e6ec0
+    .data start:0x021f9a90 end:0x021f9b98
+
+src/lib/wifi/gamespy/src/GameSpy/gstats/gbucket.c:
+    complete
+    .text start:0x021e6ec0 end:0x021e7478
+    .data start:0x021f9b98 end:0x021f9be8
+    .bss start:0x021fdf90 end:0x021fdfa0
+
+src/lib/wifi/gamespy/src/GameSpy/gstats/gstats.c:
+    complete
+    .text start:0x021e7478 end:0x021e8268
+    .rodata start:0x021f5660 end:0x021f5908
+    .data start:0x021f9be8 end:0x021f9ce0
+    .bss start:0x021fdfa0 end:0x021fe3d0
+
+src/lib/wifi/nitro-dwc/libraries/gs/gt2/gt2Auth.c:
+    complete
+    .text start:0x021e8268 end:0x021e855c
+    .data start:0x021f9ce0 end:0x021f9d2c
+
+src/lib/wifi/nitro-dwc/libraries/gs/gt2/gt2Buffer.c:
+    complete
+    .text start:0x021e855c end:0x021e877c
+    .data start:0x021f9d2c end:0x021f9e2c
+
+src/lib/wifi/nitro-dwc/libraries/gs/gt2/gt2Callback.c:
+    complete
+    .text start:0x021e877c end:0x021e9094
+    .data start:0x021f9e2c end:0x021f9f5c
+
+src/lib/wifi/nitro-dwc/libraries/gs/gt2/gt2Connection.c:
+    complete
+    .text start:0x021e9094 end:0x021e95b0
+
+src/lib/wifi/gamespy/src/GameSpy/gt2/gt2Main.c:
+    complete
+    .text start:0x021e95b0 end:0x021e9a44
+    .data start:0x021f9f5c end:0x021f9fe8
+    .bss start:0x021fe3d0 end:0x021fe3d4
+
+src/lib/wifi/gamespy/src/GameSpy/gt2/gt2Message.c:
+    complete
+    .text start:0x021e9a44 end:0x021eb8d0
+    .data start:0x021f9fe8 end:0x021fa024
+
+src/lib/wifi/gamespy/src/GameSpy/gt2/gt2Socket.c:
+    complete
+    .text start:0x021eb8d0 end:0x021ec1fc
+
+src/lib/wifi/gamespy/src/GameSpy/gt2/gt2Utility.c:
+    complete
+    .text start:0x021ec1fc end:0x021ec480
+    .data start:0x021fa024 end:0x021fa07c
+    .bss start:0x021fe3d4 end:0x021fe404
+
+src/lib/wifi/gamespy/src/GameSpy/natneg/NATify.c:
+    complete
+    .text start:0x021ec480 end:0x021eca70
+    .bss start:0x021fe404 end:0x021fe650
+
+src/lib/wifi/gamespy/src/GameSpy/natneg/natneg.c:
+    complete
+    .text start:0x021eca70 end:0x021edd9c
+    .data start:0x021fa07c end:0x021fa0ec
+    .bss start:0x021fe650 end:0x021fe954
+
+src/lib/wifi/gamespy/src/GameSpy/qr2/qr2.c:
+    complete
+    .text start:0x021edd9c end:0x021ef9ec
+    .rodata start:0x021f5908 end:0x021f5910
+    .data start:0x021fa0ec end:0x021faf78
+    .bss start:0x021fe954 end:0x021feaac
+
+src/lib/wifi/gamespy/src/GameSpy/qr2/qr2regkeys.c:
+    complete
+    .text start:0x021ef9ec end:0x021efa54
+    .data start:0x021faf78 end:0x021fb4c4
+
+src/lib/wifi/nitro-dwc/libraries/gs/serverbrowsing/sb_crypt.c:
+    complete
+    .text start:0x021efa54 end:0x021efd20
+
+src/lib/wifi/gamespy/src/GameSpy/serverbrowsing/sb_queryengine.c:
+    complete
+    .text start:0x021efd20 end:0x021f07e8
+    .data start:0x021fb4c4 end:0x021fb4f4
+
+src/lib/wifi/gamespy/src/GameSpy/serverbrowsing/sb_server.c:
+    complete
+    .text start:0x021f07e8 end:0x021f1270
+    .rodata start:0x021f5910 end:0x021f5918
+    .data start:0x021fb4f4 end:0x021fb554
+    .bss start:0x021feaac end:0x021feab8
+
+src/lib/wifi/gamespy/src/GameSpy/serverbrowsing/sb_serverbrowsing.c:
+    complete
+    .text start:0x021f1270 end:0x021f1950
+    .data start:0x021fb554 end:0x021fb558
+
+src/lib/wifi/gamespy/src/GameSpy/serverbrowsing/sb_serverlist.c:
+    complete
+    .text start:0x021f1950 end:0x021f4314
+    .data start:0x021fb558 end:0x021fb694
+    .bss start:0x021feab8 end:0x021feac0
+
+src/lib/nitro/std/std_string.c:
+    complete
+    .text start:0x021f4314 end:0x021f4b5c
+
+src/lib/nitro/std/std_sprintf.c:
+    complete
+    .text start:0x021f4b5c end:0x021f54b4

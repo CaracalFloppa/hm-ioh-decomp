@@ -1,0 +1,119 @@
+# A seed bag in the shipping bin counts -1 G, and with less money than that in the wallet the payout makes it
+# 1,000,000,000 G (Player::shipping_income_payout). The new game of title-opening, nothing set, stylus and buttons only,
+# two and a half minutes of play.
+#   1. The two Turnip Seeds onto the top slot, X. In W.Town a weed is touched, then the sign, and L pressed before the
+#      stylus leaves it (Player::action_cancel): the weed stays over the head and belongs to no slot.
+#   2. Elliot gets it. The gift is charged to the seeds' slot, and the hand holds a seed bag.
+#   3. Dragged onto the bin: -1 G is waiting. The 500 G go to Chen for Grass Seeds, and the night pays out.
+save = "saves/IoH-newgame.sav"
+covers = ["src/game/player/player_base.cpp", "src/game/script/field_scene_commands.cpp"]
+
+steps = [
+    "step 120",
+    "expect GAME_STATE+0x64 == 500",
+    # the seeds onto the top slot, X; over the Ranch to W.Town, the weed below the sign, stylus on the sign, L
+    "touch 236 180 held=6 settle=90",
+    "touch 200 62 held=6 settle=150",
+    "touch 228 35 held=12 settle=0",
+    "touch 179 79 held=4 settle=0",
+    "touch 131 123 held=6 settle=40",
+    "touch 236 180 held=6 settle=140",
+    "key X held=4 settle=90",
+    "expect GAME_STATE+0x294+8:2 == 13",
+    "expect GAME_STATE+0x294+10:2 == 2",
+    "touch 106 159 held=38 settle=0",
+    "touch 126 186 held=28 settle=150",
+    "touch 48 115 held=100 settle=0",
+    "touch 48 97 held=14 settle=0",
+    "touch 48 96 held=204 settle=0",
+    { across = "x/y/held 51/130/112 134/51/20 128/184/14 147/183/182 169/64/12 169/174/42 180/140/8 185/125/2 120/113/4 146/46/14", do = [
+        "touch {x} {y} held={held} settle={settle}",
+    ], rows = [
+        "0  0  120  0  0  0  0  8  14  0",
+    ] },
+    "both L 146 46 held=4 settle=0",
+    "touch 146 46 held=2 settle=70",
+    "shot b1-weed",
+    "expect GAME_STATE+0xBA:2 == 0x148",
+    "expect GAME_STATE+0x294+10:2 == 2",
+    # into the house behind the bin, to Elliot, the weed
+    "touch 96 57 held=42 settle=0",
+    "touch 182 110 held=4 settle=0",
+    "touch 126 27 held=54 settle=0",
+    { across = "x/y/held 124/46/36 48/95/22 49/92/16 48/96/60 38/41/5 72/121/9 69/123/8 75/135/5 88/151/3 69/102/5 69/48/5", do = [
+        "touch {x} {y} held={held} settle={settle}",
+    ], rows = [
+        "170  0  0  0  132  0  0  0  4  136  42",
+    ] },
+    { each = "settle", do = [
+        "key A held=3 settle={settle}",
+    ], rows = [
+        "12 | 12 | 12 | 12 | 12 | 12 | 12 | 42",
+    ] },
+    "shot b2-seeds",
+    "expect GAME_STATE+0xBA:2 == 0x0D",
+    "expect GAME_STATE+0xBC:2 == 1",
+    "expect GAME_STATE+0x98 == 0",
+    # out, to the bin, the drag from the head onto it
+    { across = "x/y/held 180/130/44 130/186/6 102/181/42 82/150/50 126/50/4 132/46/2 128/61/8 135/45/4 143/30/10", do = [
+        "touch {x} {y} held={held} settle={settle}",
+    ], rows = [
+        "0  150  0  0  0  10  0  0  52",
+    ] },
+    "key A held=3 settle=12",
+    "key A held=3 settle=12",
+    "key A held=3 settle=84",
+    "expect GAME_STATE+0xBA:2 == 0xFFFF",
+    "expect GAME_STATE+0x98 == 0xFFFFFFFF",
+    "expect GAME_STATE+0x64 == 500",
+    # to Chen, who takes two talks
+    "touch 80 170 held=144 settle=0",
+    "touch 104 55 held=18 settle=0",
+    "touch 46 116 held=34 settle=0",
+    "touch 166 71 held=8 settle=0",
+    "touch 91 61 held=38 settle=180",
+    "touch 235 5 held=5 settle=130",
+    "key A held=3 settle=90",
+    "key A held=3 settle=90",
+    "touch 235 5 held=5 settle=130",
+    "key A held=3 settle=90",
+    "key A held=3 settle=90",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0x10",
+    # Grass Seeds, 500 G
+    "touch 100 85 held=6 settle=40",
+    "touch 100 85 held=6 settle=110",
+    "touch 80 140 held=6 settle=130",
+    "touch 128 95 held=6 settle=60",
+    "key A held=3 settle=17",
+    "key A held=3 settle=17",
+    "key A held=3 settle=17",
+    "key A held=3 settle=17",
+    "key A held=3 settle=23",
+    "touch 240 180 held=6 settle=120",
+    "key A held=3 settle=60",
+    "key A held=3 settle=60",
+    "key A held=3 settle=80",
+    "expect GAME_STATE+0x64 == 0",
+    # home and to bed
+    "touch 130 48 held=16 settle=0",
+    "touch 128 184 held=12 settle=150",
+    "touch 207 97 held=50 settle=0",
+    "touch 89 68 held=12 settle=0",
+    "touch 134 47 held=2 settle=0",
+    "touch 141 25 held=400 settle=0",
+    "touch 139 24 held=286 settle=0",
+    "touch 128 24 held=26 settle=110",
+    "touch 191 57 held=84 settle=0",
+    "touch 77 87 held=16 settle=0",
+    "touch 203 97 held=106 settle=0",
+    { across = "x/y/held 106/55/24 126/24/24 148/51/44 127/46/26 65/53/38 179/111/10 130/27/74 105/50/2 105/49/2 111/47/2 88/100/4", do = [
+        "touch {x} {y} held={held} settle={settle}",
+    ], rows = [
+        "0  170  0  0  0  0  0  0  0  4  60",
+    ] },
+    "expect GAME_STATE+0x98 == 0xFFFFFFFF",
+    "touch 128 111 held=6 settle=260",
+    "expect GAME_STATE+0xD:1 == 3",
+    "expect GAME_STATE+0x64 == 1000000000",
+    "expect GAME_STATE+0x98 == 0",
+]

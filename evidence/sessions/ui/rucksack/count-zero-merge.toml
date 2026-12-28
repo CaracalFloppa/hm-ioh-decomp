@@ -1,0 +1,40 @@
+# Two stacks of 0 merged by hand (ItemCell::stack_merge, on a storage screen's rucksack page): the grades are
+# averaged over a count of 0 + 0 (item_grade_weighted_average). The runtime's division by 0 (_s32_div_f) does
+# not trap; it returns the dividend, 0, so the merged stack keeps a count of 0 with quality, size and freshness 0.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/rucksack/item_cell.cpp", "src/game/items/item_helpers.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::rucksack_clear GAME_STATE",
+    "call GameState::refrigerator_clear GAME_STATE",
+    "write GAME_STATE+0xE4 bytes:00000000646464004f000000",
+    "write GAME_STATE+0xE4+12 bytes:00000000505050004f000000",
+    # The average over two counts of 0: the division by 0 returns its dividend, 0; one real stack keeps its grade.
+    "call item_grade_weighted_average 100 0 80 0 -> == 0",
+    # The runtime's division itself: by 0 it returns the dividend (7 / 0 is 7), not 0.
+    "call _s32_div_f 7 0 -> == 7",
+    "call item_grade_weighted_average 100 2 80 0 -> == 100",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_REFRIGERATOR} 0 0 0 0 0 0 0",
+    "step 400",
+    "shot m1-refrigerator",
+    "fingerprint m1-refrigerator",
+    "call BoxItemRuck::slot_x [RUCK_CELLS+4] -> == 68",
+    "call BoxItemRuck::slot_y [RUCK_CELLS+4] -> == 36",
+    # The second cell's stack held and dropped on the first: one Milk stack of 0 with grades 0, the second cell cleared.
+    "touch 68 36 settle=60",
+    "expect [RUCK_CELLS+4]+0x0F:1 == 1",
+    "touch 28 36 settle=60",
+    "shot m2-merged",
+    "fingerprint m2-merged",
+    "expect [RUCK_CELLS]+0x18 == 0",
+    "expect [RUCK_CELLS]+0x1C:2 == 0x4f",
+    "expect [RUCK_CELLS]+0x1E:2 == 0",
+    "expect [RUCK_CELLS+4]+0x1C:2 == 0xffff",
+    "expect SCREEN+0x24 == 0",
+    "touch 237 184 settle=400",
+    "expect GAME_STATE+0xE4+4 == 0",
+    "expect GAME_STATE+0xE4+8:2 == 0x4f",
+    "expect GAME_STATE+0xE4+10:2 == 0",
+    "expect GAME_STATE+0xE4+12+8:2 == 0xffff",
+]

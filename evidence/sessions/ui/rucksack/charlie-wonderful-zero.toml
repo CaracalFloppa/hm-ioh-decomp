@@ -1,0 +1,33 @@
+# A Wonderful stack of 0 (what the storage screens' duplication leaves, fridge-dup) at Charlie's (Script.bin 819, the
+# Hammer's weapon view as charlie-wonderfuls-fit): an Orange Wonderful of count 0 in the rucksack's third cell is
+# offered and fitted like a real one (fit_wonderful: wonderful_add +1, the Hammer's Oranges 2 -> 3), and count_consume
+# clears the cell (below 2 it clears, it never decrements a 0). One stack of 0 is one free Wonderful; the slots and
+# the color's limit still refuse one too many.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/rucksack/suteki_cell.cpp", "src/ui/rucksack/BoxSutekiWeapon.cpp"]
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0xE4+24 bytes:000000006464640062010000",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SHOP_SCRIPT_CHARLIE} 0 0 0 0 0 0 0",
+    "step 300",
+    "touch 128 94 settle=200",
+    "touch 128 128 settle=200",
+    "step 300",
+    "touch 154 147 settle=200",
+    "touch 128 128 settle=200",
+    "step 200",
+    "shot z0-weapon",
+    "expect SCREEN+0x4C:1 == 2",
+    "expect [SCREEN+0x54]+0x0A:1 == 0x20",
+    "expect [[[[[SCREEN+0x1C]+0x10]]+0x0C]+8]+0x1C:2 == 0x162",
+    "expect [[[[[SCREEN+0x1C]+0x10]]+0x0C]+8]+0x1E:2 == 0",
+    "touch 110 45 settle=200",
+    "shot z1-fit-prompt",
+    "expect SCREEN+0x4C:1 == 5",
+    "touch 128 108 settle=200",
+    "shot z2-fitted",
+    "expect [SCREEN+0x54]+0x0A:1 == 0x30",
+    "expect [[[[[SCREEN+0x1C]+0x10]]+0x0C]+8]+0x1C:2 == 0xffff",
+    "expect [[[[[SCREEN+0x1C]+0x10]]+0x0C]+8]+0x1E:2 == 0",
+]

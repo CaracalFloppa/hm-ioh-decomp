@@ -1,0 +1,307 @@
+# The bugs of the event scripts (Script.bin), which have no source line for a BUG comment. The last
+# section of docs/bugs.md has the same texts, in this order. Per entry: `title`, `events` (the scripts at fault, by number),
+# `text` (what the player sees and when) and `cause` (the test that is wrong). What was seen in the game, and what was
+# set in memory to get there, is in docs/bug_proofs.md under the title. Only bugs seen in the game
+# belong here, and one that the scripts prove alone: its proof says that it was read, not played.
+
+[[bug]]
+title = "The Starry Night date you turned down comes anyway"
+events = [20]
+text = """
+On Winter 23 Chelsea, Mark or the Witch Princess asks whether there is someone you want to spend the Starry Night with.
+Answer "Is there." and you hear "Oh, of course. Well, never mind." Come home the next evening between 18:00 and 22:00
+and the same person is at your door for dinner. You gain 2000 friendship points, and the dinner ends the day.
+"""
+cause = """
+The door's script tests the stat that says the question was asked, which either answer sets, and not the stat that holds
+the accepted host.
+"""
+
+[[bug]]
+title = "A rival marries while away from the island"
+events = [886]
+text = """
+Someone proposes to their rival partner, says goodbye the next morning and leaves the island. About a week later the
+wedding is held in the church with both of them there, and the day after it that person is gone again. It takes two
+people who fall due to leave on one morning (30 days without a word from you): the second goodbye waits a day, and on
+that day you walk into the couple's fourth scene.
+"""
+cause = """
+The morning script holds the wedding by the couple's counter of days and its flags, and never asks whether bride and
+groom are on the island.
+"""
+
+[[bug]]
+title = "Your spouse marries the rival, with you as a guest"
+events = [3, 12, 27, 32, 886]
+text = """
+Neglect Lanna, Natalie, Sabrina, Elliot or Pierre after you marry them, until they fall under 60000 friendship points (50000 for
+Sabrina), and walk into the couple's fourth scene: they get engaged to their rival partner. A week later at the
+earliest the two marry in the church and you stand among the guests. They are still married to you as well, and still
+live in your house. It can't happen with Vaughn, Denny or Julia: once you are married to them, the two are never where
+their scene looks for them.
+"""
+cause = """
+The scripts that start the fourth scenes let it play when the person is under that limit and never ask whether the
+player is married to them; the morning script then holds the wedding by its counter. They do ask where the schedule
+puts the couple. A husband Vaughn is never in the Forest and a husband Denny never on the Beach. A wife Julia is in
+Mirabelle's shop only from 10:00 to 15:00, and once you have met Ben and Neil, which the proposal asks for, Elliot is
+never at home in those hours. Script 12 also compares a girl's spouse with Sabrina instead of Vaughn, which changes
+nothing, as a husband Vaughn is never in the Forest.
+"""
+
+[[bug]]
+title = "The Goddess Festival: the wrong person complains"
+events = [112, 120]
+text = """
+On Spring 7 you turn one candidate down and accept another. On the morning of the festival your partner waits at your
+table; touch the bed, and the one you turned down, who is not there, says: "What? Now you don't want to go to the
+Harvest Goddess Festival?"
+"""
+cause = """
+The bed's script takes the first candidate who was asked, in its own order, and not the accepted partner. Event 120 has
+the same tests.
+"""
+
+[[bug]]
+title = "Regis can be gone for good"
+events = [411, 422, 687]
+text = """
+Sabrina and Regis leave the island together. When Sabrina marries Vaughn while away and the two come back with their
+baby, Regis does not come with them, and never comes back.
+"""
+cause = """
+Event 411 sends both away and event 687 brings back only Sabrina, Vaughn and the baby. Regis has no scene for a return:
+event 422 brings both back, and it needs Sabrina to be away, which no longer happens once the couple has had its child.
+"""
+
+[[bug]]
+title = "Mark's birthday stands in for your child's"
+events = [886]
+text = """
+The big morning scenes of the rival couples wait a day when it is your birthday, your spouse's or your child's. The
+child's birthday is not kept: a rival wedding can fall on it. Once you have a child the scenes wait on Mark's birthday
+(Winter 27) instead.
+"""
+cause = """
+The script asks for the birthday of the inhabitant whose number is in the stat for the Kid's Bed. The stat is 1 when the
+bed is there, and inhabitant 1 is Mark.
+"""
+
+[[bug]]
+title = "Another couple's wedding pushes back your own"
+events = [886]
+text = """
+Your wedding is due this morning, and that of another couple too: they marry, and you wait for the next free morning.
+When a couple leaves to have their child, or comes back, that pushes back the news of your own child and the birth in
+the same way. Nothing is lost: your scene comes later.
+"""
+cause = """
+The morning script notes your scene as the morning's event, and then notes the other couple's in the same place
+without asking whether it is taken.
+"""
+
+[[bug]]
+title = "Feed and building material: you pay for 99 and get what fits"
+events = [820, 821]
+text = """
+Buy more feed than your bags have room for and you pay for all of it: what does not fit is lost, and Mirabelle says
+"Thank you very much." Gannon's Lumber, Material Stone and Gold Lumber are sold the same way.
+"""
+cause = """
+The scripts only ask whether there is any room at all, where the other goods ask whether there is room for the number
+bought.
+"""
+
+[[bug]]
+title = "Gannon upgrades a Mythic Stone Cabinet for nothing"
+events = [821]
+text = """
+With a large Cabinet made of Mythic Stone and 300 Mythic Stone inside it, order its upgrade and choose "Use my own
+materials." The card asks for 300 stones and 0 G, Gannon accepts, and the 300 stones are still in the Cabinet.
+"""
+cause = """
+The script counts the material in the Cabinet too, but takes it from there only when that material's own storage has been
+built. Mythic Stone has no such storage.
+"""
+
+[[bug]]
+title = "No animal dies on a busy morning"
+events = [886]
+text = """
+Hens far past their old age live on as long as an order with Gannon is pending every night. Any other morning with
+something to show spares the animals, too: a festival that is announced, a wedding or another scene, a typhoon or a
+blizzard, a birth or a chick. And when one dies of old age, the sick ones live on that day.
+"""
+cause = """
+The night draws the deaths, and the morning script plays them only when nothing else comes first. It does not keep
+them for the next morning; the next night draws again. Deaths by illness come last of all.
+"""
+
+[[bug]]
+title = "Chicks that hatch on one morning all take after one egg"
+events = [815]
+text = """
+When eggs hatch in two or more incubators on the same morning, every chick starts with the friendship points that one
+of the eggs gives: the one in the first of these incubators. A poor egg there spoils the good ones, and a good one
+lifts the rest.
+"""
+cause = """
+For each chick the script looks for the first incubator that hatched that morning, and never crosses it off when its
+chick has a name.
+"""
+
+[[bug]]
+title = "The animals live one night when you collapse after midnight"
+events = [835, 886]
+text = """
+Collapse after midnight and you sleep through the day that has begun. That is meant: the date and the crops go on by
+two nights. The animals go on by only one, though: there is no second night for a pregnancy, for growing wool or for
+an egg in an incubator, and nobody goes hungry on the day you missed. The scene of the missed morning is lost, too. If
+that was Gannon's first visit about the Fireworks or the Snow Festival, the festival isn't held that year.
+"""
+cause = """
+After such a collapse the night's script starts itself again to pass the second night, and does so before it reaches
+the animals' night and the morning's event.
+"""
+
+[[bug]]
+title = "A ticket sold back still counts as money spent at Chen's"
+events = [818]
+text = """
+Gannon makes Chen's store bigger once you have spent 1,000,000 G there. Buy one 1000000G Ticket and sell it straight
+back to Chen for 1,000,000 G: you have all your money, and the store is remodeled the next morning.
+"""
+cause = """
+The shop's script adds the price of every purchase to the gold spent at Chen's, tickets included, and takes nothing off
+when a ticket is sold back at its full price.
+"""
+
+[[bug]]
+title = "Lumber from Taro's Hammer and Axe lesson stays in the Supply Shed"
+events = [181, 830]
+text = """
+During the lesson your own things are put aside. Taro gives them back at the end and takes the lesson's away, but Lumber
+that was put into the Supply Shed during the lesson stays there.
+"""
+cause = """
+The lesson saves and restores the rucksack and the tool slots, not the shed's stores, and the shed's script does not ask
+whether a lesson is running, as the ranch's exits do.
+"""
+
+[[bug]]
+title = "You can marry again while you are married"
+events = [292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 886]
+text = """
+Give a second Blue Feather to somebody else who would say yes, while you are married. They say yes, and the wedding
+comes on the first free morning instead of a week later. The new spouse moves in. The first one is back at their old
+home, talks as before the wedding, and can fall in love with their rival partner.
+"""
+cause = """
+The scripts that take the feather ask whether this person is engaged or married, not whether the player is. The number
+of nights since the proposal is never set back, so at the second proposal it still stands at seven.
+"""
+
+[[bug]]
+title = "Chen takes the money for a Blue Feather or a Wonderful that has no room in the Cabinet"
+events = [818]
+text = """
+Buy one as the first thing on your visit and have it put into a Cabinet that is full: Chen takes the money and thanks
+you, and you get nothing. The Blue Feather is still on his list. The Wonderful is gone from it until another winter
+day brings one. The Rucksack and the tool slots are safe: he tells you when they are full.
+"""
+cause = """
+For these two the script asks whether the Cabinet has room for the number of the last purchase or sale, not for one.
+At the start of a visit that number is 0, and there is always room for 0.
+"""
+
+[[bug]]
+title = "The Harvest Goddess promises a Wonderful and doesn't keep it"
+events = [844]
+text = """
+Reach the mine's floor 255 when a Wonderful is due, with your bags full, and she says "I'll give you wonderful when
+your hands are free!" Make room and come back the same day, and she only says that she has already congratulated you.
+On another day a recipe is due and not the Wonderful, unless you did come back that same day: then it is a Wonderful
+again. Have a place free before you take the last stairs.
+"""
+cause = """
+The script marks the day's reward as given and passes the turn on before it asks for room. Her second greeting on the
+same day passes the turn on as well. A recipe that she can't give for want of a Kitchen passes the turn in the same
+way; the recipe itself comes later.
+"""
+
+[[bug]]
+title = "Your birthday with Sabrina or Denny takes the place of theirs"
+events = [467, 468]
+text = """
+Married to Sabrina or Denny, you spend the evening of your birthday with them, and later in the year theirs passes
+without a word: no scene when you come home in the evening. It happens every year if your birthday comes before
+Sabrina's (Winter 12) or Denny's (Fall 26). With the other ten, both birthdays are celebrated. To celebrate Sabrina's
+or Denny's, stay out from 18:00 to 22:00 on your own.
+"""
+cause = """
+The scenes of your birthday with these two mark the spouse's birthday as celebrated this year, and not yours. The
+door's script then finds nothing left to celebrate.
+"""
+
+[[bug]]
+title = "Mark's or Chelsea's birthday takes the place of your child's"
+events = [462, 463]
+text = """
+Married to Mark or Chelsea, you celebrate their birthday at home, and your child's isn't celebrated that year if it
+comes later. With Chelsea (Spring 20) that is most of the year, with Mark (Winter 27) only Winter 28 to 30. To
+celebrate the child's, stay out from 18:00 to 22:00 on Mark's or Chelsea's.
+"""
+cause = """
+The scenes of these two mark the child's birthday as celebrated, too. Those of the other spouses mark only the
+spouse's.
+"""
+
+[[bug]]
+title = "Your spouse shares a birthday that is only yours"
+events = [467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478]
+text = """
+A boy born on Winter 27 or a girl born on Spring 20 shares it with none of those they can marry. All the same, on its
+evening the answers are "Our anniversary." and "It's our birthday!", and the spouse believes it, too. Sabrina says:
+"We share the same birthday..." Only the words are wrong, and they are right for a birthday that you do share.
+"""
+cause = """
+The scripts compare the spouse's birthday with that of Mark (Winter 27) if you are a boy and of Chelsea (Spring 20) if
+you are a girl, because those are the two you play as, and not with your own.
+"""
+
+[[bug]]
+title = "Married to Natalie, the Witch Princess thanks you as if you were single"
+events = [303]
+text = """
+Give the Witch Princess a Cookie or a Chocolate Cookie on Spring 14. A boy who is married to somebody else hears
+"Okay, you're doing this out of duty. Thanks, I guess." Married to Natalie, he hears "Well, well, well! Thanksgiving,
+right?! Thank you!!!" Only the words are wrong.
+"""
+cause = """
+The question whether you are married to somebody else leaves out Natalie, not the Witch Princess: it is the one from
+Natalie's own script.
+"""
+
+[[bug]]
+title = "Julia's Orange Heart scene counts as a talk with Lanna"
+events = [538]
+text = """
+After the scene the game thinks that you have talked to Lanna today, if she is on the island, and not to Julia. Talk
+to both of them that day all the same.
+"""
+cause = """
+The script marks Lanna as spoken to. The other eleven scenes of this heart mark the one whose scene it is.
+"""
+
+[[bug]]
+title = "Some rivals of the contests come from the wrong town"
+events = [715, 723, 730, 733, 741, 747, 754, 762, 768]
+text = """
+Wayne, Raquel, Nima and Tyler are from Green Village when they compete in Years 1, 5, 6, 10 and so on. In Years 2, 7,
+12 and so on the announcer says that Wayne, Raquel and Nima come from Hill Valley, and in Years 4, 9 and so on that
+Raquel, Nima and Tyler do. Only the words are wrong.
+"""
+cause = """
+The lists of these years in the scripts name the wrong town beside the rival. The Chicken Festival has the right one.
+"""

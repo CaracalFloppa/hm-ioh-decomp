@@ -1,0 +1,676 @@
+common/wifi_include/nitro-dwc/base/dwc_account.h
+  from include/base/dwc_account.h
+  with nitro-dwc-wii/libs/RVL_SDK/include/dwc/dwc_account.h
+  = 1-80
+  + /* From mscharged-decomp libs/RVL_SDK/include/dwc/dwc_account.h@b843f01b: names and bits of DWC_ACC_FRIENDDATA_AUTHORIZED, _MUTUAL_BUDDY, _REQUEST_SENT */
+  + #define DWC_ACC_FRIENDDATA_AUTHORIZED       (1u << 3)
+  + #define DWC_ACC_FRIENDDATA_MUTUAL_BUDDY     (1u << 4)
+  + #define DWC_ACC_FRIENDDATA_REQUEST_SENT     (1u << 5)
+  = 81-124
+  + /* From mscharged-decomp libs/RVL_SDK/include/dwc/dwc_account.h@b843f01b: DWCiFriendKeyGenerator and the three-argument DWC_Acc_CheckFriendKey/DWC_Acc_CreateFriendKey */
+  + typedef enum {
+  & 139 indent 4 spaces
+  & 140 indent 4 spaces
+  & 141 indent 4 spaces
+  & 142 indent 0 spaces
+  & 143
+  & 144 indent 0 spaces
+  & 145 indent 0 spaces
+  = 127-150
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_account.c@b843f01b: names of the six friend-flag functions below */
+  + BOOL DWCi_IsBuddyFlagSet(const DWCAccFriendData * frienddata);
+  + BOOL DWCi_IsFriendAuthorized(const DWCAccFriendData * frienddata);
+  + BOOL DWCi_IsFriendRequestSent(const DWCAccFriendData * frienddata);
+  + void DWCi_SetFriendAuthorized(DWCAccFriendData * frienddata, BOOL authorized);
+  + void DWCi_SetMutualBuddyFlag(DWCAccFriendData * frienddata, BOOL isBuddy);
+  + void DWCi_SetFriendRequestSent(DWCAccFriendData * frienddata, BOOL sent);
+  = 151-157
+  \
+
+common/wifi_include/nitro-dwc/base/dwc_connectinet.h
+  from include/base/dwc_connectinet.h
+  = 1-16
+  = 20-126
+
+common/wifi_include/nitro-dwc/base/dwc_error.h
+  from include/base/dwc_error.h
+  = 1-28
+  +     DWC_ERROR_DB_ANY,
+  = 29-76
+  +     DWC_ECODE_TYPE_TRANS_QUEUE     = (-630),
+  = 77-121
+
+common/wifi_include/nitro-dwc/base/dwc_friend.h
+  from include/base/dwc_friend.h
+  with nitro-dwc-wii/libs/RVL_SDK/include/dwc/dwc_friend_internal.h
+  = 1-104
+  + /* From mscharged-decomp libs/RVL_SDK/include/dwc/dwc_friend_internal.h@b843f01b: struct field reverseBuddyTargets (R4QK01) */
+  +     GPProfile * reverseBuddyTargets;
+  = 105-184
+  + /* From mscharged-decomp libs/RVL_SDK/include/dwc/dwc_friend_internal.h@b843f01b: names DWCi_BeginCloseStatsConnection/DWCi_EndCloseStatsConnection */
+  + extern void DWCi_BeginCloseStatsConnection(void);
+  + extern void DWCi_EndCloseStatsConnection(void);
+  + extern void DWCi_GPRecvBuddyAuthCallback(GPConnection * connection, GPRecvBuddyMessageArg * arg, void * param);
+  = 186-205
+
+common/wifi_include/nitro-dwc/base/dwc_main.h
+  from include/base/dwc_main.h
+  = 1-155
+  + extern void DWCi_ClearMyAID(void);
+  = 156-161
+
+common/wifi_include/nitro-dwc/base/dwc_ranking.h
+  from include/base/dwc_ranking.h
+  with nitro-dwc-wii/libs/RVL_SDK/include/dwc/dwc_ranking.h
+  = 1-30
+  + /* From mscharged-decomp libs/RVL_SDK/include/dwc/dwc_ranking.h@b843f01b: enum name DWC_RNK_PROCESS_TIMEOUT */
+  & 42 indent 4 spaces
+  = 31-41
+  + /* From mscharged-decomp libs/RVL_SDK/include/dwc/dwc_ranking.h@b843f01b: enum name DWC_RNK_STATE_TIMEOUT */
+  & 57 indent 4 spaces
+  = 42-125
+
+common/wifi_include/nitro-dwc/gp/gp.h
+  from include/gs/gp/gp.h
+  = 1-18
+  +     GP_RECV_BUDDY_UTM,
+  = 19-20
+  +     GP_RECV_BUDDY_AUTH,
+  +     GP_RECV_BUDDY_REVOKE,
+  = 21-481
+  +     GPEnum quietModeFlags;
+  = 482-561
+  + // GPUniqueMatch, GPGetReverseBuddiesListResponseArg (from GameSpy GP's gp.h)
+  = 813
+  = 413-414
+  +     gsi_char uniqueNick[GP_UNIQUENICK_LEN];
+  + } GPUniqueMatch;
+  +
+  = 360-361
+  +     int numOfUniqueMatchs;
+  +     GPUniqueMatch *matches;
+  + } GPGetReverseBuddiesListResponseArg;
+  = 561-634
+  +     int namespaceID,            // The namespaceID identified which namespace to login under. A namespaceID of 0 indicates that no 
+  = 636
+  +     int partnerID
+  = 637-1039
+  + // gpGetReverseBuddiesList (from GameSpy GP's gp.h)
+  + // Get profile ids and unique nicks for profiles
+  + // that have you on their buddy list.
+  = 1032
+  + GPResult gpGetReversBuddiesList(
+  = 351
+  +     GPProfile *targets,
+  +     int numOfTargets,
+  = 1035-1229
+  \
+
+common/wifi_include/nitro-dwc/gp/gpi.h
+  from include/gs/gp/gpi.h
+  = 1-13
+  + #include <gp/gp.h>
+  = 15-26
+  + #include <gp/gpiUtility.h>
+  + #include <gp/gpiCallback.h>
+  + #include <gp/gpiOperation.h>
+  + #include <gp/gpiConnect.h>
+  + #include <gp/gpiBuffer.h>
+  + #include <gp/gpiInfo.h>
+  + #include <gp/gpiProfile.h>
+  + #include <gp/gpiPeer.h>
+  + #include <gp/gpiSearch.h>
+  + #include <gp/gpiBuddy.h>
+  + #include <gp/gpiTransfer.h>
+  + #include <gp/gpiUnique.h>
+  = 39-41
+  + /* IoH: GPIConnection as in the GP of DWC 3.0 (the GP imported under gamespy/src/GameSpy/GP, gpi.h): partnerID,
+  +    the UDP-layer header in place of peerSocket, the new-style status info and quietModeFlags/kaTransmit.
+  +    dwc_friend.c reads lastStatusState/lastStatusString/lastLocationString at these offsets. */
+  + #define GPI_UDP_MSG_HEADER_LEN 16   /* GS_UDP_MSG_HEADER_LEN in GameSpy common/gsUdpEngine.h */
+  + #ifndef GP_RICH_STATUS_LEN
+  + #define GP_RICH_STATUS_LEN 256
+  + #endif
+  + #ifndef GP_STATUS_BASIC_STR_LEN
+  + #define GP_STATUS_BASIC_STR_LEN 33
+  + #endif
+  = 42-55
+  +     int partnerID;
+  = 56-62
+  +     char mHeader[GPI_UDP_MSG_HEADER_LEN];
+  +     unsigned short peerPort;
+  = 65-66
+  +     GPEnum lastStatusState;
+  +     unsigned int hostIp;
+  +     unsigned int hostPrivateIp;
+  +     unsigned short queryPort;
+  +     unsigned short hostPort;
+  +     unsigned int sessionFlags;
+  +     char richStatus[GP_RICH_STATUS_LEN];
+  +     char gameType[GP_STATUS_BASIC_STR_LEN];
+  +     char gameVariant[GP_STATUS_BASIC_STR_LEN];
+  +     char gameMapName[GP_STATUS_BASIC_STR_LEN];
+  +     DArray extendedInfoKeys;
+  = 68-79
+  = 81-85
+  +     GPEnum quietModeFlags;
+  +     unsigned int kaTransmit;   /* gsi_time */
+  = 95-112
+
+common/wifi_include/nitro-dwc/gp/gpiCallback.h
+  from include/gs/gp/gpiCallback.h
+  = 1-17
+  + #define GPI_NUM_CALLBACKS              9   /* IoH: GP 1.12-era, with GP_RECV_BUDDY_UTM/AUTH/REVOKE */
+  = 19-76
+  \
+
+common/wifi_include/nitro-dwc/gt2/gt2.h
+  from include/gs/gt2/gt2.h
+  = 1-204
+  + GT2Result gt2Send(
+  = 206-618
+
+common/wifi_include/nitro-dwc/natneg/natneg.h
+  from include/gs/natneg/natneg.h
+  = 1-44
+  + nr_pingtimeout: Unable to communicate directly with the client
+  = 45
+  + nr_noresult: no result was received (IoH: as in the GameSpy natneg the DWC 3.0 build links)
+  = 46-50
+  +     nr_pingtimeout,
+  +     nr_unknownerror,
+  +     nr_noresult
+  = 52-158
+
+common/wifi_include/nitro-dwc/nonport.h
+  from include/gs/nonport.h
+  + /* vendor/nitro-dwc/include/gs/nonport.h (NitroDWC 2.2) with IoH's allocator declarations; see the _NITRO branch. */
+  = 1-223
+  +     /* IoH (DWC 3.0's mid-2007 GameSpy): gsimalloc & co. are functions (common/gsPlatformUtil.c's
+  +      * callback wrappers, as in the public GameSpy SDK), not DWC 2.2's macros for DWCi_GsMalloc & co.:
+  +      * retail's gsimalloc loads the allocator from GameSpy's memory-callback table. */
+  +     void *gsimalloc(size_t size);
+  +     void gsifree(void *ptr);
+  +     void *gsirealloc(void *ptr, size_t size);
+  +     void *gsimemalign(size_t boundary, size_t size);
+  +     /* the table they call through, which DWC 3.0's DWC_Init fills with DWCi_GsMalloc & co. (GameSpy's
+  +      * common/gsMemory.h) */
+  +     typedef void *(*gsMallocCB)(size_t size);
+  +     typedef void (*gsFreeCB)(void *ptr);
+  +     typedef void *(*gsReallocCB)(void *ptr, size_t size);
+  +     typedef void *(*gsMemalignCB)(size_t boundary, size_t size);
+  +     void gsiMemoryCallbacksSet(gsMallocCB p_malloc, gsFreeCB p_free, gsReallocCB p_realloc, gsMemalignCB p_memalign);
+  = 233-786
+
+src/lib/wifi/gamespy/src/GameSpy/hashtable.c
+  from libraries/gs/hashtable.c
+
+src/lib/wifi/nitro-dwc/libraries/account/src/dwc_account.c
+  from libraries/account/src/dwc_account.c
+  with nitro-dwc-wii/src/RVL_SDK/dwc/dwc_account.c
+  = 1-80
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_account.c@b843f01b: body (R4QK01: buddy flag and authorized flag) */
+  = 81-82
+  +     if (DWCi_IsBuddyFlagSet(frienddata) && DWCi_IsFriendAuthorized(frienddata)) {
+  = 350-352
+  = 90-92
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_account.c@b843f01b: name (the 2.2 DWC_IsBuddyFriendData body under its R4QK01 name) */
+  + BOOL DWCi_IsBuddyFlagSet (const DWCAccFriendData * frienddata)
+  = 82-92
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_account.c@b843f01b: name and body */
+  + BOOL DWCi_IsFriendAuthorized (const DWCAccFriendData * frienddata)
+  & 138-141
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_account.c@b843f01b: name and body */
+  + BOOL DWCi_IsFriendRequestSent (const DWCAccFriendData * frienddata)
+  & 143-145
+  = 92-126
+  = 105-106
+  = 118 indent 4 spaces
+  +     flags &= ~(DWC_ACC_FRIENDDATA_ISBUDDY_MASK | DWC_ACC_FRIENDDATA_AUTHORIZED |
+  +                DWC_ACC_FRIENDDATA_MUTUAL_BUDDY | DWC_ACC_FRIENDDATA_REQUEST_SENT);
+  +
+  = 121 indent 4 spaces
+  = 10-11
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_account.c@b843f01b: name and body */
+  + void DWCi_SetFriendAuthorized (DWCAccFriendData * frienddata, BOOL authorized)
+  = 104-106
+  +     if (authorized) {
+  = 118
+  & 195
+  +     } else {
+  = 118
+  & 200-201
+  +
+  = 121 indent 4 spaces
+  = 10-11
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_account.c@b843f01b: name and body */
+  + void DWCi_SetMutualBuddyFlag (DWCAccFriendData * frienddata, BOOL isBuddy)
+  = 104-106
+  +     if (isBuddy) {
+  = 118
+  & 211
+  +     } else {
+  = 118
+  & 216-217
+  +
+  = 121 indent 4 spaces
+  = 10-11
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_account.c@b843f01b: name and body */
+  + void DWCi_SetFriendRequestSent (DWCAccFriendData * frienddata, BOOL sent)
+  = 104-106
+  +     if (sent) {
+  = 118
+  & 227
+  +     } else {
+  = 118
+  & 232-233
+  +
+  = 121 indent 4 spaces
+  = 10-11
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_account.c@b843f01b: body: the CRC/MD5 generator switch (R4QK01; without DWCi_Np_ToLE, with MD5 also the default) */
+  + u64 DWC_Acc_CreateFriendKey (int gs_profile_id, u32 gamecode, DWCiFriendKeyGenerator method)
+  & 257-259
+  = 142-145
+  +     switch (method) {
+  & 268-270
+  +
+  = 146 indent 8 spaces
+  +         hash = MATH_CalcCRC8(&table, code, sizeof(code)) & 0x7f;
+  = 450-451
+  & 275
+  +     default:
+  & 276
+  +         MATHMD5Context context;
+  & 277
+  +
+  +         MATH_MD5Init(&context);
+  +         MATH_MD5Update(&context, code, sizeof(code));
+  +         MATH_MD5GetHash(&context, digest);
+  +         hash = (digest[0] >> 1) & 0x7f;
+  = 450-451
+  = 16-17
+  & 284-285
+  +
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_account.c@b843f01b: the MD5 generator argument */
+  = 152-153
+  & 308
+  = 10-11
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_account.c@b843f01b: body: profile ID check and compare with the regenerated key (R4QK01) */
+  + BOOL DWC_Acc_CheckFriendKey (u64 friendkey, u32 gamecode, DWCiFriendKeyGenerator method)
+  + {
+  +     int pid = (int)(friendkey & 0xffffffff);
+  +
+  +     if (pid <= 0) return FALSE;
+  +
+  +     if (DWC_Acc_CreateFriendKey(pid, gamecode, method) != friendkey) {
+  = 172-177
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_account.c@b843f01b: body: the loop over both generators (R4QK01) */
+  = 178-179
+  & 360-361
+  +     for (i = 0; i < DWCi_FRIENDKEY_GENERATOR_NUM; i++) {
+  +         if (DWC_Acc_CheckFriendKey(friendkey, gamecode, (DWCiFriendKeyGenerator)i)) {
+  = 184 indent 12 spaces
+  & 367-370
+  = 185-444
+  = 446 indent 8 spaces
+  = 450-469
+  & 683
+  = 471-570
+
+src/lib/wifi/nitro-dwc/libraries/account/src/dwc_init.c
+  from libraries/account/src/dwc_init.c
+  = 1-7
+  + #include <base/dwc_memfunc.h>
+  + #include <nonport.h>
+  = 8-42
+  +     gsiMemoryCallbacksSet(DWCi_GsMalloc, DWCi_GsFree, DWCi_GsRealloc, DWCi_GsMemalign);
+  = 43-104
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_common.c
+  from libraries/base/src/dwc_common.c
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_connectinet.c
+  from libraries/base/src/dwc_connectinet.c
+  = 1-37
+  = 41-44
+  +         DWC_SetAuthServer(DWC_CONNECTINET_AUTH_TEST);
+  = 45-87
+  = 89-115
+  +             DWCi_SetError(DWC_ERROR_FATAL, -6);
+  = 117-118
+  +         DWCi_SetError(DWC_ERROR_FATAL, -4);
+  = 120-131
+  = 136-153
+  = 333-338
+  = 163-168
+  = 198-212
+  = 214-219
+  = 241-252
+  = 254-255
+  +             DWCi_SetError(DWC_ERROR_FATAL, state - 700);
+  = 257-258
+  +         } else {
+  = 278-440
+  +         if (aptype > DWC_AC_AP_TYPE_UNKNOWN) {
+  = 442-446
+  = 266 indent 8 spaces
+  = 447-495
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_error.c
+  from libraries/base/src/dwc_error.c
+  = 1-52
+  +         case DWC_ERROR_DB_ANY:
+  = 53-91
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_friend.c
+  from libraries/base/src/dwc_friend.c
+  with nitro-dwc-wii/src/RVL_SDK/dwc/dwc_friend.c
+  = 1-16
+  + #include <base/dwc_memfunc.h>
+  = 17-22
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: s_bInCloseStatsConnection and the DWCi_GPGetReverseBuddiesCallback prototype (R4QK01) */
+  & 28-30
+  = 23-355
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: the reverseBuddyTargets reset and the DWCi_SetFriendRequestSent(FALSE) loop (R4QK01 block) */
+  = 356-361
+  = 127-128
+  = 362-390
+  & 555
+  = 130-131
+  & 558-559
+  = 56-57
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: body (R4QK01 blocks: the friendList==NULL GP-only path, the s_bInPersistThink/s_bNeedCloseStatsConnection guard, the state INIT return, the reverse-buddies request); ours declares targetIndex = 0 first, as retail allocates it */
+  & 563-566
+  = 397
+  & 572-575
+  & 577-584
+  & 586-588
+  = 407-408
+  & 593-594
+  = 411-412
+  = 413 indent 16 spaces
+  = 414
+  = 416
+  & 603-607
+  = 113-114
+  & 611-619
+  & 621-624
+  & 626-651
+  & 653-655
+  +             int targetIndex = 0;
+  & 656
+  & 658-680
+  & 659-662
+  & 685-698
+  = 451-489
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: the reverseBuddyTargets free (R4QK01 block); the state test stays the 2.2 one, as in retail */
+  & 746-754
+  & 758-759
+  +     {
+  & 763-767
+  & 769-775
+  = 504-516
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: body (gpGetInfo with no message test); ours returns void, as retail does */
+  + void DWCi_GPRecvBuddyAuthCallback(GPConnection* connection,
+  & 796-805
+  = 535-617
+  +         status = ((GPIConnection *)*stpFriendCnt->pGpObj)->lastStatusState;
+  = 619-641
+  +     *status = ((GPIConnection *)*stpFriendCnt->pGpObj)->lastStatusState;
+  = 643-702
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: body (R4QK01 DWCi_IsFriendRequestSent skip and DWCi_SetFriendRequestSent); retail lacks their DWCi_SetMutualBuddyFlag block */
+  & 1048-1077
+  = 727-732
+  & 1090-1106
+  & 1108-1111
+  = 746
+  & 1114-1127
+  & 1129
+  = 444-445
+  & 1133-1153
+  = 790-810
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: the DWCi_IsBuddyFlagSet name for the buddy-flag test (DWC 2.2's DWC_IsBuddyFriendData) */
+  = 811-823
+  +             if (DWCi_IsBuddyFlagSet(&friendList[index]) &&
+  +                 !DWCi_IsBuddyFlagSet(&friendList[i])) {
+  = 826-838
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: the DWCi_IsBuddyFlagSet name for the buddy-flag test (DWC 2.2's DWC_IsBuddyFriendData) */
+  = 839-858
+  +                 if (DWCi_IsBuddyFlagSet(&friendList[j])) {
+  = 860-996
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: body (R4QK01 DWCi_SetFriendRequestSent); the DWCi_SetFriendAuthorized before DWCi_CallBuddyFriendCallback is ours, from retail */
+  & 1404-1451
+  & 1453
+  & 1455-1461
+  +                     DWCi_SetFriendAuthorized(&stpFriendCnt->friendList[friendIdx], TRUE);
+  = 1037-1039
+  & 1465-1501
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: body (R4QK01 blocks: DWCi_SetFriendAuthorized, the gamecode check against arg->lastname, with OS_SNPrintf for their snprintf); retail lacks their DWCi_SetMutualBuddyFlag blocks */
+  & 1502-1534
+  & 1536
+  = 1092-1094
+  = 1095 indent 20 spaces
+  = 1096 indent 20 spaces
+  = 444-445
+  & 1549-1553
+  & 1555-1556
+  +             OS_SNPrintf(gamecode, sizeof(gamecode), "%c%c%c%c",
+  & 1558-1560
+  & 1531-1532
+  & 1536
+  = 1092-1094
+  = 1111 indent 20 spaces
+  = 1096 indent 20 spaces
+  = 444-447
+  & 1584-1596
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: body (R4QK01 blocks: alreadyBuddy logic, the profile-ID test); retail lacks their DWCi_SetMutualBuddyFlag blocks; the DWCi_SetFriendAuthorized before DWCi_CallBuddyFriendCallback is ours, from retail */
+  & 1597-1605
+  = 1135-1136
+  & 1612-1635
+  = 1156-1158
+  = 1159 indent 20 spaces
+  = 1096 indent 20 spaces
+  = 444-445
+  & 1549-1553
+  & 1655-1658
+  & 1660-1662
+  = 863
+  = 1169 indent 20 spaces
+  = 1170 indent 16 spaces
+  & 1202-1204
+  & 1633-1635
+  = 1156-1158
+  = 1177 indent 20 spaces
+  = 1096 indent 20 spaces
+  = 444-447
+  & 1699-1703
+  & 1705
+  +         {
+  & 989 indent 12 spaces
+  = 1190-1193
+  +     }
+  & 1716
+  & 1720-1725
+  = 1201-1367
+  +
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: body and name */
+  & 1945-1949
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: body and name */
+  & 1950-1954
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_friend.c@b843f01b: body and name; retail has no DWCi_IsUpdatingServers test and no DWCi_SetMutualBuddyFlag on a match */
+  & 1955-1962
+  & 1967-1996
+  = 728-731
+  & 2005-2018
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_ghttp.c
+  from libraries/base/src/dwc_ghttp.c
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_login.c
+  from libraries/base/src/dwc_login.c
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_main.c
+  from libraries/base/src/dwc_main.c
+  with nitro-dwc-wii/src/RVL_SDK/dwc/R4QK01/dwc_main.c
+  = 1-118
+  + /* From mscharged-decomp src/RVL_SDK/dwc/R4QK01/dwc_main.c@b843f01b: the DWCi_BeginCloseStatsConnection/DWCi_EndCloseStatsConnection calls around CloseStatsConnection */
+  = 119-140
+  & 187-191
+  = 143-169
+  + /* From mscharged-decomp src/RVL_SDK/dwc/R4QK01/dwc_main.c@b843f01b: gpInitialize's namespace 16 and partner 11, and the GP_RECV_BUDDY_AUTH callback registration */
+  = 170-188
+  +             gpResult = gpInitialize(&stpDwcCnt->gpObj, stpDwcCnt->logcnt.productID, 16, 11);
+  = 190-197
+  +             gpResult = gpSetCallback(&stpDwcCnt->gpObj, GP_RECV_BUDDY_AUTH, (GPCallback)DWCi_GPRecvBuddyAuthCallback, NULL);
+  = 196-588
+  = 612-614
+  = 590-856
+  + void DWCi_ClearMyAID (void)
+  + {
+  = 81
+  = 855-1182
+  + /* From mscharged-decomp src/RVL_SDK/dwc/R4QK01/dwc_main.c@b843f01b: body: no DWCi_GPRecvBuddyAuthCallback call */
+  = 1183-1189
+  = 1194-1293
+  = 1295 indent 8 spaces
+  = 1299 indent 8 spaces
+  = 1301-1398
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_match.c
+  from libraries/base/src/dwc_match.c
+  with nitro-dwc-wii/src/RVL_SDK/dwc/R4QK01/dwc_match.c
+  = 1-1773
+  +         DWCi_ClearMyAID();
+  = 1774-2110
+  = 2115-2149
+  = 2155-2195
+  + /* From mscharged-decomp src/RVL_SDK/dwc/R4QK01/dwc_match.c@b843f01b: no length check before the message copy (theirs has none either) */
+  = 2196-2213
+  = 2219-4378
+  + /* From mscharged-decomp src/RVL_SDK/dwc/R4QK01/dwc_match.c@b843f01b: the nr_pingtimeout case (returns it, as theirs does) */
+  = 4379-4394
+  & 731-732
+  = 4394-4970
+  + /* From mscharged-decomp src/RVL_SDK/dwc/R4QK01/dwc_match.c@b843f01b: the nr_pingtimeout tests beside nr_deadbeatpartner (their conditions, in DWC 2.2's form) */
+  = 4971-5066
+  +         if ((nnResult != nr_inittimeout) && (nnResult != nr_deadbeatpartner) &&
+  +             (nnResult != nr_pingtimeout)) return;
+  = 5068-5072
+  +             if ((nnResult == nr_deadbeatpartner) || (nnResult == nr_pingtimeout) ||
+  = 5074-5095
+  +             if ((nnResult == nr_deadbeatpartner) || (nnResult == nr_pingtimeout) ||
+  = 5097-5271
+  \
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_memfunc.c
+  from libraries/base/src/dwc_memfunc.c
+  = 1-72
+  = 75-81
+  +     s_free(name, ptr, size);
+  = 83-128
+  \
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_nasfunc.c
+  from libraries/base/src/dwc_nasfunc.c
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_ranking.c
+  from libraries/base/src/dwc_ranking.c
+  with nitro-dwc-wii/src/RVL_SDK/dwc/dwc_ranking.c
+  = 1-16
+  + #define DWC_RNK_TIMEOUT         30000
+  + #define DWC_RNK_TIMEOUT_RESET   0xffffffff
+  = 16-54
+  + static OSTick s_starttick;
+  = 54-55
+  + static BOOL DWCi_RankingCheckTimeout(u32 timeout);
+  = 56-143
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_ranking.c@b843f01b: the request-timeout reset after the state change (R4QK01 block; ours calls DWCi_RankingCheckTimeout where theirs stores OSGetTime) */
+  = 144-176
+  +     DWCi_RankingCheckTimeout(DWC_RNK_TIMEOUT_RESET);
+  = 177-179
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_ranking.c@b843f01b: the request-timeout reset after the state change (R4QK01 block, adapted as in DWC_RnkPutScoreAsync) */
+  = 180-284
+  +     DWCi_RankingCheckTimeout(DWC_RNK_TIMEOUT_RESET);
+  = 285-303
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_ranking.c@b843f01b: the TIMEOUT state test and the 30 s timeout branch (cancel, DWC_RNK_STATE_TIMEOUT, GHTTP_ANY -98070, DWC_RNK_PROCESS_TIMEOUT) from the R4QK01 blocks */
+  = 304-312
+  +     if (g_rankinginfo.state == DWC_RNK_STATE_TIMEOUT) {
+  & 222
+  = 311-326
+  +         if (DWCi_RankingCheckTimeout(DWC_RNK_TIMEOUT)) {
+  = 298 indent 12 spaces
+  & 247
+  +             DWCi_SetError(DWC_ERROR_GHTTP_ANY, DWC_ECODE_SEQ_ETC + DWC_ECODE_GS_HTTP + DWC_ECODE_TYPE_TIMEOUT);
+  & 249-250
+  = 327-453
+  +
+  + static BOOL DWCi_RankingCheckTimeout (u32 timeout)
+  + {
+  +     if (timeout == DWC_RNK_TIMEOUT_RESET) {
+  +         s_starttick = OS_GetTick();
+  +         return TRUE;
+  = 66-67
+  +     return OS_TicksToMilliSeconds(OS_GetTick() - s_starttick) > timeout;
+  + }
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_transport.c
+  from libraries/base/src/dwc_transport.c
+  with nitro-dwc-wii/src/RVL_SDK/dwc/R4QK01/dwc_transport.c
+  = 1-12
+  + #include <base/dwc_reliable.h>
+  = 13-449
+  + /* From mscharged-decomp src/RVL_SDK/dwc/R4QK01/dwc_transport.c@b843f01b: the DWCi_InitReliableQueue call */
+  = 450-463
+  +
+  & 374-376
+  = 466-493
+  + /* From mscharged-decomp src/RVL_SDK/dwc/R4QK01/dwc_transport.c@b843f01b: the per-host DWCi_ProcessReliableQueue call */
+  = 494-509
+  & 464-465
+  = 510-583
+  + /* From mscharged-decomp src/RVL_SDK/dwc/R4QK01/dwc_transport.c@b843f01b: body: the recvBuffer/recvBufferSize/recvState resets */
+  = 584-592
+  & 538-540
+  = 597-600
+  + /* From mscharged-decomp src/RVL_SDK/dwc/R4QK01/dwc_transport.c@b843f01b: the DWCi_CleanupReliableQueue call */
+  = 601-607
+  +
+  & 547-549
+  = 610-625
+  + /* From mscharged-decomp src/RVL_SDK/dwc/R4QK01/dwc_transport.c@b843f01b: body: the reliable branch (process the queue, gt2Send, queue on failure, DWC_ERROR_NETWORK when the queue is full) */
+  = 626-628
+  = 478-479
+  +         if (DWCi_ProcessReliableQueue()) {
+  +             if (gt2Send(connection, buffer, size, reliable) == GT2Success) {
+  & 574-575
+  = 157-158
+  +         if (!DWCi_InsertReliableQueue(connection, buffer, size)) {
+  +             DWCi_SetError(DWC_ERROR_NETWORK, DWC_ECODE_SEQ_ETC + DWC_ECODE_GS_GT2 + DWC_ECODE_TYPE_TRANS_QUEUE);
+  = 684-685
+  = 629 indent 8 spaces
+  = 483-485
+  = 632-931
+
+src/lib/wifi/nitro-dwc/libraries/bm/src/dwc_backup.c
+  from libraries/bm/src/dwc_backup.c
+
+src/lib/wifi/nitro-dwc/libraries/bm/src/dwc_bm_init.c
+  from libraries/bm/src/dwc_bm_init.c
+
+src/lib/wifi/nitro-dwc/libraries/bm/src/util_wifiidtool.c
+  from libraries/bm/src/util_wifiidtool.c
+
+src/lib/wifi/nitro-dwc/libraries/gs/gt2/gt2Auth.c
+  from libraries/gs/gt2/gt2Auth.c
+
+src/lib/wifi/nitro-dwc/libraries/gs/gt2/gt2Buffer.c
+  from libraries/gs/gt2/gt2Buffer.c
+
+src/lib/wifi/nitro-dwc/libraries/gs/gt2/gt2Callback.c
+  from libraries/gs/gt2/gt2Callback.c
+
+src/lib/wifi/nitro-dwc/libraries/gs/gt2/gt2Connection.c
+  from libraries/gs/gt2/gt2Connection.c
+
+src/lib/wifi/nitro-dwc/libraries/gs/serverbrowsing/sb_crypt.c
+  from libraries/gs/serverbrowsing/sb_crypt.c

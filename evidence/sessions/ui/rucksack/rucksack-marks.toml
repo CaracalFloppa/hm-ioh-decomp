@@ -1,0 +1,57 @@
+# The rucksack's small rules (ui/rucksack/item_cell.cpp, RuckItemEquip.cpp, RuckButton.cpp): the selected slot's mark goes with
+# its item to another slot, A on a Chick is refused, and a touch just beside a side button is no press of it.
+save = "saves/IoH-newgame.sav"
+covers = ["src/ui/rucksack/item_cell.cpp", "src/ui/rucksack/RuckItemEquip.cpp", "src/ui/rucksack/RuckButton.cpp",
+          "src/ui/rucksack/ruck_drag_cell.cpp", "src/ui/rucksack/drag_block.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::rucksack_clear GAME_STATE",
+    "call GameState::toolbar_clear GAME_STATE",
+    "call GameState::stat_set GAME_STATE {STAT_RUCKSACK_PAGES:x} 3",
+    "write GAME_STATE+0xE4 bytes:00000000646464002a000300",
+    "write GAME_STATE+0x294 bytes:00000000646464002a0002000000000000000000ffff000000000000646464008c010100",
+    "write GAME_STATE+0x1F74:1 0",
+    "call MI_CpuFill8 [g_heap_base]+0x18 0x5A [[g_heap_base]+4]",
+    "touch 236 180 settle=150",
+    "touch 200 62 settle=400",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 2",
+    "write GAME_STATE+0x58:2 10",
+    # The selected Turnips dragged to the empty slot beside theirs: the mark goes along, their old slot has none.
+    "expect [[[[SCREEN+0x20]+0x18]+0xC]]+0x12:1 == 0x1",
+    "expect [[[[SCREEN+0x20]+0x18]+0xC]+4]+0x12:1 == 0x0",
+    "touch 131 123 held=20 settle=0",
+    "fingerprint marked-in-the-hand",
+    "expect [[[[SCREEN+0x20]+0x18]+0xC]]+0x12:1 == 0",
+    "touch 155 147 held=10 settle=60",
+    "shot a0-mark-moved",
+    "fingerprint mark-moved",
+    "expect [[[[SCREEN+0x20]+0x18]+0xC]]+0x12:1 == 0x0",
+    "expect [[[[SCREEN+0x20]+0x18]+0xC]+4]+0x12:1 == 0x1",
+    "expect [[[[SCREEN+0x20]+0x18]+0xC]]+0x1C:2 == 0xffff",
+    "expect [[[[SCREEN+0x20]+0x18]+0xC]+4]+0x1C:2 == 0x2a",
+    # A's work on a Chick in the toolbar: it is refused, and stays (nobody carries one here, so its panel is not opened).
+    "call RuckItemEquip::held_move_across [[[[SCREEN+0x20]+0x18]+0xC]+8]",
+    "step 90",
+    "shot a1-chick",
+    "fingerprint chick-refused",
+    "expect SCREEN+0x12:1 == 0",
+    "expect [[[[SCREEN+0x20]+0x18]+0xC]+8]+0x1C:2 == 396",
+    "touch 128 25 settle=90",
+    "expect SCREEN+0x12:1 == 1",
+    # To the right of the eat button and above it is the background: it lets go, nothing is eaten.
+    "touch 28 36 settle=60",
+    "expect SCREEN+0x24 != 0",
+    "touch 40 122 settle=60",
+    "expect SCREEN+0x24 == 0",
+    "expect [RUCK_CELLS]+0x1E:2 == 3",
+    "touch 28 36 settle=60",
+    "expect SCREEN+0x24 != 0",
+    "touch 20 103 settle=60",
+    "expect SCREEN+0x24 == 0",
+    "expect [RUCK_CELLS]+0x1E:2 == 3",
+    "touch 237 184 settle=400",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "fingerprint left",
+    "expect GAME_STATE+0x1F74:1 == 0x1",
+]

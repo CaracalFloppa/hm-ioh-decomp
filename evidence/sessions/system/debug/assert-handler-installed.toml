@@ -1,0 +1,23 @@
+# The assert handlers as the start of the game leaves them. Nothing in the game reports an assert, so the constructors are all
+# of debug_assert_ctx.cpp that runs.
+save = "saves/IoH-newgame.sav"
+covers = ["src/system/debug/debug_assert_ctx.cpp", "src/main/FarmMain.cpp"]
+
+steps = [
+    "step 30",
+    # The default handler, built before main: no message buffer, no list.
+    "expect [debug_assert_default_context] == 0x2045224",
+    "expect debug_assert_default_context+0x4 == 0",
+    "expect debug_assert_default_context+0x8 == 0",
+    "expect debug_assert_default_context+0xc == 0",
+    "expect debug_assert_default_context+0x10 == 0",
+    # The assert screen, built and installed by GameApp: 1000 characters, 20 asserts to ignore, none yet.
+    "expect [debug_assert_current_context] == 0x20d0064",
+    "expect [debug_assert_current_context]+4 == 0x23cc7b4",
+    "expect [debug_assert_current_context]+8 == 0x23cc700",
+    "expect [debug_assert_current_context]+0xC == 20",
+    "expect [debug_assert_current_context]+0x10 == 0",
+    "expect [[debug_assert_current_context]] == 0x2045150",
+    "step 1",
+    "fingerprint handler-installed",
+]

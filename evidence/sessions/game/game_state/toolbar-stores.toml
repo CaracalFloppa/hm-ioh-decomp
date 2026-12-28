@@ -1,0 +1,118 @@
+# TOOLBAR_STORE_HELD / _RAISE (game/script/field_scene_commands.cpp) store the hand into toolbar[(u8)slot], and
+# toolbar[0xFF] is the Refrigerator's page 9 slot 12 (GameState + 0xE88; game/game_state/game_state_item_storage.cpp).
+# The farm's toolbar is full (four items), nothing selected (GameState + 0x1F74 0xFF). The events are started with the
+# arguments Item::land gives a thrown stack (item, count, quality, size, freshness), in the states the player's throw
+# leaves:
+#   1. The Cheese Maker (Script.bin 121) refuses a thrown stack of three Turnips whose throw emptied slot 0: the
+#      stack goes back to the first empty slot (STACK_FIND), slot 0, selected; the Refrigerator slot is untouched.
+#   2. A barn feeder (Script.bin 147) refuses one Turnip thrown from the selected slot 0: it is added back to the
+#      selected slot (STACK_STORE), three to four.
+#   3. The same with nothing selected after the throw emptied slot 0: it goes back to the first empty slot.
+#   4. The throw itself (ACTION_THROW) with the last Turnip in the hand: slot 0 is emptied and the tool put away on
+#      the throw's first frame, and the player is still busy 16 frames later, after the item's 15-frame arc
+#      (Item::toss) has landed, so no pick-up can fill the emptied slot before the target's event runs.
+#   6. The holding path (event argument 0 is -1, the item in the hand from the selected slot): Fodder at a barn feeder,
+#      Yes. PLAYER_THROW_TO answers the selected slot, and the two Fodder left are stored back into it
+#      (TOOLBAR_STORE_HELD).
+#   7. A holding-path refusal: the feeder already has fodder, so nothing is stored and the hand keeps its stack.
+#   5. Not reachable in retail (a modder caveat): the same refusal with all four slots full. STACK_FIND gives -1, the
+#      stack lands in the Refrigerator's page 9 slot 12 and the ARM9 then takes a data abort.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/game_state/game_state_item_storage.cpp", "src/game/script/field_scene_commands.cpp"]
+data_abort = "NNS_G2dGetAnimSequenceByIdx"
+
+steps = [
+    "step 120",
+    "expect GAME_STATE+0x1F74:1 == 0xff",
+    "expect GAME_STATE+0x2A0+8:2 != 0xffff",
+    "expect GAME_STATE+0x2AC+8:2 != 0xffff",
+    "expect GAME_STATE+0x2B8+8:2 != 0xffff",
+    "expect GAME_STATE+0xE88+8:2 == 0xffff",
+    # 1. the Cheese Maker refuses three Turnips
+    "write GAME_STATE+0x294 bytes:0000000000000000ffff0000",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_CHEESE_MAKER} 0x2A 3 100 100 100 0 0",
+    "step 400",
+    "touch 128 96 settle=200",
+    "shot 11-cheese-maker",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    "expect GAME_STATE+0x294+8:2 == 0x2a",
+    "expect GAME_STATE+0x294+10:2 == 3",
+    "expect GAME_STATE+0x1F74:1 == 0",
+    "expect GAME_STATE+0xBA:2 == 0x2a",
+    "expect GAME_STATE+0xE88+8:2 == 0xffff",
+    # 2. a barn feeder refuses one Turnip thrown from the selected slot
+    "expect GAME_STATE+0x1F74:1 == 0",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_FODDER_FEEDER_1} 0x2A 1 100 100 100 0 0",
+    "step 400",
+    "touch 128 96 settle=200",
+    "shot 12-feeder-selected",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    "expect GAME_STATE+0x294+8:2 == 0x2a",
+    "expect GAME_STATE+0x294+10:2 == 4",
+    "expect GAME_STATE+0xE88+8:2 == 0xffff",
+    # 3. the same with nothing selected and slot 0 emptied
+    "write GAME_STATE+0x294 bytes:0000000000000000ffff0000",
+    "write GAME_STATE+0x1F74:1 0xff",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_FODDER_FEEDER_1} 0x2A 1 100 100 100 0 0",
+    "step 400",
+    "touch 128 96 settle=200",
+    "shot 13-feeder-none",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    "expect GAME_STATE+0x294+8:2 == 0x2a",
+    "expect GAME_STATE+0x294+10:2 == 1",
+    "expect GAME_STATE+0x1F74:1 == 0",
+    "expect GAME_STATE+0xE88+8:2 == 0xffff",
+    # 4. the throw (ACTION_THROW): the last Turnip leaves slot 0 at once; still busy after the arc
+    "call Player::action_busy [FIELD+0x7A4] -> == 0",
+    "call Player::action_ring_queue_command [FIELD+0x7A4] {ACTION_THROW} 0 0 0xFFFFFFFF 0 0xFFFFFFFF",
+    "step 1",
+    "expect GAME_STATE+0x294+8:2 == 0xffff",
+    "expect GAME_STATE+0x1F74:1 == 0xff",
+    "step 16",
+    "call Player::action_busy [FIELD+0x7A4] -> == 1",
+    "step 120",
+    "call Player::action_busy [FIELD+0x7A4] -> == 0",
+    # 6. the holding path: three Fodder go back into the emptied slot 0 (the Cheese Maker's refusal) and stay in the
+    # hand; at the barn feeder, Yes: PLAYER_THROW_TO gives the selected slot, one Fodder goes in, the other two are
+    # stored back into that slot
+    "write GAME_STATE+0x294 bytes:0000000000000000ffff0000",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_CHEESE_MAKER} 0x156 3 100 100 100 0 0",
+    "step 400",
+    "touch 128 96 settle=200",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    "expect GAME_STATE+0x294+8:2 == 0x156",
+    "expect GAME_STATE+0x1F74:1 == 0",
+    "expect GAME_STATE+0xBA:2 == 0x156",
+    "call GameState::stat_set GAME_STATE {STAT_BARN_FEEDER_0} 0",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_FODDER_FEEDER_1} 0xFFFFFFFF 0 0 0 0 0 0",
+    "step 200",
+    "shot 15-feeder-holding-choice",
+    "touch 128 109 settle=400",
+    "shot 16-feeder-holding",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    "call GameState::stat_get GAME_STATE {STAT_BARN_FEEDER_0} -> == 1",
+    "expect GAME_STATE+0x294+8:2 == 0x156",
+    "expect GAME_STATE+0x294+10:2 == 2",
+    "expect GAME_STATE+0x1F74:1 == 0",
+    "expect GAME_STATE+0xE88+8:2 == 0xffff",
+    # 7. a holding-path refusal: the feeder is full, so the Fodder stays in the hand and the slot is not stored
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_FODDER_FEEDER_1} 0xFFFFFFFF 0 0 0 0 0 0",
+    "step 200",
+    "shot 17-feeder-holding-full",
+    "touch 128 96 settle=200",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    "expect GAME_STATE+0x294+8:2 == 0x156",
+    "expect GAME_STATE+0x294+10:2 == 2",
+    "expect GAME_STATE+0x1F74:1 == 0",
+    "expect GAME_STATE+0xBA:2 == 0x156",
+    "expect GAME_STATE+0xE88+8:2 == 0xffff",
+    # 5. not reachable in retail: a full toolbar
+    "write GAME_STATE+0x294 bytes:00000000646464002a000100",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_CHEESE_MAKER} 0x2A 2 100 100 100 0 0",
+    "step 400",
+    "touch 128 96 settle=200",
+    "shot 14-full-toolbar",
+    "expect GAME_STATE+0x1F74:1 == 0xff",
+    "expect GAME_STATE+0xE88+8:2 == 0x2a",
+    "expect GAME_STATE+0xE88+10:2 == 2",
+]

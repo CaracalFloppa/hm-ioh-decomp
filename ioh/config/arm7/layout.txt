@@ -1,0 +1,215 @@
+# The ARM7 program: NitroSDK 4.2's own for this CPU, in the version with the wireless driver in main memory.
+
+static arm7_static 0x02380000
+  object vendor/nitro-sdk/libraries/init/src/ARM7/crt0.c
+
+autoload WRAM 0x037f8000
+  object vendor/nitro-sdk/components/ichneumon/src/main.c
+  function vendor/nitro-sdk/libraries/wl_arm7/src/TaskMan.c MainTaskRoutine
+  function vendor/nitro-sdk/libraries/wl_arm7/src/TaskMan.c AddTask
+  function vendor/nitro-sdk/libraries/wl_arm7/src/TaskMan.c DeleteTask
+  function vendor/nitro-sdk/libraries/wl_arm7/src/TaskMan.c LowestIdleTask
+  function vendor/nitro-sdk/libraries/wl_arm7/src/TaskMan.c ExecuteMessage
+  function vendor/nitro-sdk/libraries/wl_arm7/src/BufMan.c NewHeapBuf
+  function vendor/nitro-sdk/libraries/wl_arm7/src/BufMan.c DeleteHeapBuf
+  function vendor/nitro-sdk/libraries/wl_arm7/src/BufMan.c AllocateHeapBuf
+  function vendor/nitro-sdk/libraries/wl_arm7/src/BufMan.c ReleaseHeapBuf
+  function vendor/nitro-sdk/libraries/wl_arm7/src/BufMan.c MoveHeapBuf
+  function vendor/nitro-sdk/libraries/wl_arm7/src/BufMan.c AddHeapBuf
+  function vendor/nitro-sdk/libraries/wl_arm7/src/BufMan.c GetHeapBufNextAdrs
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlCmdIf.c RequestCmdTask
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlCmdIf.c SendMessageToWmDirect
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlNic.c WStart
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlNic.c WStop
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlNic.c WSetStaState
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c WlIntr
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c WlIntrPreTbtt
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c WlIntrTbtt
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c WlIntrActEnd
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c WlIntrCntOvf
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c WlIntrTxErr
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c WlIntrRxCntup
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c WlIntrTxEnd
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c WlIntrRxEnd
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c WlIntrMpEnd
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c WlIntrStartTx
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c WlIntrStartRx
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c SetParentTbttTxq
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c MacBugTxMp
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c AdjustRingPointer
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c CheckKeyTxEnd
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntrTask.c WlIntrTxBeaconTask
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntrTask.c WlIntrTxEndTask
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntrTask.c WlIntrRxEndTask
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntrTask.c WlIntrMpEndTask
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntrTask.c SetParentTbttTxqTask
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WlIntrTask.c TakeoutRxFrame
+  function vendor/nitro-sdk/libraries/wl_arm7/src/TxCtrl.c InitTxCtrl
+  function vendor/nitro-sdk/libraries/wl_arm7/src/RxCtrl.c InitRxCtrl
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WaitLoop.c WaitLoop_Rxpe
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WaitLoop.c WaitLoop_Waitus
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WaitLoop.c WaitLoop_ClrAid
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WaitLoop.c WaitLoop_BbpAccess
+  function vendor/nitro-sdk/libraries/wl_arm7/src/WaitLoop.c WaitLoop_RfAccess
+  object vendor/nitro-sdk/libraries/os/src/os_irqHandler.c
+  object vendor/nitro-sdk/libraries/os/src/os_irqTable.c
+  object vendor/nitro-sdk/libraries/os/src/os_interrupt.c
+  object vendor/nitro-sdk/libraries/os/src/os_spinLock.c
+  object vendor/nitro-sdk/libraries/os/src/os_printf.c
+  object vendor/nitro-sdk/libraries/os/src/os_thread.c
+  object vendor/nitro-sdk/libraries/os/src/os_context.c
+  object vendor/nitro-sdk/libraries/os/src/os_emulator.c
+  object vendor/nitro-sdk/libraries/os/src/os_message.c
+  object vendor/nitro-sdk/libraries/os/src/os_mutex.c
+  object vendor/nitro-sdk/libraries/os/src/os_init.c
+  object vendor/nitro-sdk/libraries/os/src/os_arena.c
+  object vendor/nitro-sdk/libraries/os/src/os_alloc.c
+  object vendor/nitro-sdk/libraries/os/src/os_exception.c
+  object vendor/nitro-sdk/libraries/os/src/os_timer.c
+  object vendor/nitro-sdk/libraries/os/src/os_tick.c
+  object vendor/nitro-sdk/libraries/os/src/os_alarm.c
+  object vendor/nitro-sdk/libraries/os/src/os_valarm.c
+  object vendor/nitro-sdk/libraries/os/src/os_system.c
+  object vendor/nitro-sdk/libraries/os/src/os_profile.c
+  object vendor/nitro-sdk/libraries/os/src/os_reset.c
+  object vendor/nitro-sdk/libraries/os/src/ARM7/os_terminate.c
+  object vendor/nitro-sdk/libraries/os/src/os_ownerInfo.c
+  object vendor/nitro-sdk/libraries/os/src/os_entropy.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_wram.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_dma.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_dma_hblank.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_dma_vblank.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_dma_mainmem.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_dma_gxcommand.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_memory.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_swap.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_uncompress.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_byteAccess.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_stream.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_card.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_dma_card.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_uncomp_stream.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_compress.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_exMemory.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_init.c
+  object vendor/nitro-sdk/libraries/mi/src/mi_cache.c
+  object vendor/nitro-sdk/libraries/pxi/src/pxi_init.c
+  object vendor/nitro-sdk/libraries/pxi/src/pxi_fifo.c
+  object vendor/nitro-sdk/libraries/exi/src/ARM7/gpio.c
+  object vendor/nitro-sdk/libraries/pad/src/ARM7/pad_xyButton.c
+  object vendor/nitro-sdk/libraries/snd/src/ARM7/snd_global.c
+  object vendor/nitro-sdk/libraries/snd/src/ARM7/snd_channel.c
+  object vendor/nitro-sdk/libraries/snd/src/snd_util.c
+  object vendor/nitro-sdk/libraries/snd/src/snd_main.c
+  object vendor/nitro-sdk/libraries/snd/src/ARM7/snd_capture.c
+  object vendor/nitro-sdk/libraries/snd/src/ARM7/snd_exchannel.c
+  object vendor/nitro-sdk/libraries/snd/src/ARM7/snd_seq.c
+  object vendor/nitro-sdk/libraries/snd/src/ARM7/snd_midiplayer.c
+  object vendor/nitro-sdk/libraries/snd/src/snd_bank.c
+  object vendor/nitro-sdk/libraries/snd/src/snd_work.c
+  object vendor/nitro-sdk/libraries/snd/src/snd_alarm.c
+  object vendor/nitro-sdk/libraries/snd/src/snd_command.c
+  object vendor/nitro-sdk/libraries/snd/src/snd_data.c
+  object vendor/nitro-sdk/libraries/fs/src/fs_command.c
+  object vendor/nitro-sdk/libraries/fs/src/fs_command_default.c
+  object vendor/nitro-sdk/libraries/fs/src/fs_archive.c
+  object vendor/nitro-sdk/libraries/fs/src/fs_file.c
+  object vendor/nitro-sdk/libraries/fs/src/fs_rom.c
+  object vendor/nitro-sdk/libraries/fs/src/fs_mem.c
+  object vendor/nitro-sdk/libraries/fs/src/fs_overlay.c
+  object vendor/nitro-sdk/libraries/card/src/card_common.c
+  object vendor/nitro-sdk/libraries/card/src/card_spi.c
+  object vendor/nitro-sdk/libraries/card/src/card_backup.c
+  object vendor/nitro-sdk/libraries/card/src/card_rom.c
+  object vendor/nitro-sdk/libraries/card/src/ARM7/card_request.c
+  object vendor/nitro-sdk/libraries/card/src/ARM7/card_pullOut.c
+  object vendor/nitro-sdk/libraries/syscall/asm/subpsyscall.s
+  object vendor/nitro-sdk/libraries/math/src/math.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/spi.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/tp/tp.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/tp/tp_sampling.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/pm/pm.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/pm/pm_send.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/pm/pm_pmic.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/pm/pm_utility.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/pm/pm_sleep.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/pm/pm_selfBlink.c
+  object vendor/nitro-sdk/libraries/wvr/src/ARM7/wvr.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/mic/mic.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/mic/mic_sampling.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/mic/mic_irq.c
+  object vendor/nitro-sdk/libraries/ctrdg/src/ctrdg.c
+  object vendor/nitro-sdk/libraries/ctrdg/src/ARM7/ctrdg.c
+  library vendor/nitro-sdk/components/ichneumon/FP_fullI_v4t_LE.a
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/wmsp_system.c (.wram) (.wram.bss)
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/wmsp_indicate.c (.wram.bss)
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/wmsp_valarm.c (.wram.bss)
+
+autoload MAIN 0x027e0000
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/wmsp_system.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/wmsp_indicate.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/wmsp_request.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/wmsp_wl_control.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_Initialize.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_Reset.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_End.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_SetParentParam.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_StartParent.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_EndParent.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_StartScan.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_EndScan.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_StartConnect.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_Disconnect.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_StartMP.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_SetMPData.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_EndMP.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_StartDCF.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_SetDCFData.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_EndDCF.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_SetWEPKey.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_SetGameInfo.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_SetBeaconTxRxInd.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_StartTestMode.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_StopTestMode.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_SetLifeTime.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_MeasureChannel.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_InitWirelessCounter.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_GetWirelessCounter.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/wmsp_valarm.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/valarm_SetMPData.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/wmsp_port.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_SetEntry.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_AutoDeAuth.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_Enable.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_Disable.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_PowerOn.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_PowerOff.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_SetMPParameter.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_SetBeaconPeriod.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_AutoDisconnect.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_SetPowerSaveMode.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_StartTestRxMode.c
+  object vendor/nitro-sdk/libraries/wm/src/ARM7/req_StopTestRxMode.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/WlSys.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/TaskMan.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/BufMan.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/WlNic.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/Diag.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/WlIntr.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/WlIntrTask.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/CAM.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/WaitLoop.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/WlCmdIf.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/MLME.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/ParamCmd.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/DevCmd.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/MA.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/TxCtrl.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/RxCtrl.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/ApList.c
+  object vendor/nitro-sdk/libraries/wl_arm7/src/Flash.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/nvram/nvram.c
+  object vendor/nitro-sdk/libraries/spi/src/ARM7/nvram/nvram_instruction.c
+  object vendor/nitro-sdk/libraries/rtc/src/ARM7/control.c
+  object vendor/nitro-sdk/libraries/rtc/src/ARM7/instruction.c
+  object vendor/nitro-sdk/libraries/rtc/src/ARM7/gpio.c

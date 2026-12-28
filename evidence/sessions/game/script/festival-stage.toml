@@ -1,0 +1,47 @@
+# Two festivals set up by their own scripts. The Rice Festival: its script places the rice cakes, each drawn four units
+# of depth nearer for each unit it stands above the ground; the player comes in six units behind Shea, so she is drawn
+# nearer than her place; and she turns to the player from between two of her eight facings. Then the Rice Cake
+# Festival's morning, where Taro talks in the window whose pointer is mirrored.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/items/Item.cpp", "src/system/sprite/sprite.cpp", "src/system/render/widget_list.cpp",
+          "src/game/animals/field_actor.cpp", "src/game/animals/field_actor_step.cpp",
+          "src/game/npcs/InhabitantManager.cpp"]
+
+steps = [
+    # The script's arguments are where the player comes in (z 21).
+    "step 120",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_RICE_FESTIVAL_SETUP} 0 210 0 0 0 0 0",
+    "step 900",
+    "expect GAME_STATE+0x44 == 7",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    # The last rice cake placed: raised, one unit up, its sprite's depth four units before its own z.
+    "expect [[[g_object_manager+0x88]+4]+8]+0x58 == 3",
+    "expect [[[g_object_manager+0x88]+4]+8]+0x1C == 0x1000",
+    "expect [[[g_object_manager+0x88]+4]+8]+0x20 == 0xfffd7000",
+    "expect [[[[g_object_manager+0x88]+4]+8]+0x34]+0 == 0xfffdb000",
+    # Shea at z 27, the player at z 21, the depth the lists measure from.
+    "expect INHABITANT+0x54 == 6",
+    "expect INHABITANT+0x20 == 0x1b000",
+    "expect GAME_STATE+0x40 == 0x15000",
+    "expect WIDGETS+0xC == 0x15000",
+    "fingerprint fs-rice",
+    # Tapped from her upper left (a point 42 degrees off the axis), Shea turns to the nearest eighth, up and left.
+    "write GAME_STATE+0x38 0xffffb000",
+    "write GAME_STATE+0x40 92160",
+    "step 30",
+    "expect INHABITANT+0x44 == 4",
+    "touch 163 105 held=6 settle=10",
+    "expect FIELD+0x540 == {EVENT_TALK_SHEA}",
+    "expect INHABITANT+0x44 == 5",
+    "step 80",
+    "key A settle=60",
+    "key A settle=60",
+    "key A settle=60",
+    "key A settle=60",
+    "call DSFarmScriptPlayer::is_running PLAYER -> == 0",
+    # Taro's words on the morning of the other festival, in the window with its pointer to the right.
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_RICE_CAKE_FESTIVAL_TODAY} 0 0 0 0 0 0 0",
+    "step 400",
+    "expect [TALK+8]+0x10 == 1",
+    "fingerprint fs-window-right",
+]

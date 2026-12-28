@@ -1,0 +1,13 @@
+# Game code style (src/ outside src/lib, common/include); `kiloflop fix` applies it and `ninja check` checks it.
+# Based on NSMB-Decomp's style, with 4-space indents.
+BasedOnStyle: LLVM
+IndentWidth: 4
+UseTab: Never
+BreakBeforeBraces: Linux
+AllowShortIfStatementsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: None
+IndentCaseLabels: false
+ColumnLimit: 100
+SortIncludes: Never
+ReflowComments: false

@@ -1,0 +1,32 @@
+# Pierre and Natalie are away for the birth and a dish was cooked this season: his return scene is queued, hers is not.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/npcs/InhabitantManager.cpp"]
+
+steps = [
+    "step 60",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_MARK} 1",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_CHELSEA} 1",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_DENNY} 1",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_PIERRE} 1",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_NATALIE} 1",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_LANNA} 1",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_SABRINA} 1",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_ALISA} 1",
+    "call GameState::inhabitant_days_since_contact_set GAME_STATE {NPC_MARK} 0",
+    "call GameState::inhabitant_days_since_contact_set GAME_STATE {NPC_CHELSEA} 0",
+    "call GameState::inhabitant_days_since_contact_set GAME_STATE {NPC_DENNY} 0",
+    "call GameState::inhabitant_days_since_contact_set GAME_STATE {NPC_PIERRE} 0",
+    "call GameState::inhabitant_days_since_contact_set GAME_STATE {NPC_LANNA} 0",
+    "call GameState::inhabitant_days_since_contact_set GAME_STATE {NPC_SABRINA} 0",
+    "call GameState::inhabitant_days_since_contact_set GAME_STATE {NPC_ALISA} 0",
+    "write GAME_STATE+0xA984:2 0xFFFF",
+    "call GameState::stat_set GAME_STATE 313 1",
+    "call GameState::stat_set GAME_STATE {STAT_RIVAL_PIERRE_NATALIE_RETURNED} 0",
+    "call GameState::stat_set GAME_STATE {STAT_DISHES_COOKED_SEASON:x} 1",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_PIERRE} 2",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_NATALIE} 2",
+    "call GameState::inhabitant_away_days_left_set GAME_STATE {NPC_PIERRE} 0",
+    "call InhabitantManager::presence_update_all INHABITANTS",
+    "expect GAME_STATE+0xA984:2 == 429",
+    "expect GAME_STATE+0xA986:2 == 0xFFFF",
+]

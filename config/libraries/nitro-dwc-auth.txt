@@ -1,0 +1,87 @@
+common/wifi_include/nitro-dwc-auth/bm/util_wifiidtool.h
+  from include/bm/util_wifiidtool.h
+  = 1-19
+  + BOOL DWCi_AUTH_UpDateWiFiID(DWCWiFiInfo *wifiinfo, void *work);
+  = 21-30
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_auth.c
+  from libraries/auth/src/dwc_auth.c
+  = 1-342
+  +             if (DWCi_AUTH_UpDateWiFiID(&DWC_auth_wifiinfo, (void *)((u32)(bmwork + 31) & ~31)) != TRUE) {
+  = 344-476
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_cybertrust_baltimore.c
+  from libraries/auth/src/dwc_ca_cybertrust_baltimore.c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_cybertrust_globalsign.c
+  from libraries/auth/src/dwc_ca_cybertrust_globalsign.c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_cybertrust_gteglroot.c
+  from libraries/auth/src/dwc_ca_cybertrust_gteglroot.c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_cybertrust_gteroot.c
+  from libraries/auth/src/dwc_ca_cybertrust_gteroot.c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_globalsign_rootcar2.c
+  from libraries/auth/src/dwc_ca_globalsign_rootcar2.c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_nas_self.c
+  from libraries/auth/src/dwc_ca_nas_self.c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_thawte_premiumserver.c
+  from libraries/auth/src/dwc_ca_thawte_premiumserver.c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_thawte_server.c
+  from libraries/auth/src/dwc_ca_thawte_server.c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_verisign_c3pcag2v2.c
+  from libraries/auth/src/dwc_ca_verisign_c3pcag2v2.c
+  = 1-28
+  + CPSCaInfo DWCca_verisign_c3pcag2v2 = {
+  = 30-35
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_verisign_c3pcag3v2.c
+  from libraries/auth/src/dwc_ca_verisign_c3pcag3v2.c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_verisign_pca3ssv4.c
+  from libraries/auth/src/dwc_ca_verisign_pca3ssv4.c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_ca_verisign_secureserver.c
+  from libraries/auth/src/dwc_ca_verisign_secureserver.c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_cal.c
+  from libraries/auth/src/dwc_cal.c
+  = 1-82
+  +     OS_SNPrintf(cal->apinfo, 14, "%02d:0000000-00", DWC_AC_GetApType());
+  = 88-95
+  +     DWCi_AC_GetPostalCode(wcmessid, &cal->apinfo[3]);
+  = 96-97
+  = 99-162
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_http.c
+  from libraries/auth/src/dwc_http.c
+  = 1-14
+  + extern CPSCaInfo DWCca_verisign_c3pcag2v2;
+  = 16-27
+  +     &DWCca_verisign_c3pcag2v2,
+  = 29-279
+  +         CPS_SocUnRegister();
+  = 281-362
+  +     CPS_SocUnRegister();
+  = 364-373
+  +     CPS_SocUnRegister();
+  = 375-857
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_nastime.c
+  from libraries/auth/src/dwc_nastime.c
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/dwc_netcheck.c
+  from libraries/auth/src/dwc_netcheck.c
+  = 1-350
+  +             strncpy(DWCnetcheck->body_302, body302, strlen(body302));
+  = 352-654
+  +         strncpy(DWCnetcheck->body_wayport, bodywayport, strlen(bodywayport));
+  = 656-828
+
+src/lib/wifi/nitro-dwc/libraries/auth/src/util_base64.c
+  from libraries/auth/src/util_base64.c

@@ -1,0 +1,1727 @@
+_ZN14WifiSetupSceneC1Ev kind:function(arm,size=0x20) addr:0x0216bd80
+_ZN14WifiSetupScene6updateEv kind:function(arm,size=0xa0) addr:0x0216bda0
+_ZN14WifiSetupScene10work_allocEm kind:function(arm,size=0x28) addr:0x0216be40
+_ZN14WifiSetupScene9work_freeEv kind:function(arm,size=0x10) addr:0x0216be68
+_ZN14WifiSetupSceneD1Ev kind:function(arm,size=0x14) addr:0x0216be78
+_ZN14WifiSetupSceneD0Ev kind:function(arm,size=0x1c) addr:0x0216be8c
+AOSS_MALLOC kind:function(thumb,size=0x10) addr:0x0216bea8 local
+AOSS_FREE kind:function(thumb,size=0x10) addr:0x0216beb8 local
+AOSSi_Init kind:function(thumb,size=0xf0) addr:0x0216bec8
+AOSS_Init_old kind:function(thumb,size=0xa18) addr:0x0216bfb8 local
+aoss_IP_sta kind:function(thumb,size=0x18) addr:0x0216c9d0 local
+aoss_release kind:function(thumb,size=0x2c) addr:0x0216c9e8 local
+aoss_data_init kind:function(thumb,size=0x58) addr:0x0216ca14 local
+aoss_set_error kind:function(thumb,size=0xc) addr:0x0216ca6c local
+aoss_get_error kind:function(thumb,size=0xc) addr:0x0216ca78 local
+AOSS_seq_data_copy kind:function(thumb,size=0x1f8) addr:0x0216ca84 local
+aoss_check_str kind:function(thumb,size=0x22) addr:0x0216cc7c local
+checkAP kind:function(thumb,size=0x7c) addr:0x0216cca0 local
+AOSS_set_APInfo kind:function(thumb,size=0x44) addr:0x0216cd1c local
+MakeSendSeqID kind:function(thumb,size=0x30) addr:0x0216cd60 local
+AOSS_StatusExclusion kind:function(thumb,size=0x2c) addr:0x0216cd90 local
+RecvMessage kind:function(thumb,size=0xa0) addr:0x0216cdbc local
+AstsSetInitRes kind:function(thumb,size=0xdc) addr:0x0216ce5c local
+AstsSetSecureRes kind:function(thumb,size=0xd8) addr:0x0216cf38 local
+AstsRestartRes kind:function(thumb,size=0xa2) addr:0x0216d010 local
+DecodePacket kind:function(thumb,size=0xf4) addr:0x0216d0b4 local
+CheckSeqID kind:function(thumb,size=0x44) addr:0x0216d1a8 local
+CheckRecvSeqID kind:function(thumb,size=0x4c) addr:0x0216d1ec local
+GetProductInfo kind:function(thumb,size=0xbc) addr:0x0216d238 local
+aoss_get_bin kind:function(thumb,size=0x22) addr:0x0216d2f4 local
+GetWEPData kind:function(thumb,size=0x152) addr:0x0216d318 local
+GetWPAData kind:function(thumb,size=0xb8) addr:0x0216d46c local
+GetBssidData kind:function(thumb,size=0x30) addr:0x0216d524 local
+GetSecurityData kind:function(thumb,size=0x110) addr:0x0216d554 local
+GetSecurityType kind:function(thumb,size=0xe) addr:0x0216d664 local
+SendMessage kind:function(thumb,size=0x52) addr:0x0216d674 local
+AstsSetInitReq kind:function(thumb,size=0x144) addr:0x0216d6c8 local
+AstsSetSecureReq kind:function(thumb,size=0xdc) addr:0x0216d80c local
+AstsRestartReq kind:function(thumb,size=0x6c) addr:0x0216d8e8 local
+SetStaData kind:function(thumb,size=0x8c) addr:0x0216d954 local
+PacketDataSet kind:function(thumb,size=0x54) addr:0x0216d9e0 local
+SetPacketHeader kind:function(thumb,size=0x56) addr:0x0216da34 local
+SendPacketUDP kind:function(thumb,size=0x68) addr:0x0216da8c local
+EncodeRC4 kind:function(thumb,size=0x7c) addr:0x0216daf4 local
+DecodeRC4 kind:function(thumb,size=0x88) addr:0x0216db70 local
+RC4init kind:function(thumb,size=0x62) addr:0x0216dbf8 local
+RC4encrypt kind:function(thumb,size=0x2c) addr:0x0216dc5c local
+arcfour_byte kind:function(thumb,size=0x3e) addr:0x0216dc88 local
+crc kind:function(thumb,size=0x28) addr:0x0216dcc8 local
+update_crc kind:function(thumb,size=0x36) addr:0x0216dcf0 local
+make_crc_table kind:function(thumb,size=0x38) addr:0x0216dd28 local
+CryptSeqNo kind:function(thumb,size=0x7a) addr:0x0216dd60 local
+MakeKey kind:function(thumb,size=0x34) addr:0x0216dddc local
+AddKey kind:function(thumb,size=0x24) addr:0x0216de10 local
+Rotate kind:function(thumb,size=0x2e) addr:0x0216de34 local
+Alloc kind:function(thumb,size=0x18) addr:0x0216de64 local
+Free kind:function(thumb,size=0x10) addr:0x0216de7c local
+AOSS_SetIPAddr kind:function(thumb,size=0x58) addr:0x0216de8c local
+AOSS_Disconnect kind:function(thumb,size=0x22) addr:0x0216dee4 local
+AOSS_Memcmp kind:function(thumb,size=0x20) addr:0x0216df08 local
+AOSS_Memcpy kind:function(thumb,size=0x10) addr:0x0216df28 local
+AOSS_Memset kind:function(thumb,size=0xc) addr:0x0216df38 local
+AOSS_Recvfrom kind:function(thumb,size=0x12) addr:0x0216df44 local
+AOSS_Select kind:function(thumb,size=0x54) addr:0x0216df58 local
+AOSS_Sendto kind:function(thumb,size=0x10) addr:0x0216dfac local
+AOSS_Setsockopt kind:function(thumb,size=0x2) addr:0x0216dfbc local
+AOSS_Socket kind:function(thumb,size=0x8) addr:0x0216dfc0 local
+AOSS_Bind kind:function(thumb,size=0xc) addr:0x0216dfc8 local
+AOSS_Close kind:function(thumb,size=0x8) addr:0x0216dfd4 local
+AOSS_Htonl kind:function(thumb,size=0x28) addr:0x0216dfdc local
+AOSS_Htons kind:function(thumb,size=0x16) addr:0x0216e004 local
+AOSS_Ntohl kind:function(thumb,size=0x28) addr:0x0216e01c local
+AOSS_Ntohs kind:function(thumb,size=0x16) addr:0x0216e044 local
+AOSS_Strlen kind:function(thumb,size=0x14) addr:0x0216e05c local
+AOSS_Rand kind:function(thumb,size=0x70) addr:0x0216e070 local
+AOSS_FD_ZERO kind:function(thumb,size=0xa) addr:0x0216e0e0 local
+AOSS_FD_SET kind:function(thumb,size=0x8) addr:0x0216e0ec local
+Set_WLLA_BSS_INFO kind:function(thumb,size=0x8c) addr:0x0216e0f4 local
+Get_WLLA_SSID_PARAM kind:function(thumb,size=0x22) addr:0x0216e180 local
+Set_WLLA_LINK_STAT kind:function(thumb,size=0x10) addr:0x0216e1a4 local
+aoss_apc_callback kind:function(thumb,size=0x14) addr:0x0216e1b4 local
+aosslink$alarmCallback kind:function(thumb,size=0x14) addr:0x0216e1c8
+AOSSi_InitLocal kind:function(thumb,size=0xc4) addr:0x0216e1dc
+AOSSi_EndLocal kind:function(thumb,size=0x98) addr:0x0216e2a0
+AOSSi_Disconnect kind:function(thumb,size=0x38) addr:0x0216e338
+AOSSi_WLANGetBSSList kind:function(thumb,size=0x178) addr:0x0216e370
+AOSSi_WLANConnect kind:function(thumb,size=0x1d0) addr:0x0216e4e8
+AOSSi_Sleep kind:function(thumb,size=0x8) addr:0x0216e6b8
+AOSSi_Status kind:function(thumb,size=0x14) addr:0x0216e6c0
+APCi_Notify kind:function(thumb,size=0x2b8) addr:0x0216e6d4 local
+APCi_MoveIdleState kind:function(thumb,size=0x68) addr:0x0216e98c local
+APC_GetAPList kind:function(thumb,size=0x42) addr:0x0216e9f4
+APC_SearchStart kind:function(thumb,size=0xf0) addr:0x0216ea38
+APC_SearchEnd kind:function(thumb,size=0x3c) addr:0x0216eb28
+APC_Disconnect kind:function(thumb,size=0x38) addr:0x0216eb64
+APC_End kind:function(thumb,size=0x58) addr:0x0216eb9c
+APC_Connect kind:function(thumb,size=0x84) addr:0x0216ebf4
+APC_Init kind:function(thumb,size=0xb8) addr:0x0216ec78
+APCi_Notify kind:function(thumb,size=0x30c) addr:0x0216ed30 local
+APCi_MoveIdleState kind:function(thumb,size=0x68) addr:0x0216f03c local
+atermset$APC_GetAPList kind:function(thumb,size=0x42) addr:0x0216f0a4
+atermset$APC_SearchStart kind:function(thumb,size=0xe8) addr:0x0216f0e8
+atermset$APC_Disconnect kind:function(thumb,size=0x38) addr:0x0216f1d0
+atermset$APC_End kind:function(thumb,size=0x58) addr:0x0216f208
+atermset$APC_Connect kind:function(thumb,size=0x84) addr:0x0216f260
+atermset$APC_Init kind:function(thumb,size=0xbc) addr:0x0216f2e4
+APC_GetState kind:function(thumb,size=0xc) addr:0x0216f3a0
+soAlloc kind:function(thumb,size=0x30) addr:0x0216f3ac local
+soFree kind:function(thumb,size=0x28) addr:0x0216f3dc local
+AtermApc_InitEventBuf kind:function(thumb,size=0x28) addr:0x0216f404
+AtermApc_GetEvent kind:function(thumb,size=0x38) addr:0x0216f42c
+AtermApc_callback kind:function(thumb,size=0x30) addr:0x0216f464
+alarmCallback kind:function(thumb,size=0xc) addr:0x0216f494
+InitAtermApcNetwork kind:function(thumb,size=0xa4) addr:0x0216f4a0
+FreeAtermApcNetwork kind:function(thumb,size=0x58) addr:0x0216f544
+ConnectAP kind:function(thumb,size=0x124) addr:0x0216f59c
+DisconnectAP kind:function(thumb,size=0x64) addr:0x0216f6c0
+CheckAccessPoint kind:function(thumb,size=0x1cc) addr:0x0216f724
+ScanAP kind:function(thumb,size=0x294) addr:0x0216f8f0
+SendFrameViaInterface kind:function(thumb,size=0x18) addr:0x0216fb84 local
+SendBroadcast kind:function(thumb,size=0x3c) addr:0x0216fb9c local
+SendFrame kind:function(thumb,size=0xc) addr:0x0216fbd8
+GetFrameData kind:function(thumb,size=0x6e) addr:0x0216fbe4 local
+GetElementData kind:function(thumb,size=0x4e) addr:0x0216fc54
+GetFirstElement kind:function(thumb,size=0x32) addr:0x0216fca4
+SetFrameData kind:function(thumb,size=0xc2) addr:0x0216fcd8
+SetElementData kind:function(thumb,size=0x5e) addr:0x0216fd9c local
+SetSingleElement kind:function(thumb,size=0x28) addr:0x0216fdfc
+IsSearchCommand kind:function(thumb,size=0xd4) addr:0x0216fe24
+GetCommandElement kind:function(thumb,size=0x50) addr:0x0216fef8
+SetSearchRes kind:function(thumb,size=0x9c) addr:0x0216ff48
+GetAdapterMac kind:function(thumb,size=0xa) addr:0x0216ffe4 local
+GetMacEncKey kind:function(thumb,size=0xfc) addr:0x0216fff0
+GetWLanSetElement kind:function(thumb,size=0x1d4) addr:0x021700ec
+AsciiToHex kind:function(thumb,size=0xb4) addr:0x021702c0 local
+StoreNetParam kind:function(thumb,size=0x188) addr:0x02170374
+AutoConfigThreadEx kind:function(thumb,size=0x3e4) addr:0x021704fc
+AutoConfigThread kind:function(thumb,size=0x38) addr:0x021708e0 local
+keywrap_encrypt kind:function(thumb,size=0x1b8) addr:0x02170918
+keywrap_decrypt kind:function(thumb,size=0x1b8) addr:0x02170ad0
+aeskw_xor64 kind:function(thumb,size=0x46) addr:0x02170c88 local
+rijndaelKeySetupEnc kind:function(thumb,size=0x2b8) addr:0x02170cd0 local
+rijndaelKeySetupDec kind:function(thumb,size=0x190) addr:0x02170f88 local
+rijndaelEncrypt kind:function(thumb,size=0x3bc) addr:0x02171118 local
+rijndaelDecrypt kind:function(thumb,size=0x3bc) addr:0x021714d4 local
+MY_MD5Init kind:function(thumb,size=0x28) addr:0x02171890 local
+MY_MD5Update kind:function(thumb,size=0x76) addr:0x021718b8 local
+MY_MD5Final kind:function(thumb,size=0x54) addr:0x02171930 local
+MD5Transform kind:function(thumb,size=0x848) addr:0x02171984 local
+Encode kind:function(thumb,size=0x2c) addr:0x021721cc local
+Decode kind:function(thumb,size=0x2a) addr:0x021721f8 local
+MD5_memcpy kind:function(thumb,size=0x16) addr:0x02172224 local
+MD5_memset kind:function(thumb,size=0x16) addr:0x0217223c local
+MD5Encode kind:function(thumb,size=0x26) addr:0x02172254
+GetTickCount kind:function(thumb,size=0x1c) addr:0x0217227c
+Calloc kind:function(thumb,size=0x24) addr:0x02172298
+atermset$Free kind:function(thumb,size=0x10) addr:0x021722bc
+PutHex kind:function(thumb,size=0x34) addr:0x021722cc
+PutMac kind:function(thumb,size=0x34) addr:0x02172300
+ATERMi_ApConfigStart kind:function(thumb,size=0xe8) addr:0x02172334
+ATERMi_ApConfigEnd kind:function(thumb,size=0x94) addr:0x0217241c
+ATERMi_ApConfigGetState kind:function(thumb,size=0x38) addr:0x021724b0
+ATERMi_ApConfigGetResult kind:function(thumb,size=0x14) addr:0x021724e8
+SendNotify kind:function(thumb,size=0x1c) addr:0x021724fc
+DWCi_ANIMElInitEx kind:function(arm,size=0xd0) addr:0x02172518
+DWCi_ANIMElEnd kind:function(arm,size=0x3c) addr:0x021725e8
+taskAnime kind:function(arm,size=0xcc) addr:0x02172624 local
+DWCi_BTNlInit kind:function(arm,size=0xf8) addr:0x021726f0
+DWCi_BTNlEnd kind:function(arm,size=0x30) addr:0x021727e8
+DWCi_BTNlGet kind:function(arm,size=0x14) addr:0x02172818
+DWCi_BTNlSet kind:function(arm,size=0x20) addr:0x0217282c
+DWCi_BTNlSetForce kind:function(arm,size=0x14) addr:0x0217284c
+DWCi_BTNlIsEnd kind:function(arm,size=0x2c) addr:0x02172860
+DWCi_BTNlEnable kind:function(arm,size=0x18) addr:0x0217288c
+DWCi_BTNlDisable kind:function(arm,size=0x18) addr:0x021728a4
+disp kind:function(arm,size=0x94) addr:0x021728bc local
+taskStart kind:function(arm,size=0x6c) addr:0x02172950 local
+taskStart1 kind:function(arm,size=0x50) addr:0x021729bc local
+taskMain kind:function(arm,size=0x18c) addr:0x02172a0c local
+taskEnd kind:function(arm,size=0x64) addr:0x02172b98 local
+taskEnd1 kind:function(arm,size=0x78) addr:0x02172bfc local
+taskRelease kind:function(arm,size=0xf0) addr:0x02172c74 local
+DWCi_COMMENTlInit kind:function(arm,size=0x14) addr:0x02172d64
+DWCi_COMMENTlDispEx kind:function(arm,size=0xd4) addr:0x02172d78
+DWCi_COMMENTlDelete kind:function(arm,size=0x38) addr:0x02172e4c
+DWCi_Char kind:function(arm,size=0x60) addr:0x02172e84
+DWCi_CMNlLoadResource kind:function(arm,size=0x40) addr:0x02172ee4
+DWCi_CMNlStep kind:function(arm,size=0x50) addr:0x02172f24
+DWCi_CMNlButton kind:function(arm,size=0x38) addr:0x02172f74
+DWCi_CMNlMsgDraw kind:function(arm,size=0x74) addr:0x02172fac
+DWCi_CMNlMsgNameDraw kind:function(arm,size=0xbc) addr:0x02173020
+DWCi_CMNlFontFlag kind:function(arm,size=0x18) addr:0x021730dc
+DWCi_FOCUSlInit kind:function(arm,size=0x20) addr:0x021730f4
+DWCi_FOCUSlEnd kind:function(arm,size=0x18) addr:0x02173114
+DWCi_FOCUSlDisp kind:function(arm,size=0xbc) addr:0x0217312c
+DWCi_FOCUSlDisp4 kind:function(arm,size=0xf0) addr:0x021731e8
+DWCi_FOCUSlDelete kind:function(arm,size=0x40) addr:0x021732d8
+DWCi_HLlInit kind:function(arm,size=0x78) addr:0x02173318
+DWCi_HLlEnd kind:function(arm,size=0x14) addr:0x02173390
+DWCi_HLlLoad kind:function(arm,size=0x5c) addr:0x021733a4
+DWCi_HLlLoadSet kind:function(arm,size=0x18) addr:0x02173400
+DWCi_HLlLoadList kind:function(arm,size=0x18) addr:0x02173418
+taskLoad kind:function(arm,size=0x40) addr:0x02173430 local
+DWCi_ICONlInit kind:function(arm,size=0xb8) addr:0x02173470
+DWCi_ICONlEnd kind:function(arm,size=0x44) addr:0x02173528
+taskRenew kind:function(arm,size=0xa8) addr:0x0217356c local
+DWCi_KBlInit kind:function(arm,size=0x364) addr:0x02173614
+DWCi_KBlEnd kind:function(arm,size=0x34) addr:0x02173978
+DWCi_KBlGet kind:function(arm,size=0x14) addr:0x021739ac
+DWCi_KBlSetErase kind:function(arm,size=0x14) addr:0x021739c0
+DWCi_KBlSetInput kind:function(arm,size=0x14) addr:0x021739d4
+DWCi_KBlIsInit kind:function(arm,size=0x1c) addr:0x021739e8
+taskStart0 kind:function(arm,size=0x94) addr:0x02173a04 local
+taskStart1 kind:function(arm,size=0x94) addr:0x02173a98 local
+taskStart2 kind:function(arm,size=0x94) addr:0x02173b2c local
+taskStart3 kind:function(arm,size=0x94) addr:0x02173bc0 local
+taskStart4 kind:function(arm,size=0x8c) addr:0x02173c54 local
+taskMain kind:function(arm,size=0x18) addr:0x02173ce0 local
+touchTriger kind:function(arm,size=0x1e8) addr:0x02173cf8 local
+touchRelease kind:function(arm,size=0x2e8) addr:0x02173ee0 local
+pushCaps kind:function(arm,size=0x30) addr:0x021741c8
+pushShift kind:function(arm,size=0x30) addr:0x021741f8
+touch kind:function(arm,size=0x204) addr:0x02174228 local
+exchangeBack kind:function(arm,size=0x54) addr:0x0217442c local
+key kind:function(arm,size=0x230) addr:0x02174480 local
+disp kind:function(arm,size=0x27c) addr:0x021746b0 local
+changePage kind:function(arm,size=0x84) addr:0x0217492c
+changeColor kind:function(arm,size=0xc8) addr:0x021749b0 local
+dispFocus kind:function(arm,size=0xdc) addr:0x02174a78 local
+moveFocus kind:function(arm,size=0x438) addr:0x02174b54 local
+taskEnd0 kind:function(arm,size=0x84) addr:0x02174f8c local
+taskEnd1 kind:function(arm,size=0x74) addr:0x02175010 local
+taskEnd2 kind:function(arm,size=0x74) addr:0x02175084 local
+taskEnd3 kind:function(arm,size=0x74) addr:0x021750f8 local
+taskEnd4 kind:function(arm,size=0x74) addr:0x0217516c local
+taskEnd5 kind:function(arm,size=0xe0) addr:0x021751e0 local
+DWCi_KB10lInit kind:function(arm,size=0x33c) addr:0x021752c0
+DWCi_KB10lEnd kind:function(arm,size=0x34) addr:0x021755fc
+DWCi_KB10lGet kind:function(arm,size=0x14) addr:0x02175630
+DWCi_KB10lSetErase kind:function(arm,size=0x14) addr:0x02175644
+DWCi_KB10lSetInput kind:function(arm,size=0x14) addr:0x02175658
+DWCi_KB10lSetShift kind:function(arm,size=0x14) addr:0x0217566c
+DWCi_KB10lIsInit kind:function(arm,size=0x1c) addr:0x02175680
+taskStart0 kind:function(arm,size=0x84) addr:0x0217569c local
+taskStart1 kind:function(arm,size=0x84) addr:0x02175720 local
+taskStart2 kind:function(arm,size=0x84) addr:0x021757a4 local
+taskStart3 kind:function(arm,size=0x84) addr:0x02175828 local
+taskStart4 kind:function(arm,size=0x74) addr:0x021758ac local
+taskMain kind:function(arm,size=0x18) addr:0x02175920 local
+touchTriger kind:function(arm,size=0x1dc) addr:0x02175938 local
+touchRelease kind:function(arm,size=0x1d0) addr:0x02175b14 local
+touch kind:function(arm,size=0x1f0) addr:0x02175ce4 local
+exchangeBack kind:function(arm,size=0x4c) addr:0x02175ed4 local
+key kind:function(arm,size=0x19c) addr:0x02175f20 local
+disp kind:function(arm,size=0x260) addr:0x021760bc local
+changeColor kind:function(arm,size=0xc8) addr:0x0217631c local
+dispFocus kind:function(arm,size=0x8c) addr:0x021763e4 local
+moveFocus kind:function(arm,size=0xac) addr:0x02176470 local
+taskEnd0 kind:function(arm,size=0x78) addr:0x0217651c local
+taskEnd1 kind:function(arm,size=0x70) addr:0x02176594 local
+taskEnd2 kind:function(arm,size=0x70) addr:0x02176604 local
+taskEnd3 kind:function(arm,size=0x70) addr:0x02176674 local
+taskEnd4 kind:function(arm,size=0x70) addr:0x021766e4 local
+taskEnd5 kind:function(arm,size=0xc0) addr:0x02176754 local
+DWCi_AOSSlInit kind:function(arm,size=0x110) addr:0x02176814
+DWCi_AOSSlEnd kind:function(arm,size=0x50) addr:0x02176924
+DWCi_AOSSlStart kind:function(arm,size=0x60) addr:0x02176974
+aossAlloc kind:function(arm,size=0x10) addr:0x021769d4 local
+aossFree kind:function(arm,size=0xc) addr:0x021769e4 local
+DWC_StartUtility kind:function(arm,size=0x8c) addr:0x021769f0
+checkParam kind:function(arm,size=0x9c) addr:0x02176a7c local
+initGame kind:function(arm,size=0xc8) addr:0x02176b18 local
+initGraph kind:function(arm,size=0x278) addr:0x02176be0 local
+procEnd kind:function(arm,size=0x50) addr:0x02176e58 local
+DWCi_ChangeScene kind:function(arm,size=0x10) addr:0x02176ea8
+DWCi_SetParam_ kind:function(arm,size=0x14) addr:0x02176eb8
+DWCi_GetParam_ kind:function(arm,size=0x28) addr:0x02176ecc
+DWCi_SetParam2_ kind:function(arm,size=0x14) addr:0x02176ef4
+DWCi_GetParam2_ kind:function(arm,size=0x28) addr:0x02176f08
+DWCi_Language kind:function(arm,size=0x10) addr:0x02176f30
+DWCi_Entry kind:function(arm,size=0x18) addr:0x02176f40
+DWCi_Flag kind:function(arm,size=0x1c) addr:0x02176f58
+DWCi_EndUtility kind:function(arm,size=0x14) addr:0x02176f74
+kDWCi_Language kind:function(arm,size=0x40) addr:0x02176f88
+DWCi_MSGlInit kind:function(arm,size=0x3c) addr:0x02176fc8
+DWCi_MSGlEnd kind:function(arm,size=0x14) addr:0x02177004
+DWCi_MSGlRead kind:function(arm,size=0x58) addr:0x02177018
+DWCi_MSGlRelease kind:function(arm,size=0x2c) addr:0x02177070
+DWCi_MSGlGet kind:function(arm,size=0x18) addr:0x0217709c
+DWCi_MSGlGetEx kind:function(arm,size=0x2c) addr:0x021770b4
+DWCi_MOVlInit kind:function(arm,size=0xec) addr:0x021770e0
+DWCi_MOVlEnd kind:function(arm,size=0x20) addr:0x021771cc
+taskEnd kind:function(arm,size=0x3c) addr:0x021771ec local
+DWCi_MOVlIsEnd kind:function(arm,size=0x1c) addr:0x02177228
+DWCi_MOVlChangeCallback kind:function(arm,size=0x18) addr:0x02177244
+DWCi_MOVlAdmitChild kind:function(arm,size=0xc) addr:0x0217725c
+DWCi_MOVlGetChild kind:function(arm,size=0x18) addr:0x02177268
+taskFramework kind:function(arm,size=0x2a0) addr:0x02177280 local
+DWCi_RAKUlInit kind:function(arm,size=0x6c) addr:0x02177520
+DWCi_RAKUlEnd kind:function(arm,size=0x24) addr:0x0217758c
+DWCi_RAKUlGetState kind:function(arm,size=0xbc) addr:0x021775b0
+DWCi_RAKUlSetResult kind:function(arm,size=0x2c) addr:0x0217766c
+cbConfig kind:function(arm,size=0x18) addr:0x02177698 local
+memAlloc kind:function(arm,size=0x10) addr:0x021776b0 local
+memFree kind:function(arm,size=0xc) addr:0x021776c0 local
+DWCi_SceneEnd kind:function(arm,size=0x3c) addr:0x021776cc
+endScene kind:function(arm,size=0x74) addr:0x02177708 local
+DWCi_SceneInit kind:function(arm,size=0x1e0) addr:0x0217777c
+procFade kind:function(arm,size=0x3c) addr:0x0217795c local
+procWait kind:function(arm,size=0x74) addr:0x02177998 local
+DWCi_SceneMenu kind:function(arm,size=0x7c) addr:0x02177a0c
+initGraphics kind:function(arm,size=0xec) addr:0x02177a88 local
+procInit kind:function(arm,size=0x54) addr:0x02177b74 local
+procInit1 kind:function(arm,size=0x3c) addr:0x02177bc8 local
+procInit2 kind:function(arm,size=0x28) addr:0x02177c04 local
+procScene kind:function(arm,size=0x14) addr:0x02177c2c local
+input kind:function(arm,size=0x12c) addr:0x02177c40 local
+draw kind:function(arm,size=0x4) addr:0x02177d6c local
+button kind:function(arm,size=0x50) addr:0x02177d70 local
+endScene kind:function(arm,size=0x20) addr:0x02177dc0 local
+endScene1 kind:function(arm,size=0x4c) addr:0x02177de0 local
+endScene2 kind:function(arm,size=0xa8) addr:0x02177e2c local
+moveFocus kind:function(arm,size=0x70) addr:0x02177ed4 local
+dispPushButton kind:function(arm,size=0x40) addr:0x02177f44 local
+DWCi_SceneOptErase kind:function(arm,size=0x48) addr:0x02177f84
+initGraphics kind:function(arm,size=0x80) addr:0x02177fcc local
+procInit kind:function(arm,size=0x54) addr:0x0217804c local
+procInit1 kind:function(arm,size=0x3c) addr:0x021780a0 local
+procInit2 kind:function(arm,size=0x28) addr:0x021780dc local
+procScene kind:function(arm,size=0x14) addr:0x02178104 local
+input kind:function(arm,size=0x38) addr:0x02178118 local
+draw kind:function(arm,size=0x4) addr:0x02178150 local
+button kind:function(arm,size=0x68) addr:0x02178154 local
+endScene kind:function(arm,size=0x20) addr:0x021781bc local
+endScene1 kind:function(arm,size=0x64) addr:0x021781dc local
+endScene2 kind:function(arm,size=0xb8) addr:0x02178240 local
+procConfirm kind:function(arm,size=0x50) addr:0x021782f8 local
+procConfirm1 kind:function(arm,size=0x20) addr:0x02178348 local
+DWCi_SceneOptErase1 kind:function(arm,size=0x24) addr:0x02178368
+initGraphics kind:function(arm,size=0x80) addr:0x0217838c local
+procInit kind:function(arm,size=0x34) addr:0x0217840c local
+procInit1 kind:function(arm,size=0x2c) addr:0x02178440 local
+procInit2 kind:function(arm,size=0x28) addr:0x0217846c local
+procScene kind:function(arm,size=0x14) addr:0x02178494 local
+input kind:function(arm,size=0x20) addr:0x021784a8 local
+draw kind:function(arm,size=0x4) addr:0x021784c8 local
+button kind:function(arm,size=0x28) addr:0x021784cc local
+endScene kind:function(arm,size=0x20) addr:0x021784f4 local
+endScene1 kind:function(arm,size=0x4c) addr:0x02178514 local
+endScene2 kind:function(arm,size=0x34) addr:0x02178560 local
+DWCi_SceneOptInfo kind:function(arm,size=0x34) addr:0x02178594
+initGraphics kind:function(arm,size=0x80) addr:0x021785c8 local
+drawInfo kind:function(arm,size=0x204) addr:0x02178648 local
+procInit kind:function(arm,size=0x54) addr:0x0217884c local
+procInit1 kind:function(arm,size=0x3c) addr:0x021788a0 local
+procInit2 kind:function(arm,size=0x28) addr:0x021788dc local
+procScene kind:function(arm,size=0x14) addr:0x02178904 local
+input kind:function(arm,size=0x20) addr:0x02178918 local
+draw kind:function(arm,size=0x4) addr:0x02178938 local
+button kind:function(arm,size=0x28) addr:0x0217893c local
+endScene kind:function(arm,size=0x20) addr:0x02178964 local
+endScene1 kind:function(arm,size=0x50) addr:0x02178984 local
+endScene2 kind:function(arm,size=0x70) addr:0x021789d4 local
+DWCi_SceneOptMenu kind:function(arm,size=0xc8) addr:0x02178a44
+initGraphics kind:function(arm,size=0x19c) addr:0x02178b0c local
+procInit kind:function(arm,size=0x54) addr:0x02178ca8 local
+procInit1 kind:function(arm,size=0x3c) addr:0x02178cfc local
+procInit2 kind:function(arm,size=0x28) addr:0x02178d38 local
+procScene kind:function(arm,size=0x14) addr:0x02178d60 local
+input kind:function(arm,size=0xf4) addr:0x02178d74 local
+draw kind:function(arm,size=0x4) addr:0x02178e68 local
+button kind:function(arm,size=0xa4) addr:0x02178e6c local
+endScene kind:function(arm,size=0x20) addr:0x02178f10 local
+endScene1 kind:function(arm,size=0x64) addr:0x02178f30 local
+endScene2 kind:function(arm,size=0x10c) addr:0x02178f94 local
+moveFocus kind:function(arm,size=0x90) addr:0x021790a0 local
+dispPush kind:function(arm,size=0x2c) addr:0x02179130 local
+DWCi_SceneOptMovComm kind:function(arm,size=0x38) addr:0x0217915c
+initGraphics kind:function(arm,size=0x80) addr:0x02179194 local
+procInit kind:function(arm,size=0x34) addr:0x02179214 local
+procInit1 kind:function(arm,size=0x30) addr:0x02179248 local
+procScene kind:function(arm,size=0x10) addr:0x02179278 local
+input kind:function(arm,size=0x4) addr:0x02179288 local
+draw kind:function(arm,size=0x4) addr:0x0217928c local
+endScene kind:function(arm,size=0x28) addr:0x02179290 local
+endScene1 kind:function(arm,size=0x94) addr:0x021792b8 local
+cbMov kind:function(arm,size=0x88) addr:0x0217934c local
+DWCi_SceneOptMovComplete kind:function(arm,size=0x20) addr:0x021793d4
+initGraphics kind:function(arm,size=0x68) addr:0x021793f4 local
+procInit kind:function(arm,size=0x34) addr:0x0217945c local
+procInit1 kind:function(arm,size=0x2c) addr:0x02179490 local
+procInit2 kind:function(arm,size=0x28) addr:0x021794bc local
+procScene kind:function(arm,size=0x14) addr:0x021794e4 local
+input kind:function(arm,size=0x20) addr:0x021794f8 local
+draw kind:function(arm,size=0x4) addr:0x02179518 local
+button kind:function(arm,size=0x28) addr:0x0217951c local
+endScene kind:function(arm,size=0x20) addr:0x02179544 local
+endScene1 kind:function(arm,size=0x4c) addr:0x02179564 local
+endScene2 kind:function(arm,size=0x34) addr:0x021795b0 local
+DWCi_SceneOptMovConfirm kind:function(arm,size=0x20) addr:0x021795e4
+initGraphics kind:function(arm,size=0x68) addr:0x02179604 local
+procInit kind:function(arm,size=0x34) addr:0x0217966c local
+procInit1 kind:function(arm,size=0x3c) addr:0x021796a0 local
+procInit2 kind:function(arm,size=0x28) addr:0x021796dc local
+procScene kind:function(arm,size=0x14) addr:0x02179704 local
+input kind:function(arm,size=0x20) addr:0x02179718 local
+draw kind:function(arm,size=0x4) addr:0x02179738 local
+button kind:function(arm,size=0x28) addr:0x0217973c local
+endScene kind:function(arm,size=0x20) addr:0x02179764 local
+endScene1 kind:function(arm,size=0x3c) addr:0x02179784 local
+endScene2 kind:function(arm,size=0x50) addr:0x021797c0 local
+DWCi_SceneOptMovConfirm1 kind:function(arm,size=0x48) addr:0x02179810
+initGraphics kind:function(arm,size=0x80) addr:0x02179858 local
+procInit kind:function(arm,size=0x54) addr:0x021798d8 local
+procInit1 kind:function(arm,size=0x2c) addr:0x0217992c local
+procInit2 kind:function(arm,size=0x28) addr:0x02179958 local
+procScene kind:function(arm,size=0x14) addr:0x02179980 local
+input kind:function(arm,size=0x38) addr:0x02179994 local
+draw kind:function(arm,size=0x4) addr:0x021799cc local
+button kind:function(arm,size=0x50) addr:0x021799d0 local
+endScene kind:function(arm,size=0x20) addr:0x02179a20 local
+endScene1 kind:function(arm,size=0x64) addr:0x02179a40 local
+endScene2 kind:function(arm,size=0xb8) addr:0x02179aa4 local
+DWCi_SceneOptMovDisconnect kind:function(arm,size=0x30) addr:0x02179b5c
+initGraphics kind:function(arm,size=0x6c) addr:0x02179b8c local
+procInit kind:function(arm,size=0x34) addr:0x02179bf8 local
+procInit1 kind:function(arm,size=0x30) addr:0x02179c2c local
+procScene kind:function(arm,size=0x10) addr:0x02179c5c local
+draw kind:function(arm,size=0x4) addr:0x02179c6c local
+endScene kind:function(arm,size=0x3c) addr:0x02179c70 local
+endScene1 kind:function(arm,size=0x64) addr:0x02179cac local
+wait kind:function(arm,size=0x34) addr:0x02179d10 local
+DWCi_SceneOptMovFailure kind:function(arm,size=0x3c) addr:0x02179d44
+initGraphics kind:function(arm,size=0x80) addr:0x02179d80 local
+procInit kind:function(arm,size=0x68) addr:0x02179e00 local
+procInit1 kind:function(arm,size=0x3c) addr:0x02179e68 local
+procInit2 kind:function(arm,size=0x34) addr:0x02179ea4 local
+procScene kind:function(arm,size=0x14) addr:0x02179ed8 local
+input kind:function(arm,size=0x38) addr:0x02179eec local
+draw kind:function(arm,size=0x4) addr:0x02179f24 local
+button kind:function(arm,size=0x58) addr:0x02179f28 local
+endScene kind:function(arm,size=0x20) addr:0x02179f80 local
+endScene1 kind:function(arm,size=0x64) addr:0x02179fa0 local
+endScene2 kind:function(arm,size=0xa8) addr:0x0217a004 local
+DWCi_SceneOptMovUser kind:function(arm,size=0xd0) addr:0x0217a0ac
+initGraphics kind:function(arm,size=0x80) addr:0x0217a17c local
+procInit kind:function(arm,size=0x34) addr:0x0217a1fc local
+procInit1 kind:function(arm,size=0x24) addr:0x0217a230 local
+procInit2 kind:function(arm,size=0x24) addr:0x0217a254 local
+procScene kind:function(arm,size=0x70) addr:0x0217a278 local
+input kind:function(arm,size=0x4) addr:0x0217a2e8 local
+draw kind:function(arm,size=0x4) addr:0x0217a2ec local
+endScene kind:function(arm,size=0x5c) addr:0x0217a2f0 local
+endScene1 kind:function(arm,size=0x5c) addr:0x0217a34c local
+endScene2 kind:function(arm,size=0xc8) addr:0x0217a3a8 local
+cbMov kind:function(arm,size=0x14) addr:0x0217a470 local
+DWCi_IsLidClosed kind:function(arm,size=0x20) addr:0x0217a484 local
+DWCi_SceneOptMovWait kind:function(arm,size=0x4c) addr:0x0217a4a4
+initGraphics kind:function(arm,size=0x80) addr:0x0217a4f0 local
+procInit kind:function(arm,size=0x34) addr:0x0217a570 local
+procInit1 kind:function(arm,size=0x2c) addr:0x0217a5a4 local
+procInit2 kind:function(arm,size=0x24) addr:0x0217a5d0 local
+procScene kind:function(arm,size=0x14) addr:0x0217a5f4 local
+input kind:function(arm,size=0x38) addr:0x0217a608 local
+draw kind:function(arm,size=0x4) addr:0x0217a640 local
+button kind:function(arm,size=0x2c) addr:0x0217a644 local
+endScene kind:function(arm,size=0x38) addr:0x0217a670 local
+endScene1 kind:function(arm,size=0x80) addr:0x0217a6a8 local
+endScene2 kind:function(arm,size=0xf8) addr:0x0217a728 local
+cbMov kind:function(arm,size=0x5c) addr:0x0217a820 local
+DWCi_IsLidClosed kind:function(arm,size=0x20) addr:0x0217a87c local
+DWCi_SceneSetAossButton kind:function(arm,size=0x60) addr:0x0217a89c
+initGraphics kind:function(arm,size=0xa8) addr:0x0217a8fc local
+procInit kind:function(arm,size=0x54) addr:0x0217a9a4 local
+procInit1 kind:function(arm,size=0x3c) addr:0x0217a9f8 local
+procInit2 kind:function(arm,size=0x48) addr:0x0217aa34 local
+procScene kind:function(arm,size=0xd4) addr:0x0217aa7c local
+input kind:function(arm,size=0x38) addr:0x0217ab50 local
+draw kind:function(arm,size=0x4) addr:0x0217ab88 local
+button kind:function(arm,size=0x4c) addr:0x0217ab8c local
+endScene kind:function(arm,size=0x3c) addr:0x0217abd8 local
+endScene1 kind:function(arm,size=0x64) addr:0x0217ac14 local
+endScene2 kind:function(arm,size=0xdc) addr:0x0217ac78 local
+taskVBlank kind:function(arm,size=0x1c) addr:0x0217ad54 local
+procError kind:function(arm,size=0x2c) addr:0x0217ad70 local
+procError1 kind:function(arm,size=0x20) addr:0x0217ad9c local
+procWait kind:function(arm,size=0x4c) addr:0x0217adbc local
+procCancel kind:function(arm,size=0x30) addr:0x0217ae08 local
+DWCi_SceneSetAossComplete kind:function(arm,size=0x3c) addr:0x0217ae38
+initGraphics kind:function(arm,size=0x6c) addr:0x0217ae74 local
+procInit kind:function(arm,size=0x34) addr:0x0217aee0 local
+procInit1 kind:function(arm,size=0x24) addr:0x0217af14 local
+procScene kind:function(arm,size=0x10) addr:0x0217af38 local
+draw kind:function(arm,size=0x4) addr:0x0217af48 local
+endScene kind:function(arm,size=0x3c) addr:0x0217af4c local
+endScene1 kind:function(arm,size=0x70) addr:0x0217af88 local
+wait kind:function(arm,size=0x34) addr:0x0217aff8 local
+DWCi_SceneSetApList kind:function(arm,size=0xd8) addr:0x0217b02c
+initGraphics kind:function(arm,size=0x154) addr:0x0217b104 local
+initScrollBar kind:function(arm,size=0xa8) addr:0x0217b258 local
+getCharName kind:function(arm,size=0x174) addr:0x0217b300 local
+procInit kind:function(arm,size=0x54) addr:0x0217b474 local
+procInit1 kind:function(arm,size=0x3c) addr:0x0217b4c8 local
+procInit2 kind:function(arm,size=0x28) addr:0x0217b504 local
+procScene kind:function(arm,size=0x14) addr:0x0217b52c local
+input kind:function(arm,size=0x254) addr:0x0217b540 local
+draw kind:function(arm,size=0x270) addr:0x0217b794 local
+button kind:function(arm,size=0x10c) addr:0x0217ba04 local
+endScene kind:function(arm,size=0x20) addr:0x0217bb10 local
+endScene1 kind:function(arm,size=0x70) addr:0x0217bb30 local
+endScene2 kind:function(arm,size=0x1fc) addr:0x0217bba0 local
+drawApInfo kind:function(arm,size=0xa8) addr:0x0217bd9c local
+drawAp kind:function(arm,size=0x178) addr:0x0217be44 local
+drapApObj kind:function(arm,size=0x8c) addr:0x0217bfbc local
+setOffset kind:function(arm,size=0xbc) addr:0x0217c048 local
+taskUp kind:function(arm,size=0xbc) addr:0x0217c104 local
+taskDown kind:function(arm,size=0x98) addr:0x0217c1c0 local
+taskVBlank kind:function(arm,size=0x5c) addr:0x0217c258 local
+dispFocus kind:function(arm,size=0x4c) addr:0x0217c2b4 local
+moveFocus kind:function(arm,size=0x14c) addr:0x0217c300 local
+scrollUp kind:function(arm,size=0x74) addr:0x0217c44c local
+scrollDown kind:function(arm,size=0x84) addr:0x0217c4c0 local
+dispPushButton kind:function(arm,size=0x30) addr:0x0217c544 local
+procError kind:function(arm,size=0x2c) addr:0x0217c574 local
+procError1 kind:function(arm,size=0x28) addr:0x0217c5a0 local
+DWCi_SceneSetEdit32 kind:function(arm,size=0x134) addr:0x0217c5c8
+initGraphics kind:function(arm,size=0xbc) addr:0x0217c6fc local
+procInit kind:function(arm,size=0x54) addr:0x0217c7b8 local
+procInit1 kind:function(arm,size=0x7c) addr:0x0217c80c local
+procInit2 kind:function(arm,size=0x20) addr:0x0217c888 local
+procScene kind:function(arm,size=0x10) addr:0x0217c8a8 local
+input kind:function(arm,size=0x1c0) addr:0x0217c8b8 local
+draw kind:function(arm,size=0x4) addr:0x0217ca78 local
+endScene kind:function(arm,size=0x1c) addr:0x0217ca7c local
+endScene1 kind:function(arm,size=0x30) addr:0x0217ca98 local
+endScene2 kind:function(arm,size=0xd8) addr:0x0217cac8 local
+endScene3 kind:function(arm,size=0x104) addr:0x0217cba0 local
+drawSsid kind:function(arm,size=0xf4) addr:0x0217cca4 local
+dispCaret kind:function(arm,size=0x68) addr:0x0217cd98 local
+procWin kind:function(arm,size=0x5c) addr:0x0217ce00 local
+procWin1 kind:function(arm,size=0xb0) addr:0x0217ce5c local
+isCorrect kind:function(arm,size=0x18c) addr:0x0217cf0c local
+procError kind:function(arm,size=0x2c) addr:0x0217d098 local
+procError1 kind:function(arm,size=0x44) addr:0x0217d0c4 local
+DWCi_SceneSetEditAddress kind:function(arm,size=0x174) addr:0x0217d108
+initGraphics kind:function(arm,size=0xbc) addr:0x0217d27c local
+procInit kind:function(arm,size=0x54) addr:0x0217d338 local
+procInit1 kind:function(arm,size=0x8c) addr:0x0217d38c local
+procInit2 kind:function(arm,size=0x20) addr:0x0217d418 local
+procScene kind:function(arm,size=0x10) addr:0x0217d438 local
+input kind:function(arm,size=0x310) addr:0x0217d448 local
+isOver kind:function(arm,size=0x94) addr:0x0217d758 local
+draw kind:function(arm,size=0x4) addr:0x0217d7ec local
+endScene kind:function(arm,size=0x1c) addr:0x0217d7f0 local
+endScene1 kind:function(arm,size=0x30) addr:0x0217d80c local
+endScene2 kind:function(arm,size=0x8c) addr:0x0217d83c local
+endScene3 kind:function(arm,size=0xa4) addr:0x0217d8c8 local
+drawAddress kind:function(arm,size=0xc4) addr:0x0217d96c local
+dispCaret kind:function(arm,size=0x54) addr:0x0217da30 local
+procWin kind:function(arm,size=0x5c) addr:0x0217da84 local
+procWin1 kind:function(arm,size=0xb4) addr:0x0217dae0 local
+arrangeAddress kind:function(arm,size=0x78) addr:0x0217db94 local
+isCorrect kind:function(arm,size=0x154) addr:0x0217dc0c local
+procError kind:function(arm,size=0x2c) addr:0x0217dd60 local
+procError1 kind:function(arm,size=0x44) addr:0x0217dd8c local
+DWCi_SceneSetError kind:function(arm,size=0x1c) addr:0x0217ddd0
+initGraphics kind:function(arm,size=0x80) addr:0x0217ddec local
+drawMessage kind:function(arm,size=0x36c) addr:0x0217de6c local
+procInit kind:function(arm,size=0x34) addr:0x0217e1d8 local
+procInit1 kind:function(arm,size=0x3c) addr:0x0217e20c local
+procInit2 kind:function(arm,size=0x28) addr:0x0217e248 local
+procScene kind:function(arm,size=0x14) addr:0x0217e270 local
+input kind:function(arm,size=0x20) addr:0x0217e284 local
+draw kind:function(arm,size=0x4) addr:0x0217e2a4 local
+button kind:function(arm,size=0x28) addr:0x0217e2a8 local
+endScene kind:function(arm,size=0x20) addr:0x0217e2d0 local
+endScene1 kind:function(arm,size=0x50) addr:0x0217e2f0 local
+endScene2 kind:function(arm,size=0xb4) addr:0x0217e340 local
+DWCi_SetErrorCode kind:function(arm,size=0x10) addr:0x0217e3f4
+DWCi_SceneSetList kind:function(arm,size=0x1fc) addr:0x0217e404
+initGraphics kind:function(arm,size=0x214) addr:0x0217e600 local
+calcParam kind:function(arm,size=0x3c) addr:0x0217e814 local
+procInit kind:function(arm,size=0x54) addr:0x0217e850 local
+procInit1 kind:function(arm,size=0x34) addr:0x0217e8a4 local
+procScene kind:function(arm,size=0x10) addr:0x0217e8d8 local
+input kind:function(arm,size=0x280) addr:0x0217e8e8 local
+inputWinButton kind:function(arm,size=0x84) addr:0x0217eb68 local
+pushWinButton kind:function(arm,size=0x180) addr:0x0217ebec local
+pushIpAuto kind:function(arm,size=0x6c) addr:0x0217ed6c local
+pushDnsAuto kind:function(arm,size=0x38) addr:0x0217edd8 local
+draw kind:function(arm,size=0x25c) addr:0x0217ee10 local
+endScene kind:function(arm,size=0x20) addr:0x0217f06c local
+endScene1 kind:function(arm,size=0x4c) addr:0x0217f08c local
+endScene2 kind:function(arm,size=0x2f4) addr:0x0217f0d8 local
+drawWindow kind:function(arm,size=0xc0) addr:0x0217f3cc local
+drawColumnChar kind:function(arm,size=0x19c) addr:0x0217f48c local
+drawColumnObj kind:function(arm,size=0x154) addr:0x0217f628 local
+isEnablePush kind:function(arm,size=0x94) addr:0x0217f77c local
+dispObj kind:function(arm,size=0x104) addr:0x0217f810 local
+drawString kind:function(arm,size=0x154) addr:0x0217f914 local
+drawAddress kind:function(arm,size=0x98) addr:0x0217fa68 local
+setOffset kind:function(arm,size=0x210) addr:0x0217fb00 local
+isPush kind:function(arm,size=0x274) addr:0x0217fd10 local
+calcColumnIdx kind:function(arm,size=0x44) addr:0x0217ff84 local
+calcIdxColumn kind:function(arm,size=0x24) addr:0x0217ffc8 local
+taskUp kind:function(arm,size=0xc8) addr:0x0217ffec local
+taskDown kind:function(arm,size=0xa4) addr:0x021800b4 local
+taskVBlank kind:function(arm,size=0x84) addr:0x02180158 local
+dispFocus kind:function(arm,size=0xd8) addr:0x021801dc local
+applyForcus kind:function(arm,size=0xb0) addr:0x021802b4 local
+applyForcus1 kind:function(arm,size=0x30) addr:0x02180364 local
+moveFocus kind:function(arm,size=0x2f0) addr:0x02180394 local
+dispPushButton kind:function(arm,size=0x34) addr:0x02180684 local
+taskPushCount kind:function(arm,size=0x54) addr:0x021806b8 local
+pushButtonYesNo kind:function(arm,size=0xc4) addr:0x0218070c local
+isCorrect kind:function(arm,size=0xa0) addr:0x021807d0 local
+procError kind:function(arm,size=0x40) addr:0x02180870 local
+procError1 kind:function(arm,size=0x20) addr:0x021808b0 local
+DWCi_SetListReturn kind:function(arm,size=0x10) addr:0x021808d0
+DWCi_SceneSetListSave kind:function(arm,size=0x20) addr:0x021808e0
+initGraphics kind:function(arm,size=0x94) addr:0x02180900 local
+procInit kind:function(arm,size=0x54) addr:0x02180994 local
+procInit1 kind:function(arm,size=0x50) addr:0x021809e8 local
+procScene kind:function(arm,size=0x28) addr:0x02180a38 local
+input kind:function(arm,size=0x4) addr:0x02180a60 local
+draw kind:function(arm,size=0x4) addr:0x02180a64 local
+endScene kind:function(arm,size=0x3c) addr:0x02180a68 local
+endScene1 kind:function(arm,size=0x5c) addr:0x02180aa4 local
+DWCi_IsLidClosed kind:function(arm,size=0x20) addr:0x02180b00 local
+DWCi_SceneSetRakuButton kind:function(arm,size=0x3c) addr:0x02180b20
+initGraphics kind:function(arm,size=0x80) addr:0x02180b5c local
+procInit kind:function(arm,size=0x34) addr:0x02180bdc local
+procInit1 kind:function(arm,size=0x2c) addr:0x02180c10 local
+procInit2 kind:function(arm,size=0x28) addr:0x02180c3c local
+procScene kind:function(arm,size=0x20) addr:0x02180c64 local
+input kind:function(arm,size=0x38) addr:0x02180c84 local
+draw kind:function(arm,size=0x4) addr:0x02180cbc local
+button kind:function(arm,size=0x2c) addr:0x02180cc0 local
+endScene kind:function(arm,size=0x20) addr:0x02180cec local
+endScene1 kind:function(arm,size=0x74) addr:0x02180d0c local
+endScene2 kind:function(arm,size=0xc8) addr:0x02180d80 local
+checkRaku kind:function(arm,size=0x84) addr:0x02180e48 local
+procError kind:function(arm,size=0x2c) addr:0x02180ecc local
+procError1 kind:function(arm,size=0x20) addr:0x02180ef8 local
+DWCi_IsLidClosed kind:function(arm,size=0x20) addr:0x02180f18 local
+DWCi_SceneSetRakuButton1 kind:function(arm,size=0x3c) addr:0x02180f38
+initGraphics kind:function(arm,size=0x80) addr:0x02180f74 local
+procInit kind:function(arm,size=0x34) addr:0x02180ff4 local
+procInit1 kind:function(arm,size=0x2c) addr:0x02181028 local
+procInit2 kind:function(arm,size=0x28) addr:0x02181054 local
+procScene kind:function(arm,size=0x20) addr:0x0218107c local
+input kind:function(arm,size=0x38) addr:0x0218109c local
+draw kind:function(arm,size=0x4) addr:0x021810d4 local
+button kind:function(arm,size=0x2c) addr:0x021810d8 local
+endScene kind:function(arm,size=0x20) addr:0x02181104 local
+endScene1 kind:function(arm,size=0x64) addr:0x02181124 local
+endScene2 kind:function(arm,size=0xbc) addr:0x02181188 local
+checkRaku kind:function(arm,size=0xd8) addr:0x02181244 local
+procError kind:function(arm,size=0x2c) addr:0x0218131c local
+procError1 kind:function(arm,size=0x20) addr:0x02181348 local
+DWCi_SceneSetRakuComplete kind:function(arm,size=0x3c) addr:0x02181368
+initGraphics kind:function(arm,size=0x80) addr:0x021813a4 local
+procInit kind:function(arm,size=0x34) addr:0x02181424 local
+procInit1 kind:function(arm,size=0x24) addr:0x02181458 local
+procScene kind:function(arm,size=0x10) addr:0x0218147c local
+draw kind:function(arm,size=0x4) addr:0x0218148c local
+endScene kind:function(arm,size=0x3c) addr:0x02181490 local
+endScene1 kind:function(arm,size=0x70) addr:0x021814cc local
+wait kind:function(arm,size=0x34) addr:0x0218153c local
+DWCi_IsLidClosed kind:function(arm,size=0x20) addr:0x02181570 local
+DWCi_SceneSetRakuReady kind:function(arm,size=0x5c) addr:0x02181590
+initGraphics kind:function(arm,size=0xa8) addr:0x021815ec local
+procInit kind:function(arm,size=0x54) addr:0x02181694 local
+procInit1 kind:function(arm,size=0x40) addr:0x021816e8 local
+procInit2 kind:function(arm,size=0x28) addr:0x02181728 local
+procScene kind:function(arm,size=0x20) addr:0x02181750 local
+input kind:function(arm,size=0x38) addr:0x02181770 local
+draw kind:function(arm,size=0x4) addr:0x021817a8 local
+button kind:function(arm,size=0x2c) addr:0x021817ac local
+endScene kind:function(arm,size=0x20) addr:0x021817d8 local
+endScene1 kind:function(arm,size=0x74) addr:0x021817f8 local
+endScene2 kind:function(arm,size=0xc8) addr:0x0218186c local
+checkRaku kind:function(arm,size=0x84) addr:0x02181934 local
+procError kind:function(arm,size=0x2c) addr:0x021819b8 local
+procError1 kind:function(arm,size=0x20) addr:0x021819e4 local
+DWCi_SceneSetSearch kind:function(arm,size=0x68) addr:0x02181a04
+initGraphics kind:function(arm,size=0xa8) addr:0x02181a6c local
+procInit kind:function(arm,size=0x54) addr:0x02181b14 local
+procInit1 kind:function(arm,size=0x3c) addr:0x02181b68 local
+procInit2 kind:function(arm,size=0x28) addr:0x02181ba4 local
+procScene kind:function(arm,size=0x18) addr:0x02181bcc local
+isEnd kind:function(arm,size=0x128) addr:0x02181be4 local
+input kind:function(arm,size=0x24) addr:0x02181d0c local
+draw kind:function(arm,size=0x4) addr:0x02181d30 local
+button kind:function(arm,size=0x2c) addr:0x02181d34 local
+endScene kind:function(arm,size=0x20) addr:0x02181d60 local
+endScene1 kind:function(arm,size=0x50) addr:0x02181d80 local
+endScene2 kind:function(arm,size=0xcc) addr:0x02181dd0 local
+procError kind:function(arm,size=0x2c) addr:0x02181e9c local
+procError1 kind:function(arm,size=0x20) addr:0x02181ec8 local
+DWCi_SceneSetSelectAp kind:function(arm,size=0x60) addr:0x02181ee8
+initGraphics kind:function(arm,size=0x110) addr:0x02181f48 local
+initObj kind:function(arm,size=0x108) addr:0x02182058 local
+procInit kind:function(arm,size=0x54) addr:0x02182160 local
+procInit1 kind:function(arm,size=0x3c) addr:0x021821b4 local
+procInit2 kind:function(arm,size=0x34) addr:0x021821f0 local
+procScene kind:function(arm,size=0x14) addr:0x02182224 local
+input kind:function(arm,size=0xf4) addr:0x02182238 local
+draw kind:function(arm,size=0x4) addr:0x0218232c local
+button kind:function(arm,size=0x134) addr:0x02182330 local
+endScene kind:function(arm,size=0x3c) addr:0x02182464 local
+endScene1 kind:function(arm,size=0x84) addr:0x021824a0 local
+endScene2 kind:function(arm,size=0x1a4) addr:0x02182524 local
+dispFocus kind:function(arm,size=0x7c) addr:0x021826c8 local
+moveFocus kind:function(arm,size=0x1f4) addr:0x02182744 local
+dispPushClear kind:function(arm,size=0x90) addr:0x02182938 local
+procErase kind:function(arm,size=0x16c) addr:0x021829c8 local
+procErase1 kind:function(arm,size=0x24) addr:0x02182b34 local
+dispPush kind:function(arm,size=0xd0) addr:0x02182b58 local
+DWCi_SceneSetSelectWay kind:function(arm,size=0x124) addr:0x02182c28
+initGraphics kind:function(arm,size=0xec) addr:0x02182d4c local
+procInit kind:function(arm,size=0x54) addr:0x02182e38 local
+procInit1 kind:function(arm,size=0x3c) addr:0x02182e8c local
+procInit2 kind:function(arm,size=0x28) addr:0x02182ec8 local
+procScene kind:function(arm,size=0x14) addr:0x02182ef0 local
+input kind:function(arm,size=0x184) addr:0x02182f04 local
+draw kind:function(arm,size=0x4) addr:0x02183088 local
+button kind:function(arm,size=0x54) addr:0x0218308c local
+endScene kind:function(arm,size=0x20) addr:0x021830e0 local
+endScene1 kind:function(arm,size=0x64) addr:0x02183100 local
+endScene2 kind:function(arm,size=0x130) addr:0x02183164 local
+moveFocus kind:function(arm,size=0xf4) addr:0x02183294 local
+dispPush kind:function(arm,size=0x58) addr:0x02183388 local
+DWCi_SceneSetTest kind:function(arm,size=0x8c) addr:0x021833e0
+initGraphics kind:function(arm,size=0xa8) addr:0x0218346c local
+initAc kind:function(arm,size=0x98) addr:0x02183514 local
+procInit kind:function(arm,size=0x6c) addr:0x021835ac local
+procInit1 kind:function(arm,size=0x34) addr:0x02183618 local
+procScene kind:function(arm,size=0x14) addr:0x0218364c local
+input kind:function(arm,size=0x4) addr:0x02183660 local
+draw kind:function(arm,size=0x4) addr:0x02183664 local
+button kind:function(arm,size=0x4) addr:0x02183668 local
+endScene kind:function(arm,size=0x28) addr:0x0218366c local
+endScene1 kind:function(arm,size=0x24) addr:0x02183694 local
+endScene2 kind:function(arm,size=0x94) addr:0x021836b8 local
+taskAc kind:function(arm,size=0x6c) addr:0x0218374c local
+acAlloc kind:function(arm,size=0x14) addr:0x021837b8 local
+acFree kind:function(arm,size=0x10) addr:0x021837cc local
+DWCi_SceneSetTestCompletet kind:function(arm,size=0x30) addr:0x021837dc
+initGraphics kind:function(arm,size=0x6c) addr:0x0218380c local
+procInit kind:function(arm,size=0x34) addr:0x02183878 local
+procInit1 kind:function(arm,size=0x24) addr:0x021838ac local
+procScene kind:function(arm,size=0x10) addr:0x021838d0 local
+draw kind:function(arm,size=0x4) addr:0x021838e0 local
+endScene kind:function(arm,size=0x58) addr:0x021838e4 local
+endScene1 kind:function(arm,size=0xa4) addr:0x0218393c local
+wait kind:function(arm,size=0x70) addr:0x021839e0 local
+DWCi_SceneSetTestConfirm kind:function(arm,size=0x58) addr:0x02183a50
+initGraphics kind:function(arm,size=0x6c) addr:0x02183aa8 local
+procInit kind:function(arm,size=0x54) addr:0x02183b14 local
+procInit1 kind:function(arm,size=0x88) addr:0x02183b68 local
+procScene kind:function(arm,size=0x3c) addr:0x02183bf0 local
+input kind:function(arm,size=0x4) addr:0x02183c2c local
+draw kind:function(arm,size=0x4) addr:0x02183c30 local
+endScene kind:function(arm,size=0x34) addr:0x02183c34 local
+endScene1 kind:function(arm,size=0x3c) addr:0x02183c68 local
+DWCi_SceneSetUsbComplete kind:function(arm,size=0x40) addr:0x02183ca4
+initGraphics kind:function(arm,size=0x80) addr:0x02183ce4 local
+procInit kind:function(arm,size=0x34) addr:0x02183d64 local
+procInit1 kind:function(arm,size=0x24) addr:0x02183d98 local
+procScene kind:function(arm,size=0x10) addr:0x02183dbc local
+draw kind:function(arm,size=0x4) addr:0x02183dcc local
+endScene kind:function(arm,size=0x3c) addr:0x02183dd0 local
+endScene1 kind:function(arm,size=0x70) addr:0x02183e0c local
+wait kind:function(arm,size=0x34) addr:0x02183e7c local
+DWCi_SceneSetUsbReady kind:function(arm,size=0x50) addr:0x02183eb0
+initGraphics kind:function(arm,size=0xa8) addr:0x02183f00 local
+procInit kind:function(arm,size=0x54) addr:0x02183fa8 local
+procInit1 kind:function(arm,size=0x3c) addr:0x02183ffc local
+procInit2 kind:function(arm,size=0x28) addr:0x02184038 local
+procScene kind:function(arm,size=0x14) addr:0x02184060 local
+input kind:function(arm,size=0x38) addr:0x02184074 local
+draw kind:function(arm,size=0x4) addr:0x021840ac local
+button kind:function(arm,size=0x50) addr:0x021840b0 local
+endScene kind:function(arm,size=0x20) addr:0x02184100 local
+endScene1 kind:function(arm,size=0x64) addr:0x02184120 local
+endScene2 kind:function(arm,size=0xb8) addr:0x02184184 local
+DWCi_IsLidClosed kind:function(arm,size=0x20) addr:0x0218423c local
+DWCi_SceneSetUsbReady1 kind:function(arm,size=0x94) addr:0x0218425c
+initGraphics kind:function(arm,size=0xa8) addr:0x021842f0 local
+procInit kind:function(arm,size=0x34) addr:0x02184398 local
+procInit1 kind:function(arm,size=0x2c) addr:0x021843cc local
+procInit2 kind:function(arm,size=0x28) addr:0x021843f8 local
+procScene kind:function(arm,size=0x14) addr:0x02184420 local
+input kind:function(arm,size=0x38) addr:0x02184434 local
+draw kind:function(arm,size=0x4) addr:0x0218446c local
+button kind:function(arm,size=0x4c) addr:0x02184470 local
+endScene kind:function(arm,size=0x20) addr:0x021844bc local
+endScene1 kind:function(arm,size=0x6c) addr:0x021844dc local
+endScene2 kind:function(arm,size=0xf4) addr:0x02184548 local
+cbUsb kind:function(arm,size=0xec) addr:0x0218463c local
+procNotFound kind:function(arm,size=0x2c) addr:0x02184728 local
+procNotFound1 kind:function(arm,size=0x20) addr:0x02184754 local
+procBoth kind:function(arm,size=0x5c) addr:0x02184774 local
+procBoth1 kind:function(arm,size=0x68) addr:0x021847d0 local
+DWCi_SCREENlInit kind:function(arm,size=0x60) addr:0x02184838
+DWCi_SCREENlEnd kind:function(arm,size=0x2c) addr:0x02184898
+DWCi_SCREENlRenew kind:function(arm,size=0x18) addr:0x021848c4
+DWCi_SCREENlCopy kind:function(arm,size=0x58) addr:0x021848dc
+taskLoad kind:function(arm,size=0x54) addr:0x02184934 local
+DWCi_SCREENlCopyPalette kind:function(arm,size=0x3c) addr:0x02184988
+taskCopyPltt kind:function(arm,size=0x2c) addr:0x021849c4 local
+DWCi_SCREENlSetPalette kind:function(arm,size=0x2c) addr:0x021849f0
+taskSetPltt kind:function(arm,size=0x30) addr:0x02184a1c local
+DWCi_SBlInit kind:function(arm,size=0xd8) addr:0x02184a4c
+DWCi_SBlEnd kind:function(arm,size=0x3c) addr:0x02184b24
+DWCi_SBlGet kind:function(arm,size=0x14) addr:0x02184b60
+DWCi_SBlGetState kind:function(arm,size=0x14) addr:0x02184b74
+DWCi_SBlSet kind:function(arm,size=0xc) addr:0x02184b88
+DWCi_SBlEnable kind:function(arm,size=0x18) addr:0x02184b94
+DWCi_SBlDisable kind:function(arm,size=0x18) addr:0x02184bac
+taskMain kind:function(arm,size=0x184) addr:0x02184bc4 local
+moveBar kind:function(arm,size=0xd0) addr:0x02184d48 local
+playSound kind:function(arm,size=0x78) addr:0x02184e18 local
+stepBar kind:function(arm,size=0x2c) addr:0x02184e90 local
+setBar kind:function(arm,size=0x68) addr:0x02184ebc local
+isTrigger kind:function(arm,size=0x8c) addr:0x02184f24 local
+isTouch kind:function(arm,size=0x4c) addr:0x02184fb0 local
+calcRect kind:function(arm,size=0xd8) addr:0x02184ffc local
+disp kind:function(arm,size=0x3c) addr:0x021850d4 local
+DWCi_SEARCHlInit kind:function(arm,size=0x34) addr:0x02185110
+DWCi_SEARCHlEnd kind:function(arm,size=0x34) addr:0x02185144
+DWCi_SEARCHlBegin kind:function(arm,size=0xcc) addr:0x02185178
+startScan kind:function(arm,size=0x34) addr:0x02185244 local
+DWCi_SEARCHlStop kind:function(arm,size=0x9c) addr:0x02185278
+DWCi_SEARCHlGetApInfo kind:function(arm,size=0x5c) addr:0x02185314
+callback kind:function(arm,size=0x64) addr:0x02185370 local
+renewInfo kind:function(arm,size=0x1d4) addr:0x021853d4 local
+DWCi_SETTIGNlInit kind:function(arm,size=0x44) addr:0x021855a8
+DWCi_SETTIGNlEnd kind:function(arm,size=0x14) addr:0x021855ec
+DWCi_SETTIGNlGet kind:function(arm,size=0x14) addr:0x02185600
+DWCi_SETTINGlSetIpAuto kind:function(arm,size=0x14) addr:0x02185614
+DWCi_SETTINGlSetDnsAuto kind:function(arm,size=0x14) addr:0x02185628
+DWCi_SETTINGlSetSsid kind:function(arm,size=0x30) addr:0x0218563c
+DWCi_SETTINGlSetWep kind:function(arm,size=0x198) addr:0x0218566c
+DWCi_SETTINGlSetIp kind:function(arm,size=0x1c) addr:0x02185804
+DWCi_SETTINGlSetNetMask kind:function(arm,size=0x1c) addr:0x02185820
+DWCi_SETTINGlSetGateway kind:function(arm,size=0x20) addr:0x0218583c
+DWCi_SETTINGlSetDnsP kind:function(arm,size=0x20) addr:0x0218585c
+DWCi_SETTINGlSetDnsS kind:function(arm,size=0x20) addr:0x0218587c
+DWCi_SETTINGlGetSsid kind:function(arm,size=0x24) addr:0x0218589c
+DWCi_SETTINGlGetIp kind:function(arm,size=0x40) addr:0x021858c0
+DWCi_SETTINGlGetNetMask kind:function(arm,size=0x40) addr:0x02185900
+DWCi_SETTINGlGetGateway kind:function(arm,size=0x44) addr:0x02185940
+DWCi_SETTINGlGetDnsP kind:function(arm,size=0x44) addr:0x02185984
+DWCi_SETTINGlGetDnsS kind:function(arm,size=0x44) addr:0x021859c8
+DWCi_SETTINGlGetSetType kind:function(arm,size=0x18) addr:0x02185a0c
+DWCi_SETTINGlSetSetting kind:function(arm,size=0xe0) addr:0x02185a24
+DWCi_SETTINGlSet kind:function(arm,size=0xdc) addr:0x02185b04
+DWCi_SETTINGlSetRaku kind:function(arm,size=0x114) addr:0x02185be0
+DWCi_SETTINGlSetAoss kind:function(arm,size=0x110) addr:0x02185cf4
+DWCi_SETTINGlGetMemMap kind:function(arm,size=0x10) addr:0x02185e04
+DWCi_SETTINGlErasePage kind:function(arm,size=0x3c) addr:0x02185e14
+DWCi_SETTINGlEraseAll kind:function(arm,size=0xb0) addr:0x02185e50
+write kind:function(arm,size=0x168) addr:0x02185f00 local
+DWCi_SETTINGlConvAddress kind:function(arm,size=0x88) addr:0x02186068
+ascii2hex kind:function(arm,size=0x1c) addr:0x021860f0 local
+DWCi_SNDlInit kind:function(arm,size=0x90) addr:0x0218610c
+DWCi_SNDlEnd kind:function(arm,size=0x2c) addr:0x0218619c
+DWCi_SNDlPlay kind:function(arm,size=0x24) addr:0x021861c8
+DWCi_SNDlSetVolume kind:function(arm,size=0x20) addr:0x021861ec
+DWCi_SNDlSetPitch kind:function(arm,size=0x24) addr:0x0218620c
+DWCi_SNDlStop kind:function(arm,size=0x20) addr:0x02186230
+taskSound kind:function(arm,size=0xc) addr:0x02186250 local
+DWCi_STEPlBegin kind:function(arm,size=0xfc) addr:0x0218625c
+taskBegin0 kind:function(arm,size=0xe4) addr:0x02186358 local
+taskBegin1 kind:function(arm,size=0xe4) addr:0x0218643c local
+taskBegin2 kind:function(arm,size=0xe4) addr:0x02186520 local
+taskBegin3 kind:function(arm,size=0xe4) addr:0x02186604 local
+taskBegin4 kind:function(arm,size=0xa0) addr:0x021866e8 local
+taskBegin5 kind:function(arm,size=0x28) addr:0x02186788 local
+DWCi_STEPlEnd kind:function(arm,size=0x40) addr:0x021867b0
+DWCi_STEPlChange kind:function(arm,size=0xc8) addr:0x021867f0
+DWCi_STEPlGet kind:function(arm,size=0x20) addr:0x021868b8
+taskEnd0 kind:function(arm,size=0x94) addr:0x021868d8 local
+taskEnd1 kind:function(arm,size=0xdc) addr:0x0218696c local
+taskEnd2 kind:function(arm,size=0xdc) addr:0x02186a48 local
+taskEnd3 kind:function(arm,size=0xdc) addr:0x02186b24 local
+taskEnd4 kind:function(arm,size=0xd8) addr:0x02186c00 local
+DWCi_STEPlIsEnd kind:function(arm,size=0x2c) addr:0x02186cd8
+DWCi_STEPlChangeScr kind:function(arm,size=0x48) addr:0x02186d04
+taskChange kind:function(arm,size=0x4c) addr:0x02186d4c local
+DWCi_USBAPlBegin kind:function(arm,size=0x184) addr:0x02186d98
+startScan kind:function(arm,size=0x34) addr:0x02186f1c local
+DWCi_USBAPlEnd kind:function(arm,size=0xe4) addr:0x02186f50
+DWCi_USBAPlSetCallback kind:function(arm,size=0x18) addr:0x02187034
+cbWm kind:function(arm,size=0x90) addr:0x0218704c local
+scanFirst kind:function(arm,size=0x158) addr:0x021870dc local
+scanWait kind:function(arm,size=0x10c) addr:0x02187234 local
+taskFirst kind:function(arm,size=0x13c) addr:0x02187340 local
+DWCi_WINlInitEx kind:function(arm,size=0x32c) addr:0x0218747c
+DWCi_WINlEnd kind:function(arm,size=0x44) addr:0x021877a8
+DWCi_WINlGet kind:function(arm,size=0x14) addr:0x021877ec
+DWCi_WINlIsInit kind:function(arm,size=0x1c) addr:0x02187800
+taskV kind:function(arm,size=0x60) addr:0x0218781c local
+taskMove kind:function(arm,size=0xd4) addr:0x0218787c local
+taskMain kind:function(arm,size=0x15c) addr:0x02187950 local
+taskMain1 kind:function(arm,size=0x6c) addr:0x02187aac local
+disp kind:function(arm,size=0x1a8) addr:0x02187b18 local
+dispCell kind:function(arm,size=0x8c) addr:0x02187cc0 local
+pushButton kind:function(arm,size=0xc0) addr:0x02187d4c local
+taskEnd kind:function(arm,size=0x3c) addr:0x02187e0c local
+taskEnd1 kind:function(arm,size=0x90) addr:0x02187e48 local
+taskEnd2 kind:function(arm,size=0x5c) addr:0x02187ed8 local
+taskEnd3 kind:function(arm,size=0xb0) addr:0x02187f34 local
+DWCi_MOV_MBP_MemInit kind:function(arm,size=0x40) addr:0x02187fe4
+DWCi_MOV_MBP_Init kind:function(arm,size=0x120) addr:0x02188024
+DWCi_MOV_MBP_Start kind:function(arm,size=0x48) addr:0x02188144
+DWCi_MOV_MBP_RegistFile kind:function(arm,size=0xd4) addr:0x0218818c local
+DWCi_MOV_MBP_AcceptChild kind:function(arm,size=0xa0) addr:0x02188260
+DWCi_MOV_MBP_KickChild kind:function(arm,size=0xd8) addr:0x02188300
+DWCi_MOV_MBP_StartDownload kind:function(arm,size=0xd8) addr:0x021883d8
+DWCi_MOV_MBP_StartDownloadAll kind:function(arm,size=0xe0) addr:0x021884b0
+DWCi_MOV_MBP_IsBootableAll kind:function(arm,size=0x68) addr:0x02188590
+DWCi_MOV_MBP_StartRebootAll kind:function(arm,size=0xf8) addr:0x021885f8
+DWCi_MOV_MBP_Cancel kind:function(arm,size=0x14) addr:0x021886f0
+MBPi_CheckAllReboot kind:function(arm,size=0x30) addr:0x02188704 local
+ParentStateCallback kind:function(arm,size=0x324) addr:0x02188734 local
+DWCi_MOV_MBP_ChangeState kind:function(arm,size=0x14) addr:0x02188a58 local
+DWCi_MOV_MBP_GetState kind:function(arm,size=0x14) addr:0x02188a6c
+DWCi_MOV_MBP_GetChildBmp kind:function(arm,size=0x58) addr:0x02188a80
+DWCi_MOV_MBP_GetChildState kind:function(arm,size=0xc8) addr:0x02188ad8
+DWCi_MOV_MBP_GetChildInfo kind:function(arm,size=0x34) addr:0x02188ba0
+DWCi_MOV_MBP_GetPlayerNo kind:function(arm,size=0xa8) addr:0x02188bd4
+DWCi_MOV_WH_MemInit kind:function(arm,size=0x3c) addr:0x02188c7c
+DWCi_MOV_WH_ChangeSysState kind:function(arm,size=0x7c) addr:0x02188cb8 local
+DWCi_MOV_WH_SetError kind:function(arm,size=0x20) addr:0x02188d34 local
+DWCi_MOV_WH_StateInSetParentParam kind:function(arm,size=0x44) addr:0x02188d54 local
+DWCi_MOV_WH_StateOutSetParentParam kind:function(arm,size=0x6c) addr:0x02188d98 local
+DWCi_MOV_WH_StateInSetParentWEPKey kind:function(arm,size=0x64) addr:0x02188e04 local
+DWCi_MOV_WH_StateOutSetParentWEPKey kind:function(arm,size=0x38) addr:0x02188e68 local
+DWCi_MOV_WH_StateInStartParent kind:function(arm,size=0x64) addr:0x02188ea0 local
+DWCi_MOV_WH_StateOutStartParent kind:function(arm,size=0x170) addr:0x02188f04 local
+DWCi_MOV_WH_StateInStartParentMP kind:function(arm,size=0x98) addr:0x02189074 local
+DWCi_MOV_WH_StateOutStartParentMP kind:function(arm,size=0x12c) addr:0x0218910c local
+DWCi_MOV_WH_StateInStartParentKeyShare kind:function(arm,size=0x3c) addr:0x02189238 local
+DWCi_MOV_WH_StateInEndParentKeyShare kind:function(arm,size=0x30) addr:0x02189274 local
+DWCi_MOV_WH_StateInEndParentMP kind:function(arm,size=0x30) addr:0x021892a4 local
+DWCi_MOV_WH_StateOutEndParentMP kind:function(arm,size=0x54) addr:0x021892d4 local
+DWCi_MOV_WH_StateInEndParent kind:function(arm,size=0x28) addr:0x02189328 local
+DWCi_MOV_WH_StateOutEndParent kind:function(arm,size=0x24) addr:0x02189350 local
+DWCi_MOV_WH_StateInEndChildKeyShare kind:function(arm,size=0x50) addr:0x02189374 local
+DWCi_MOV_WH_StateInEndChildMP kind:function(arm,size=0x30) addr:0x021893c4 local
+DWCi_MOV_WH_StateOutEndChildMP kind:function(arm,size=0x34) addr:0x021893f4 local
+DWCi_MOV_WH_StateInEndChild kind:function(arm,size=0x38) addr:0x02189428 local
+DWCi_MOV_WH_StateOutEndChild kind:function(arm,size=0x24) addr:0x02189460 local
+DWCi_MOV_WH_StateInReset kind:function(arm,size=0x30) addr:0x02189484 local
+DWCi_MOV_WH_StateOutReset kind:function(arm,size=0x34) addr:0x021894b4 local
+DWCi_MOV_WH_StateOutEnd kind:function(arm,size=0x28) addr:0x021894e8 local
+DWCi_MOV_WH_SetGgid kind:function(arm,size=0x14) addr:0x02189510
+DWCi_MOV_WH_GetBitmap kind:function(arm,size=0x14) addr:0x02189524
+DWCi_MOV_WH_GetSystemState kind:function(arm,size=0x14) addr:0x02189538
+DWCi_MOV_WH_StartMeasureChannel kind:function(arm,size=0xd8) addr:0x0218954c
+DWCi_MOV_WH_StateInMeasureChannel kind:function(arm,size=0x9c) addr:0x02189624 local
+DWCi_MOV_WH_StateOutMeasureChannel kind:function(arm,size=0xd8) addr:0x021896c0 local
+WHi_MeasureChannel kind:function(arm,size=0x20) addr:0x02189798 local
+DWCi_MOV_WH_GetMeasureChannel kind:function(arm,size=0x78) addr:0x021897b8
+SelectChannel kind:function(arm,size=0xe8) addr:0x02189830 local
+DWCi_MOV_WH_Initialize kind:function(arm,size=0x78) addr:0x02189918
+DWCi_MOV_WH_IndicateHandler kind:function(arm,size=0x20) addr:0x02189990 local
+DWCi_MOV_WH_StateInInitialize kind:function(arm,size=0x4c) addr:0x021899b0 local
+DWCi_MOV_WH_StateOutInitialize kind:function(arm,size=0x50) addr:0x021899fc local
+DWCi_MOV_WH_ParentConnect kind:function(arm,size=0x178) addr:0x02189a4c
+DWCi_MOV_WH_SetJudgeAcceptFunc kind:function(arm,size=0x14) addr:0x02189bc4
+DWCi_MOV_WH_GetSharedDataAdr kind:function(arm,size=0x28) addr:0x02189bd8
+DWCi_MOV_WH_StepDS kind:function(arm,size=0xa8) addr:0x02189c00
+DWCi_MOV_WH_Reset kind:function(arm,size=0x1c) addr:0x02189ca8
+DWCi_MOV_WH_Finalize kind:function(arm,size=0x108) addr:0x02189cc4
+DWCi_MOV_WH_End kind:function(arm,size=0x50) addr:0x02189dcc
+DWCi_MOVInit kind:function(arm,size=0xf0) addr:0x02189e1c
+DWCi_MOVFinalize kind:function(arm,size=0xdc) addr:0x02189f0c
+_DWCi_MOVPrepare kind:function(arm,size=0x80) addr:0x02189fe8 local
+DWCi_MOVStartAdmitChild kind:function(arm,size=0x48) addr:0x0218a068
+DWCi_MOVStartDownloadandBootChild kind:function(arm,size=0x34) addr:0x0218a0b0
+DWCi_MOVFramework kind:function(arm,size=0x384) addr:0x0218a0e4
+DWCi_MOVGetStatus kind:function(arm,size=0x44) addr:0x0218a468
+DWCi_GetChildInfo kind:function(arm,size=0x10) addr:0x0218a4ac
+_DWCi_MOVSearchChannel kind:function(arm,size=0xa8) addr:0x0218a4bc local
+_DWCi_MOVStartWaitChild kind:function(arm,size=0x24) addr:0x0218a564 local
+_DWCi_MOV_WaitandDownloadandBoot_Child kind:function(arm,size=0x1b8) addr:0x0218a588 local
+_DWCi_MOV_ReadyMovUserID kind:function(arm,size=0x2c) addr:0x0218a740 local
+_DWCi_MOV_MovUserID kind:function(arm,size=0x1dc) addr:0x0218a76c local
+_DWCi_MOV_EraseFlashData kind:function(arm,size=0x18) addr:0x0218a948 local
+_DWCi_MOVEnd kind:function(arm,size=0x30) addr:0x0218a960 local
+JudgeConnectableChild kind:function(arm,size=0x3c) addr:0x0218a990 local
+Parent_InitDataShare kind:function(arm,size=0x44) addr:0x0218a9cc local
+Parent_StepDataShare kind:function(arm,size=0x168) addr:0x0218aa10 local
+Parent_data_receive_progress kind:function(arm,size=0xe4) addr:0x0218ab78 local
+Parent_get_child_data_kind kind:function(arm,size=0x18) addr:0x0218ac5c local
+DWCi_ARClInit kind:function(arm,size=0x1b0) addr:0x0218ac74
+DWCi_ARClEnd kind:function(arm,size=0x8c) addr:0x0218ae24
+userProc kind:function(arm,size=0x64) addr:0x0218aeb0 local
+cbRead kind:function(arm,size=0x40) addr:0x0218af14 local
+cbReadRom kind:function(arm,size=0x10) addr:0x0218af54 local
+cbWrite kind:function(arm,size=0x8) addr:0x0218af64 local
+DWCi_ARClReadEx kind:function(arm,size=0xf4) addr:0x0218af6c
+DWCi_ARClRelease kind:function(arm,size=0x34) addr:0x0218b060
+cmpBack kind:function(arm,size=0x58) addr:0x0218b094 local
+DWCi_CELLlInit kind:function(arm,size=0xd4) addr:0x0218b0ec
+DWCi_CELLlEnd kind:function(arm,size=0x54) addr:0x0218b1c0
+DWCi_CELLlForm kind:function(arm,size=0x15c) addr:0x0218b214
+DWCi_CELLlDelete kind:function(arm,size=0x80) addr:0x0218b370
+DWCi_CELLlGetObj kind:function(arm,size=0xc) addr:0x0218b3f0
+DWCi_CELLlGetObjNum kind:function(arm,size=0x8) addr:0x0218b3fc
+DWCi_CELLlSetEffect kind:function(arm,size=0xa4) addr:0x0218b404
+DWCi_CELLlSetPalette kind:function(arm,size=0x80) addr:0x0218b4a8
+DWCi_CELLlSetPosition kind:function(arm,size=0xf0) addr:0x0218b528
+DWCi_CELLlSetPriority kind:function(arm,size=0x60) addr:0x0218b618
+DWCi_CELLlGetPosition kind:function(arm,size=0x30) addr:0x0218b678
+DWCi_CEINlRead kind:function(arm,size=0x30) addr:0x0218b6a8
+DWCi_CEINlRelease kind:function(arm,size=0x28) addr:0x0218b6d8
+DWCi_CEINlSet kind:function(arm,size=0x94) addr:0x0218b700
+DWCi_CEINlSetExObj kind:function(arm,size=0x2c) addr:0x0218b794
+DWCi_CEINlSetExCell kind:function(arm,size=0x48) addr:0x0218b7c0
+DWCi_QUElForm kind:function(arm,size=0x34) addr:0x0218b808
+DWCi_QUElFormEx kind:function(arm,size=0x40) addr:0x0218b83c
+DWCi_QUElDelete kind:function(arm,size=0x1c) addr:0x0218b87c
+DWCi_QUElPushBack kind:function(arm,size=0x58) addr:0x0218b898
+DWCi_QUElPopBack kind:function(arm,size=0x58) addr:0x0218b8f0
+DWCi_EFFlInit kind:function(arm,size=0x48) addr:0x0218b948
+DWCi_EFFlEnd kind:function(arm,size=0x14) addr:0x0218b990
+DWCi_EFFlCheck kind:function(arm,size=0x24) addr:0x0218b9a4
+DWCi_EFFlFade kind:function(arm,size=0xd8) addr:0x0218b9c8
+taskFade kind:function(arm,size=0x128) addr:0x0218baa0 local
+DWCi_EFFlWait kind:function(arm,size=0x58) addr:0x0218bbc8
+taskWait kind:function(arm,size=0x38) addr:0x0218bc20 local
+DWCi_FNTlInit kind:function(arm,size=0x104) addr:0x0218bc58
+DWCi_FNTlEnd kind:function(arm,size=0x4c) addr:0x0218bd5c
+DWCi_FNTlFormEx kind:function(arm,size=0xdc) addr:0x0218bda8
+DWCi_FNTlDelete kind:function(arm,size=0x2c) addr:0x0218be84
+DWCi_FNTlFormBgEx kind:function(arm,size=0x178) addr:0x0218beb0
+taskLoad kind:function(arm,size=0x88) addr:0x0218c028 local
+DWCi_FNTlDeleteBg kind:function(arm,size=0x64) addr:0x0218c0b0
+DWCi_FNTlDeleteBgLcd kind:function(arm,size=0x24) addr:0x0218c114
+DWCi_FNTlDraw kind:function(arm,size=0xb0) addr:0x0218c138
+DWCi_FNTlDrawCharEx kind:function(arm,size=0x3c) addr:0x0218c1e8
+DWCi_FNTlDrawStringEx kind:function(arm,size=0xac) addr:0x0218c224
+DWCi_FNTlDrawRect kind:function(arm,size=0xc0) addr:0x0218c2d0
+DWCi_FNTlClear kind:function(arm,size=0x14) addr:0x0218c390
+DWCi_FNTlDisp kind:function(arm,size=0x98) addr:0x0218c3a4
+DWCi_FNTlRenewBg kind:function(arm,size=0x24) addr:0x0218c43c
+DWCi_InputCoord kind:function(arm,size=0xc) addr:0x0218c460
+DWCi_InputRect kind:function(arm,size=0x18) addr:0x0218c46c
+DWCi_Coord2Rect kind:function(arm,size=0x34) addr:0x0218c484
+DWCi_GXlVisible kind:function(arm,size=0x54) addr:0x0218c4b8
+DWCi_GXlInvisible kind:function(arm,size=0x5c) addr:0x0218c50c
+DWCi_GXlSetWndPosition kind:function(arm,size=0x118) addr:0x0218c568
+DWCi_GXlSetWndPlane kind:function(arm,size=0x16c) addr:0x0218c680
+DWCi_HEAPlInit kind:function(arm,size=0x40) addr:0x0218c7ec
+DWCi_HEAPlEnd kind:function(arm,size=0x24) addr:0x0218c82c
+DWCi_HEAPlAlloc kind:function(arm,size=0x4c) addr:0x0218c850
+DWCi_HEAPlAllocEx kind:function(arm,size=0x24) addr:0x0218c89c
+DWCi_HEAPlFree_ kind:function(arm,size=0x44) addr:0x0218c8c0
+DWCi_HEAPlFree2 kind:function(arm,size=0x3c) addr:0x0218c904
+DWCi_IPTlInit kind:function(arm,size=0x7c) addr:0x0218c940
+DWCi_IPTlEnd kind:function(arm,size=0x38) addr:0x0218c9bc
+DWCi_IPTlRead kind:function(arm,size=0x10) addr:0x0218c9f4
+readKey kind:function(arm,size=0x104) addr:0x0218ca04 local
+readTouch kind:function(arm,size=0x19c) addr:0x0218cb08 local
+DWCi_IPTlCheckTrigger kind:function(arm,size=0x40) addr:0x0218cca4
+DWCi_IPTlCheckRepeat kind:function(arm,size=0x40) addr:0x0218cce4
+DWCi_IPTlCheckRelease kind:function(arm,size=0x40) addr:0x0218cd24
+DWCi_TPlCheck kind:function(arm,size=0x88) addr:0x0218cd64
+DWCi_TPlCheckTrigger kind:function(arm,size=0x88) addr:0x0218cdec
+DWCi_TPlCheckRepeat kind:function(arm,size=0x88) addr:0x0218ce74
+DWCi_TPlCheckRelease kind:function(arm,size=0x88) addr:0x0218cefc
+DWCi_TPlCheckATrigger kind:function(arm,size=0x68) addr:0x0218cf84
+DWCi_TPlGet kind:function(arm,size=0x68) addr:0x0218cfec
+DWCi_IPTlCheckFold kind:function(arm,size=0x7c) addr:0x0218d054
+DWCi_ITRlIntr kind:function(arm,size=0x74) addr:0x0218d0d0
+DWCi_ITRlEnd kind:function(arm,size=0x3c) addr:0x0218d144
+intrVBlank kind:function(arm,size=0x28) addr:0x0218d180 local
+DWCi_LSTlForm kind:function(arm,size=0x2c) addr:0x0218d1a8
+DWCi_LSTlDelete kind:function(arm,size=0x1c) addr:0x0218d1d4
+DWCi_LSTlErase kind:function(arm,size=0x38) addr:0x0218d1f0
+DWCi_LSTlInsert kind:function(arm,size=0x30) addr:0x0218d228
+DWCi_LSTlPushBack kind:function(arm,size=0x10) addr:0x0218d258
+DWCi_LSTlPushFront kind:function(arm,size=0x10) addr:0x0218d268
+DWCi_OBJlInit kind:function(arm,size=0x9c) addr:0x0218d278
+taskTransfer kind:function(arm,size=0x48) addr:0x0218d314 local
+DWCi_OBJlEnd kind:function(arm,size=0x2c) addr:0x0218d35c
+DWCi_OBJlFormGx kind:function(arm,size=0x20) addr:0x0218d388
+DWCi_OBJlDelete kind:function(arm,size=0x4c) addr:0x0218d3a8
+DWCi_OBJlGetOam kind:function(arm,size=0x18) addr:0x0218d3f4
+DWCi_OVRlInit kind:function(arm,size=0xc0) addr:0x0218d40c
+DWCi_OVRlAlloc kind:function(arm,size=0x178) addr:0x0218d4cc
+DWCi_OVRlFree kind:function(arm,size=0x40) addr:0x0218d644
+DWCi_STRlNLen kind:function(arm,size=0x2c) addr:0x0218d684
+DWCi_STRlConvertStringAsciiToUnicode kind:function(arm,size=0x48) addr:0x0218d6b0
+DWCi_ClearVram kind:function(arm,size=0xb4) addr:0x0218d6f8
+DWCi_RepairVram kind:function(arm,size=0x108) addr:0x0218d7ac
+clearVram kind:function(arm,size=0x84) addr:0x0218d8b4 local
+DWCi_SetLedWireless kind:function(arm,size=0x2c) addr:0x0218d938
+DWCi_SetLedNormal kind:function(arm,size=0x10) addr:0x0218d964
+DWCi_TSKlInit kind:function(arm,size=0x114) addr:0x0218d974
+DWCi_TSKlEnd kind:function(arm,size=0x48) addr:0x0218da88
+DWCi_TSKlAct kind:function(arm,size=0xb0) addr:0x0218dad0
+DWCi_TSKlForm kind:function(arm,size=0x14) addr:0x0218db80
+formTask kind:function(arm,size=0x8c) addr:0x0218db94 local
+DWCi_TSKlChangeFunc kind:function(arm,size=0x8) addr:0x0218dc20
+DWCi_TSKlDelete kind:function(arm,size=0x20) addr:0x0218dc28
+DWCi_TSKlDeleteEx kind:function(arm,size=0xc) addr:0x0218dc48
+deleteTcb kind:function(arm,size=0x44) addr:0x0218dc54 local
+DWCi_TSKlOperate kind:function(arm,size=0x18) addr:0x0218dc98
+@9112 kind:data(any) addr:0x0218dcb0 local
+@9797 kind:data(byte[7]) addr:0x0218dcb4 local
+atermset$rcon kind:data(any) addr:0x0218dcbc
+atermset$Td2 kind:data(any) addr:0x0218dce4
+atermset$Td3 kind:data(any) addr:0x0218e0e4
+atermset$Td4 kind:data(any) addr:0x0218e4e4
+atermset$Te0 kind:data(any) addr:0x0218e8e4
+atermset$Te1 kind:data(any) addr:0x0218ece4
+atermset$Te2 kind:data(any) addr:0x0218f0e4
+atermset$Te3 kind:data(any) addr:0x0218f4e4
+atermset$Te4 kind:data(any) addr:0x0218f8e4
+atermset$Td0 kind:data(any) addr:0x0218fce4
+atermset$Td1 kind:data(any) addr:0x021900e4
+PLT_ANIME kind:data(byte[3]) addr:0x021904e4 local
+C_BUTTON_BACK kind:data(any) addr:0x021904e8 local
+S_BUTTON kind:data(any) addr:0x021904ec local
+C_BUTTON kind:data(any) addr:0x021904f0 local
+CELL_BUTTON kind:data(any) addr:0x021904f8 local
+POS_TBL kind:data(any) addr:0x02190506 local
+BUTTON_NUM kind:data(byte[7]) addr:0x02190514 local
+A_MESSAGE_U kind:data(any) addr:0x0219051c local
+A_MESSAGE kind:data(any) addr:0x02190524 local
+FONT_FLAG kind:data(any) addr:0x0219052c local
+C_MESSAGE_U kind:data(any) addr:0x02190548 local
+LANG_TBL kind:data(any) addr:0x02190564 local
+CELL_IDX kind:data(any) addr:0x0219056c local
+C_ICON kind:data(any) addr:0x02190574 local
+CN_ICON kind:data(any) addr:0x02190578 local
+CL_KEY kind:data(byte[2]) addr:0x02190580 local
+CL_BTN kind:data(byte[2]) addr:0x02190584 local
+CN_BTN kind:data(byte[2]) addr:0x02190588 local
+BUTTON_INPUT_CODES kind:data(byte[3]) addr:0x0219058c local
+CN_SKEY kind:data(any) addr:0x02190590 local
+S_CANV kind:data(any) addr:0x02190594 local
+S_BTN kind:data(any) addr:0x02190598 local
+S_KEY kind:data(any) addr:0x0219059c local
+@8936 kind:data(any) addr:0x021905a0 local
+@8932 kind:data(any) addr:0x021905a5 local
+@8934 kind:data(byte[5]) addr:0x021905aa local
+C_BTN kind:data(any) addr:0x021905b0 local
+C_SKEY kind:data(any) addr:0x021905b8 local
+S_SKEY kind:data(any) addr:0x021905c8 local
+C_KEY kind:data(any) addr:0x021905d8 local
+C_FOCUS kind:data(any) addr:0x02190694 local
+MOVE_TBL kind:data(any) addr:0x02190768 local
+SKEY_OUT kind:data(byte[5]) addr:0x0219083c local
+CL_BTN kind:data(byte[2]) addr:0x02190844 local
+CN_SKEY kind:data(byte[2]) addr:0x02190848 local
+CN_BTN kind:data(byte[2]) addr:0x0219084c local
+CL_KEY kind:data(byte[2]) addr:0x02190850 local
+BTN_OUT kind:data(byte[3]) addr:0x02190854 local
+SKEY_OUT kind:data(byte[3]) addr:0x02190858 local
+S_KEY kind:data(any) addr:0x0219085c local
+S_CANV kind:data(any) addr:0x02190860 local
+S_SKEY kind:data(any) addr:0x02190864 local
+S_BTN kind:data(any) addr:0x02190868 local
+@8895 kind:data(any) addr:0x0219086c local
+@8891 kind:data(any) addr:0x02190871 local
+@8893 kind:data(byte[5]) addr:0x02190876 local
+@8631 kind:data(any) addr:0x0219087c local
+C_SKEY kind:data(any) addr:0x02190884 local
+C_BTN kind:data(any) addr:0x0219088c local
+KEY_CHR kind:data(any) addr:0x02190894 local
+C_KEY kind:data(any) addr:0x021908ae local
+C_FOCUS kind:data(any) addr:0x021908d6 local
+MOVE_TBL kind:data(byte[56]) addr:0x0219090e local
+KEY_OUT kind:data(byte[11]) addr:0x02190948 local
+NAME kind:data(any) addr:0x02190954 local
+@8648 kind:data(any) addr:0x02190960 local
+R_TOUCH kind:data(any) addr:0x02190962 local
+R_FOCUS kind:data(any) addr:0x02190972 local
+@8562 kind:data(any) addr:0x02190982 local
+PALETTE_NUM kind:data(byte[3]) addr:0x02190998 local
+C_ICON kind:data(any) addr:0x0219099c local
+@10861 kind:data(any) addr:0x021909a0 local
+@10863 kind:data(byte[23]) addr:0x021909b6 local
+R_TOUCH kind:data(any) addr:0x021909ce local
+R_FOCUS kind:data(byte[24]) addr:0x021909e6 local
+@9076 kind:data(any) addr:0x02190a00 local
+@8725 kind:data(any) addr:0x02190a01 local
+@8723 kind:data(any) addr:0x02190a17 local
+R_TOUCH kind:data(any) addr:0x02190a30 local
+R_FOCUS kind:data(any) addr:0x02190a58 local
+CELL_WEP kind:data(byte[3]) addr:0x02190a80 local
+CELL_LV kind:data(any) addr:0x02190a84 local
+@8647 kind:data(any) addr:0x02190a88 local
+S_IPT kind:data(byte[4]) addr:0x02190a8a local
+@8717 kind:data(any) addr:0x02190a90 local
+@8773 kind:data(any) addr:0x02190a98 local
+Y_IPT kind:data(byte[2]) addr:0x02190aa0 local
+X_IPT kind:data(any) addr:0x02190aa4 local
+@8885 kind:data(any) addr:0x02190ab4 local
+S_IPT kind:data(any) addr:0x02190ab8 local
+@8701 kind:data(byte[5]) addr:0x02190abc local
+@8830 kind:data(byte[8]) addr:0x02190ac2 local
+@8699 kind:data(any) addr:0x02190acc local
+@8855 kind:data(any) addr:0x02190ae0 local
+X_IPT kind:data(any) addr:0x02190af4 local
+FONT_TBL kind:data(byte[7]) addr:0x02190b00 local
+A_MESSAGE kind:data(any) addr:0x02190b08 local
+C_CODE kind:data(any) addr:0x02190b10 local
+PALETTE_NUM kind:data(byte[3]) addr:0x02190b2c local
+@9436 kind:data(any) addr:0x02190b30 local
+A_EDIT kind:data(any) addr:0x02190b34 local
+A_NO kind:data(any) addr:0x02190b3c local
+A_YES kind:data(any) addr:0x02190b44 local
+@9309 kind:data(any) addr:0x02190b4c local
+CELL_IDX kind:data(byte[15]) addr:0x02190b5a local
+BACK_POS kind:data(any) addr:0x02190b6a local
+@8803 kind:data(any) addr:0x02190b7c local
+@8805 kind:data(any) addr:0x02190b91 local
+@8801 kind:data(any) addr:0x02190ba7 local
+R_BUTTON kind:data(any) addr:0x02190bbe local
+R_FOCUS kind:data(byte[48]) addr:0x02190bd6 local
+MSG_IDX kind:data(byte[7]) addr:0x02190c08 local
+CLM2FCS_TBL kind:data(byte[9]) addr:0x02190c10 local
+OFS_BACK kind:data(byte[9]) addr:0x02190c1c local
+FCS2CLM_TBL kind:data(byte[11]) addr:0x02190c28 local
+CN_SET kind:data(any) addr:0x02190c34 local
+@8896 kind:data(any) addr:0x02190c38 local
+@8898 kind:data(any) addr:0x02190c3c local
+@8657 kind:data(any) addr:0x02190c40 local
+C_CELL kind:data(any) addr:0x02190c56 local
+R_TOUCH kind:data(any) addr:0x02190c6e local
+R_FOCUS kind:data(byte[56]) addr:0x02190ca6 local
+MSG_IDX kind:data(byte[7]) addr:0x02190ce0 local
+@10974 kind:data(any) addr:0x02190ce8 local
+@10873 kind:data(any) addr:0x02190cec local
+MOVE_TBL kind:data(any) addr:0x02190d02 local
+R_TOUCH kind:data(any) addr:0x02190d22 local
+R_FOCUS kind:data(byte[64]) addr:0x02190d62 local
+MSG_IDX kind:data(byte[7]) addr:0x02190da4 local
+AC_CONFIG kind:data(any) addr:0x02190dac local
+@8576 kind:data(any) addr:0x02190db8 local
+CELL_BAR kind:data(byte[3]) addr:0x02190dc4 local
+BAR_LENGTH kind:data(byte[3]) addr:0x02190dc8 local
+WPA_BODY kind:data(any) addr:0x02190dcc local
+ESSID_EMPTY kind:data(byte[6]) addr:0x02190dd0 local
+SCAN_PRM kind:data(any) addr:0x02190dd8 local
+SETTING_NONE kind:data(any) addr:0x02190e1c local
+CELL_IDX kind:data(any) addr:0x02190e20 local
+PL_CELL kind:data(any) addr:0x02190e2f local
+C_POS kind:data(byte[20]) addr:0x02190e3e local
+ESSID_EMPTY kind:data(byte[6]) addr:0x02190e54 local
+USBAP_SSID kind:data(byte[9]) addr:0x02190e5c local
+SCAN_PRM kind:data(any) addr:0x02190e68 local
+C_CHAR kind:data(any) addr:0x02190eac local
+@8651 kind:data(any) addr:0x02190eb0 local
+R_WIN1 kind:data(any) addr:0x02190eb6 local
+POS_TBL kind:data(any) addr:0x02190ebe local
+IPT_KEY kind:data(any) addr:0x02190ec8 local
+CELL_BUTTON kind:data(any) addr:0x02190ed2 local
+S_BUTTON kind:data(any) addr:0x02190edc local
+S_CHAR kind:data(any) addr:0x02190ef0 local
+C_WIN kind:data(any) addr:0x02190f08 local
+S_WIN kind:data(any) addr:0x02190f20 local
+C_BUTTON kind:data(any) addr:0x02190f38 local
+CELL_WINDOW kind:data(byte[6]) addr:0x02190f60 local
+BUTTON_NUM kind:data(byte[6]) addr:0x02190f68 local
+ARCHIVE_NAME kind:data(any) addr:0x02190f70 local
+@8514 kind:data(any) addr:0x02190f74 local
+@8512 kind:data(any) addr:0x02190f78 local
+@8499 kind:data(any) addr:0x02190f7c local
+START_CHR kind:data(any) addr:0x02190f80 local
+S_CANV kind:data(any) addr:0x02190f84 local
+DWCi_R_SCR kind:data(any) addr:0x02190f8c
+POOL_SIZE kind:data(byte[2]) addr:0x02190f94 local
+_ZTV14WifiSetupScene kind:data(word[7]) addr:0x02190fa0
+AttrNo$9776 kind:data(byte[2]) addr:0x02190fbc local
+s_sFd kind:data(any) addr:0x02190fc0 local
+before$9446 kind:data(any) addr:0x02190fc4 local
+soconfig kind:data(any) addr:0x02190fc8 local
+@11242 kind:data(byte[11]) addr:0x02191020 local
+@11250 kind:data(byte[6]) addr:0x0219102c local
+rateset_table kind:data(any) addr:0x02191034 local
+lpElementData kind:data(any) addr:0x02191064
+bDebug kind:data(any) addr:0x02191068 local
+gThreadStackSize kind:data(any) addr:0x0219106c local
+gAtermApTimeout kind:data(any) addr:0x02191070 local
+gMaxBssIdList kind:data(any) addr:0x02191074 local
+AtermSOConfig kind:data(any) addr:0x02191078 local
+gszStealth kind:data(byte[7]) addr:0x021910d0 local
+@9041 kind:data(any) addr:0x021910d8 local
+atermset$PADDING kind:data(any) addr:0x021910e4
+@11681 kind:data(byte[5]) addr:0x02191124 local
+data_ov006_0219112c kind:data(byte[18]) addr:0x0219112c
+@8539 kind:data(byte[19]) addr:0x02191140 local
+@8549 kind:data(byte[19]) addr:0x02191154 local
+@8548 kind:data(any) addr:0x02191168 local
+@8546 kind:data(any) addr:0x0219117c local
+@8553 kind:data(byte[21]) addr:0x02191190 local
+@8547 kind:data(byte[21]) addr:0x021911a8 local
+@8557 kind:data(byte[21]) addr:0x021911c0 local
+@8538 kind:data(byte[21]) addr:0x021911d8 local
+@8555 kind:data(byte[21]) addr:0x021911f0 local
+@8550 kind:data(byte[21]) addr:0x02191208 local
+@8544 kind:data(byte[21]) addr:0x02191220 local
+@8552 kind:data(byte[21]) addr:0x02191238 local
+@8545 kind:data(byte[21]) addr:0x02191250 local
+@8543 kind:data(byte[21]) addr:0x02191268 local
+@8540 kind:data(byte[22]) addr:0x02191280 local
+@8541 kind:data(byte[22]) addr:0x02191298 local
+@8542 kind:data(byte[22]) addr:0x021912b0 local
+@8556 kind:data(byte[22]) addr:0x021912c8 local
+@8554 kind:data(byte[23]) addr:0x021912e0 local
+@8551 kind:data(any) addr:0x021912f8 local
+FILE_NAME kind:data(any) addr:0x02191310 local
+@8594 kind:data(byte[18]) addr:0x02191360 local
+KEY_OUT kind:data(any) addr:0x02191374 local
+KEY_CHR kind:data(any) addr:0x02191380 local
+SKEY_TOUCH_SND kind:data(any) addr:0x0219138c local
+@8628 kind:data(any) addr:0x0219139c local
+@8629 kind:data(any) addr:0x021913fe local
+@8630 kind:data(byte[98]) addr:0x02191460 local
+@8632 kind:data(any) addr:0x021914c4 local
+@8633 kind:data(any) addr:0x021914f4 local
+@8631 kind:data(any) addr:0x02191524 local
+@8497 kind:data(any) addr:0x02191554 local
+@8499 kind:data(byte[21]) addr:0x02191568 local
+@8498 kind:data(byte[22]) addr:0x02191580 local
+MOVDATA kind:data(any) addr:0x02191598 local
+@8583 kind:data(byte[14]) addr:0x021915b4 local
+@8578 kind:data(byte[14]) addr:0x021915c4 local
+@8581 kind:data(byte[14]) addr:0x021915d4 local
+@8580 kind:data(byte[14]) addr:0x021915e4 local
+@8579 kind:data(byte[14]) addr:0x021915f4 local
+@8582 kind:data(byte[14]) addr:0x02191604 local
+@8577 kind:data(byte[14]) addr:0x02191614 local
+MSG_FILE kind:data(any) addr:0x02191624 local
+@8638 kind:data(byte[14]) addr:0x02191640 local
+@8639 kind:data(byte[18]) addr:0x02191650 local
+@8640 kind:data(byte[18]) addr:0x02191664 local
+@8641 kind:data(any) addr:0x02191678 local
+@8642 kind:data(any) addr:0x0219168c local
+@8643 kind:data(byte[21]) addr:0x021916a0 local
+@8644 kind:data(byte[21]) addr:0x021916b8 local
+@8645 kind:data(byte[21]) addr:0x021916d0 local
+@8646 kind:data(byte[21]) addr:0x021916e8 local
+@8647 kind:data(byte[21]) addr:0x02191700 local
+@8648 kind:data(byte[21]) addr:0x02191718 local
+@8649 kind:data(byte[17]) addr:0x02191730 local
+@8650 kind:data(byte[19]) addr:0x02191744 local
+@8685 kind:data(byte[21]) addr:0x02191758 local
+@8686 kind:data(byte[21]) addr:0x02191770 local
+@8687 kind:data(byte[19]) addr:0x02191788 local
+@8687 kind:data(any) addr:0x0219179c local
+@8626 kind:data(any) addr:0x021917b0 local
+@10957 kind:data(byte[19]) addr:0x021917c4 local
+@10974 kind:data(byte[30]) addr:0x021917d8 local
+@10979 kind:data(any) addr:0x021917f8 local
+@10980 kind:data(any) addr:0x0219180c local
+@11033 kind:data(byte[22]) addr:0x02191820 local
+@11034 kind:data(byte[22]) addr:0x02191838 local
+@8680 kind:data(any) addr:0x02191850 local
+@8664 kind:data(any) addr:0x02191864 local
+@8602 kind:data(any) addr:0x02191878 local
+@8670 kind:data(any) addr:0x0219188c local
+@8664 kind:data(byte[19]) addr:0x021918a0 local
+@8693 kind:data(any) addr:0x021918b4 local
+@8735 kind:data(byte[21]) addr:0x021918c8 local
+@8736 kind:data(byte[21]) addr:0x021918e0 local
+@8737 kind:data(any) addr:0x021918f8 local
+@8603 kind:data(any) addr:0x0219190c local
+@9264 kind:data(byte[21]) addr:0x02191920 local
+@8922 kind:data(byte[19]) addr:0x02191938 local
+@8923 kind:data(byte[21]) addr:0x0219194c local
+@8924 kind:data(byte[21]) addr:0x02191964 local
+@8925 kind:data(byte[19]) addr:0x0219197c local
+@8980 kind:data(byte[21]) addr:0x02191990 local
+@9059 kind:data(any) addr:0x021919a8 local
+@9061 kind:data(byte[19]) addr:0x021919ac local
+@9062 kind:data(byte[21]) addr:0x021919c0 local
+@9063 kind:data(byte[21]) addr:0x021919d8 local
+@9064 kind:data(byte[23]) addr:0x021919f0 local
+@9214 kind:data(byte[21]) addr:0x02191a08 local
+@8852 kind:data(any) addr:0x02191a20 local
+@8946 kind:data(byte[3]) addr:0x02191a34 local
+@9871 kind:data(byte[19]) addr:0x02191a38 local
+@9872 kind:data(byte[21]) addr:0x02191a4c local
+@9873 kind:data(byte[22]) addr:0x02191a64 local
+@9874 kind:data(byte[19]) addr:0x02191a7c local
+@10061 kind:data(byte[21]) addr:0x02191a90 local
+@10239 kind:data(any) addr:0x02191aa8 local
+@8595 kind:data(byte[21]) addr:0x02191ab8 local
+@8596 kind:data(byte[21]) addr:0x02191ad0 local
+@8597 kind:data(byte[19]) addr:0x02191ae8 local
+@8695 kind:data(any) addr:0x02191afc local
+@8694 kind:data(any) addr:0x02191b10 local
+@8603 kind:data(any) addr:0x02191b24 local
+@8697 kind:data(byte[21]) addr:0x02191b38 local
+@8698 kind:data(byte[21]) addr:0x02191b50 local
+@8699 kind:data(any) addr:0x02191b68 local
+@8743 kind:data(byte[21]) addr:0x02191b7c local
+@8744 kind:data(byte[21]) addr:0x02191b94 local
+@8745 kind:data(any) addr:0x02191bac local
+@9004 kind:data(any) addr:0x02191bc0 local
+@9005 kind:data(byte[21]) addr:0x02191bd4 local
+@9006 kind:data(byte[21]) addr:0x02191bec local
+@9007 kind:data(byte[17]) addr:0x02191c04 local
+@9132 kind:data(byte[21]) addr:0x02191c18 local
+@11030 kind:data(byte[21]) addr:0x02191c30 local
+@11031 kind:data(byte[21]) addr:0x02191c48 local
+@11032 kind:data(byte[18]) addr:0x02191c60 local
+@11026 kind:data(byte[21]) addr:0x02191c74 local
+@11027 kind:data(byte[21]) addr:0x02191c8c local
+@11028 kind:data(any) addr:0x02191ca4 local
+@8623 kind:data(any) addr:0x02191cb8 local
+@8614 kind:data(byte[19]) addr:0x02191ccc local
+@8603 kind:data(any) addr:0x02191ce0 local
+@8666 kind:data(byte[21]) addr:0x02191cf4 local
+@8667 kind:data(byte[21]) addr:0x02191d0c local
+@8668 kind:data(any) addr:0x02191d24 local
+@8738 kind:data(byte[21]) addr:0x02191d38 local
+@8739 kind:data(byte[21]) addr:0x02191d50 local
+@8740 kind:data(byte[18]) addr:0x02191d68 local
+@8920 kind:data(byte[13]) addr:0x02191d7c local
+@12612 kind:data(any) addr:0x02191d8c local
+@8564 kind:data(byte[17]) addr:0x02191da4 local
+@8560 kind:data(byte[19]) addr:0x02191db8 local
+@8561 kind:data(byte[19]) addr:0x02191dcc local
+@8562 kind:data(byte[19]) addr:0x02191de0 local
+@8563 kind:data(any) addr:0x02191df4 local
+FILE_NAME kind:data(any) addr:0x02191e08 local
+@8670 kind:data(byte[19]) addr:0x02191e1c local
+@8658 kind:data(any) addr:0x02191e30 local
+@8671 kind:data(byte[21]) addr:0x02191e44 local
+@8662 kind:data(byte[22]) addr:0x02191e5c local
+@8718 kind:data(any) addr:0x02191e74 local
+BITMAPS_BY_TYPE$8737 kind:data(any) addr:0x02191e8c local
+MBP_STATE_LABELS$8717 kind:data(any) addr:0x02191ea4 local
+PARENT_EVENT_NAMES$8657 kind:data(any) addr:0x02191ec4 local
+@8719 kind:data(any) addr:0x02191f00 local
+@8660 kind:data(byte[25]) addr:0x02191f18 local
+@8720 kind:data(byte[25]) addr:0x02191f34 local
+@8668 kind:data(byte[25]) addr:0x02191f50 local
+@8725 kind:data(byte[25]) addr:0x02191f6c local
+@8724 kind:data(byte[26]) addr:0x02191f88 local
+@8669 kind:data(byte[27]) addr:0x02191fa4 local
+@8672 kind:data(any) addr:0x02191fc0 local
+@8661 kind:data(any) addr:0x02191fdc local
+@8723 kind:data(any) addr:0x02191ff8 local
+@8663 kind:data(any) addr:0x02192014 local
+@8664 kind:data(any) addr:0x02192030 local
+@8666 kind:data(any) addr:0x0219204c local
+@8722 kind:data(byte[29]) addr:0x02192068 local
+@8659 kind:data(byte[29]) addr:0x02192088 local
+@8665 kind:data(byte[29]) addr:0x021920a8 local
+@8667 kind:data(byte[30]) addr:0x021920c8 local
+@8721 kind:data(byte[31]) addr:0x021920e8 local
+@8537 kind:data(any) addr:0x02192108 local
+@8505 kind:data(byte[18]) addr:0x0219210c local
+@8518 kind:data(byte[19]) addr:0x02192120 local
+@8513 kind:data(byte[19]) addr:0x02192134 local
+@8504 kind:data(byte[19]) addr:0x02192148 local
+@8548 kind:data(any) addr:0x0219215c local
+@8520 kind:data(any) addr:0x02192170 local
+@8515 kind:data(any) addr:0x02192184 local
+@8511 kind:data(any) addr:0x02192198 local
+@8506 kind:data(byte[21]) addr:0x021921ac local
+@8551 kind:data(byte[21]) addr:0x021921c4 local
+@8546 kind:data(byte[22]) addr:0x021921dc local
+@8512 kind:data(byte[22]) addr:0x021921f4 local
+@8509 kind:data(byte[22]) addr:0x0219220c local
+@8508 kind:data(byte[22]) addr:0x02192224 local
+@8557 kind:data(byte[23]) addr:0x0219223c local
+@8543 kind:data(byte[23]) addr:0x02192254 local
+@8549 kind:data(byte[23]) addr:0x0219226c local
+@8519 kind:data(byte[23]) addr:0x02192284 local
+@8550 kind:data(byte[23]) addr:0x0219229c local
+@8523 kind:data(byte[23]) addr:0x021922b4 local
+@8547 kind:data(byte[23]) addr:0x021922cc local
+@8556 kind:data(byte[23]) addr:0x021922e4 local
+@8539 kind:data(any) addr:0x021922fc local
+@8558 kind:data(any) addr:0x02192314 local
+@8507 kind:data(byte[25]) addr:0x0219232c local
+@8544 kind:data(byte[25]) addr:0x02192348 local
+@8510 kind:data(byte[25]) addr:0x02192364 local
+@8522 kind:data(byte[25]) addr:0x02192380 local
+@8552 kind:data(byte[25]) addr:0x0219239c local
+@8554 kind:data(byte[25]) addr:0x021923b8 local
+@8538 kind:data(byte[25]) addr:0x021923d4 local
+@8541 kind:data(byte[26]) addr:0x021923f0 local
+@8545 kind:data(byte[26]) addr:0x0219240c local
+@8596 kind:data(byte[26]) addr:0x02192428 local
+@8516 kind:data(byte[26]) addr:0x02192444 local
+@8597 kind:data(byte[26]) addr:0x02192460 local
+@8553 kind:data(byte[26]) addr:0x0219247c local
+@8536 kind:data(byte[26]) addr:0x02192498 local
+@8599 kind:data(byte[26]) addr:0x021924b4 local
+@8555 kind:data(byte[26]) addr:0x021924d0 local
+@8542 kind:data(byte[27]) addr:0x021924ec local
+@8605 kind:data(byte[27]) addr:0x02192508 local
+@8514 kind:data(byte[27]) addr:0x02192524 local
+@8521 kind:data(any) addr:0x02192540 local
+@8526 kind:data(byte[29]) addr:0x0219255c local
+@8517 kind:data(byte[30]) addr:0x0219257c local
+@8598 kind:data(byte[30]) addr:0x0219259c local
+@8540 kind:data(byte[30]) addr:0x021925bc local
+@8600 kind:data(byte[31]) addr:0x021925dc local
+@8602 kind:data(any) addr:0x021925fc local
+@8601 kind:data(byte[33]) addr:0x0219261c local
+@8524 kind:data(byte[33]) addr:0x02192640 local
+@8604 kind:data(byte[34]) addr:0x02192664 local
+@8603 kind:data(any) addr:0x02192688 local
+@8525 kind:data(byte[37]) addr:0x021926ac local
+STATE_NAMES$8595 kind:data(any) addr:0x021926d4 local
+STATE_NAMES$8535 kind:data(any) addr:0x021926fc local
+ERROR_NAMES$8503 kind:data(any) addr:0x02192758 local
+@9637 kind:data(byte[7]) addr:0x021927b4 local
+@9638 kind:data(any) addr:0x021927bc local
+@9726 kind:data(any) addr:0x021927c0 local
+@9728 kind:data(byte[43]) addr:0x021927ec local
+@9730 kind:data(byte[30]) addr:0x02192818 local
+@9783 kind:data(byte[47]) addr:0x02192838 local
+@9805 kind:data(byte[37]) addr:0x02192868 local
+@9820 kind:data(byte[23]) addr:0x02192890 local
+@9821 kind:data(byte[23]) addr:0x021928a8 local
+@10192 kind:data(any) addr:0x021928c0 local
+@10206 kind:data(byte[22]) addr:0x021928d8 local
+@10265 kind:data(byte[25]) addr:0x021928f0 local
+@10359 kind:data(any) addr:0x0219290c local
+@10360 kind:data(byte[50]) addr:0x0219293c local
+@10397 kind:data(byte[35]) addr:0x02192970 local
+@10398 kind:data(byte[34]) addr:0x02192994 local
+@8656 kind:data(byte[21]) addr:0x021929b8 local
+@8657 kind:data(byte[5]) addr:0x021929d0 local
+@8659 kind:data(byte[6]) addr:0x021929d8 local
+@8691 kind:data(byte[3]) addr:0x021929e0 local
+KONT_FILE kind:data(any) addr:0x021929e4 local
+FONT_FILE kind:data(any) addr:0x021929ec local
+@14965 kind:data(any) addr:0x021929f4 local
+@14964 kind:data(any) addr:0x02192a04 local
+@14966 kind:data(byte[16]) addr:0x02192a14 local
+s_work kind:bss addr:0x02192a40 local
+s_unk_02192a48 kind:bss addr:0x02192a48 local
+SecurityType kind:bss addr:0x02192a4c local
+bssList kind:bss addr:0x02192a50 local
+initflg$10294 kind:bss addr:0x02192a54 local
+linkInfo kind:bss addr:0x02192a58 local
+gError kind:bss addr:0x02192a5c local
+s_buf kind:bss addr:0x02192a60 local
+randContext$10295 kind:bss addr:0x02192a64 local
+gData kind:bss addr:0x02192a70 local
+ApDescription kind:bss addr:0x02192a8c local
+crc_table$10053 kind:bss addr:0x02192d0c local
+SecurityInfo kind:bss addr:0x0219310c local
+gSeqID kind:bss addr:0x021937ac local
+TANE kind:bss(size=0x64) addr:0x021937b4 local
+AOSSi_Alloc kind:bss addr:0x02193820
+progressHandler kind:bss addr:0x02193824 local
+clientMemory kind:bss addr:0x02193828 local
+AOSSi_Free kind:bss addr:0x0219382c
+aoss_msgArray kind:bss addr:0x02193830 local
+aoss_mq kind:bss addr:0x02193840 local
+connect_bssdesc kind:bss addr:0x02193860 local
+wep_buf kind:bss addr:0x02193920 local
+apci_WCMBuffer kind:bss addr:0x02193980 local
+apci_search_option kind:bss addr:0x02193984 local
+apci_WCMConfig kind:bss addr:0x02193988 local
+apci_connect_option kind:bss addr:0x0219398c local
+apci_bssid_ptr kind:bss addr:0x02193990 local
+apci_essid_ptr kind:bss addr:0x02193994 local
+apci_state kind:bss addr:0x02193998 local
+apci_user_callback kind:bss addr:0x0219399c local
+apci_wmbssdesc kind:bss addr:0x021939a0 local
+apci_Wep kind:bss addr:0x021939a4 local
+apci_bssid_buf kind:bss(size=0x6) addr:0x021939a8 local
+apci_essid_buf kind:bss addr:0x021939b0 local
+btAutoResult kind:bss(size=0x1) addr:0x021939d0
+gAtermAlloc kind:bss addr:0x021939d4 local
+apci_IWConfig kind:bss addr:0x021939d8 local
+gAtermFree kind:bss addr:0x021939dc local
+bAtermApCanceled kind:bss addr:0x021939e0 local
+cbFrameData kind:bss addr:0x021939e4 local
+gAPId kind:bss addr:0x021939e8 local
+AutoPhase kind:bss addr:0x021939ec local
+bApConnect kind:bss addr:0x021939f0 local
+bSO_Startup kind:bss addr:0x021939f4 local
+apci_Wep kind:bss addr:0x021939f8 local
+apci_state kind:bss addr:0x021939fc local
+gThreadStack kind:bss addr:0x02193a00 local
+cbElementData kind:bss addr:0x02193a04 local
+gAtermApState kind:bss addr:0x02193a08 local
+apci_IWBuffer kind:bss addr:0x02193a0c local
+apc_work kind:bss addr:0x02193a10 local
+apci_bssid_ptr kind:bss addr:0x02193a14 local
+apci_essid_ptr kind:bss addr:0x02193a18 local
+apci_wmbssdesc kind:bss addr:0x02193a1c local
+bDualCfg kind:bss addr:0x02193a20
+clientAllocation kind:bss addr:0x02193a24 local
+apci_connect_option kind:bss addr:0x02193a28 local
+ap_list kind:bss addr:0x02193a2c local
+apci_search_option kind:bss addr:0x02193a30 local
+gAtermThreadId kind:bss addr:0x02193a34 local
+event_set_ptr kind:bss addr:0x02193a38 local
+event_get_ptr kind:bss addr:0x02193a3c local
+gMaxApList kind:bss addr:0x02193a40 local
+bInitAtermApNetwork kind:bss addr:0x02193a44 local
+gAtermApResult kind:bss addr:0x02193a48 local
+gAtermNotify kind:bss addr:0x02193a4c local
+apci_user_callback kind:bss addr:0x02193a50 local
+event_buf kind:bss addr:0x02193a54 local
+AllocLock kind:bss addr:0x02193a64 local
+atermset$gAtermThread kind:bss addr:0x02193a7c
+atermset$gAtermApConfigParam kind:bss addr:0x02193b3c
+AutoProfile kind:bss addr:0x02193c24
+btAdapterMAC kind:bss(size=0x6) addr:0x02193e78 local
+gAPMac kind:bss(size=0x6) addr:0x02193e80 local
+apci_bssid_buf kind:bss(size=0x6) addr:0x02193e88 local
+aMacEncKey kind:bss addr:0x02193e90
+aKeySource kind:bss addr:0x02193ea0
+apci_essid_buf kind:bss addr:0x02193ec0 local
+gAPSSID kind:bss(size=0x22) addr:0x02193ee0 local
+ElementData kind:bss addr:0x02193f04
+FrameData kind:bss addr:0x02194704
+MemAni kind:bss addr:0x02194f04 local
+MemBtn kind:bss addr:0x02194f08 local
+Flag kind:bss(size=0x1) addr:0x02194f0c local
+file$8611 kind:bss addr:0x02194f10 local
+MemFocus kind:bss addr:0x02194f50 local
+Buffer kind:bss addr:0x02194f54 local
+MemIcon kind:bss addr:0x02194f58 local
+MemKb kind:bss addr:0x02194f5c local
+MemKb10 kind:bss addr:0x02194f60 local
+Success kind:bss(size=0x1) addr:0x02194f64 local
+AossInfo kind:bss addr:0x02194f68 local
+Language kind:bss addr:0x02194f6c local
+EndFlag kind:bss(size=0x1) addr:0x02194f6d local
+Heap kind:bss addr:0x02194f70 local
+ParamFmt kind:bss addr:0x02194f74 local
+CurrentScene kind:bss addr:0x02194f78 local
+Param kind:bss addr:0x02194f7c local
+MemMsg kind:bss addr:0x02194f8c local
+MemMov kind:bss addr:0x02194f90 local
+State kind:bss addr:0x02194f94 local
+DWCiMsgCmn kind:bss addr:0x02194f98
+FocusPos kind:bss(size=0x1) addr:0x02194f9c local
+Palette kind:bss addr:0x02194fa0 local
+Choose kind:bss(size=0x1) addr:0x02194fa4 local
+FocusPos kind:bss addr:0x02194fa8 local
+Choose kind:bss(size=0x1) addr:0x02194fa9 local
+Palette kind:bss addr:0x02194fac local
+Icon kind:bss addr:0x02194fb0 local
+Choose kind:bss(size=0x1) addr:0x02194fb4 local
+Choose kind:bss(size=0x1) addr:0x02194fb8 local
+Count kind:bss(size=0x1) addr:0x02194fbc local
+Comment kind:bss addr:0x02194fc0 local
+Choose kind:bss(size=0x1) addr:0x02194fc1 local
+Error kind:bss addr:0x02194fc4 local
+Choose kind:bss(size=0x1) addr:0x02194fc5 local
+Choose kind:bss(size=0x1) addr:0x02194fc8 local
+Choose kind:bss(size=0x1) addr:0x02194fcc local
+Count kind:bss addr:0x02194fce local
+Task kind:bss addr:0x02194fd0 local
+Count kind:bss(size=0x1) addr:0x02194fd4 local
+Focus kind:bss(size=0x1) addr:0x02194fd8 local
+Pos kind:bss addr:0x02194fda local
+MemSsal kind:bss addr:0x02194fdc local
+MemSse kind:bss addr:0x02194fe0 local
+MemSsea kind:bss addr:0x02194fe4 local
+ErrorCode kind:bss addr:0x02194fe8 local
+Focus kind:bss addr:0x02194fec local
+RetScene kind:bss addr:0x02194fed local
+FocusClm kind:bss(size=0x1) addr:0x02194fee local
+Pos kind:bss(size=0x2) addr:0x02194ff0 local
+MemSsl kind:bss addr:0x02194ff4 local
+Choose kind:bss(size=0x1) addr:0x02194ff8 local
+Choose kind:bss(size=0x1) addr:0x02194ffc local
+Count kind:bss(size=0x1) addr:0x02195000 local
+Choose kind:bss(size=0x1) addr:0x02195004 local
+Choose kind:bss(size=0x1) addr:0x02195008 local
+Count kind:bss addr:0x0219500a local
+FocusPos kind:bss(size=0x1) addr:0x0219500c local
+MemSssa kind:bss addr:0x02195010 local
+FocusLast kind:bss addr:0x02195014 local
+FocusPos kind:bss addr:0x02195015 local
+Choose kind:bss(size=0x1) addr:0x02195016 local
+Palette kind:bss addr:0x02195018 local
+Choose kind:bss(size=0x1) addr:0x0219501c local
+Count kind:bss(size=0x1) addr:0x02195020 local
+Count kind:bss(size=0x1) addr:0x02195024 local
+Choose kind:bss(size=0x1) addr:0x02195028 local
+Choose kind:bss(size=0x1) addr:0x0219502c local
+MemScr kind:bss addr:0x02195030 local
+Pltt kind:bss addr:0x02195034 local
+MemSb kind:bss addr:0x0219503c local
+MemSearch kind:bss addr:0x02195040 local
+MemSet kind:bss addr:0x02195044 local
+MemSnd kind:bss addr:0x02195048 local
+File kind:bss addr:0x0219504c local
+MemStep kind:bss addr:0x02195050 local
+MemUsb kind:bss addr:0x02195054 local
+MemWin kind:bss addr:0x02195058 local
+wb kind:bss addr:0x0219505c local
+wh_trace kind:bss addr:0x02195060 local
+wh kind:bss addr:0x02195064 local
+wk kind:bss addr:0x02195068 local
+MemArchive kind:bss addr:0x0219506c local
+MemCell kind:bss addr:0x02195070 local
+File kind:bss addr:0x02195074 local
+MemEffect kind:bss addr:0x0219507c local
+MemFont kind:bss addr:0x02195080 local
+Heap kind:bss addr:0x02195084 local
+fold kind:bss addr:0x02195088 local
+count$8530 kind:bss(size=0x1) addr:0x02195089 local
+MemInput kind:bss addr:0x0219508c local
+count$8510 kind:bss(size=0xe) addr:0x02195090 local
+FuncAppliVBlank kind:bss addr:0x021950a0 local
+IrqAppli kind:bss addr:0x021950a4 local
+MemObj kind:bss addr:0x021950a8 local
+MemOvr kind:bss addr:0x021950ac local
+Bank kind:bss addr:0x021950b0 local
+MemTask kind:bss addr:0x021950e4 local

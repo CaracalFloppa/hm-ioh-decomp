@@ -1,0 +1,50 @@
+# title-opening, part 4. It begins where the part before it stops.
+steps = [
+    # The intro takes no touch while the upper screen fades (a wait on layer 1).
+    "expect [title_page_state+8]+0x12:1 == 0",
+    "call brightness_fade_start 0 0 1",
+    "touch 128 20 held=4 settle=10",
+    "expect [title_page_state+8]+0x12:1 == 0",
+    "call brightness_fade_stop 1",
+    "step 2",
+    # After it, a touch skips the intro, and the release that does draws the labels at once.
+    "touch 128 20 held=4 settle=0",
+    "fingerprint title-skip-0",
+    "step 1",
+    "fingerprint title-skip-1",
+    "step 1",
+    "fingerprint title-skip-2",
+    "step 1",
+    "fingerprint title-skip-3",
+    "step 3",
+    "expect [title_page_state+8]+0x12:1 == 4",
+    # The menu's idle count at its limit: back to "touch the screen". The prompt shows while the blink
+    # counter is below 30 (of 61): at 23 and 24 it shows.
+    "write [title_page_state+8]+0x14:2 899",
+    "step 2",
+    "expect [title_page_state+8]+0x12:1 == 2",
+    "write [[title_page_state+8]+0x1C]+5:1 22",
+    "step 4",
+    "expect [[title_page_state+8]+0x1C]+5:1 == 24",
+    "fingerprint title-blink-shown",
+    "touch 128 20 held=4 settle=0",
+    "step 6",
+    "expect [title_page_state+8]+0x12:1 == 4",
+    "write GAME_STATE+0xC917:1 1",
+    # (Another sound on the effects voice first, to see the press play its own.)
+    "call sound_play 0x66 2",
+    "touch 128 144 held=6 settle=0",
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x48+0xF:1 == 1",
+    # The press plays SEQ_TOUCH on the effects voice.
+    "expect [sound_voice_handles+8]+0x38:2 == 0x6D",
+    "step 4",
+    # The release chose it (TitleMain::choice_confirm: SEQ_DECIDE on the effects voice) and unlit it.
+    "expect [[[title_page_state+8]+0x1C]+0xC]+0x48+0xF:1 == 0",
+    "expect [sound_voice_handles+8]+0x38:2 == 0x65",
+    "expect [[[g_scene_pool_table+0x18]+4]+0xC]+0x15:1 == 2",
+    "expect [[[g_scene_pool_table+0x18]+4]+0xC]+0x14:1 == 1",
+    "step 116",
+    "expect GAME_STATE+0xC917:1 == 0",
+    "expect GAME_STATE+0xC916:1 == 0xff",
+    "expect [_ZN9SingletonI12SceneManagerE10s_instanceE]+0x18 == 3",
+]

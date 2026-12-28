@@ -1,0 +1,4 @@
+[names]
+# The rain or snow effect (the first live node of the effect pool: EffectWeather; elems[0] at +0x24: its cell, then
+# pos.x +0x28, pos.y +0x2C).
+WEATHER_EFFECT = "[[[g_object_manager+0x8C]+4]+0xC]"

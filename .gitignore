@@ -1,0 +1,25 @@
+# Extracted ROM data and build outputs (copyrighted / derived; never commit)
+*/extract/
+*/build/
+/build.ninja
+/toolchain/
+# Local scratch and work directories
+work/
+# Proprietary SDK/MSL reference sources
+vendor/
+*.bak*
+*.o
+__pycache__/
+# Your own copy of the game's ROM
+roms/
+*.nds
+src/**/*.log
+# The project files of objdiff and of clangd, which code editors use, and clangd's index
+/objdiff.json
+/compile_commands.json
+/.cache/
+# The Python environment README.md sets up
+.venv/
+/build/
+# The data files that tools/rom_data.py decodes
+/decoded/

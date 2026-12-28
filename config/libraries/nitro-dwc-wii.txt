@@ -1,0 +1,48 @@
+common/wifi_include/nitro-dwc/base/dwc_reliable.h
+  from libs/RVL_SDK/include/dwc/dwc_reliable.h
+  + #ifndef DWC_RELIABLE_H_
+  + #define DWC_RELIABLE_H_
+  = 5-6
+  + extern "C" {
+  = 9-10
+  + /* From mscharged-decomp libs/RVL_SDK/include/dwc/dwc_reliable.h@b843f01b: names of the four reliable-queue functions and their signatures */
+  = 11 indent 0 spaces
+  = 12 indent 0 spaces
+  = 14 indent 0 spaces
+  + BOOL DWCi_InsertReliableQueue(GT2Connection connection, const u8 * buffer, int size);
+  = 16-19
+  +
+  + #endif
+
+src/lib/wifi/nitro-dwc/libraries/base/src/dwc_reliable.c
+  from src/RVL_SDK/dwc/dwc_reliable.c
+  + /* IoH's DWC 3.0 reliable-send queue (DWC 2.2, the version with a public source, has no such queue). The whole file
+  +    follows mscharged-decomp src/RVL_SDK/dwc/dwc_reliable.c@b843f01b (the Wii DWC); see each item's comment. */
+  + #include <nitro.h>
+  +
+  + #include <base/dwc_base_gamespy.h>
+  + #include <base/dwc_memfunc.h>
+  + #include <base/dwc_report.h>
+  + #include <base/dwc_reliable.h>
+  +
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_reliable.c@b843f01b: the queue node type, names and fields */
+  = 7-14
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_reliable.c@b843f01b: the queue state */
+  = 15-20
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_reliable.c@b843f01b: the send-callback type */
+  = 21-25
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_reliable.c@b843f01b: body and name */
+  = 26-31
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_reliable.c@b843f01b: body and name; ours resets the queue in place where theirs calls DWCi_InitReliableQueue */
+  = 32-42
+  = 28-31
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_reliable.c@b843f01b: body and name (dead in IoH) */
+  = 46-50
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_reliable.c@b843f01b: body and name */
+  = 51-55
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_reliable.c@b843f01b: body and name */
+  = 56-98
+  + /* From mscharged-decomp src/RVL_SDK/dwc/dwc_reliable.c@b843f01b: body and name; MI_CpuCopy8 for their DWCi_Np_CPUCopyFast */
+  = 99-127
+  +     MI_CpuCopy8(buffer, (*link)->buffer, (u32)size);
+  = 129-131

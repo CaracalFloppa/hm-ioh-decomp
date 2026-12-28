@@ -1,0 +1,39 @@
+# The small item and heart helpers (game/items/item_helpers.cpp), called directly. heart_count: 0 points no heart,
+# then one heart from 1 point and one more each tenth of max (6553 points of 0xFFFF), at most 10. The weighted byte
+# of two merged stacks rounds up (100 x 1 with 81 x 1 is 90.5: 91). The item classes a cell treats as a tool's (none,
+# a tool, a held animal) and the ones storage takes (all but a held animal). Whether the current map is a room.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/items/item_helpers.cpp"]
+
+steps = [
+    "step 120",
+    "call heart_count 0 0xffff -> == 0",
+    { across = "friendship/max 1/0xffff 6553/0xffff 6554/0xffff 65535/0xffff 100/1000 101/1000 1000/1000 25/0xff 26/0xff 255/0xff", do = [
+        "call heart_count {friendship} {max} -> == {heart_count}",
+    ], rows = [
+        "1  1  2  10  1  2  10  1  2  10",
+    ] },
+    "call item_grade_weighted_average 100 3 80 1 -> == 95",
+    "call item_grade_weighted_average 100 1 81 1 -> == 91",
+    "call item_grade_weighted_average 255 5 255 7 -> == 255",
+    "call item_grade_weighted_average 0 4 1 1 -> == 1",
+    "call item_grade_weighted_average 0 99 0 1 -> == 0",
+    "call item_class_is_single 0 -> == 1",
+    "call item_class_is_single 1 -> == 1",
+    "call item_class_is_single 6 -> == 1",
+    "call item_class_is_single 3 -> == 0",
+    "call item_class_is_single 5 -> == 0",
+    "call item_class_is_storable 6 -> == 0",
+    "call item_class_is_storable 0 -> == 1",
+    "call item_class_is_storable 4 -> == 1",
+    # game_state_map_is_indoor: a room is a map from MAP_CHURCH_ROOM (10) on, MAP_OPENING (58) too; the rice field
+    # (9, the last area) and the reset value -1 are outdoors (the compare is signed).
+    "write GAME_STATE+0x44 bytes:09000000",
+    "call game_state_map_is_indoor -> == 0",
+    "write GAME_STATE+0x44 bytes:0a000000",
+    "call game_state_map_is_indoor -> == 1",
+    "write GAME_STATE+0x44 bytes:3a000000",
+    "call game_state_map_is_indoor -> == 1",
+    "write GAME_STATE+0x44 bytes:ffffffff",
+    "call game_state_map_is_indoor -> == 0",
+]

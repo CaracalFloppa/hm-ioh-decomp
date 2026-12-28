@@ -1,0 +1,71 @@
+# The display's set-up functions called from the title screen on registers and memory left in another state:
+# game_app_display_reset, gx_display_init_sub, gx_planes_enable_and_bg_scroll_reset. No GX command is sent.
+save = "saves/IoH-farm.sav"
+covers = ["src/system/render/gx_display_init.cpp"]
+
+steps = [
+    "step 240",
+    # To the title, the main engine left in another state first (BG3 at priority 3, every plane on): the title's own
+    # set-up leaves BG0 and BG3 on, BG0 at priority 3 and BG3 at 0.
+    "call FieldScene::exit_to FIELD 6",
+    "write 0x0400000E:2 3",
+    "write 0x04000008:2 0",
+    "write 0x04000060:2 0x5",
+    "step 10",
+    "write 0x0400000E:2 3",
+    "write 0x04000060:2 0x5",
+    "write 0x04000001:1 0x1F",
+    "step 600",
+    "expect [_ZN9SingletonI12SceneManagerE10s_instanceE]+0x18 == 6",
+    "expect 0x04000000 == 0x10908",
+    "expect 0x04000008:2 == 3",
+    "expect 0x0400000E:2 == 0",
+    "expect 0x04000060:2 == 0x19",
+    # The sub engine's set-up on registers left in another state: its bank, object mapping, planes, priorities (BG0 0,
+    # BG1 to BG3 1) and the display on, every other DISPCNT bit kept.
+    "call GX_DisableBankForSubBG",
+    "write 0x04001000 0x00300005",
+    "write 0x4001008:2 3",
+    "write 0x400100a:2 2",
+    "write 0x400100c:2 2",
+    "write 0x400100e:2 2",
+    "call gx_display_init_sub",
+    "expect 0x04001000 == 0x11F15",
+    "expect 0x4001008:2 == 0",
+    "expect 0x400100a:2 == 1",
+    "expect 0x400100c:2 == 1",
+    "expect 0x400100e:2 == 1",
+    "expect gGXState+0x12:2 == 4",
+    # Every plane is on: the plane reset returns all five and zeroes the scrolls. The scroll registers read back as 0
+    # whatever they hold, so the fingerprint checks them: its sub engine registers are the values last written.
+    "write 0x4001010 0x50005",
+    "write 0x4001014 0x50005",
+    "write 0x4001018 0x50005",
+    "write 0x400101c 0x50005",
+    "call gx_planes_enable_and_bg_scroll_reset 0 -> == 0x1F",
+    "fingerprint ds-scroll-reset",
+    # The reset: every VRAM bank cleared through the LCDC (its first and last words), both OAMs and palettes cleared.
+    "call GX_SetBankForLCDC 0x1FF",
+    "write 0x6800000 0x12341234",
+    "write 0x68a3ffc 0x12341234",
+    "write 0x70003f8 0x12341234",
+    "write 0x70003fc 0x12341234",
+    "write 0x70007f8 0x12341234",
+    "write 0x70007fc 0x12341234",
+    "write 0x5000000 0x12341234",
+    "write 0x50003fc 0x12341234",
+    "write 0x5000400 0x12341234",
+    "write 0x50007fc 0x12341234",
+    "call game_app_display_reset",
+    "expect 0x70003f8 == 0xC0",
+    "expect 0x70003fc == 0xC0",
+    "expect 0x70007f8 == 0xC0",
+    "expect 0x70007fc == 0xC0",
+    "expect 0x5000000 == 0",
+    "expect 0x50003fc == 0",
+    "expect 0x5000400 == 0",
+    "expect 0x50007fc == 0",
+    "call GX_SetBankForLCDC 0x1FF",
+    "expect 0x6800000 == 0",
+    "expect 0x68a3ffc == 0",
+]

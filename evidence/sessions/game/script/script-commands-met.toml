@@ -1,0 +1,21 @@
+# Scripts that mark a neighbor as met (game/script/field_scene_commands.cpp): one on the island and one not come yet, whose record
+# stays; then the same for a talk.
+save = "saves/IoH-newgame.sav"
+covers = ["src/game/script/field_scene_commands.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_VAUGHN} 1",
+    "call GameState::inhabitant_met_set GAME_STATE {NPC_VAUGHN} 0",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_ELLIOT} 0",
+    "call GameState::inhabitant_met_set GAME_STATE {NPC_ELLIOT} 0",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_DENNY} 1",
+    "call GameState::inhabitant_met_set GAME_STATE {NPC_DENNY} 0",
+    # The script: INHABITANT_SET_MET, INHABITANT_SET_TALKED
+    "write [PLAYER+0x524] bytes:524946464100000053435220434f444535000000000000001703000000213201000017040000002132010000170500000021340100001704000000213401000022ff7f210300000020",
+    "call ScriptVm::parse PLAYER [PLAYER+0x524] 0 -> == 1",
+    "step 4",
+    "call GameState::inhabitant_met GAME_STATE {NPC_VAUGHN} -> == 1",
+    "call GameState::inhabitant_met GAME_STATE {NPC_ELLIOT} -> == 0",
+    "call GameState::inhabitant_met GAME_STATE {NPC_DENNY} -> == 1",
+]

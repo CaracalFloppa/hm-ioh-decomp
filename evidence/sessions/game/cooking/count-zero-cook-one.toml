@@ -1,0 +1,40 @@
+# A pot stack of 0 (fridge-dup's Milk stack of 0, here written into the rucksack's first cell) makes a dish without
+# the arrows (CookWindow::count_step): the window opens at 1 with a most of 0, Make at 1 takes the stack
+# (dish_make: 0 is not more than 1, the stack is cleared) and stores one Hot Milk.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/cooking/CookWindow.cpp", "src/game/cooking/CookUtil.cpp",
+          "src/ui/assets_book/ShisanCookMenu.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::rucksack_clear GAME_STATE",
+    "call GameState::refrigerator_clear GAME_STATE",
+    "write GAME_STATE+0xE4 bytes:00000000646464004f000000",
+    "call GameState::recipe_known_set GAME_STATE 0x88 1",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_KITCHEN} 0 0 0 0 0 0 0",
+    "step 120",
+    { each = "x y settle", do = [
+        "touch {x} {y} settle={settle}",
+    ], rows = [
+        "128   76  400 | 242   58  200 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20 | 208  170   20",
+        "100  133  200 | 100  133  200 | 128  144  300 |  65  163  300",
+        "128  108  300",
+    ] },
+    "shot z1-window",
+    "fingerprint z1-window",
+    "expect [SCREEN+0x1C]+0x0A:2 == 0x88",
+    "expect [SCREEN+0x1C]+0x0C:2 == 1",
+    "expect [SCREEN+0x1C]+0x0E:2 == 0",
+    "expect [SCREEN+0x1C]+0x07:1 == 2",
+    "touch 65 148 settle=400",
+    "shot z2-made",
+    "fingerprint z2-made",
+    "call container_count_units {ITEM_HOT_MILK:x} 2 -> == 1",
+    "call container_count_units {ITEM_MILK:x} 2 -> == 0",
+    "expect GAME_STATE+0xE4+4 == 0x646464",
+    "expect GAME_STATE+0xE4+8:2 == 0x88",
+    "expect GAME_STATE+0xE4+10:2 == 1",
+]

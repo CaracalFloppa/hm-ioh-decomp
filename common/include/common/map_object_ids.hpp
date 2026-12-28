@@ -1,0 +1,462 @@
+/* map_object_ids.hpp: the object columns of the maps game code names one of
+ * (map_object_variant_get, Map3d's objects and doors, the object lights): column c of a map is
+ * entry c of its rom/maps/<map>.idx, whose variants (consecutive model segments)
+ * map_object_variant_get chooses from. A column is named by the developers' name of its object: its
+ * model's first node ("tbox_01": TBOX, the variant number dropped; Map3d places the model at the
+ * locator of that name), or a model-less column's triangle file locator ("fisa"), or a door-only
+ * column's door model ("inad01_d": its .dr segment); SCRIPT_NNNN is a script node (the door script
+ * NNNN's target). A name two columns share gets the column's number after the second; a column with
+ * no name in any season is UNK_<column>. */
+#ifndef IOH_MAP_OBJECT_IDS_HPP
+#define IOH_MAP_OBJECT_IDS_HPP
+
+/* MAP_FOREST_AREA (forest_area) */
+enum ForestObject {
+    FOREST_OBJ_TR00 = 0,
+    FOREST_OBJ_TR01 = 1,
+    FOREST_OBJ_CHURCH = 2, /* 3 variants */
+    FOREST_OBJ_WITCH = 3,
+    FOREST_OBJ_FISJ = 4,
+    FOREST_OBJ_SCRIPT_0009 = 5,
+    FOREST_OBJ_SCRIPT_0010 = 6,
+    FOREST_OBJ_SCRIPT_0037 = 7,
+    FOREST_OBJ_SCRIPT_0038 = 8,
+};
+
+/* MAP_WEST_TOWN_AREA (town00_area) */
+enum WestTownObject {
+    WEST_TOWN_OBJ_SIGN = 0,
+    WEST_TOWN_OBJ_TR00 = 1,
+    WEST_TOWN_OBJ_TR01 = 2,
+    WEST_TOWN_OBJ_INNA = 3,      /* 2 variants */
+    WEST_TOWN_OBJ_BROKER = 4,    /* 3 variants */
+    WEST_TOWN_OBJ_ANIMAL = 5,    /* 3 variants */
+    WEST_TOWN_OBJ_CARPENTER = 6, /* 3 variants */
+    WEST_TOWN_OBJ_PEDDLER = 7,   /* 3 variants */
+    WEST_TOWN_OBJ_WELL = 8,
+    WEST_TOWN_OBJ_DUSTBIN = 9,
+    WEST_TOWN_OBJ_BIGROCK = 10,
+    WEST_TOWN_OBJ_SHIPMENT = 11,
+    WEST_TOWN_OBJ_BRIDGEB = 12, /* 2 variants */
+    WEST_TOWN_OBJ_TIMBER = 13,
+    WEST_TOWN_OBJ_FISC = 14,
+    WEST_TOWN_OBJ_FISD = 15,
+    WEST_TOWN_OBJ_ROAD00 = 16,
+    WEST_TOWN_OBJ_ROAD01 = 17,
+    WEST_TOWN_OBJ_ROAD02 = 18,
+    WEST_TOWN_OBJ_SCRIPT_0002 = 19,
+    WEST_TOWN_OBJ_SCRIPT_0003 = 20,
+    WEST_TOWN_OBJ_SCRIPT_0004 = 21,
+    WEST_TOWN_OBJ_SCRIPT_0017 = 22,
+    WEST_TOWN_OBJ_SCRIPT_0026 = 23,
+    WEST_TOWN_OBJ_SCRIPT_0027 = 24,
+    WEST_TOWN_OBJ_SCRIPT_0028 = 25,
+    WEST_TOWN_OBJ_SCRIPT_0029 = 26,
+    WEST_TOWN_OBJ_SCRIPT_0030 = 27,
+};
+
+/* MAP_EAST_TOWN_AREA (town01_area) */
+enum EastTownObject {
+    EAST_TOWN_OBJ_SIGN = 0,
+    EAST_TOWN_OBJ_DUSTBIN = 1,
+    EAST_TOWN_OBJ_TR00 = 2,
+    EAST_TOWN_OBJ_TR01 = 3,
+    EAST_TOWN_OBJ_RES = 4,  /* 3 variants */
+    EAST_TOWN_OBJ_CAFE = 5, /* 3 variants */
+    EAST_TOWN_OBJ_RICH = 6, /* 2 variants */
+    EAST_TOWN_OBJ_IDOL = 7,
+    EAST_TOWN_OBJ_GOURMET = 8,
+    EAST_TOWN_OBJ_INNB = 9, /* 2 variants */
+    EAST_TOWN_OBJ_WELL = 10,
+    EAST_TOWN_OBJ_BRIDGEA = 11, /* 2 variants */
+    EAST_TOWN_OBJ_BRIDGEC = 12, /* 2 variants */
+    EAST_TOWN_OBJ_ROAD04 = 13,
+    EAST_TOWN_OBJ_ROAD05 = 14,
+    EAST_TOWN_OBJ_ROAD06 = 15,
+    EAST_TOWN_OBJ_ROAD07 = 16,
+    EAST_TOWN_OBJ_ROAD08 = 17,
+    EAST_TOWN_OBJ_FISE = 18,
+    EAST_TOWN_OBJ_FISF = 19,
+    EAST_TOWN_OBJ_SCRIPT_0005 = 20,
+    EAST_TOWN_OBJ_SCRIPT_0011 = 21,
+    EAST_TOWN_OBJ_SCRIPT_0016 = 22,
+    EAST_TOWN_OBJ_SCRIPT_0031 = 23,
+    EAST_TOWN_OBJ_SCRIPT_0032 = 24,
+    EAST_TOWN_OBJ_SCRIPT_0033 = 25,
+    EAST_TOWN_OBJ_SCRIPT_0034 = 26,
+    EAST_TOWN_OBJ_SCRIPT_0035 = 27,
+    EAST_TOWN_OBJ_SCRIPT_0036 = 28,
+};
+
+/* MAP_BEACH_AREA (seaside_area) */
+enum BeachObject {
+    BEACH_OBJ_TR02 = 0,
+    BEACH_OBJ_DUSTBIN = 1,
+    BEACH_OBJ_NORIROCK = 2,
+    BEACH_OBJ_TUMBLE = 3, /* 2 variants */
+    BEACH_OBJ_SHIP = 4,
+    BEACH_OBJ_FISK = 5,
+    BEACH_OBJ_FISL = 6,
+    BEACH_OBJ_FISM = 7,
+    BEACH_OBJ_SCRIPT_0006 = 8,
+    BEACH_OBJ_SCRIPT_0039 = 9,
+};
+
+/* MAP_MEADOW_AREA (Prairie_area) */
+enum MeadowObject {
+    MEADOW_OBJ_TR00 = 0,
+    MEADOW_OBJ_TR01 = 1,
+    MEADOW_OBJ_ARCHA = 2,
+    MEADOW_OBJ_ARCHB = 3,
+    MEADOW_OBJ_ARCHC = 4,
+    MEADOW_OBJ_ARCHD = 5,
+    MEADOW_OBJ_ARCHE = 6,
+    MEADOW_OBJ_ARCHF = 7,
+    MEADOW_OBJ_ARCHG = 8,
+    MEADOW_OBJ_ARCHH = 9,
+    MEADOW_OBJ_ARCHI = 10,
+    MEADOW_OBJ_ARCHJ = 11,
+    MEADOW_OBJ_ARCHK = 12,
+    MEADOW_OBJ_ARCHL = 13,
+    MEADOW_OBJ_ARCHM = 14,
+    MEADOW_OBJ_ARCHN = 15,
+    MEADOW_OBJ_ARCHO = 16,
+    MEADOW_OBJ_TABLA = 17,
+    MEADOW_OBJ_PLANA = 18,
+    MEADOW_OBJ_PLANB = 19,
+    MEADOW_OBJ_PLANC = 20,
+    MEADOW_OBJ_STORA = 21,
+    MEADOW_OBJ_STORB = 22,
+    MEADOW_OBJ_STEW = 23,
+    MEADOW_OBJ_TABLB = 24,
+    MEADOW_OBJ_CURT = 25,
+    MEADOW_OBJ_EGOD = 26,
+    MEADOW_OBJ_ECRYS = 27,
+    MEADOW_OBJ_TAWA = 28, /* 3 variants */
+    MEADOW_OBJ_SNOW = 29, /* 3 variants */
+    MEADOW_OBJ_USU = 30,
+    MEADOW_OBJ_FISG = 31,
+    MEADOW_OBJ_FISH = 32,
+    MEADOW_OBJ_SCRIPT_0015 = 33,
+};
+
+/* MAP_RANCH_AREA (Pasture_area) */
+enum RanchObject {
+    RANCH_OBJ_MY = 0, /* 4 variants */
+    RANCH_OBJ_PET = 1,
+    RANCH_OBJ_PETSILO = 2, /* 3 variants */
+    RANCH_OBJ_STABLE = 3,  /* 3 variants */
+    RANCH_OBJ_STASILO = 4, /* 3 variants */
+    RANCH_OBJ_HEN = 5,     /* 3 variants */
+    RANCH_OBJ_HENSILO = 6, /* 3 variants */
+    RANCH_OBJ_MAKER = 7,   /* 2 variants */
+    RANCH_OBJ_MATERIA = 8, /* 2 variants */
+    RANCH_OBJ_GREEN = 9,   /* 2 variants */
+    RANCH_OBJ_FAIRY = 10,
+    RANCH_OBJ_MUSA = 11,
+    RANCH_OBJ_MUSB = 12,
+    RANCH_OBJ_MUSC = 13,
+    RANCH_OBJ_MUSD = 14,
+    RANCH_OBJ_MUSE = 15,
+    RANCH_OBJ_MUSF = 16,
+    RANCH_OBJ_WATE = 17,
+    RANCH_OBJ_FISA = 18,
+    RANCH_OBJ_SHIPMENT = 19,
+    RANCH_OBJ_SIGN = 20,
+    RANCH_OBJ_BIGROCK = 21,
+    RANCH_OBJ_TR00 = 22,
+    RANCH_OBJ_TR01 = 23,
+    RANCH_OBJ_SCRIPT_0000 = 24,
+    RANCH_OBJ_SCRIPT_0001 = 25,
+    RANCH_OBJ_SCRIPT_0020 = 26,
+    RANCH_OBJ_SCRIPT_0021 = 27,
+    RANCH_OBJ_SCRIPT_0022 = 28,
+    RANCH_OBJ_SCRIPT_0023 = 29,
+    RANCH_OBJ_SCRIPT_0024 = 30,
+    RANCH_OBJ_SCRIPT_0025 = 31,
+};
+
+/* MAP_CARPENTER_ROOM (carpenter01_room) */
+enum CarpenterObject {
+    CARPENTER_OBJ_BED01 = 0,
+    CARPENTER_OBJ_BOXA = 1,
+    CARPENTER_OBJ_CHABUD = 2,
+    CARPENTER_OBJ_CHAIR00 = 3,
+    CARPENTER_OBJ_DAI00 = 4,
+    CARPENTER_OBJ_DAI01 = 5,
+    CARPENTER_OBJ_TABLE06 = 6,
+    CARPENTER_OBJ_SOFA01 = 7,
+    CARPENTER_OBJ_FUTON04 = 8,
+    CARPENTER_OBJ_PLANT01 = 9,
+    CARPENTER_OBJ_CHEST01 = 10,
+    CARPENTER_OBJ_SHELF05 = 11,
+    CARPENTER_OBJ_MAKI = 12,
+    CARPENTER_OBJ_SCRIPT_0058 = 13,
+};
+
+/* MAP_RICH02_ROOM (rich02_room) */
+enum Rich02Object {
+    RICH02_OBJ_SOFA00 = 0,
+    RICH02_OBJ_SOFA01 = 1,
+    RICH02_OBJ_SOFA05 = 2,
+    RICH02_OBJ_SOFA06 = 3,
+    RICH02_OBJ_SHELFC = 4,
+    RICH02_OBJ_TABLE03 = 5,
+    RICH02_OBJ_TABLE04 = 6,
+    RICH02_OBJ_TABLE06 = 7,
+    RICH02_OBJ_BED03 = 8,
+    RICH02_OBJ_PLANT00 = 9,
+    RICH02_OBJ_PLANT01 = 10,
+    RICH02_OBJ_CHAIR03 = 11,
+    RICH02_OBJ_FISHTANK = 12,
+    RICH02_OBJ_SYODO = 13,
+    RICH02_OBJ_YOROI = 14,
+    RICH02_OBJ_LAMP = 15,
+    RICH02_OBJ_SCRIPT_0084 = 16,
+    RICH02_OBJ_SCRIPT_0085 = 17,
+};
+
+/* MAP_CAFE_ROOM (cafe_room) */
+enum CafeObject {
+    CAFE_OBJ_PLANT00 = 0,
+    CAFE_OBJ_PLANT01 = 1,
+    CAFE_OBJ_TABLE01 = 2,
+    CAFE_OBJ_FISHTANK = 3,
+    CAFE_OBJ_SHELF05 = 4,
+    CAFE_OBJ_UNK_5 = 5,
+    CAFE_OBJ_SCRIPT_0081 = 6,
+};
+
+/* MAP_HOTEL_LARGE_ROOM (innb02_room) */
+enum HotelLargeObject {
+    HOTEL_LARGE_OBJ_PLANT01 = 0,
+    HOTEL_LARGE_OBJ_TABLE04 = 1,
+    HOTEL_LARGE_OBJ_FUNSUI = 2,
+    HOTEL_LARGE_OBJ_SOF04 = 3,
+    HOTEL_LARGE_OBJ_TABLE04_4 = 4,
+    HOTEL_LARGE_OBJ_INBD03_D = 5,
+    HOTEL_LARGE_OBJ_INBD04_D = 6,
+    HOTEL_LARGE_OBJ_INBD05_D = 7,
+    HOTEL_LARGE_OBJ_INBD06_D = 8,
+    HOTEL_LARGE_OBJ_INBD07_D = 9,
+    HOTEL_LARGE_OBJ_SCRIPT_0069 = 10,
+    HOTEL_LARGE_OBJ_SCRIPT_0070 = 11,
+    HOTEL_LARGE_OBJ_SCRIPT_0071 = 12,
+    HOTEL_LARGE_OBJ_SCRIPT_0072 = 13,
+    HOTEL_LARGE_OBJ_SCRIPT_0073 = 14,
+    HOTEL_LARGE_OBJ_SCRIPT_0074 = 15,
+};
+
+/* MAP_FISHER_ROOM (fisher_room) */
+enum FisherObject {
+    FISHER_OBJ_FUTON04 = 0,
+    FISHER_OBJ_CUSHION = 1,
+    FISHER_OBJ_AMI = 2,
+    FISHER_OBJ_GYOTAKU = 3,
+    FISHER_OBJ_KAMADO = 4,
+    FISHER_OBJ_KIT03 = 5,
+    FISHER_OBJ_MAKI = 6,
+    FISHER_OBJ_NABE = 7,
+    FISHER_OBJ_STAND = 8,
+    FISHER_OBJ_TAKO = 9,
+    FISHER_OBJ_UKI = 10,
+    FISHER_OBJ_SCRIPT_0091 = 11,
+};
+
+/* MAP_TENT_ROOM (tent_room) */
+enum TentObject {
+    TENT_OBJ_DOGUA = 0,
+    TENT_OBJ_DOGUB = 1,
+    TENT_OBJ_HONEA = 2,
+    TENT_OBJ_HONEB = 3,
+    TENT_OBJ_KUMA = 4,
+    TENT_OBJ_MAKIA = 5,
+    TENT_OBJ_NABE = 6,
+    TENT_OBJ_TATE = 7,
+    TENT_OBJ_YARI = 8,
+    TENT_OBJ_SCRIPT_0087 = 9,
+    TENT_OBJ_SCRIPT_0088 = 10,
+};
+
+/* MAP_MY01_ROOM (my01_room) */
+enum My01Object {
+    MY01_OBJ_CALENDER = 0,
+    MY01_OBJ_CHABUA = 1,
+    MY01_OBJ_PHONE = 2,
+    MY01_OBJ_DUSTBOX = 3,
+    MY01_OBJ_MYBED = 4,
+    MY01_OBJ_TBOX = 5, /* 4 variants */
+    MY01_OBJ_OBOX = 6, /* 4 variants */
+    MY01_OBJ_PHONE_7 = 7,
+    MY01_OBJ_BE00 = 8,
+    MY01_OBJ_BE01 = 9,
+    MY01_OBJ_SCRIPT_0050 = 10,
+};
+
+/* MAP_MY02_ROOM (my02_room) */
+enum My02Object {
+    MY02_OBJ_CALENDER = 0,
+    MY02_OBJ_CHABUB = 1,
+    MY02_OBJ_PHONE = 2,
+    MY02_OBJ_KITM = 3,
+    MY02_OBJ_DUSTBOX = 4,
+    MY02_OBJ_MYBED = 5,
+    MY02_OBJ_TBOX = 6,   /* 4 variants */
+    MY02_OBJ_OBOX = 7,   /* 4 variants */
+    MY02_OBJ_ICEBOX = 8, /* 4 variants */
+    MY02_OBJ_SHELF = 9,  /* 4 variants */
+    MY02_OBJ_BE00 = 10,
+    MY02_OBJ_BE01 = 11,
+    MY02_OBJ_SCRIPT_0050 = 12,
+};
+
+/* MAP_MY03_ROOM (my03_room) */
+enum My03Object {
+    MY03_OBJ_CALENDER = 0,
+    MY03_OBJ_CHABUB = 1,
+    MY03_OBJ_PHONE = 2,
+    MY03_OBJ_LKIT = 3,
+    MY03_OBJ_DUSTBOX = 4,
+    MY03_OBJ_MYBED = 5,
+    MY03_OBJ_WIFEBED = 6,
+    MY03_OBJ_TBOX = 7,   /* 4 variants */
+    MY03_OBJ_OBOX = 8,   /* 4 variants */
+    MY03_OBJ_ICEBOX = 9, /* 4 variants */
+    MY03_OBJ_SHELF = 10, /* 4 variants */
+    MY03_OBJ_BDOOR = 11,
+    MY03_OBJ_BE00 = 12,
+    MY03_OBJ_BE01 = 13,
+    MY03_OBJ_SCRIPT_0050 = 14,
+};
+
+/* MAP_MY04_ROOM (my04_room) */
+enum My04Object {
+    MY04_OBJ_CALENDER = 0,
+    MY04_OBJ_CHABUC = 1,
+    MY04_OBJ_PHONE = 2,
+    MY04_OBJ_LKIT = 3,
+    MY04_OBJ_DUSTBOX = 4,
+    MY04_OBJ_MYBED = 5,
+    MY04_OBJ_WIFEBED = 6,
+    MY04_OBJ_BABYBED = 7,
+    MY04_OBJ_TBOX = 8,    /* 4 variants */
+    MY04_OBJ_OBOX = 9,    /* 4 variants */
+    MY04_OBJ_ICEBOX = 10, /* 4 variants */
+    MY04_OBJ_SHELF = 11,  /* 4 variants */
+    MY04_OBJ_BDOOR = 12,
+    MY04_OBJ_BE00 = 13,
+    MY04_OBJ_BE01 = 14,
+    MY04_OBJ_SCRIPT_0050 = 15,
+};
+
+/* MAP_BARN_SMALL_ROOM, MAP_BARN_MEDIUM_ROOM, MAP_BARN_XL_ROOM (stable01_room, stable02_room,
+ * stable03_room) */
+enum BarnObject {
+    BARN_OBJ_TAKEOUT = 0,
+    BARN_OBJ_FEEDBOX = 1,
+    BARN_OBJ_MATERNITY = 2,
+    BARN_OBJ_SHIPMENT = 3,
+    BARN_OBJ_SIGN = 4,
+    BARN_OBJ_WATTUB01 = 5,
+    BARN_OBJ_SCRIPT_0052 = 6,
+};
+
+/* MAP_COOP_SMALL_ROOM, MAP_COOP_MEDIUM_ROOM, MAP_COOP_XL_ROOM (hen01_room, hen02_room,
+ * hen03_room) */
+enum CoopObject {
+    COOP_OBJ_FEEDBOX = 0,
+    COOP_OBJ_INCUBATOR = 1,
+    COOP_OBJ_TAKEOUT = 2,
+    COOP_OBJ_SHIPMENT = 3,
+    COOP_OBJ_SIGN = 4,
+    COOP_OBJ_SCRIPT_0053 = 5,
+};
+
+/* MAP_MAKER_SHED_SMALL_ROOM (maker01_room) */
+enum MakerShedSmallObject {
+    MAKER_SHED_SMALL_OBJ_MAKECHEE = 0,
+    MAKER_SHED_SMALL_OBJ_MAKEWOOL = 1,
+    MAKER_SHED_SMALL_OBJ_MAKEMAYO = 2,
+    MAKER_SHED_SMALL_OBJ_MAKEYOGU = 3,
+    MAKER_SHED_SMALL_OBJ_MAKEBUTT = 4,
+    MAKER_SHED_SMALL_OBJ_MAKESEED = 5,
+    MAKER_SHED_SMALL_OBJ_QUALITY = 6,
+    MAKER_SHED_SMALL_OBJ_SHIPMENT = 7,
+    MAKER_SHED_SMALL_OBJ_SCRIPT_0054 = 8,
+};
+
+/* MAP_MAKER_SHED_XL_ROOM (maker02_room) */
+enum MakerShedXLObject {
+    MAKER_SHED_XL_OBJ_MAKECHEE = 0,
+    MAKER_SHED_XL_OBJ_MAKEWOOL = 1,
+    MAKER_SHED_XL_OBJ_MAKEMAYO = 2,
+    MAKER_SHED_XL_OBJ_MAKEYOGU = 3,
+    MAKER_SHED_XL_OBJ_MAKEBUTT = 4,
+    MAKER_SHED_XL_OBJ_MAKESEED = 5,
+    MAKER_SHED_XL_OBJ_THRESHING = 6,
+    MAKER_SHED_XL_OBJ_FLOURMILL = 7,
+    MAKER_SHED_XL_OBJ_QUALITY = 8,
+    MAKER_SHED_XL_OBJ_SHIPMENT = 9,
+    MAKER_SHED_XL_OBJ_SCRIPT_0054 = 10,
+};
+
+/* MAP_GREENHOUSE_SMALL_ROOM, MAP_GREENHOUSE_XL_ROOM (green01_room, green02_room) */
+enum GreenhouseObject {
+    GREENHOUSE_OBJ_WATERTUB = 0,
+    GREENHOUSE_OBJ_SIGN = 1,
+    GREENHOUSE_OBJ_SUN = 2,
+    GREENHOUSE_OBJ_SHIPMENT = 3,
+    GREENHOUSE_OBJ_WATE = 4,
+    GREENHOUSE_OBJ_SCRIPT_0055 = 5,
+};
+
+/* MAP_JUNGLE_AREA (wild_area) */
+enum JungleObject {
+    JUNGLE_OBJ_TR02 = 0,
+    JUNGLE_OBJ_TENTA = 1,
+    JUNGLE_OBJ_TENTB = 2,
+    JUNGLE_OBJ_TOWER = 3,
+    JUNGLE_OBJ_FISI = 4,
+    JUNGLE_OBJ_SCRIPT_0008 = 5,
+    JUNGLE_OBJ_SCRIPT_0040 = 6,
+    JUNGLE_OBJ_SCRIPT_0041 = 7,
+};
+
+/* MAP_INN_SMALL_ROOM (inna01_room) */
+enum InnSmallObject {
+    INN_SMALL_OBJ_PLANT01 = 0,
+    INN_SMALL_OBJ_INAD01_D = 1,
+    INN_SMALL_OBJ_INAD02_D = 2,
+    INN_SMALL_OBJ_SCRIPT_0060 = 3,
+    INN_SMALL_OBJ_SCRIPT_0061 = 4,
+    INN_SMALL_OBJ_SCRIPT_0062 = 5,
+};
+
+/* MAP_INN_LARGE_ROOM (inna02_room) */
+enum InnLargeObject {
+    INN_LARGE_OBJ_PLANT01 = 0,
+    INN_LARGE_OBJ_CHAIR00 = 1,
+    INN_LARGE_OBJ_CHAIR01 = 2,
+    INN_LARGE_OBJ_INAD01_D = 3,
+    INN_LARGE_OBJ_INAD02_D = 4,
+    INN_LARGE_OBJ_INAD03_D = 5,
+    INN_LARGE_OBJ_INAD04_D = 6,
+    INN_LARGE_OBJ_SCRIPT_0060 = 7,
+    INN_LARGE_OBJ_SCRIPT_0061 = 8,
+    INN_LARGE_OBJ_SCRIPT_0062 = 9,
+    INN_LARGE_OBJ_SCRIPT_0063 = 10,
+    INN_LARGE_OBJ_SCRIPT_0064 = 11,
+};
+
+/* MAP_HOTEL_SMALL_ROOM (innb01_room) */
+enum HotelSmallObject {
+    HOTEL_SMALL_OBJ_PLANT01 = 0,
+    HOTEL_SMALL_OBJ_TABLE04 = 1,
+    HOTEL_SMALL_OBJ_INBD01_D = 2,
+    HOTEL_SMALL_OBJ_INBD02_D = 3,
+    HOTEL_SMALL_OBJ_SCRIPT_0069 = 4,
+    HOTEL_SMALL_OBJ_SCRIPT_0070 = 5,
+    HOTEL_SMALL_OBJ_SCRIPT_0071 = 6,
+};
+
+#endif

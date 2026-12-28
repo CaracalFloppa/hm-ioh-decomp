@@ -1,0 +1,82 @@
+# The upper screen of the name and birthday entry (ui/name_entry/SubNameBirth.cpp), opened and closed four times:
+# the dog's, a grown sheep's, a boy's birthday, a girl's birthday. SCENE_EMPTY (0x37) in between builds nothing, so
+# what the screen leaves behind can be read: BG1's and BG2's cells cleared, its pool's one block free again
+# (ObjectPool::blocks_free +0x14), and the heap as before: the newest live chunk (HeapHeader at [g_heap_base]+4:
+# alloc_list +4) and the free bytes at the top are those from before the first opening. The block is filled with 0x5A
+# first, so a counter the constructor leaves unset shows.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/name_entry/SubNameBirth.cpp"]
+
+# The upper screen of the name and birthday screens (ui/name_entry/SubNameBirth.hpp): POOL_SUB_NAME_BIRTH's only node.
+names.NAME_UPPER = "[[[g_object_manager+0x74]+4]+0xC]"
+
+steps = [
+    "step 120",
+    "call GameState::stat_set GAME_STATE {STAT_PLAYER_IS_GIRL} 0",
+    "call SceneRequest::begin 0x37 0 -> == 1",
+    "step 200",
+    "expect [g_object_manager+0x74]+0x14 == 1",
+    "expect [g_heap_base]+4 == 0xaba98",
+    "expect [g_heap_base]+8 == 0x22aa570",
+    "call MI_CpuFill8 [[[g_object_manager+0x74]+8]+0xC]+0x14 0x5A 0x38",
+    # BG3 is not this screen's. With BG3CNT 0, as at power-on, BG3's cells are the caption's (BG0's): they stay. The
+    # caption's first glyph, tile 1, at cell (11, 21); the frame's corner (0, 21); the background's first cell. The
+    # dog's animation started from frame 0 (+0x49) and 0 updates (+0x4A), 16 updates ago: frame 1's first tile at
+    # (14, 10).
+    "write 0x0400100E:2 0",
+    "call SceneRequest::begin 0x1F 0 -> == 1",
+    "step 200",
+    "expect NAME_UPPER+0x48:1 == 2",
+    "expect NAME_UPPER+0x49:1 == 1",
+    "expect NAME_UPPER+0x4A:1 == 6",
+    "expect 0x06200556:2 == 0x0001",
+    "expect 0x06201540:2 == 0x4364",
+    "expect 0x06202000:2 == 0x3E1F",
+    "expect 0x0620129C:2 == 0x6044",
+    # Closed: the picture, the frame and the background are gone, and nothing is kept.
+    "call SceneRequest::begin 0x37 0 -> == 1",
+    "step 200",
+    "expect 0x0620129C:2 == 0",
+    "expect 0x06201540:2 == 0",
+    "expect 0x06202000:2 == 0",
+    "expect [g_object_manager+0x74]+0x14 == 1",
+    "expect [g_heap_base]+4 == 0xaba98",
+    "expect [g_heap_base]+8 == 0x22aa570",
+    # The grown sheep, the last type: 6 x 5 cells at (13, 9). Frame 1 (name_sheep_l_01.knsc) begins its third row with
+    # tile 0x64 and ends its last one with 0xA8 and a blank.
+    "call SceneRequest::begin 0x26 0 -> == 1",
+    "step 200",
+    "expect NAME_UPPER+0x48:1 == 9",
+    "expect 0x062012DA:2 == 0x6064",
+    "expect 0x06201362:2 == 0x60A8",
+    "expect 0x06201364:2 == 0",
+    "call SceneRequest::begin 0x37 0 -> == 1",
+    "step 200",
+    "expect [g_object_manager+0x74]+0x14 == 1",
+    "expect [g_heap_base]+4 == 0xaba98",
+    "expect [g_heap_base]+8 == 0x22aa570",
+    # The boy's birthday: event_up_hero.knsc's cells (13, 0) and (16, 10), and the caption from column 10.
+    "call SceneRequest::begin 3 0 -> == 1",
+    "step 200",
+    "expect NAME_UPPER+0x48:1 == 0",
+    "expect 0x0620101A:2 == 0xB043",
+    "expect 0x062012A0:2 == 0xC091",
+    "expect 0x06200554:2 == 0x0001",
+    "call SceneRequest::begin 0x37 0 -> == 1",
+    "step 200",
+    "expect [g_object_manager+0x74]+0x14 == 1",
+    "expect [g_heap_base]+4 == 0xaba98",
+    "expect [g_heap_base]+8 == 0x22aa570",
+    # The girl's: event_up_heroine.knsc's. Her picture is freed by the destructor, the boy's by the constructor.
+    "call GameState::stat_set GAME_STATE {STAT_PLAYER_IS_GIRL} 1",
+    "call SceneRequest::begin 3 0 -> == 1",
+    "step 200",
+    "expect NAME_UPPER+0x48:1 == 1",
+    "expect 0x06201000:2 == 0x40",
+    "expect 0x062012A0:2 == 0xB087",
+    "call SceneRequest::begin 0x37 0 -> == 1",
+    "step 200",
+    "expect [g_object_manager+0x74]+0x14 == 1",
+    "expect [g_heap_base]+4 == 0xaba98",
+    "expect [g_heap_base]+8 == 0x22aa570",
+]

@@ -1,0 +1,38 @@
+# The equipment page in the Tool Box's screen (ui/rucksack/equip_page.cpp): its cells in place, the slot marked, a toolbar
+# stack with Wonderfuls of every color read into memory that is not zero, and one written back to its slot.
+save = "saves/IoH-newgame.sav"
+covers = ["src/ui/rucksack/equip_page.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::rucksack_clear GAME_STATE",
+    "call GameState::toolbar_clear GAME_STATE",
+    "call GameState::tool_box_clear GAME_STATE",
+    "call GameState::stat_set GAME_STATE {STAT_RUCKSACK_PAGES:x} 3",
+    "write GAME_STATE+0x294 bytes:0000008050463c00000001004312247550463c2102000100000000005a5046002a000500",
+    "call GameState::toolbar_slot_selected_set GAME_STATE 1",
+    # the heap's free top filled first: a member the screen forgets to clear shows
+    "call MI_CpuFill8 [g_heap_base]+0x18 0x5A [[g_heap_base]+4]",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_TOOL_BOX} 0 0 0 0 0 0 0",
+    "step 400",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 10",
+    "fingerprint box",
+    "expect [[[SCREEN+0x1C]+0x10]+12]+5:1 == 4",
+    "expect [[[SCREEN+0x1C]+0x10]+12]+0x10:1 == 1",
+    "expect [[[SCREEN+0x1C]+0x10]+12]+0x14 != 0",
+    "expect [[[SCREEN+0x1C]+0x10]+12]+0x18 != 0",
+    "write 0x21f1d00 bytes:5a5a5a5a5a5a5a5a5a5a5a5a",
+    "call EquipPage::stack_read [[[SCREEN+0x1C]+0x10]+12] 0x21f1d00 1",
+    "expect 0x21f1d00+0 == 0x75241243",
+    "expect 0x21f1d00+4 == 0x213c4650",
+    "expect 0x21f1d00+8 == 0x10002",
+    "call EquipPage::stack_write [[[SCREEN+0x1C]+0x10]+12] 0x21f1d00 3",
+    "expect GAME_STATE+0x294+36+8 == 0x10002",
+    "expect GAME_STATE+0x294+36 == 0x75241243",
+    "call EquipPage::slot_select [[[SCREEN+0x1C]+0x10]+12] 2",
+    "expect [[[SCREEN+0x1C]+0x10]+12]+0x10:1 == 2",
+    "touch 236 176 held=4 settle=400",
+    "call GameState::toolbar_slot_selected GAME_STATE -> == 2",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0",
+    "fingerprint box-closed",
+]

@@ -1,0 +1,26 @@
+# The diary's message when the save fails (ui/diary/Diary.cpp, save_update): it says so and stays, and the game does not count as saved.
+save = "saves/IoH-newgame.sav"
+covers = ["src/ui/diary/Diary.cpp"]
+
+steps = [
+    "step 120",
+    "call SceneRequest::begin 7 0",
+    "step 200",
+    "write GAME_STATE+0xC917:1 0",
+    "touch 128 94 settle=60",
+    "touch 128 96 settle=2",
+    "step 40",
+    # The card library is told to call the write off, which ends it with an error, as a pulled card does.
+    "expect cardi_common+0x114 == 0x2f",
+    "write cardi_common+0x114 0x6f",
+    "step 60",
+    "shot a0-save-failed",
+    "fingerprint save-failed",
+    "expect SCREEN+0x60 == 0x20abb2c",
+    "expect SCREEN+0x68 == 0x20ac80c",
+    "call save_job_is_busy -> == 0",
+    "touch 128 96 settle=60",
+    "fingerprint save-failed-stays",
+    "expect SCREEN+0x60 == 0x20abb2c",
+    "call GameState::is_new_game GAME_STATE -> == 1",
+]

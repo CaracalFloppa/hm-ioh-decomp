@@ -1,0 +1,21 @@
+# Words that this project spells in another way. Kiloflop's `names` check reads this file: kiloflop/checks/names.py says
+# what each table is for.
+
+[look]
+files = ["src/*", "common/*", "docs/*", "config/*", "tools/*", "ioh/config/*", "*.md"]
+skip = [
+    "src/lib/*", "common/mw_include/*", "config/libraries/*",           # not the project's own words
+    "docs/NAMING_VOCABULARY.md",                                        # the table of words quotes them
+]
+
+# Wrong anywhere, in any case. This project writes US English, as the game does.
+[words]
+behaviour = "behavior"
+colour = "color"
+favourite = "favorite"
+flavour = "flavor"
+harbour = "harbor"
+honour = "honor"
+jewellery = "jewelry"
+modelling = "modeling"
+travelling = "traveling"

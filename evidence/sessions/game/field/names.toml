@@ -1,0 +1,6 @@
+[names]
+# The map (FieldScene::map3d: game/field/map3d.hpp), and three functions of Map3d in the ITCM.
+MAP = "[FIELD+0x7BC]"
+TRIANGLE_RAY_HIT = "0x01FF9BAC"
+SEGMENT_HIT = "0x01FFA288"
+TARGET_UNDER_POINT = "0x01FF97EC"

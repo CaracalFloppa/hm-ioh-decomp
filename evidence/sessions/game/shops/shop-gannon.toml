@@ -1,0 +1,47 @@
+# Gannon's Build list (Script.bin 821; SCENE_SHOP_BUILD_LIST through ShopMain), started from the field. The house
+# and the storage are at their largest; the barn is set to lack two feeders and a birthing pen. Build, then Upgrade Animal
+# Barn picked twice: the barn's page builds one enlarge row per upgrade still open (ShopMain::enlarge_page_barn_build:
+# Add Feeder, Add Birthing Pen). The first press on Add Feeder focuses it and shows its costs (100 lumber; 500 G
+# with the player's own material, 5,000 G with the shop's) in the upper screen's detail panel (SubItemDetail's upgrade
+# cost); Cancel, "Canceling yer order, huh?", "Do you need
+# anything else?" and the list again. Nothing is bought. The session stops in the shop, before the script's
+# NPC_RECORD_TALK for Gannon, who is on no map here (see shop-general-store).
+save = "saves/IoH-farm.sav"
+covers = ["src/game/shops/shop_enlarge_row.cpp", "src/game/shops/ShopMain.cpp", "src/game/shops/ShopMainMenu.cpp",
+          "src/game/shops/shop_panel.cpp", "src/ui/SubItemDetail.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::stat_set GAME_STATE {STAT_BARN_FEEDER_COUNT:x} 10",
+    "call GameState::stat_set GAME_STATE {STAT_BARN_PEN_COUNT:x} 3",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SHOP_SCRIPT_GANNON} 0 0 0 0 0 0 0",
+    "step 300",
+    "touch 128 128 settle=200",
+    "step 200",
+    "touch 128 41 settle=200",
+    "touch 128 41 settle=200",
+    "expect SCREEN+0x2BC == 2",
+    "call ShopEnlargeRow::index_get [SCREEN+0x2C0] -> == 0xe",
+    "call ShopEnlargeRow::index_get [SCREEN+0x2C4] -> == 0xf",
+    "call ShopEnlargeRow::is_focused [SCREEN+0x2C0] -> == 0",
+    "touch 128 52 settle=200",
+    "shot c1-focused",
+    "call ShopEnlargeRow::is_focused [SCREEN+0x2C0] -> == 1",
+    "call ShopEnlargeRow::material_count_get [SCREEN+0x2C0] -> == 100",
+    "call ShopEnlargeRow::column_get [SCREEN+0x2C0] 0 -> == 5000",
+    "call ShopEnlargeRow::column_get [SCREEN+0x2C0] 4 -> == 500",
+    # the upper screen's detail panel (ShopMain::panel +0x2E8, ShopPanel::detail +8): the row's upgrade message
+    # (SHOP_PANEL_UPGRADE, +0x30 mode 3, +0x34 the id), built as the panel's upgrade cost (SubItemDetail
+    # set_upgrade_message then build_upgrade_cost: +0x8C the message id, nothing pending, its text made)
+    "expect [SCREEN+0x2E8]+0x30 == 3",
+    "expect [SCREEN+0x2E8]+0x34 == 0x7b",
+    "expect [[SCREEN+0x2E8]+8]+0x8C == 0x7b",
+    "expect [[SCREEN+0x2E8]+8]+0x6C == 0xffffffff",
+    "expect [[SCREEN+0x2E8]+8]+0x90:1 == 0",
+    "expect [[SCREEN+0x2E8]+8]+0x48 != 0",
+    "touch 210 172 settle=200",
+    "touch 210 172 settle=200",
+    "shot c2-cancel",
+    "expect SCREEN+0x2BC == 2",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 0x14",
+]

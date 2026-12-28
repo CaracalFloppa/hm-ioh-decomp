@@ -1,0 +1,43 @@
+# Charlie's counter: an Indigo asked off a Sickle with exactly four slots free (ui/rucksack/BoxItemSuteki.cpp, remove_request); with
+# three he refuses.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/rucksack/BoxItemSuteki.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::rucksack_clear GAME_STATE",
+    "call GameState::toolbar_clear GAME_STATE",
+    "call GameState::stat_set GAME_STATE {STAT_RUCKSACK_PAGES:x} 1",
+    "write GAME_STATE+0xE4 bytes:c0fb913a50463c0000000100",
+    "write GAME_STATE+0xF0 bytes:c0fc913a50463c0000000100",
+    "call MI_CpuFill8 [g_heap_base]+0x18 0x5A [[g_heap_base]+4]",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_SHOP_SCRIPT_CHARLIE} 0 0 0 0 0 0 0",
+    "step 300",
+    "touch 128 94 settle=200",
+    "touch 128 128 settle=200",
+    "step 300",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 15",
+    "touch 28 36 settle=100",
+    "touch 128 25 settle=200",
+    "expect SCREEN+0x4C:1 == 2",
+    "call BoxSutekiWeapon::slots_left [SCREEN+0x54] -> == 0x4",
+    # With four slots free the Indigo's own five can go: he asks; No leaves it.
+    "touch 186 163 settle=100",
+    "shot a0-indigo-asked",
+    "fingerprint indigo-asked",
+    "expect SCREEN+0x4C:1 == 6",
+    "touch 128 146 settle=100",
+    "expect SCREEN+0x4C:1 == 0x2",
+    "fingerprint indigo-kept",
+    # The other Sickle has three slots free: he cannot take it off now, and asks nothing.
+    "key B settle=120",
+    "touch 128 25 settle=200",
+    "touch 68 36 settle=100",
+    "touch 128 25 settle=200",
+    "expect SCREEN+0x4C:1 == 2",
+    "call BoxSutekiWeapon::slots_left [SCREEN+0x54] -> == 0x3",
+    "touch 186 163 settle=100",
+    "shot a1-indigo-refused",
+    "fingerprint indigo-refused",
+    "expect SCREEN+0x4C:1 == 0x2",
+]

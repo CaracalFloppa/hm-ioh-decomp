@@ -1,0 +1,37 @@
+# The give take from a stack of 0 (ACTION_GIVE, which the inhabitants' gift scripts queue: count-- before the test for
+# 0), in the gift's own context: an event hides the toolbar (FieldScene::event_start_hook sets toolbar_shown 0), so the
+# count digits are not placed and 65535 Milks sit in slot A and the hand while the game runs on. Every event ends in
+# FieldScene::closed, which shows the toolbar again: the next frame the digits abort the ARM9. No gift script moves the
+# slot before its end (they ask HELD_GET_COUNT and raise the item again), so the hidden toolbar only delays the freeze.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/player/player_base.cpp", "src/game/player/PlayerUser.cpp"]
+data_abort = "NNS_G2dResetAnimCtrlState+0x20"
+
+steps = [
+    "step 120",
+    "write GAME_STATE+0x294+12 bytes:00000000646464004f000200",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "key A settle=120",
+    "write GAME_STATE+0x294+12 bytes:00000000646464004f000000",
+    "call FieldScene::player_toolbar_rebuild FIELD",
+    "step 30",
+    "expect GAME_STATE+0xBC:2 == 0",
+    "write [FIELD+0x7A4]+0x641:1 0",
+    "call Player::action_ring_queue_command [FIELD+0x7A4] {ACTION_GIVE:x} 0 0 0xFFFFFFFF 0 0xFFFFFFFF",
+    "step 60",
+    "shot g1-hidden",
+    "fingerprint g1-hidden",
+    "expect GAME_STATE+0x294+20:2 == 0x4f",
+    "expect GAME_STATE+0x294+22:2 == 0xffff",
+    "expect GAME_STATE+0xBC:2 == 0xffff",
+    "write s_frame_count 0",
+    "step 60",
+    "expect s_frame_count > 0",
+    "write [FIELD+0x7A4]+0x641:1 1",
+    "step 2",
+    "write s_frame_count 0",
+    "step 120",
+    "expect s_frame_count == 0",
+    "fingerprint g2-frozen",
+]

@@ -1,0 +1,286 @@
+# The calendar screen (game/calendar/): the calendar's own script (Script.bin 113, SCENE_REQUEST_BEGIN SCENE_CALENDAR)
+# builds the Calendar widget, its title, return button, sub-screen banner and thirty CalendarDays. Today is set to
+# Summer 10 of Year 2 and the player's birthday to Summer 13: day 13's first icon is the player character's
+# (calendar_chara00 for a boy), Summer 7's second the Chicken Festival's (calendar_icon03), today's frame
+# calendar_today. A sprite's image_key (CellSprite +0x18) is the CRC-32 (POSIX) of its cell file's name. The title
+# draws its background and Summer's strips (calendar00, calendar_sum_l / _r) and writes its ten labels. Touching
+# Summer 13 chooses it for the banner (SubCalendar::date_show: the birthday alone); Summer 7 asked directly shows the
+# Chicken Festival, under the birthday when that is moved there; an inhabitant's birthday (Eliza's, Summer 12) gives the
+# day banner, under the wedding anniversary once married on that date; Mark's birthday shows only to a girl. The
+# return button closes the screen. Then a child is
+# born with its birthday on the same day: CalendarDay::build_child_birthday's BUG (it tests icons[1] but fills
+# icons[0]) puts the child's icon (calendar_chara0C, NPC_CHILD_A) where the player's was. After that the doors on a
+# festival day (map_closed_for_festival, is_door_open) with and without STAT_FESTIVAL_ACTIVE, the doors
+# by the clock, a keeper's schedule and the Starry Night host on a plain day (map_closed_by_schedule), and the
+# rain effect (EffectWeather, 10 drops, each step and the reseed past the bottom) on walking out of the house into
+# the farm on a rainy day, then the snow (7 flakes, the swaying step, the angle's wrap, the reseed's new rolls) on a
+# snowy one.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/calendar/Calendar.cpp", "src/game/calendar/CalendarDay.cpp", "src/game/calendar/calendar_title.cpp",
+          "src/game/calendar/calendar_return_button.cpp", "src/game/calendar/SubCalendar.cpp",
+          "src/game/calendar/EffectWeather.cpp", "src/game/field/door_open.cpp",
+          "src/game/calendar/festival_calendar.cpp", "src/game/calendar/birthday.cpp"]
+
+steps = [
+    "step 120",
+    "call GameState::stat_get GAME_STATE {STAT_PLAYER_IS_GIRL} -> == 0",
+    # Summer 10 of Year 2; the player's birthday Summer 13; Kalen met; no child; no festival running.
+    "write GAME_STATE+8 bytes:010000000109",
+    "call GameState::stat_set GAME_STATE {STAT_PLAYER_BIRTHDAY_SEASON:x} 1",
+    "call GameState::stat_set GAME_STATE {STAT_PLAYER_BIRTHDAY_DAY:x} 12",
+    "call GameState::stat_set GAME_STATE {STAT_KALEN_MET:X} 1",
+    "call GameState::stat_set GAME_STATE {STAT_CHILD_BORN} 0",
+    "call GameState::stat_set GAME_STATE {STAT_FESTIVAL_ACTIVE:X} 0",
+    "call MATH_CalcCRC32POSIX resource_cache_crc32_table [s_today_tiles] 19 -> == 0x1762d33e",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_CALENDAR} 0 0 0 0 0 0 0",
+    "step 300",
+    "shot c1-calendar",
+    "expect _ZN12SceneRequest8s_recordE+1:1 == 1",
+    "expect SCREEN == 0x0219f3b0",
+    # Today's frame (Summer 10, day 9), the birthday (day 12), the Chicken Festival (day 6).
+    "expect [[SCREEN+0x1C]+0x180]+0x18 == 0x1762d33e",
+    "expect [[SCREEN+0x1C]+0x1FC]+0x18 == 0x4039e878",
+    "expect [SCREEN+0x1C]+0x200 == 0",
+    "expect [[SCREEN+0x1C]+0x110]+0x18 == 0xbc4e869d",
+    "expect [SCREEN+0x1C]+0x10C == 0",
+    # The title (CalendarTitle): its background and Summer's two strips are drawn every frame (render), sorted to
+    # the draw list's 15th to 17th places; its ten labels lead the screen's 40 (date_line: "Summer", ",  Year" and
+    # the year, 2; weekday_header: Su, Sa, then Mo .. Fr, the newest first).
+    "expect [[DRAW_LIST+0x14]+0x38]+0x18 == 0x5bac25ce",
+    "expect [[DRAW_LIST+0x14]+0x3C]+0x18 == 0x6e5dab29",
+    "expect [[DRAW_LIST+0x14]+0x40]+0x18 == 0x45444332",
+    "expect CAL_FONTS+0xC == 40",
+    "expect [CAL_LABEL1+0x24]:2 == 0x7246",
+    "expect CAL_LABEL1+0x10:2 == 0x19b8",
+    "expect [CAL_LABEL7+0x24]:2 == 0x7553",
+    "expect CAL_LABEL8+0x18 == 1",
+    "expect CAL_LABEL8+0x24 == 2",
+    # The banner (SubCalendar::date_show) for today, Summer 10: no festival, no birthday, the plain day banner.
+    "expect CAL_BANNER+0x34:1 == 1",
+    "expect CAL_BANNER+0x35:1 == 0",
+    "expect [[CAL_BANNER+0x40]+0x518] == 0x45206f4e",
+    # Summer 1 of Year 2 is the fourth weekday (game_date_weekday 3), so Summer 13 is the grid's cell 15:
+    # column 1, row 2, at (48, 96); touching it chooses it.
+    "touch 64 108 held=4 settle=30",
+    "shot c2-chosen",
+    "expect [SCREEN+0x34]+0xE:1 == 12",
+    # The banner for Summer 13: the player's birthday alone ("@#'s birthday."), no day banner.
+    "expect CAL_BANNER+0x34:1 == 0",
+    "expect CAL_BANNER+0x35:1 == 1",
+    "expect CAL_BANNER+0x40 == 0",
+    "expect [[CAL_BANNER+0x44]+0x518] == 0x73272340",
+    # Summer 7 asked directly: the Chicken Festival's banner at the top; with the player's birthday moved there, the
+    # birthday on top and the festival's banner below it (y 56), its letters counted
+    # from 128 on: the birthday's have the numbers before.
+    "write GAME_STATE+0xD:1 6",
+    "call SubCalendar::date_show CAL_BANNER GAME_STATE+8",
+    "expect CAL_BANNER+0x35:1 == 0",
+    "expect [[CAL_BANNER+0x40]+0x518] == 0x63696843",
+    "expect [CAL_BANNER+0x40]+0x526:2 == 8",
+    "call GameState::stat_set GAME_STATE {STAT_PLAYER_BIRTHDAY_DAY:x} 6",
+    "call SubCalendar::date_show CAL_BANNER GAME_STATE+8",
+    "expect CAL_BANNER+0x35:1 == 1",
+    "expect [[CAL_BANNER+0x40]+0x518] == 0x63696843",
+    "expect [CAL_BANNER+0x40]+0x526:2 == 56",
+    "expect [CAL_BANNER+0x40]+0x52E:2 == 128",
+    "call GameState::stat_set GAME_STATE {STAT_PLAYER_BIRTHDAY_DAY:x} 12",
+    # An inhabitant's birthday on a day with no festival, Summer 12 (Eliza's): the day banner at y 8, no personal one.
+    "write GAME_STATE+0xD:1 11",
+    "call birthday_inhabitant_get GAME_STATE+8 -> == 24",
+    "call SubCalendar::date_show CAL_BANNER GAME_STATE+8",
+    "expect CAL_BANNER+0x34:1 == 1",
+    "expect CAL_BANNER+0x35:1 == 0",
+    "expect [[CAL_BANNER+0x40]+0x518] == 0x73272140",
+    "expect [CAL_BANNER+0x40]+0x526:2 == 8",
+    # Married, with the wedding on Summer 12: the anniversary on top ("@#'s and My@nwedding anniversary!", the
+    # spouse in slot 1; a boy's message, then a girl's, the same text) and the birthday below it at y 56, both
+    # shown at once.
+    "call GameState::stat_set GAME_STATE {STAT_MARRIED} 1",
+    "call GameState::stat_set GAME_STATE {STAT_SPOUSE:x} 4",
+    "call GameState::stat_set GAME_STATE {STAT_WEDDING_SEASON:x} 1",
+    "call GameState::stat_set GAME_STATE {STAT_WEDDING_DAY:x} 11",
+    "call SubCalendar::date_show CAL_BANNER GAME_STATE+8",
+    "expect CAL_BANNER+0x35:1 == 1",
+    "expect [[CAL_BANNER+0x44]+0x518] == 0x73272340",
+    "expect [[CAL_BANNER+0x44]+0x518]+4 == 0x646e6120",
+    "expect [[CAL_BANNER+0x44]+0x518]+8 == 0x40794d20",
+    "expect [[CAL_BANNER+0x44]+0x518]+12 == 0x6465776e",
+    "expect [[CAL_BANNER+0x44]+0x518]+16 == 0x676e6964",
+    "expect [[CAL_BANNER+0x40]+0x518] == 0x73272140",
+    "expect [CAL_BANNER+0x40]+0x526:2 == 56",
+    "expect [CAL_BANNER+0x40]+0x52E:2 >= 128",
+    "call GameState::stat_set GAME_STATE {STAT_PLAYER_IS_GIRL} 1",
+    "call SubCalendar::date_show CAL_BANNER GAME_STATE+8",
+    "expect [[CAL_BANNER+0x44]+0x518] == 0x73272340",
+    "expect [[CAL_BANNER+0x44]+0x518]+4 == 0x646e6120",
+    "expect [[CAL_BANNER+0x44]+0x518]+8 == 0x40794d20",
+    "expect [[CAL_BANNER+0x44]+0x518]+12 == 0x6465776e",
+    "expect [[CAL_BANNER+0x44]+0x518]+16 == 0x676e6964",
+    # Mark's birthday (Winter 27), with Mark on the island, is shown only to a girl; a boy's calendar has no events
+    # that day.
+    "call GameState::stat_set GAME_STATE {STAT_MARRIED} 0",
+    "call GameState::inhabitant_state_get GAME_STATE {NPC_MARK} -> == 0",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_MARK} 1",
+    "write GAME_STATE+0xC:1 3",
+    "write GAME_STATE+0xD:1 26",
+    "call SubCalendar::date_show CAL_BANNER GAME_STATE+8",
+    "expect CAL_BANNER+0x35:1 == 0",
+    "expect [[CAL_BANNER+0x40]+0x518] == 0x73272140",
+    "call GameState::stat_set GAME_STATE {STAT_PLAYER_IS_GIRL} 0",
+    "call SubCalendar::date_show CAL_BANNER GAME_STATE+8",
+    "expect [[CAL_BANNER+0x40]+0x518] == 0x45206f4e",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_MARK} 0",
+    "write GAME_STATE+0xC:1 1",
+    "write GAME_STATE+0xD:1 9",
+    # The title's date line for Winter of year 299 (Year 300) adds three labels, the newest first: the year, shown
+    # as 255, ",  Year" and "Winter".
+    "write GAME_STATE+8 bytes:2b01000003",
+    "call CalendarTitle::date_line [SCREEN+0x18] GAME_STATE+8",
+    "expect CAL_FONTS+0xC == 43",
+    "expect CAL_LABEL1+0x18 == 1",
+    "expect CAL_LABEL1+0x24 == 255",
+    "expect [[[CAL_LABEL1+0xC]+0xC]+0x24] == 0x746e6957",
+    "write GAME_STATE+8 bytes:0100000001",
+    # The return button closes the screen.
+    "touch 224 176 held=4 settle=300",
+    "expect _ZN12SceneRequest8s_recordE+1:1 != 1",
+    # A son, born, with his birthday on the player's: the child's icon replaces the player's.
+    "call GameState::stat_set GAME_STATE {STAT_CHILD_BORN} 1",
+    "call GameState::stat_set GAME_STATE {STAT_CHILD_IS_GIRL} 0",
+    "call GameState::stat_set GAME_STATE {STAT_CHILD_BIRTHDAY_SEASON:X} 1",
+    "call GameState::stat_set GAME_STATE {STAT_CHILD_BIRTHDAY_DAY:X} 12",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_CALENDAR} 0 0 0 0 0 0 0",
+    "step 300",
+    "shot c3-child",
+    "expect SCREEN == 0x0219f3b0",
+    "expect [[SCREEN+0x1C]+0x1FC]+0x18 == 0x63c7afac",
+    "expect [SCREEN+0x1C]+0x200 == 0",
+    "touch 224 176 held=4 settle=300",
+    "call GameState::stat_set GAME_STATE {STAT_CHILD_BORN} 0",
+    # The doors on the Chicken Festival's day: closed while the festival runs (STAT_FESTIVAL_ACTIVE), but a door
+    # that never closes (MAP_DOOR_NONE_0); open again once it does not.
+    "write GAME_STATE+8 bytes:010000000106",
+    "write GAME_STATE+0x14 bytes:0c00",
+    "call GameState::stat_set GAME_STATE {STAT_FESTIVAL_ACTIVE:X} 1",
+    "call festival_gathering_active -> == 1",
+    "call map_closed_for_festival 0x1c -> == 1",
+    "call is_door_open 16 -> == 0",
+    "call is_door_open 0 -> == 1",
+    "call GameState::stat_set GAME_STATE {STAT_FESTIVAL_ACTIVE:X} 0",
+    "call map_closed_for_festival 0x1c -> == 0",
+    # The doors by the clock and the schedules on a plain day (Summer 10): every door is shut to 6:00 and from 23:00,
+    # a door with no keeper (the Cafe) is open between; the Gourmet's is open while Pierre's schedule has him there
+    # (10:00, Natalie out in the west of town) and shut once he is away from the island; the Church's stays shut with
+    # Nathan and Alisa on no schedule.
+    "write GAME_STATE+8 bytes:010000000109",
+    "write GAME_STATE+0x14 bytes:0500",
+    "call map_closed_by_schedule 0x1c -> == 1",
+    "write GAME_STATE+0x14 bytes:0600",
+    "call map_closed_by_schedule 0x1c -> == 1",
+    "write GAME_STATE+0x14 bytes:0601",
+    "call map_closed_by_schedule 0x1c -> == 0",
+    "write GAME_STATE+0x14 bytes:1700",
+    "call map_closed_by_schedule 0x1c -> == 1",
+    "write GAME_STATE+0x14 bytes:0a00",
+    "write GAME_STATE+0xE:1 3",
+    "call GameState::weather_day_set GAME_STATE 0 3",
+    "call InhabitantManager::reload_one_today INHABITANTS 7",
+    "call GameState::weather_day_set GAME_STATE 0 0",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 7 -> == 0x19",
+    "call InhabitantManager::scheduled_map_get INHABITANTS 9 -> == 0x3",
+    "call inhabitant_scheduled_in 7 0x19 -> == 1",
+    { each = "hour_and_minute closed", do = [
+        "write GAME_STATE+0x14 bytes:{hour_and_minute}",
+        "call map_closed_by_schedule 0x19 -> == {closed}",
+    ], rows = [
+        "0500 1 | 0600 1 | 0601 0 | 163b 0 | 1700 1 | 0a00 0",
+    ] },
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_PIERRE} 2",
+    "call inhabitant_scheduled_in 7 0x19 -> == 0",
+    "call map_closed_by_schedule 0x19 -> == 1",
+    "call GameState::inhabitant_state_set GAME_STATE {NPC_PIERRE} 1",
+    "call map_closed_by_schedule 0xa -> == 1",
+    # The Starry Night host the player accepted keeps that host's door open at 23:00: Natalie's (1) Taro's house,
+    # Julia's (2) the Animal Shop.
+    "write GAME_STATE+0x14 bytes:1700",
+    "call GameState::stat_set GAME_STATE {STAT_STARRY_NIGHT_HOST:X} 1",
+    "call is_starry_night_host_map 0x13 -> == 1",
+    "call is_starry_night_host_map 0x15 -> == 0",
+    "call map_closed_by_schedule 0x13 -> == 0",
+    "call map_closed_by_schedule 0x15 -> == 1",
+    "call GameState::stat_set GAME_STATE {STAT_STARRY_NIGHT_HOST:X} 2",
+    "call is_starry_night_host_map 0x15 -> == 1",
+    "call is_starry_night_host_map 0x13 -> == 0",
+    "call map_closed_by_schedule 0x15 -> == 0",
+    "call GameState::stat_set GAME_STATE {STAT_STARRY_NIGHT_HOST:X} 0",
+    "write GAME_STATE+0x14 bytes:0c00",
+    # Rain today, out of the house into the farm: the rain effect, ten drops.
+    "write GAME_STATE+8 bytes:010000000109",
+    "call GameState::weather_day_set GAME_STATE 0 3",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_DOOR_HOUSE_OUT:x} 0 0 0 0 0 0 0",
+    "step 400",
+    "shot c4-rain",
+    "expect WEATHER_EFFECT == 0x020d1a98",
+    "expect WEATHER_EFFECT+0x18 == 3",
+    "expect WEATHER_EFFECT+0x20 == 10",
+    # A drop's step (EffectWeather::update; the call runs one update and the frame it ends in another): rain moves
+    # (-0x3800, +0xB000) and its cell follows; a drop past y 192 is put back at y -10 (element_reset) at a random
+    # x in 10..296, and the frame's own update then moves it on.
+    "write WEATHER_EFFECT+0x28 0x10000",
+    "write WEATHER_EFFECT+0x2C 0",
+    "call EffectWeather::update WEATHER_EFFECT -> == 1",
+    "expect WEATHER_EFFECT+0x28 == 0x9000",
+    "expect WEATHER_EFFECT+0x2C == 0x16000",
+    "expect [WEATHER_EFFECT+0x24]+0x10 == 0x16000",
+    "write WEATHER_EFFECT+0x2C 0xBFFFF",
+    "call EffectWeather::update WEATHER_EFFECT -> == 1",
+    "expect WEATHER_EFFECT+0x2C == 0x1000",
+    "expect WEATHER_EFFECT+0x28 >= 0x6800",
+    "expect WEATHER_EFFECT+0x28 <= 0x124800",
+    "call EffectWeather::element_reset WEATHER_EFFECT 0 0x5000 0x6000",
+    "expect WEATHER_EFFECT+0x28 == 0x1800",
+    "expect WEATHER_EFFECT+0x2C == 0x11000",
+    # Snow today, out of the house again: seven flakes.
+    "call GameState::weather_day_set GAME_STATE 0 5",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_DOOR_HOUSE_OUT:x} 0 0 0 0 0 0 0",
+    "step 400",
+    "shot c5-snow",
+    "expect WEATHER_EFFECT+0x18 == 5",
+    "expect WEATHER_EFFECT+0x20 == 7",
+    # A flake's step (two: the call's update and its frame's): down by its fall speed, sideways by its sway times
+    # the sine of its angle (0x4000, a quarter turn: sine 1), and the angle moves on by its speed.
+    "write WEATHER_EFFECT+0x28 0x10000",
+    "write WEATHER_EFFECT+0x2C 0",
+    "write WEATHER_EFFECT+0x34 0x2800",
+    "write WEATHER_EFFECT+0x38:2 0x4000",
+    "write WEATHER_EFFECT+0x3A:2 100",
+    "write WEATHER_EFFECT+0x3C 0x800",
+    "call EffectWeather::update WEATHER_EFFECT -> == 1",
+    "expect WEATHER_EFFECT+0x28 == 0x11000",
+    "expect WEATHER_EFFECT+0x2C == 0x5000",
+    "expect WEATHER_EFFECT+0x38:2 == 0x40c8",
+    # The angle is kept below 0xFFFF: 0xFF00 + 0xFF is 0, and the frame's step makes it 0xFF.
+    "write WEATHER_EFFECT+0x38:2 0xFF00",
+    "write WEATHER_EFFECT+0x3A:2 0xFF",
+    "call EffectWeather::update WEATHER_EFFECT -> == 1",
+    "expect WEATHER_EFFECT+0x38:2 == 0xff",
+    # A flake past the bottom is put back at y -10 with a new angle, speed 500..1000, fall 2.5..3.5 and sway 0.5..1;
+    # the frame's step then moves it down by its new fall.
+    "write WEATHER_EFFECT+0x2C 0xBFFFF",
+    "write WEATHER_EFFECT+0x3A:2 0",
+    "call EffectWeather::update WEATHER_EFFECT -> == 1",
+    "expect WEATHER_EFFECT+0x2C >= 0xffff8800",
+    "expect WEATHER_EFFECT+0x2C <= 0xffff9800",
+    "expect WEATHER_EFFECT+0x3A:2 >= 500",
+    "expect WEATHER_EFFECT+0x3A:2 <= 1000",
+    "expect WEATHER_EFFECT+0x34 >= 0x2800",
+    "expect WEATHER_EFFECT+0x34 <= 0x3800",
+    "expect WEATHER_EFFECT+0x3C >= 0x800",
+    "expect WEATHER_EFFECT+0x3C <= 0x1000",
+    "step 60",
+    "expect s_frame_count > 0",
+    # ~EffectWeather's BUG: it deletes each cell's cell animation, then Cell::release deletes the same pointer. The
+    # game's free called twice on flake 0's: HEAP_OK, then HEAP_ERROR_NOT_ALLOCATED (4), which changes nothing.
+    "call heap_free_core [g_heap_base]+4 [[WEATHER_EFFECT+0x24]+0x50] 0 -> == 0",
+    "call heap_free_core [g_heap_base]+4 [[WEATHER_EFFECT+0x24]+0x50] 0 -> == 4",
+]

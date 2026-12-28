@@ -1,0 +1,70 @@
+# The effects at their edges (docs/systems/effects.md): on the field, a MENTALICON template copy's first update plays
+# SEQ_RAISE on the effects voice; the axe's charge effect (built from its files, with the axe's palette) is drawn in
+# screen space, the smoke (from its files too) lit and in world space. retire_effects (a map's leave) releases the
+# smoke and the axe charge (the call's frame deletes them) and keeps the owned MENTALICON effect the game holds. Then the field left for itself: the player's
+# destructor releases the three water templates (water edge, spray, sand smoke), the field's teardown the MENTALICON
+# template, and the field built again makes all four again. Effects are spawned at the player's position. Last, spawn's
+# special cases: the water edge's, the broken timber's, and an effect pool with no free block.
+save = "saves/IoH-farm.sav"
+covers = ["src/system/render/Effect.cpp", "src/system/render/effect_manager.cpp",
+          "src/system/render/gx_display_init.cpp", "src/system/render/model.cpp",
+          "src/game/field/tool_range_grid.cpp", "src/system/sprite/cell.cpp", "src/system/sprite/sprite.cpp",
+          "src/system/sprite/sprite_engine.cpp"]
+
+# The one object of the class.
+words.EffectManager = "[_ZN9SingletonI13EffectManagerE10s_instanceE]"
+
+steps = [
+    "step 60",
+    "call SceneRequest::ready -> == 1",
+    "expect [sound_voice_handles+8]+0x38:2 == 0xf11",
+    "call EffectManager::spawn {EffectManager} 0x01 [GAME_STATE+0x38] [GAME_STATE+0x3C] [GAME_STATE+0x40] 2 0 0 0",
+    "step 1",
+    "expect [sound_voice_handles+8]+0x38:2 == 0xa4",
+    "expect [[[g_object_manager+0xA8]+4]+8]+0x26:1 == 1",
+    "call EffectManager::spawn {EffectManager} 0x57 [GAME_STATE+0x38] [GAME_STATE+0x3C] [GAME_STATE+0x40] 2 1 0 0",
+    "expect [[[g_object_manager+0xA8]+4]+8]+0x34 == 0x57",
+    "expect [[[[g_object_manager+0xA8]+4]+8]+0x14]+0x178:2 == 8",
+    "call EffectManager::spawn {EffectManager} 0x2c [GAME_STATE+0x38] [GAME_STATE+0x3C] [GAME_STATE+0x40] 2 1 0 0",
+    "expect [[[g_object_manager+0xA8]+4]+8]+0x34 == 0x2c",
+    "expect [[[[g_object_manager+0xA8]+4]+8]+0x14]+0x178:2 == 2",
+    "step 2",
+    "fingerprint re-01-effects",
+    "expect [[[[g_object_manager+0xA8]+4]+8]+8]+0x34 == 0x57",
+    "expect [[[[g_object_manager+0xA8]+4]+8]+8]+0x25:1 == 0",
+    "call EffectManager::retire_effects {EffectManager}",
+    "expect [[[g_object_manager+0xA8]+4]+8]+0x34 == 0x27",
+    "expect [[[g_object_manager+0xA8]+4]+8]+0x25:1 == 1",
+    "expect [[[g_object_manager+0xA8]+4]+8]+0x10:1 == 0",
+    "step 2",
+    "call FieldScene::exit_to FIELD 0",
+    "step 3",
+    "expect {EffectManager}+4 != 0",
+    "expect {EffectManager}+8 == 0",
+    "expect {EffectManager}+0xC == 0",
+    "expect {EffectManager}+0x10 == 0",
+    "step 2",
+    "expect {EffectManager}+4 == 0",
+    "step 415",
+    "expect {EffectManager}+4 != 0",
+    "expect {EffectManager}+8 != 0",
+    "expect {EffectManager}+0xC != 0",
+    "expect {EffectManager}+0x10 != 0",
+    "fingerprint re-02-reentered",
+    "step 60",
+    # The effects' special cases in spawn: the water edge's plays its cell's sequence 1 and is drawn at the water's edge
+    # (CELL_WATER_EDGE, 0x80, in the cell's draw flags); the broken timber's plays sequence 0 with no such flag. With no
+    # free block in the effect pool (blocks_free, written as 0 and put back) the timber's gives no effect.
+    "call EffectManager::spawn {EffectManager} 0x6c [GAME_STATE+0x38] [GAME_STATE+0x3C] [GAME_STATE+0x40] 2 0xffffffff 0 0",
+    "expect [[[g_object_manager+0xA8]+4]+8]+0x34 == 0x6c",
+    "expect [[[[g_object_manager+0xA8]+4]+8]+0x14]+0x1c:2 == 1",
+    "expect [[[[g_object_manager+0xA8]+4]+8]+0x14]+0x178:2 == 0x82",
+    "call EffectManager::spawn {EffectManager} 0x39 [GAME_STATE+0x38] [GAME_STATE+0x3C] [GAME_STATE+0x40] 2 1 0 0 -> != 0",
+    "expect [[[g_object_manager+0xA8]+4]+8]+0x34 == 0x39",
+    "expect [[[[g_object_manager+0xA8]+4]+8]+0x14]+0x1c:2 == 0",
+    "expect [[[[g_object_manager+0xA8]+4]+8]+0x14]+0x178:2 == 2",
+    "call memcpy 0x021F2500 [g_object_manager+0xA8]+0x14 4",
+    "write [g_object_manager+0xA8]+0x14 0",
+    "call EffectManager::spawn {EffectManager} 0x39 [GAME_STATE+0x38] [GAME_STATE+0x3C] [GAME_STATE+0x40] 2 1 0 0 -> == 0",
+    "call memcpy [g_object_manager+0xA8]+0x14 0x021F2500 4",
+]

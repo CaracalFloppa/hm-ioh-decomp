@@ -1,0 +1,413 @@
+# The field's talk text box (system/text/: MsgTalk, its Msg, MsgSelect and the two MsgCharacters; MessageManager), driven
+# through MsgTalk's funnels as the script's text commands drive it, and through MessageManager's slot_set / slot_get
+# and create_text directly. The field updates the box every second frame. What it draws is read from the billboard
+# draw list (sprites) and the cell widget list (cells), counted each frame.
+#   1. Bank 120's message 8453 (the feed dispenser), typed two tokens an update: "This is the @1feed dispenser@0.@n
+#      You can store your @1bird feed@0@nin here.@w@pSee, you get some feed @nfrom here, and...@w". At the first @w:
+#      63 glyphs, the pen at (72, 40) (two line breaks from (8, 8), eight glyphs on), the text waiting; @1 drew
+#      "feed dispenser" in FONT_WINDOW_RED, @0 the "." in the default color; the glyphs drawn, none when hidden.
+#      B ends the wait; @p releases the 63 glyphs and puts the pen back at (8, 8): at the second @w 40 glyphs, the
+#      pen at (144, 24). B again ends it.
+#   2. Substitution slots: slot 2 set to "xyz", slot 3 empty (slot_get gives "******"); show_string's
+#      "AB@$@%@1C@2D@0E" shows 14 glyphs (A B, xyz, six stars, C red, D blue, E default); MsgTalk's slot_set_int
+#      (-42), slot_set_from_id (bank 0x55's "No"), slot_set_int_font and slot_set_from_string; the player's name
+#      (@l, the letters of a name it writes itself), an insert inside an insert, and a buffered Msg.
+#   3. A yes / no choice (set_choices, bank 0x55): two items slide in to x 128 at y 76 / 116. A touch on Yes draws it
+#      red; sliding off onto No puts it back blue and chooses nothing; a touch on No draws it red and the release
+#      chooses it: cursor 1, the list finishes 31 updates later and the field closes the box. Then a list of three
+#      with a wide item, and a message with choices that wait for it.
+#   4. The character rows: row 0 Elliot's face and name (6 glyphs from x 6), row 1 Taro's (4 glyphs ending at
+#      x 250), drawn; then row 0 Julia's (no hearts: the farmer is married) and his wife Sabrina's (the hearts, their
+#      color at two point levels), an expression, row 0 hidden (0xFF / 0xFF) and the default name (0xFF).
+#   5. MessageManager's absent id and the gender reload (the bank reopened, the item and fish tables read again).
+save = "saves/IoH-farm.sav"
+covers = ["src/system/text/Msg.cpp", "src/system/text/MessageManager.cpp", "src/system/text/MsgTalk.cpp",
+          "src/system/text/MsgSelect.cpp", "src/system/text/MsgCharacter.cpp"]
+
+# The talk box's choice list (MsgTalk::choices, a MsgSelect) and its two character rows (MsgTalk::characters, MsgCharacter).
+names.CHOICES = "[TALK+0xC]"
+names.ROW0 = "[TALK+0x10]"
+names.ROW1 = "[TALK+0x14]"
+
+steps = [
+    "step 120",
+    # The field's box is built (MSG_TALK_BUILT) with no message; the palettes the glyphs take: font_palettes rows 0
+    # (FONT_WINDOW), 7 (FONT_WINDOW_RED) and 8 (FONT_WINDOW_BLUE), each glyph sprite's key the row's.
+    "expect TALK+4 == 0",
+    "expect TALK+0x19:1 == 1",
+    "expect [font_palettes]+0x18 == 0x40000",
+    "expect [font_palettes+0x1C]+0x18 == 0x4001C",
+    "expect [font_palettes+0x20]+0x18 == 0x40020",
+    # 1. The message: active, the text loaded from the bank (MessageManager::text_load: "This ...").
+    "call MsgTalk::show_message_typed_fast TALK 120 8453",
+    "expect TALK+0x19:1 == 2",
+    "expect [TALK_MSG+0x518] == 0x73696854",
+    "expect TALK_MSG+0x524:2 == 8",
+    "expect TALK_MSG+0x526:2 == 8",
+    "step 10",
+    "expect TALK_MSG+0x52E:2 == 12",
+    "step 100",
+    "shot 40-wait1",
+    # The first @w: 63 glyphs, the pen at (72, 40), waiting and paused (MSG_ALIVE | MSG_WAITING | MSG_PAUSED |
+    # MSG_SOUND), the color back to the default, the window's skip arrow on (0xF).
+    "expect TALK_MSG+0x52E:2 == 63",
+    "expect TALK_MSG+0x528:2 == 72",
+    "expect TALK_MSG+0x52A:2 == 40",
+    "expect TALK_MSG+0x678:2 == 0x131",
+    "expect TALK_MSG+0x532:1 == 0",
+    "expect [TALK+8]+0x18:1 == 0xF",
+    # Glyph 11 (the space before @1) default, glyph 12 ('f') red, glyph 26 ('.', after @0) default.
+    "expect [TALK_MSG+0x18+44]+0x74 == 0x40000",
+    "expect [TALK_MSG+0x18+48]+0x74 == 0x4001C",
+    "expect [TALK_MSG+0x18+104]+0x74 == 0x40000",
+    # Glyph 26 ends line 1, centered on (8 + 8 * 26 + 4, 8 + 8); glyph 27 starts line 2 at the anchor, 16 lower.
+    "expect [TALK_MSG+0x18+104]+0x84:2 == 220",
+    "expect [TALK_MSG+0x18+104]+0x86:2 == 16",
+    "expect [TALK_MSG+0x18+108]+0x84:2 == 12",
+    "expect [TALK_MSG+0x18+108]+0x86:2 == 32",
+    "expect TALK_MSG+0x18+160 != 0",
+    "expect TALK_MSG+0x18+248 != 0",
+    "expect TALK_MSG+0x18+252 == 0",
+    # The draw (Msg::render): each frame the box's message hands its 63 glyph sprites to the draw list, 71 sprites in
+    # all; hidden (set_visible 0, MSG_HIDDEN) none, 8; shown again, 71.
+    "step 2",
+    "expect DRAW_LIST+0x18 == 71",
+    "call Msg::set_visible TALK_MSG 0",
+    "expect TALK_MSG+0x678:2 == 0x139",
+    "step 2",
+    "expect DRAW_LIST+0x18 == 8",
+    "call Msg::set_visible TALK_MSG 1",
+    "step 2",
+    "expect DRAW_LIST+0x18 == 71",
+    # B: the wait ends, @p drops the page: its glyph slots cleared, the pen back at the anchor; the second @w.
+    "key B",
+    "step 100",
+    "shot 41-wait2",
+    "expect TALK_MSG+0x52E:2 == 40",
+    "expect TALK_MSG+0x528:2 == 144",
+    "expect TALK_MSG+0x52A:2 == 24",
+    "expect TALK_MSG+0x678:2 == 0x131",
+    "expect TALK_MSG+0x18+160 == 0",
+    "expect TALK_MSG+0x18+248 == 0",
+    "expect [TALK_MSG+0x18]+0x84:2 == 12",
+    "expect [TALK_MSG+0x18]+0x86:2 == 16",
+    "expect [TALK_MSG+0x18+92]+0x84:2 == 12",
+    "expect [TALK_MSG+0x18+92]+0x86:2 == 32",
+    # B: the text ends; the field finishes the box (no message, MSG_TALK_BUILT).
+    "key B",
+    "step 30",
+    "expect TALK+4 == 0",
+    "expect TALK+0x19:1 == 1",
+    # 2. The slots. The text and the slot text go in the event buffer.
+    "write [PLAYER+0x524] bytes:41424024402540314340324440304500",
+    "write [PLAYER+0x524]+0x40 bytes:78797a00",
+    "write MESSAGES+0x68:1 0",
+    "call MessageManager::slot_set MESSAGES 2 [PLAYER+0x524]+0x40",
+    "expect MESSAGES+0x48 == 0x007A7978",
+    "call MessageManager::slot_get MESSAGES 2 -> == 0x020F321C",
+    "call MessageManager::slot_get MESSAGES 3 -> == 0x020D7324",
+    "expect 0x020D7324 == 0x2A2A2A2A",
+    "expect 0x020D7328:2 == 0x2A2A",
+    # show_string: instant, the whole text in the call; the box takes it as a string (MSG_TALK_BUILT | CHOICES).
+    "call MsgTalk::show_string TALK [PLAYER+0x524]",
+    "expect TALK+0x19:1 == 9",
+    "expect TALK_MSG+0x52E:2 == 14",
+    "expect TALK_MSG+0x528:2 == 120",
+    "expect TALK_MSG+0x532:1 == 0",
+    # 'x' (glyph 2) and a star (glyphs 5 and 10: the six stars of the empty slot 3).
+    "expect [[TALK_MSG+0x18+8]+8]+0x10 == 0x11111111",
+    "expect [[TALK_MSG+0x18+20]+8]+0x10 == 0x11221111",
+    "expect [[TALK_MSG+0x18+40]+8]+0x10 == 0x11221111",
+    "expect [TALK_MSG+0x18+44]+0x74 == 0x4001C",
+    "expect [TALK_MSG+0x18+48]+0x74 == 0x40020",
+    "expect [TALK_MSG+0x18+52]+0x74 == 0x40000",
+    "step 2",
+    "shot 42-string",
+    "call MsgTalk::slot_set_int TALK 1 0xFFFFFFD6",
+    "expect MESSAGES+0x28 == 0x0032342D",
+    "call MsgTalk::slot_set_from_id TALK 0 0x55 1",
+    "expect MESSAGES+0x08 == 0x00006F4E",
+    # MsgTalk's other slot funnels (the TEXT_SLOT_SET_* commands): slot_set_int_font puts the ASCII number in the
+    # slot (its full-width form is built and dropped), slot_set_from_string the string.
+    "call MsgTalk::slot_set_int_font TALK 2 1234",
+    "expect MESSAGES+0x48 == 0x34333231",
+    "expect MESSAGES+0x4C:1 == 0x0",
+    "write [PLAYER+0x524]+0x80 bytes:6162632d6400",
+    "call MsgTalk::slot_set_from_string TALK 3 [PLAYER+0x524]+0x80",
+    "expect MESSAGES+0x68 == 0x2d636261",
+    "expect MESSAGES+0x6C:2 == 0x64",
+    # A name insert: the player's name set to "ABCD" (the 13-byte field, zero-filled); "A@lB" shows A, the name's
+    # four glyphs and B (6), the pen 48 on from 8, the name's first glyph right after A. Glyphs 1..4 are the name's
+    # letters: each glyph's image row 4 (its fifth word) differs between A, B, C and D.
+    "write GAME_STATE+0x48 bytes:41424344000000000000000000",
+    "write [PLAYER+0x524]+0xA0 bytes:41406c4200",
+    "call MsgTalk::show_string TALK [PLAYER+0x524]+0xA0",
+    "expect TALK_MSG+0x52E:2 == 6",
+    "expect TALK_MSG+0x528:2 == 56",
+    "expect [TALK_MSG+0x18+4]+0x84:2 == 20",
+    "expect [[TALK_MSG+0x18+4]+8]+0x10 == 0x11354311",
+    "expect [[TALK_MSG+0x18+8]+8]+0x10 == 0x12511251",
+    "expect [[TALK_MSG+0x18+12]+8]+0x10 == 0x11113511",
+    "expect [[TALK_MSG+0x18+16]+8]+0x10 == 0x15311521",
+    # A nested insert: slot 2 is "<@l>", so reading it inserts the name ahead of the slot's rest ("%s%s" into
+    # insert_buf); "A@$B@%" shows A < ABCD > B and slot 3's five: 13 glyphs, the pen 104 on.
+    "write [PLAYER+0x524]+0x40 bytes:3c406c3e00",
+    "call MessageManager::slot_set MESSAGES 2 [PLAYER+0x524]+0x40",
+    "write [PLAYER+0x524]+0xC0 bytes:41402442402500",
+    "call MsgTalk::show_string TALK [PLAYER+0x524]+0xC0",
+    "expect TALK_MSG+0x52E:2 == 13",
+    "expect TALK_MSG+0x528:2 == 112",
+    # A buffered Msg (sprites 0, as SubVChatRoom makes one): "Hi@nAB" at once (MSG_MODE_INSTANT) counts four glyphs,
+    # the pen at (24, 24), MSG_BUFFERED set; its glyphs go into the sub screen's BG0 (BG0CNT 0x080A: characters at
+    # 0x06208000, the map at 0x06204000), not the draw list, which keeps its 24. 'H' takes characters 1 and 2 (glyph
+    # 0's), its map entries at (1, 1) and (1, 2); 'i' characters 5 and 6 (glyph 1's: 4n + 1), at (2, 1) and (2, 2).
+    # Released, it is deleted.
+    "step 2",
+    "expect DRAW_LIST+0x18 == 24",
+    "write [PLAYER+0x524]+0xE0 bytes:4869406e414200",
+    "call MessageManager::create_text MESSAGES [PLAYER+0x524]+0xE0 8 8 3 0 0",
+    "expect NEW_MSG+0x52E:2 == 4",
+    "expect NEW_MSG+0x678:2 == 0x47",
+    "expect NEW_MSG+0x528:2 == 24",
+    "expect NEW_MSG+0x52A:2 == 24",
+    "expect 0x04001008:2 == 0x80A",
+    "expect 0x06204042:2 == 1",
+    "expect 0x06204082:2 == 2",
+    "expect 0x06204044:2 == 5",
+    "expect 0x06204084:2 == 6",
+    "step 2",
+    "expect DRAW_LIST+0x18 == 24",
+    "write NEW_MSG+0x10:1 1",
+    "step 2",
+    "call MsgTalk::finish TALK",
+    "expect TALK+0x19:1 == 1",
+    "step 2",
+    # 3. The choices: active, two items, Yes and No in FONT_BLUE, the first a step in from x -128.
+    "call MsgTalk::set_choices TALK 0x55 0 1 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF",
+    "expect TALK+0x19:1 == 0xB",
+    "expect CHOICES+0x10:1 == 2",
+    "expect [CHOICES+4]+0x0C:2 == 0xFF98",
+    "step 40",
+    "shot 43-choices",
+    # Slid in: the touch state, Yes at (128, 76), No at (128, 116), both blue on the normal window palette.
+    "expect CHOICES+0x0C == 1",
+    "expect [CHOICES+4]+0x0C:2 == 128",
+    "expect [CHOICES+4]+0x0E:2 == 76",
+    "expect [CHOICES+4]+0x20:2 == 128",
+    "expect [CHOICES+4]+0x22:2 == 116",
+    "expect [[CHOICES+4]+8] == 0x00736559",
+    "expect [[CHOICES+4]]+0x532:1 == 1",
+    "expect [[CHOICES+4]+0x14]+0x532:1 == 1",
+    "expect [[CHOICES+4]+0x18]+0x74 == 0x40066C",
+    # Both items have the narrow window (Choice_window00): a 256 x 32 bitmap, 128 bytes a row, whose frame spans
+    # texels 64..191 (row 4 starts at byte 0x20); the wide one's spans the whole row.
+    "expect [[[[CHOICES+4]+4]+0x1C]+0x14]+0x200 == 0",
+    "expect [[[[CHOICES+4]+4]+0x1C]+0x14]+0x220 == 0x1FFEB000",
+    "expect [[[[CHOICES+4]+0x18]+0x1C]+0x14]+0x220 == 0x1FFEB000",
+    # Yes pressed: red text (FONT_RED) on the red window, the cursor on it.
+    "touch 128 78 held=10 settle=0",
+    "expect [CHOICES+4]+0x10:1 == 1",
+    "expect [[CHOICES+4]]+0x532:1 == 2",
+    "expect [[CHOICES+4]+4]+0x74 == 0x4006AC",
+    "expect CHOICES+0x12:1 == 0",
+    # The stylus slides onto No: Yes is let go (blue again), No is not pressed; the release chooses nothing.
+    "touch 128 116 held=10 settle=10",
+    "expect [CHOICES+4]+0x10:1 == 0",
+    "expect [[CHOICES+4]]+0x532:1 == 1",
+    "expect [CHOICES+4]+0x24:1 == 0",
+    "expect CHOICES+0x0C == 1",
+    # No pressed, then let go on it: chosen (cursor 1), the finish state; 31 updates on the list is finished and the
+    # field closes the box (its items cleared).
+    "touch 128 116 held=20 settle=0",
+    "shot 44-pressed",
+    "expect [CHOICES+4]+0x24:1 == 1",
+    "expect [[CHOICES+4]+0x14]+0x532:1 == 2",
+    "expect [[CHOICES+4]+0x18]+0x74 == 0x4006AC",
+    "expect CHOICES+0x12:1 == 1",
+    "step 3",
+    "expect CHOICES+0x0C == 2",
+    "step 60",
+    "expect CHOICES+0x0C == 2",
+    "expect TALK+0x19:1 == 0xB",
+    "step 8",
+    "expect TALK+0x19:1 == 1",
+    "expect CHOICES+0x10:1 == 0",
+    "call MsgTalk::choice_cursor_get TALK -> == 1",
+    # 3b. A list of three with one wide item (set_choices, max 6): "Our anniversary." has 16 glyphs (over
+    # MSG_SELECT_WIDE_GLYPHS, 14), so every item takes the wide window (Choice_window01). The rows are 38 apart
+    # (32 + 2 * (6 - 3)) around y 96: 58, 96, 134. Each item starts 256 + 85 * i beside x 128, the even ones to the
+    # left (-128, 469, -298), and is a step in (24) when the call returns. Slid in, the wide item's text is centered
+    # (its first glyph at 128 - 120 / 2 - 4 + 4 = 68), and the draw list holds the three windows and the items' 21
+    # glyphs (31). A touch on the third chooses it (the touch tested 2 lower per item above the middle).
+    "call MsgTalk::set_choices TALK 0x55 0 2164 1 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF",
+    "expect CHOICES+0x10:1 == 3",
+    "expect CHOICES+0x08 == 1",
+    "expect [CHOICES+4]+0x0C:2 == 0xFF98",
+    "expect [CHOICES+4]+0x0E:2 == 58",
+    "expect [CHOICES+4]+0x20:2 == 445",
+    "expect [CHOICES+4]+0x22:2 == 96",
+    "expect [CHOICES+4]+0x34:2 == 0xFEEE",
+    "expect [CHOICES+4]+0x36:2 == 134",
+    "expect [[CHOICES+4]+0x14]+0x52E:2 == 16",
+    "step 40",
+    "expect CHOICES+0x0C == 1",
+    "expect [CHOICES+4]+0x0C:2 == 128",
+    "expect [CHOICES+4]+0x20:2 == 128",
+    "expect [CHOICES+4]+0x34:2 == 128",
+    "expect [[[CHOICES+4]+0x14]+0x18]+0x84:2 == 68",
+    "expect [[CHOICES+4]+4]+0x84:2 == 128",
+    # Every item has the wide window (Choice_window01): its frame starts at texel 0 of row 4.
+    "expect [[[[CHOICES+4]+4]+0x1C]+0x14]+0x200 == 0x1FFEB000",
+    "expect [[[[CHOICES+4]+0x2C]+0x1C]+0x14]+0x200 == 0x1FFEB000",
+    "step 2",
+    "expect DRAW_LIST+0x18 == 31",
+    "shot 46-wide",
+    # A touch 100 pixels right of the third item's center: inside half the wide window's 256-pixel cell (128), outside
+    # the quarter the narrow window takes (64), so the hit test reads the wide half width. Chosen, the item is drawn
+    # again on the red palette with its wide cell (the frame from texel 0 of row 4).
+    "touch 228 134 held=20 settle=0",
+    "expect CHOICES+0x12:1 == 2",
+    "expect [[CHOICES+4]+0x2C]+0x74 == 0x4006AC",
+    "expect [[[[CHOICES+4]+0x2C]+0x1C]+0x14]+0x200 == 0x1FFEB000",
+    "step 80",
+    "expect TALK+0x19:1 == 1",
+    "call MsgTalk::choice_cursor_get TALK -> == 2",
+    # 3c. A message with choices (show_message_choices, as the TEXT_SHOW_CHOICES_* commands: max 4): the field's
+    # cooking prompt "Would you like to make@n@!?" with slot 0 "abc-d", then Yes / No. The list is laid out at once
+    # (rows 36 apart around y 128: 110, 146) but waits for the message: six frames on, 4 glyphs typed, Yes still at
+    # x -128 with its text hidden and the list in its open state. When the message ends (28 glyphs) the items slide
+    # in to x 128 and the list takes touches; Yes is chosen (cursor 0).
+    "call MsgTalk::slot_set_from_string TALK 0 [PLAYER+0x524]+0x80",
+    "call MsgTalk::show_message_choices TALK 0x72 0x642 0 0x55 0 1 0xFFFFFFFF 0xFFFFFFFF",
+    "expect TALK+0x19:1 == 0x12",
+    "step 6",
+    "expect TALK_MSG+0x52E:2 == 4",
+    "expect [CHOICES+4]+0x0C:2 == 0xFF80",
+    "expect [CHOICES+4]+0x0E:2 == 110",
+    "expect [[CHOICES+4]]+0x678:2 == 0x4B",
+    "expect CHOICES+0x0C == 0",
+    # Typed one token an update (every second frame): 40 frames on, the 22 glyphs of the first line, its @n, and
+    # @! with slot 0's first glyph in the same update (insert_text advances once itself): 23.
+    "step 40",
+    "expect TALK_MSG+0x52E:2 == 23",
+    "step 80",
+    "expect TALK_MSG+0x678:2 == 0x103",
+    "expect TALK_MSG+0x52E:2 == 28",
+    "expect [CHOICES+4]+0x0C:2 == 128",
+    "expect [CHOICES+4]+0x0E:2 == 110",
+    "expect [CHOICES+4]+0x11:1 == 1",
+    "expect [CHOICES+4]+0x22:2 == 146",
+    "expect CHOICES+0x0C == 1",
+    "shot 47-message-choices",
+    "touch 128 112 held=20 settle=0",
+    "step 80",
+    "expect TALK+0x19:1 == 1",
+    "call MsgTalk::choice_cursor_get TALK -> == 0",
+    # 4. The rows: Elliot (4) on row 0, Taro (22) on row 1, under a message.
+    "call MsgTalk::character_place TALK 0 4 4 0",
+    "call MsgTalk::character_place TALK 1 22 22 0",
+    "call MsgTalk::show_message_typed_fast TALK 120 8453",
+    "step 20",
+    "shot 45-rows",
+    "expect [ROW0+4] != 0",
+    "expect ROW0+0x1C == 4",
+    "expect ROW0+0x20 == 0",
+    "expect ROW0+0x24:1 == 3",
+    "expect ROW0+0x27:1 == 6",
+    "expect [ROW0+0x14]+0x84:2 == 10",
+    "expect [ROW0+0x14]+0x86:2 == 180",
+    "expect [ROW0+0x14]+0x2E4+0x84:2 == 50",
+    "expect ROW1+0x27:1 == 4",
+    "expect ROW1+0x24:1 == 3",
+    "expect [ROW1+0x14]+0x84:2 == 222",
+    "expect [ROW1+0x14]+0x1BC+0x84:2 == 246",
+    # The rows' draw (MsgCharacter::draw, both rows from MsgTalk::update): each frame the two faces and two name plates
+    # go to the cell widget list (7 with the window's skip arrow and the field's own) and the ten name glyphs to the
+    # draw list (41).
+    "step 2",
+    "expect WIDGETS+0x18 == 7",
+    "expect DRAW_LIST+0x18 == 41",
+    # The farmer is married (STAT_MARRIED) to Sabrina (STAT_SPOUSE 11): Julia (8), a candidate before the
+    # wedding, shows no hearts; Sabrina's face does. Each new face takes the ring's other slot and the old one goes.
+    "call GameState::stat_get GAME_STATE {STAT_MARRIED} -> == 1",
+    "call GameState::stat_get GAME_STATE {STAT_SPOUSE:x} -> == 11",
+    "call MsgTalk::character_place TALK 0 8 8 0",
+    "expect ROW0+0x24:1 == 3",
+    "expect ROW0+0x26:1 == 1",
+    "expect [ROW0+8] != 0",
+    "expect ROW0+4 == 0",
+    "expect ROW0+0x27:1 == 5",
+    "call MsgTalk::character_place TALK 0 11 11 0",
+    "expect ROW0+0x24:1 == 7",
+    "expect ROW0+0x26:1 == 0",
+    "expect [ROW0+4] != 0",
+    "expect ROW0+8 == 0",
+    "expect ROW0+0x1C == 11",
+    # Sabrina's friendship is 60,000 or more: the red hearts, sequence 7 (MsgCharacter::hearts_show: color + 1).
+    "expect [ROW0+0xC]+0x1C:2 == 7",
+    "call MsgTalk::character_place TALK 0 0xFF 0xFF 0",
+    "expect ROW0+0x24:1 == 0",
+    "expect ROW0+0x14 == 0",
+    "expect ROW0+0x1C == 0xFF",
+    # 4b. Row 0 hidden leaves Taro's face and plate and the field's own: 5 widgets. The hearts follow the friendship, one
+    # color every 10,000: Sabrina at 0 points shows black (sequence 1), at 60,000 red (7). With her face, plate and
+    # hearts back, 8 widgets and the 73 sprites of the draw list.
+    "step 2",
+    "expect WIDGETS+0x18 == 5",
+    "call GameState::inhabitant_friendship_set GAME_STATE {NPC_SABRINA} 0",
+    "call MsgTalk::character_place TALK 0 11 11 0",
+    "expect [ROW0+0xC]+0x1C:2 == 1",
+    "call MsgTalk::character_place TALK 0 8 8 0",
+    "call GameState::inhabitant_friendship_set GAME_STATE {NPC_SABRINA} 60000",
+    "call MsgTalk::character_place TALK 0 11 11 0",
+    "expect [ROW0+0xC]+0x1C:2 == 7",
+    "step 2",
+    "expect WIDGETS+0x18 == 8",
+    "expect DRAW_LIST+0x18 == 73",
+    # expression_set: the same face with expression 2, in the ring's other slot.
+    "call MsgTalk::character_expression_set TALK 0 2",
+    "expect ROW0+0x20 == 2",
+    "expect ROW0+0x26:1 == 0",
+    "expect ROW0+0x1C == 11",
+    # Name 0xFF (s_default_name, three full-width question marks): the BUG in glyphs_build steps one byte per
+    # glyph, so the plate shows six overlapping glyphs, each '?' (centered 8 on) followed by a stray 'H' (its
+    # second byte, centered 4 on): x 14, 18, 30.
+    "call MsgTalk::character_place TALK 0 22 0xFF 0",
+    "expect ROW0+0x27:1 == 6",
+    "expect [ROW0+0x14]+0x84:2 == 14",
+    "expect [ROW0+0x14]+0x94+0x84:2 == 18",
+    "expect [ROW0+0x14]+0x128+0x84:2 == 30",
+    "step 2",
+    "shot 48-default-name",
+    # 5. MessageManager: an id the subfile lacks reads "No Message@w" (12 bytes and its 0). The gender reload: with
+    # STAT_PLAYER_IS_GIRL 1 the next text_load reopens the bank for text_variant 1 (reload stays 0, so the same
+    # MessageDataUS.bin: bank 0x55's "No" still loads); back to 0, text_variant 0 ("Yes"). What the reload rebuilds
+    # is spoiled first: the open bank's file id (0xA33), item record 1's first word and fish record 0's ("Rock");
+    # after it the new bank has the file's id again and both tables are read again from their files.
+    "call MsgTalk::slot_set_from_id TALK 0 0x55 9999",
+    "expect MESSAGES+0x08 == 0x4D206F4E",
+    "expect MESSAGES+0x0C == 0x61737365",
+    "expect MESSAGES+0x10 == 0x77406567",
+    "expect MESSAGES+0x14:1 == 0",
+    "expect MESSAGES+0x8C == 0",
+    "expect MESSAGES+0x88 == 0",
+    "expect [MESSAGES+4]+8 == 0xA33",
+    "expect [[_ZN9SingletonI12ItemDataBaseE10s_instanceE]+4]+0x34 == 0x656F48",
+    "expect [[_ZN9SingletonI12FishDataBaseE10s_instanceE]+4] == 0x6B636F52",
+    "write [MESSAGES+4]+8 0xFFFF",
+    "write [[_ZN9SingletonI12ItemDataBaseE10s_instanceE]+4]+0x34 0",
+    "write [[_ZN9SingletonI12FishDataBaseE10s_instanceE]+4] 0",
+    "call GameState::stat_set GAME_STATE {STAT_PLAYER_IS_GIRL} 1",
+    "call MsgTalk::slot_set_from_id TALK 0 0x55 1",
+    "expect MESSAGES+0x8C == 1",
+    "expect [MESSAGES+4]+8 == 0xA33",
+    "expect [[_ZN9SingletonI12ItemDataBaseE10s_instanceE]+4]+0x34 == 0x656F48",
+    "expect [[_ZN9SingletonI12FishDataBaseE10s_instanceE]+4] == 0x6B636F52",
+    "expect MESSAGES+0x88 == 0",
+    "expect MESSAGES+0x08:2 == 0x6F4E",
+    "expect MESSAGES+0x0A:1 == 0",
+    "call GameState::stat_set GAME_STATE {STAT_PLAYER_IS_GIRL} 0",
+    "call MsgTalk::slot_set_from_id TALK 0 0x55 0",
+    "expect MESSAGES+0x8C == 0",
+    "expect MESSAGES+0x08 == 0x00736559",
+]

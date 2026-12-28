@@ -1,0 +1,18 @@
+# A page's buttons wait for the opening fade (ShisanBasePart::update, TouchManager::update_gated): the balance sheet's
+# icon touched while the assets book fades in stays unpressed and opens nothing; touched afterwards it opens its page.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/assets_book/ShisanBasePart.cpp"]
+
+steps = [
+    "step 120",
+    "touch 236 180 settle=150",
+    "touch 200 102 held=4 settle=20",
+    "call brightness_fade_active 0 -> == 1",
+    "touch 16 56 held=4 settle=40",
+    "expect SHISAN+0x18:1 == 0",
+    "expect SHISAN+0x11:1 == 0",
+    "fingerprint af-front",
+    "touch 16 56 held=4 settle=300",
+    "expect SHISAN+0x18:1 == 1",
+    "fingerprint af-balance",
+]

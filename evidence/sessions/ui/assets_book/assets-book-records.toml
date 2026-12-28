@@ -1,0 +1,89 @@
+# The assets book of a farm with some records (docs/systems/assets-book.md): a day that earned more than it cost, one
+# that cost more and one that came out even; the first four soups and the sixth unknown, so the soups open on the
+# fifth; an Eel caught, whose waters are marked on the upper screen's map; the seventh crop the only one shipped, so
+# its tab opens on it; four ores and the Lithograph dug up. Each page in turn, its list scrolled, a fingerprint in the
+# middle of a slide and at its end.
+save = "saves/IoH-farm.sav"
+covers = ["src/ui/assets_book/ShisanMineral.cpp", "src/ui/assets_book/ShisanMineralLabel.cpp",
+          "src/ui/assets_book/shisan_syukka_list.cpp", "src/ui/assets_book/ShisanSyukkaMenuTab.cpp",
+          "src/ui/assets_book/ShisanSyushiLabel.cpp", "src/ui/assets_book/ShisanCookLabel.cpp",
+          "src/ui/assets_book/ShisanCookMenu.cpp", "src/ui/assets_book/SubFishing.cpp"]
+
+steps = [
+    "step 60",
+    { each = "day  income  expense", do = [
+        "write GAME_STATE+0xD:1 {day}",
+        "call GameState::ledger_day_add GAME_STATE {income} {expense}",
+    ], rows = [
+        "16  500  200 | 17  100  300 | 18  250  250",
+    ] },
+    { each = "dish", do = [
+        "call GameState::recipe_known_set GAME_STATE {dish} 0",
+    ], rows = [
+        " 99 | 100 | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108",
+        "109 | 110 | 111 | 112 | 114",
+    ] },
+    "call GameState::recipe_known_set GAME_STATE 113 1",
+    # no fish before the Eel, no crop before the seventh
+    { each = "fish_offset", do = [
+        "write GAME_STATE+0xAA9C+{fish_offset} 0",
+    ], rows = [
+        "0x0 | 0x8 | 0x10 | 0x18 | 0x20 | 0x28 | 0x30 | 0x38",
+    ] },
+    "call GameState::shipping_records_clear GAME_STATE",
+    "write GAME_STATE+0xAA9C+0x40 1",
+    "write GAME_STATE+0xAA9C+0x44:1 90",
+    "call GameState::shipping_add GAME_STATE {ITEM_TURNIP:x}+6 12",
+    "call GameState::minerals_dug_add GAME_STATE {ITEM_JUNK_ORE} 7",
+    "call GameState::minerals_dug_add GAME_STATE {ITEM_JUNK_ORE:x}+1 250",
+    "call GameState::minerals_dug_add GAME_STATE {ITEM_JUNK_ORE:x}+3 31",
+    "call GameState::minerals_dug_add GAME_STATE {ITEM_JUNK_ORE:x}+4 5",
+    "call GameState::minerals_dug_add GAME_STATE {ITEM_LITHOGRAPH} 2",
+    "call SceneRequest::begin 4 1 -> == 1",
+    "step 150",
+    "expect SHISAN+0x18:1 == 0",
+    # income
+    "touch 44 12 settle=300",
+    "expect SHISAN+0x18:1 == 1",
+    "fingerprint ar-01-income",
+    "touch 212 172 held=2 settle=0",
+    "step 2",
+    "fingerprint ar-02-income-sliding",
+    "step 60",
+    # cooking: the soups open on the fifth; the row under it is an unknown recipe
+    "touch 92 12 settle=300",
+    "expect SHISAN+0x18:1 == 3",
+    "expect COOK_LIST+0xA:1 == 4",
+    "fingerprint ar-03-soups",
+    "touch 100 110 settle=60",
+    "fingerprint ar-04-unknown-soup",
+    # fish: the list opens on the Eel, its row pressed; its icons move
+    "touch 116 12 settle=300",
+    "expect SHISAN+0x18:1 == 4",
+    "expect FISH_LIST+9:1 == 8",
+    "touch 100 65 settle=60",
+    "fingerprint ar-05-eel",
+    { each = "frames  name", do = [
+        "step {frames}",
+        "fingerprint ar-05-eel-{name}",
+    ], rows = [
+        "7  b | 11  c | 13  d",
+    ] },
+    # shipping: the tab opens on the crop shipped
+    "touch 140 12 settle=300",
+    "expect SHISAN+0x18:1 == 5",
+    "expect SYUKKA_LIST+0xA:1 == 6",
+    "fingerprint ar-06-shipped",
+    # minerals, and a scroll
+    "touch 188 12 settle=300",
+    "expect SHISAN+0x18:1 == 7",
+    "expect [[SHISAN+0x20]+0x24]+0x9:1 == 0",
+    "fingerprint ar-07-minerals",
+    "touch 212 172 held=2 settle=0",
+    "step 2",
+    "fingerprint ar-08-minerals-sliding",
+    "step 60",
+    "fingerprint ar-09-minerals-down",
+    "expect [[SHISAN+0x20]+0x24]+0x9:1 == 1",
+    "call ShisanMineral::item_sprite [SHISAN+0x20] {ITEM_LITHOGRAPH} -> != 0",
+]

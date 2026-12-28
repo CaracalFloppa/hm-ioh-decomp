@@ -1,0 +1,189 @@
+_ZN9TitleLogoC1EP9TitleMain kind:function(arm,size=0x148) addr:0x0216bd80
+_ZN9TitleLogoD1Ev kind:function(arm,size=0x48) addr:0x0216bec8
+_ZN9TitleLogoD0Ev kind:function(arm,size=0x58) addr:0x0216bf10
+_ZN9TitleLogo6updateEv kind:function(arm,size=0x108) addr:0x0216bf68
+_ZN9TitleLogo10intro_skipEv kind:function(arm,size=0x8c) addr:0x0216c070
+_ZN9TitleLogo16logo_intro_startEv kind:function(arm,size=0xc8) addr:0x0216c0fc
+_ZN9TitleLogo14copyright_loadEv kind:function(arm,size=0xa0) addr:0x0216c1c4
+_ZN10TitleLabelC1Ev kind:function(arm,size=0x2c) addr:0x0216c264
+_ZN10TitleLabelD1Ev kind:function(arm,size=0x38) addr:0x0216c290
+_ZN10TitleLabelD0Ev kind:function(arm,size=0x40) addr:0x0216c2c8
+_ZN10TitleLabel5pressEv kind:function(arm,size=0x2c) addr:0x0216c308
+_ZN10TitleLabel7outsideEv kind:function(arm,size=0xc) addr:0x0216c334
+_ZN10TitleLabel12not_touchingEv kind:function(arm,size=0x30) addr:0x0216c340
+_ZN10TitleLabel6submitEi kind:function(arm,size=0x70) addr:0x0216c370
+_ZN10TitleLabel12array_createEP9TitleBack kind:function(arm,size=0x94) addr:0x0216c3e0
+_ZN10TitleLabel4initEP9TitleBackhb kind:function(arm,size=0x260) addr:0x0216c474
+_ZN10TitleLabel13pressed_clearEv kind:function(arm,size=0xc) addr:0x0216c6d4
+_ZN7MMVLogoC1EP10TitleScene kind:function(arm,size=0x16c) addr:0x0216c6e0
+_ZN7MMVLogoD1Ev kind:function(arm,size=0x44) addr:0x0216c84c
+_ZN7MMVLogoD0Ev kind:function(arm,size=0x4c) addr:0x0216c890
+_ZN7MMVLogo6updateEv kind:function(arm,size=0x68) addr:0x0216c8dc
+_ZN7MMVLogo6renderEv kind:function(arm,size=0x4) addr:0x0216c944
+_ZN7MMVLogo6vblankEv kind:function(arm,size=0x4) addr:0x0216c948
+_ZN9TitleMainC1EP10TitleScene kind:function(arm,size=0x138) addr:0x0216c94c
+_ZN9TitleMainD1Ev kind:function(arm,size=0x74) addr:0x0216ca84
+_ZN9TitleMainD0Ev kind:function(arm,size=0x7c) addr:0x0216caf8
+_ZN9TitleMain6updateEv kind:function(arm,size=0x18c) addr:0x0216cb74
+_ZN9TitleMain6renderEv kind:function(arm,size=0x10) addr:0x0216cd00
+_ZN9TitleMain16logo_intro_startEv kind:function(arm,size=0x10) addr:0x0216cd10
+_ZN9TitleMain12prompt_startEv kind:function(arm,size=0xc) addr:0x0216cd20
+_ZN9TitleMain14choice_confirmEh kind:function(arm,size=0x30) addr:0x0216cd2c
+_ZN9TitleMain13gfx_table_getEv kind:function(arm,size=0x8) addr:0x0216cd5c
+_ZN9TitleMain12has_save_getEv kind:function(arm,size=0x8) addr:0x0216cd64
+_Z21title_main_save_probev kind:function(arm,size=0x8c) addr:0x0216cd6c
+_ZN9TenthLogoC1EP10TitleScene kind:function(arm,size=0x16c) addr:0x0216cdf8
+_ZN9TenthLogoD1Ev kind:function(arm,size=0x44) addr:0x0216cf64
+_ZN9TenthLogoD0Ev kind:function(arm,size=0x4c) addr:0x0216cfa8
+_ZN9TenthLogo6updateEv kind:function(arm,size=0x68) addr:0x0216cff4
+_ZN9TenthLogo6renderEv kind:function(arm,size=0x4) addr:0x0216d05c
+_ZN9TenthLogo6vblankEv kind:function(arm,size=0x4) addr:0x0216d060
+_ZN9TitleBackC1EP9TitleMain kind:function(arm,size=0x4c0) addr:0x0216d064
+_ZN9TitleBackD1Ev kind:function(arm,size=0xc4) addr:0x0216d524
+_ZN9TitleBackD0Ev kind:function(arm,size=0xcc) addr:0x0216d5e8
+_ZN9TitleBack6updateEv kind:function(arm,size=0xa4) addr:0x0216d6b4
+_ZN9TitleBack6renderEv kind:function(arm,size=0x38) addr:0x0216d758
+_ZN9TitleBack20labels_pressed_clearEv kind:function(arm,size=0x30) addr:0x0216d790
+_ZN9TitleBack13labels_submitEb kind:function(arm,size=0x38) addr:0x0216d7c0
+_ZN9TitleBack12prompt_blinkEv kind:function(arm,size=0x48) addr:0x0216d7f8
+_ZN9TitleBack10intro_skipEv kind:function(arm,size=0x38) addr:0x0216d840
+_ZN9TitleBack12fades_updateEv kind:function(arm,size=0x48) addr:0x0216d878
+_ZN9TitleBack12has_save_getEv kind:function(arm,size=0x10) addr:0x0216d8c0
+_ZN9TitleBack8main_getEv kind:function(arm,size=0x8) addr:0x0216d8d0
+_ZN9TitleBack13gfx_table_getEv kind:function(arm,size=0x10) addr:0x0216d8d8
+_ZN9TitleBack14label_cell_getEii kind:function(arm,size=0x54) addr:0x0216d8e8
+_ZN9TitleFade4initEP4CellS1_s kind:function(arm,size=0x24) addr:0x0216d93c
+_ZN9TitleFade9cell_showEv kind:function(arm,size=0x68) addr:0x0216d960
+_ZN9TitleFade11shadow_showEv kind:function(arm,size=0x64) addr:0x0216d9c8
+_ZN9TitleFade6finishEv kind:function(arm,size=0x28) addr:0x0216da2c
+_ZN9TitleFade10level_stepEv kind:function(arm,size=0x18) addr:0x0216da54
+_ZN10TitleSceneC1Ev kind:function(arm,size=0x214) addr:0x0216da6c
+_ZN10TitleSceneD1Ev kind:function(arm,size=0x14) addr:0x0216dc80
+_ZN10TitleSceneD0Ev kind:function(arm,size=0x1c) addr:0x0216dc94
+_ZN10TitleScene6updateEv kind:function(arm,size=0x214) addr:0x0216dcb0
+_ZN10TitleScene6renderEv kind:function(arm,size=0xa4) addr:0x0216dec4
+_ZN10TitleScene6vblankEv kind:function(arm,size=0x6c) addr:0x0216df68
+_ZN10TitleScene12display_initEv kind:function(arm,size=0x6c) addr:0x0216dfd4
+_ZN10TitleScene11frame_resetEv kind:function(arm,size=0x30) addr:0x0216e040
+_ZN10TitleScene12colors_applyEv kind:function(arm,size=0xbc) addr:0x0216e070
+_ZN10TitleScene14choice_confirmEh kind:function(arm,size=0x30) addr:0x0216e12c
+_ZN15TitlePageLoaderC1EP10TitleScene kind:function(arm,size=0x48) addr:0x0216e15c
+_ZN15TitlePageLoaderD1Ev kind:function(arm,size=0x14) addr:0x0216e1a4
+_ZN15TitlePageLoaderD0Ev kind:function(arm,size=0x1c) addr:0x0216e1b8
+_ZN15TitlePageLoader6updateEv kind:function(arm,size=0x118) addr:0x0216e1d4
+_Z18title_page_requesthb kind:function(arm,size=0x60) addr:0x0216e2ec
+_Z29title_page_request_no_releasei kind:function(arm,size=0x24) addr:0x0216e34c
+_ZN15TitlePageLoader12page_releaseEv kind:function(arm,size=0x1c) addr:0x0216e370
+_ZN15TitlePageLoader10page_buildEv kind:function(arm,size=0x184) addr:0x0216e38c
+_ZN8WifiInitC1Ev kind:function(arm,size=0x190) addr:0x0216e510
+_ZN8WifiInitD1Ev kind:function(arm,size=0xc8) addr:0x0216e6a0
+_ZN8WifiInitD0Ev kind:function(arm,size=0xd0) addr:0x0216e768
+_ZN8WifiInit6renderEv kind:function(arm,size=0x38) addr:0x0216e838
+_ZN8WifiInit6vblankEv kind:function(arm,size=0x4) addr:0x0216e870
+_ZN8WifiInit6updateEv kind:function(arm,size=0x270) addr:0x0216e874
+title_main_gfx_paths kind:data(word[5]) addr:0x0216eae4 local
+title_back_sprites kind:data(any) addr:0x0216eaf8 local
+title_back_inhabitants_02_z kind:data(any) addr:0x0216eb08 local
+title_back_inhabitants_01_z kind:data(any) addr:0x0216eb18 local
+title_back_cells_z kind:data(any) addr:0x0216eb38 local
+s_palette kind:data(any) addr:0x0216eb7c local
+s_gfx_paths kind:data(any) addr:0x0216eb80 local
+@3633 kind:data(byte[19]) addr:0x0216eba0 local
+@3634 kind:data(byte[19]) addr:0x0216ebb4 local
+@3635 kind:data(byte[19]) addr:0x0216ebc8 local
+@3636 kind:data(byte[19]) addr:0x0216ebdc local
+@3637 kind:data(byte[18]) addr:0x0216ebf0 local
+@3638 kind:data(byte[18]) addr:0x0216ec04 local
+@3695 kind:data(byte[19]) addr:0x0216ec18 local
+@3696 kind:data(byte[19]) addr:0x0216ec2c local
+@3713 kind:data(byte[19]) addr:0x0216ec40 local
+@3714 kind:data(byte[19]) addr:0x0216ec54 local
+@3727 kind:data(byte[19]) addr:0x0216ec68 local
+@3728 kind:data(any) addr:0x0216ec7c local
+@3729 kind:data(any) addr:0x0216ec90 local
+@3730 kind:data(any) addr:0x0216eca4 local
+@3731 kind:data(any) addr:0x0216ecb8 local
+_ZTV9TitleLogo kind:data(word[4]) addr:0x0216eccc
+title_label_alloc_tag kind:data(any) addr:0x0216ecdc
+@9986 kind:data(any) addr:0x0216ecf0 local
+@9987 kind:data(any) addr:0x0216ed08 local
+@9988 kind:data(any) addr:0x0216ed20 local
+@9989 kind:data(any) addr:0x0216ed38 local
+title_label_icon_names kind:data(any) addr:0x0216ed50
+_ZTV10TitleLabel kind:data(word[9]) addr:0x0216ed60
+mmv_logo_table_path kind:data(byte[26]) addr:0x0216ed84
+mmv_logo_buffer_alloc_tag kind:data(any) addr:0x0216eda0
+mmv_logo_handle_alloc_tag kind:data(any) addr:0x0216edb0
+mmv_logo_char_name kind:data(byte[18]) addr:0x0216edc0
+mmv_logo_char_size_name kind:data(byte[18]) addr:0x0216edd4
+mmv_logo_palette_name kind:data(byte[18]) addr:0x0216ede8
+mmv_logo_palette_size_name kind:data(byte[18]) addr:0x0216edfc
+mmv_logo_screen_name kind:data(byte[18]) addr:0x0216ee10
+mmv_logo_screen_size_name kind:data(byte[18]) addr:0x0216ee24
+_ZTV7MMVLogo kind:data(word[7]) addr:0x0216ee48
+@10014 kind:data(byte[26]) addr:0x0216ee64 local
+@10013 kind:data(byte[26]) addr:0x0216ee80 local
+@10012 kind:data(byte[26]) addr:0x0216ee9c local
+@10011 kind:data(byte[26]) addr:0x0216eeb8 local
+@10015 kind:data(byte[26]) addr:0x0216eed4 local
+@10045 kind:data(byte[18]) addr:0x0216eef0 local
+@10046 kind:data(byte[18]) addr:0x0216ef04 local
+@10047 kind:data(byte[18]) addr:0x0216ef18 local
+@10048 kind:data(byte[18]) addr:0x0216ef2c local
+@10212 kind:data(byte[19]) addr:0x0216ef40 local
+_ZTV9TitleMain kind:data(word[7]) addr:0x0216ef54
+tenth_logo_table_path kind:data(byte[27]) addr:0x0216ef80
+tenth_logo_buffer_alloc_tag kind:data(byte[17]) addr:0x0216ef9c
+tenth_logo_handle_alloc_tag kind:data(byte[17]) addr:0x0216efb0
+tenth_logo_char_name kind:data(byte[19]) addr:0x0216efc4
+tenth_logo_char_size_name kind:data(byte[19]) addr:0x0216efd8
+tenth_logo_palette_name kind:data(byte[19]) addr:0x0216efec
+tenth_logo_palette_size_name kind:data(byte[19]) addr:0x0216f000
+tenth_logo_screen_name kind:data(byte[19]) addr:0x0216f014
+tenth_logo_screen_size_name kind:data(byte[19]) addr:0x0216f028
+_ZTV9TenthLogo kind:data(word[7]) addr:0x0216f04c
+s_wifi_tiles kind:data(any) addr:0x0216f068 local
+s_wifi_palette kind:data(any) addr:0x0216f06c local
+s_wifi_cell kind:data(word[2]) addr:0x0216f070 local
+s_kusa_files kind:data(word[2]) addr:0x0216f078 local
+s_sky_files kind:data(word[2]) addr:0x0216f080 local
+s_zyunin01_files kind:data(word[2]) addr:0x0216f088 local
+s_zyunin01_cell kind:data(word[2]) addr:0x0216f090 local
+s_zyunin02_files kind:data(word[4]) addr:0x0216f098 local
+_ZTV9TitleBack kind:data(word[4]) addr:0x0216f0a8
+@9977 kind:data(byte[21]) addr:0x0216f0b8 local
+@9972 kind:data(byte[21]) addr:0x0216f0d0 local
+@9964 kind:data(byte[21]) addr:0x0216f0e8 local
+@9971 kind:data(byte[21]) addr:0x0216f100 local
+@9965 kind:data(byte[21]) addr:0x0216f118 local
+@9973 kind:data(byte[21]) addr:0x0216f130 local
+@9974 kind:data(byte[21]) addr:0x0216f148 local
+@9968 kind:data(byte[21]) addr:0x0216f160 local
+@9975 kind:data(byte[21]) addr:0x0216f178 local
+@9969 kind:data(byte[21]) addr:0x0216f190 local
+@9976 kind:data(byte[21]) addr:0x0216f1a8 local
+@9970 kind:data(byte[21]) addr:0x0216f1c0 local
+@9978 kind:data(byte[22]) addr:0x0216f1d8 local
+@9979 kind:data(byte[22]) addr:0x0216f1f0 local
+@9966 kind:data(byte[23]) addr:0x0216f208 local
+@9967 kind:data(byte[23]) addr:0x0216f220 local
+title_back_alloc_tag kind:data(byte[19]) addr:0x0216f238
+_ZTV10TitleScene kind:data(word[7]) addr:0x0216f24c
+_ZTV15TitlePageLoader kind:data(word[7]) addr:0x0216f268
+@11675 kind:data(byte[34]) addr:0x0216f284 local
+@11673 kind:data(byte[34]) addr:0x0216f2a8 local
+@11672 kind:data(byte[34]) addr:0x0216f2cc local
+@11674 kind:data(byte[34]) addr:0x0216f2f0 local
+@11676 kind:data(byte[34]) addr:0x0216f314 local
+@11725 kind:data(byte[17]) addr:0x0216f338 local
+@11726 kind:data(byte[17]) addr:0x0216f34c local
+@11727 kind:data(byte[18]) addr:0x0216f360 local
+@11728 kind:data(byte[18]) addr:0x0216f374 local
+@11729 kind:data(byte[18]) addr:0x0216f388 local
+@11730 kind:data(byte[18]) addr:0x0216f39c local
+_ZTV8WifiInit kind:data(word[7]) addr:0x0216f3b0
+title_object_pools kind:bss addr:0x0216f3e0
+title_unk_word kind:bss addr:0x0216f400
+title_page_state kind:bss addr:0x0216f404
+s_unk_0216f410 kind:bss addr:0x0216f410 local
+s_dwc_work kind:bss addr:0x0216f420 local

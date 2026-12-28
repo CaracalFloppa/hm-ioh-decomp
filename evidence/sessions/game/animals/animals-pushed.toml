@@ -1,0 +1,72 @@
+# The farm's animals pushed by the player walking into them (AnimalActor::walk_step): a cow up to a rock on the field
+# and a horse along the way in, up to the bank beside it; then a Summer night, when the fireflies are out.
+save = "saves/IoH-farm.sav"
+covers = ["src/game/animals/field_actor.cpp", "src/game/animals/field_actor_step.cpp"]
+
+steps = [
+    # A horse and a cow (records 20 and 21) on the farm, a Spring morning: fed, and the cow's fed days those of a grown
+    # one, as AnimalRecord::init leaves them.
+    "step 120",
+    "write GAME_STATE+0xa545 bytes:4d6f73730000000000000000000a080000000000000000000000000000000000000000b80b00000000ffff000000000000000000000100000000000000000000000000",
+    "write GAME_STATE+0xa589 bytes:4265737300000000000000000003080000000000000000000000000000000000000000b80b00000000ffff000000120000000000000100000000000000000000000000",
+    "write GAME_STATE+0xC:1 0",
+    "write GAME_STATE+0x14:1 10",
+    "write GAME_STATE+0x15:1 0",
+    "write GAME_STATE+0x18 0",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_EXIT_WEST_TOWN_TO_RANCH} 0 0 0 0 0 0 0",
+    "step 900",
+    "expect GAME_STATE+0x44 == 8",
+    "expect [[[g_object_manager+0xA0]+4]+0xC]+0x58 == 10",
+    "expect [[[[g_object_manager+0xA0]+4]+0xC]+0xC]+0x58 == 3",
+    # The cow on the field, a rock to its right: pushed, it takes steps of 0.45 units while the point 1.0999 ahead is
+    # free (1.11 at its last step), and stops with the rock's cell 0.66 ahead.
+    "call Ground::object_place [FIELD+0x7AC] 661 30 1 -> == 1",
+    "write GAME_STATE+0x38 0xffff6fce",
+    "write GAME_STATE+0x40 155648",
+    "step 30",
+    "call AnimalActorBase::set_xyz [[[[g_object_manager+0xA0]+4]+0xC]+0xC] 0xffffffce 0 155648",
+    "touch 180 96 held=12 settle=0",
+    "touch 180 96 held=12 settle=0",
+    "touch 180 96 held=12 settle=0",
+    "touch 180 96 held=12 settle=0",
+    "expect [[[[g_object_manager+0xA0]+4]+0xC]+0xC]+0x20 == 155648",
+    "expect [[[[g_object_manager+0xA0]+4]+0xC]+0xC]+0x18 == 8553",
+    "step 60",
+    # The horse on the way in, pushed from its left: the point 1.3 ahead of it stays on the path, so it goes along,
+    # until the bank's edge is nearer than that (FieldActor::is_step_blocked_ground).
+    "write GAME_STATE+0x38 0xffff7000",
+    "write GAME_STATE+0x40 643891",
+    "step 30",
+    "call AnimalActorBase::set_xyz [[[g_object_manager+0xA0]+4]+0xC] 0 0 643891",
+    "touch 180 96 held=12 settle=0",
+    "touch 180 96 held=12 settle=0",
+    "touch 180 96 held=12 settle=0",
+    "touch 180 96 held=12 settle=0",
+    "expect [[[g_object_manager+0xA0]+4]+0xC]+0x18 == 0x4d9b",
+    "expect [[[g_object_manager+0xA0]+4]+0xC]+0x20 == 0x9d333",
+    "touch 180 96 held=12 settle=0",
+    "touch 180 96 held=12 settle=0",
+    "touch 180 96 held=12 settle=0",
+    "touch 180 96 held=12 settle=0",
+    "expect [[[g_object_manager+0xA0]+4]+0xC]+0x18 == 0x959e",
+    "expect [[[g_object_manager+0xA0]+4]+0xC]+0x20 == 0x9d333",
+    "expect GAME_STATE+0x38 == 0x51a3",
+    "fingerprint al-horse",
+    # The two leave the farm (AnimalRecord::release).
+    "call AnimalRecord::release GAME_STATE+0xa544",
+    "call AnimalRecord::release GAME_STATE+0xa588",
+    # Summer, nine in the evening: fireflies are out. Two more come, with the seed set in the same frame, as their
+    # variant is drawn at random: each shows its own variant's glow.
+    "write GAME_STATE+0xC:1 1",
+    "write GAME_STATE+0x14:1 21",
+    "write GAME_STATE+0x15:1 0",
+    "write GAME_STATE+0x18 0",
+    "call DSFarmScriptPlayer::start_event PLAYER {EVENT_EXIT_WEST_TOWN_TO_RANCH} 0 0 0 0 0 0 0",
+    "step 900",
+    "write sSeed 2",
+    "call AnimalManager::spawn_critters [_ZN9SingletonI13AnimalManagerE10s_instanceE] {MAP_RANCH_AREA}",
+    "expect [[[g_object_manager+0xA0]+4]+0xC]+0x58 == 13",
+    "expect [[[[g_object_manager+0xA0]+4]+0xC]+0x38]+0x1C:2 == 1",
+    "expect [[[[g_object_manager+0xA0]+4]+0xC]+0xC]+0x58 == 13",
+    "expect [[[[[g_object_manager+0xA0]+4]+0xC]+0xC]+0x38]+0x1C:2 == 2",
+]
