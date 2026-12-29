@@ -135,7 +135,7 @@ void SceneManager::vblank()
 }
 
 /* A request made with no scene on screen skips the teardown. */
-void SceneManager::request(int scene)
+void SceneManager::request(WorldSceneId scene)
 {
     next = scene;
     state = current == WORLD_SCENE_NONE ? SCENE_MANAGER_LOAD : SCENE_MANAGER_RELEASE;

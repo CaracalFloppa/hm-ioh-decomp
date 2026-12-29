@@ -272,6 +272,7 @@ struct Ground : ObjectNode {
     bool dry(int index, int unused);
     bool water(int index, int amount);
     bool untill(int index, int unused);
+    /* A `type` here is a CropType, a number because the cells keep it in a signed byte. */
     bool plant(int index, int type);
     bool cell_clear(int index, int unused);
 
@@ -296,8 +297,8 @@ struct Ground : ObjectNode {
     bool block_place(int index, int type, bool create_object);
     bool break_hit(int index, int strength, ItemStack *out);
     void break_object_hits_clear();
-    void tool_op_run(int index, int operation, int value);
-    void tool_op_run_at_point(VecFx32 *point, int operation, int value);
+    void tool_op_run(int index, FieldToolOp operation, int value);
+    void tool_op_run_at_point(VecFx32 *point, FieldToolOp operation, int value);
     bool target_marks_show(VecFx32 *point, ItemStack *stack, int facing, bool preview);
     void target_marks_hide();
     void target_mark_place(int *candidate, int *mark_count, bool preview);
@@ -312,7 +313,7 @@ struct Ground : ObjectNode {
     void debris_place(bool new_game);
 
     /* The mine floors. */
-    void mine_floor_build(int map_id);
+    void mine_floor_build(MapId map_id);
     void mine_floor_reshuffle();
     bool mine_floor_ladder_place(int index);
 

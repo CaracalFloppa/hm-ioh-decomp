@@ -65,6 +65,11 @@ class ModelAnmWrapper
     void prev_frame_store();
     void check(); /* empty */
 
+    const ModelAnmChannel &channel_get(int index) const
+    {
+        return channels[index];
+    }
+
     HeapArray<ModelAnmChannel> channels;
     ModelInstance *model;
     ModelAnm *current;

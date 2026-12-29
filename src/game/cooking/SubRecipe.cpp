@@ -268,7 +268,7 @@ void SubRecipe::show_recipe(int recipe)
     detail.grade_bar_draw(ITEM_GRADE_BAR_QUALITY, quality);
     detail.grade_bar_draw(ITEM_GRADE_BAR_SIZE, stack.size);
     detail.grade_bar_draw(ITEM_GRADE_BAR_FRESHNESS, stack.freshness);
-    int quality_rank = stack.quality_rank();
+    QualityRank quality_rank = stack.quality_rank();
     detail.quality_rank_label_set(quality_rank);
 
     int offset = screen_index(s_layout.banner_x, s_layout.banner_y);

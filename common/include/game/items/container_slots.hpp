@@ -6,6 +6,7 @@
 
 struct ItemStack;
 
+/* `id` is an ItemId. */
 bool stacks_find_next(int id, u8 *page, u8 *slot, ItemStack *stacks, u8 pages, u8 slots_per_page,
                       u8 from_start);
 bool stacks_find_or_reset(int id, u8 *page, u8 *slot, ItemStack *stacks, u8 pages,

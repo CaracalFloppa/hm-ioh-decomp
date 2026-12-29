@@ -94,7 +94,7 @@ struct ChatLobby : ObjectNode {
     virtual void render();
     virtual void vblank(); /* none */
 
-    int result_get(); /* WifiGame */
+    ChatLobbyResult result_get(); /* WifiGame */
     int joined_friend_get();
     void rows_refresh();
     bool row_text_build();
@@ -115,12 +115,12 @@ struct ChatLobby : ObjectNode {
     struct Cell *digits[CHAT_LOBBY_ROWS][CHAT_LOBBY_NUMBER_DIGITS]; /* each row's number */
     struct Cell
         *house_icons[CHAT_LOBBY_ROWS + 1]; /* each row's house, then the Host Room button's */
-    int result;                            /* ChatLobbyResult */
-    int state;                             /* ChatLobbyState */
-    int unk_A4;                            /* -1 */
-    int arrow_pressed_frames[2];           /* frames left of an arrow's pressed look */
-    int joined_friend; /* the roster index of the friend whose room is joined, -1 none */
-    u32 list_flags;    /* ChatLobbyList bits */
+    ChatLobbyResult result;
+    ChatLobbyState state;
+    int unk_A4;                  /* -1 */
+    int arrow_pressed_frames[2]; /* frames left of an arrow's pressed look */
+    int joined_friend;           /* the roster index of the friend whose room is joined, -1 none */
+    u32 list_flags;              /* ChatLobbyList bits */
     ChatLobbyFriend friends[FRIEND_ROSTER_FRIENDS];
     int first_row;                 /* the first row's position in the list */
     int count;                     /* friends in the list */
@@ -128,7 +128,7 @@ struct ChatLobby : ObjectNode {
     int poll_index;                /* the roster index friend_poll reads next */
     u8 changed;                    /* the list changed during this poll round */
     int row_text[CHAT_LOBBY_ROWS]; /* the scene's text slots of the row names */
-    int scroll;                    /* CHAT_LOBBY_KEY_UP_ARROW / _DOWN_ARROW, _NONE */
+    ChatLobbyKey scroll;           /* CHAT_LOBBY_KEY_UP_ARROW / _DOWN_ARROW, _NONE */
     int repeat_frames;             /* frames until a held arrow scrolls again */
     int rows_left;                 /* row names left to rebuild (one a frame) */
     u8 unk_198[0x3C];              /* no code touches these bytes */

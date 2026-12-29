@@ -155,7 +155,7 @@ void WordsNode::leave_state()
     }
 }
 
-void WordsNode::set_state(int next)
+void WordsNode::set_state(WordsState next)
 {
     leave_state();
     state = next;

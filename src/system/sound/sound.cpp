@@ -84,7 +84,7 @@ void sound_voices_clear(void)
 }
 
 /* Whether voice `voice` holds a playing sequence. */
-bool sound_voice_is_used(int voice)
+bool sound_voice_is_used(SoundVoice voice)
 {
     return NNS_SndHandleIsValid(&sound_voice_handles[voice]) != FALSE;
 }
@@ -107,7 +107,7 @@ bool sound_load_group(int groupNo)
 }
 
 /* Play sequence `seqNo` on voice `voice` (voice 0 records it as the music). */
-bool sound_play(int seqNo, int voice)
+bool sound_play(int seqNo, SoundVoice voice)
 {
     if (voice >= SOUND_VOICE_COUNT)
         return false;
@@ -119,7 +119,7 @@ bool sound_play(int seqNo, int voice)
 }
 
 /* Stop voice `voice` over `fade_frames` frames. */
-void sound_stop_sequence(int fade_frames, int voice)
+void sound_stop_sequence(int fade_frames, SoundVoice voice)
 {
     if (voice >= SOUND_VOICE_COUNT)
         return;

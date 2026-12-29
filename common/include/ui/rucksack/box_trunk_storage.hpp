@@ -5,6 +5,7 @@
 #include "common/types.h"
 
 #include "system/sprite/cell.hpp"
+#include "system/sprite/cell_files.hpp"
 #include "system/sprite/sprite_types.hpp"
 
 #include "ui/rucksack/ConsoleBase.hpp"
@@ -28,7 +29,7 @@ enum StoragePageDigit {
  * ConsoleTrunk that keeps ConsoleTrunk's turn(). It holds (level + 1) * 3 BoxPages, the background,
  * the box's picture, the title sprite and the five page-counter cells ("12/15"). */
 struct BoxTrunkStorage : ConsoleTrunk {
-    BoxTrunkStorage(ConsoleBase *console, int level, int material);
+    BoxTrunkStorage(ConsoleBase *console, StorageUpgrade level, int material);
     virtual ~BoxTrunkStorage();
     virtual bool accepts(int item_class);
     virtual bool update();
@@ -38,8 +39,9 @@ struct BoxTrunkStorage : ConsoleTrunk {
     void page_digits_create();
 
     static int box_message_id(unsigned int id, u8 kind);
+    /* `kind` is a ConsoleKind. */
     static char *title_name(int kind);
-    static const char *box_picture_name(int kind, int material, int file); /* a CellFileKind */
+    static const char *box_picture_name(int kind, int material, CellFileKind file);
     static u16 board_sequence(int kind);
     static int page_digit_x(int index, int count);
 

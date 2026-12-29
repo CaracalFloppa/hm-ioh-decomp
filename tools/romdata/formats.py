@@ -29,7 +29,7 @@ CODECS: dict[str, Codec] = {
                                               page="shop_menus"),
     "rom/shop/ShopEnlargeMenuU.bin": RecordTable("ShopEnlargeMenu", "Shops: the enlargements",
                                                  tables.SHOP_ENLARGE_RECORD,
-                                                 row_names=ids.Ids.enum("game/shops/shop_enlarge_row.hpp",
+                                                 row_names=ids.Ids.enum("game/shops/ShopMain.hpp",
                                                                         "ShopEnlargeEntry"), page="shop_menus"),
     "rom/cooking/cookstuff.bin": RecordTable("cookstuff", "Cooking: the recipes' base ingredients",
                                              tables.RECIPE_SLOTS, count=None, page="cooking"),

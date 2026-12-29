@@ -32,7 +32,7 @@ CellHandle::~CellHandle()
 
 /* The cell of the four files from the minigame's gfx_table at (x, y), on the UI layer `layer`. */
 void CellHandle::create(const char *tiles, const char *cells, const char *anims,
-                        const char *palette, int x, int y, int layer)
+                        const char *palette, int x, int y, SceneUiLayer layer)
 {
     NNSG2dBinaryFileHeader *tiles_data;
     NNSG2dBinaryFileHeader *palette_data;
@@ -101,7 +101,7 @@ SpriteHandle::~SpriteHandle()
 
 /* The sprite of the files `tiles` and `palette` in the minigame's gfx_table at (x, y), on the UI
  * layer `layer`. */
-void SpriteHandle::create(const char *tiles, const char *palette, int x, int y, int layer)
+void SpriteHandle::create(const char *tiles, const char *palette, int x, int y, SceneUiLayer layer)
 {
     NNSG2dBinaryFileHeader *tiles_file;
     NNSG2dBinaryFileHeader *palette_file;
@@ -117,7 +117,7 @@ void SpriteHandle::create(const char *tiles, const char *palette, int x, int y, 
 
 /* The same with the size (w, h). */
 void SpriteHandle::create_sized(const char *tiles, const char *palette, int x, int y, int w, int h,
-                                int layer)
+                                SceneUiLayer layer)
 {
     NNSG2dBinaryFileHeader *tiles_file;
     NNSG2dBinaryFileHeader *palette_file;

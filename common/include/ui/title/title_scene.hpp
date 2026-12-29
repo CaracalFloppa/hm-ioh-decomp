@@ -112,6 +112,6 @@ extern ObjectPool *title_object_pools[TITLE_POOL_COUNT];
 extern TitlePageState title_page_state;
 bool title_page_request(u8 id, bool fade); /* a page change with the screens faded */
 bool title_page_request_no_release(
-    int id); /* the same from a page that has faded and ends itself */
+    TitlePageId id); /* the same from a page that has faded and ends itself */
 
 #endif

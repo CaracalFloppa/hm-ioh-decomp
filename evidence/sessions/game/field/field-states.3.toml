@@ -527,7 +527,7 @@ steps = [
     "write 0x2102eb0 0x800",
     "write 0x2102eb4 0xffff8000",
     "write 0x2102eb8 0x1302010",
-    "call _ZN13ForageManager13build_objectsEi [0x0216b8ac] 5",
+    "call _ZN13ForageManager13build_objectsE5MapId [0x0216b8ac] 5",
     "write 0x2102de0 2",
     "call _ZN13ForageManager4typeEi [0x0216b8ac] 0xffffffff -> == 0xffffffff",
     "call _ZN13ForageManager7item_idEi [0x0216b8ac] 0xffffffff -> == 0xffffffff",

@@ -13,11 +13,14 @@
 #include <nitro/os/common/tick.h>
 #include <base/dwc_account.h>
 
+#include "common/message_ids.hpp"
 #include "common/types.h"
 
 #include "game/game_state/records_object.hpp"
 
+#include "game/items/item_containers.hpp"
 #include "system/objects/object_node.hpp"
+#include "system/scene/scene_manager.hpp"
 
 struct Cell;
 struct CellSprite;
@@ -507,15 +510,15 @@ struct WifiGame : ObjectNode {
     void voice_chat_page_update();
     void connect_page_update();
     void error_reset();
-    int error_update();
-    void friendcode_result_set(int result); /* Friendcode */
-    void save_needed_set();                 /* FriendList */
+    WifiErrorState error_update();
+    void friendcode_result_set(WifiFriendcodeResult result); /* Friendcode */
+    void save_needed_set();                                  /* FriendList */
     void choice_open(bool single);
     void choice_hide();
     void choice_reset(int top);
     int choice_update();
     int touch_hit(const short *rects, int start, int end);
-    int touch_phase_get(int key);
+    WifiTouchPhase touch_phase_get(int key);
     void return_button_visible_set(bool visible);
     bool touch_released(int key);
     void panel_message_set(const char *text);
@@ -523,12 +526,12 @@ struct WifiGame : ObjectNode {
     int text_create(const char *text, short x, short y, u8 z, u8 color);
     void text_release(int slot);
     int text_slot_take();
-    int message_create(int bank, int id, int x, short y, u8 z, u8 color);
+    int message_create(MessageBank bank, int id, int x, short y, u8 z, u8 color);
     int window_text_set(char *text, int x, int y, u8 z, u8 color);
     bool window_text_step();
     void window_text_clear();
     void records_collect();
-    int container_wonderful_points(int container, int pages);
+    int container_wonderful_points(ContainerKind container, int pages);
     void weekly_rank_points_add(unsigned int place);
     bool banned_word_in_name(char *name);
 
@@ -541,7 +544,7 @@ struct WifiGame : ObjectNode {
      * models); this scene draws no models and never sets it. */
     OSTick model_ticks;
     /* WorldSceneId: the destructor requests it; WORLD_SCENE_NONE while the scene runs */
-    s32 next_scene;
+    WorldSceneId next_scene;
     CellSprite *background; /* drawn while background_visible */
     XbbTable *gfx_table;
     u8 *gfx;
@@ -571,7 +574,7 @@ struct WifiGame : ObjectNode {
     WifiErrorState error_state;
     WifiGamePage return_page; /* the page after the save or the Wi-Fi shutdown */
     s32 page_timer;           /* frames before the next step (fades, the menu's send) */
-    s32 friendcode_result;    /* WifiFriendcodeResult */
+    WifiFriendcodeResult friendcode_result;
     WifiRankingTask ranking_task;
     WifiLoginMode login_mode;
     char friend_code[13];       /* Friendcode's digits (update) */
@@ -604,7 +607,7 @@ struct WifiGame : ObjectNode {
     u8 peer_answer;           /* the other console's answer to the exchange */
     DWCFriendData peer_token; /* the other console's friend data */
     s32 touch_key;            /* touch_hit: the key touched, or WIFI_TOUCH_HIT_NONE */
-    s32 touch_phase;          /* WifiTouchPhase */
+    WifiTouchPhase touch_phase;
 };
 
 IOH_CHECK_OFFSET(WifiGame, unk_034, 0x34);

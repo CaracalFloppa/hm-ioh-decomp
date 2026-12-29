@@ -48,8 +48,9 @@ struct G3AnmSlot {
 /* One placed model: its render object, file, textures and animations. */
 struct ModelInstance {
     void reset();
-    bool add_anm(void *anm_res, int kind);
-    bool set_anm_slot(void *anm_res, int index, int kind);
+    bool add_anm(void *anm_res, ModelAnmKind kind);
+    /* `index` is below MODEL_ANM_SLOTS; a map object's slots are Map3dObjectSlots. */
+    bool set_anm_slot(void *anm_res, int index, ModelAnmKind kind);
     void reinit(NNSG3dResFileHeader *unused);
     void free();
     char *first_node_name(); /* inline, map3d.cpp: the map object the model stands for */

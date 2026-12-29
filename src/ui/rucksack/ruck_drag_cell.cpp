@@ -85,7 +85,7 @@ void RuckDragCell::drag_refused()
     console_get()->message_show(MSG_FIELD_CANNOT_PUT_HERE);
 }
 
-int RuckDragCell::depth()
+ItemCellDepth RuckDragCell::depth()
 {
     return DRAG_CELL_DEPTH;
 }

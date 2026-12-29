@@ -6,6 +6,7 @@
 
 #include "system/objects/object_node.hpp"
 #include "system/text/MsgTalk.hpp"
+#include "ui/rucksack/console_kind.hpp"
 
 struct Cell;
 class FieldScene;
@@ -22,7 +23,7 @@ struct XbbArcManager;
  * (ConsoleTrunk), the held and dragged item cells, the touch manager, the archive of item pictures
  * and the text box; BoxBase (BoxBase.hpp) and the rucksack console (ruck.hpp) derive from it. */
 struct ConsoleBase : ObjectNode {
-    ConsoleBase(FieldScene *scene, int kind);
+    ConsoleBase(FieldScene *scene, ConsoleKind kind);
     virtual ~ConsoleBase();
     virtual bool update();
     virtual void render();

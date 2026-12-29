@@ -87,8 +87,8 @@ With each of these changes the tests still pass:
 
 ## `src/game/minigames/milk_bottle_row.cpp`
 
-No session enters `MilkBottleArray::empty`, `MilkBottleArray::operator[]`, `MilkBottleArray::size`, `MilkBottleArray::end`,
-`MilkBottleArray::begin` or the destructors of `MilkBottleArray`, `MilkBottleRow` and `FixedArray<MilkBottle>`.
+No session enters `empty`, `operator[]`, `size`, `end` and `begin` of `FixedList<MilkBottle, 3>`, its destructors, or those of
+`MilkBottleRow` and `FixedArray<MilkBottle>`.
 
 ## `src/game/minigames/cow_minigame.cpp`
 
@@ -164,14 +164,13 @@ No session enters the destructor of `WordsPawNode`.
 | `ModelNode::~ModelNode` | a value not stored; the call to `ModelNode::free_model` left out; a number one lower; a number that becomes 0 |
 | `ModelNode::load` | the call to `ModelNode::free_model` left out |
 | `ModelNode::free_model` | a value not stored |
-| `ModelAnmWrapperSlots::operator[]` | a number one higher |
+| `FixedList<ModelAnmWrapper*, 4>::operator[]` | a number one higher |
 | `ModelNode::set_callback` | a number one higher |
 | `ModelNode::set_angle` | a number one higher |
 | `ModelNode::rotate` | a number one higher |
 
-No session enters `ModelAnmWrapperSlots::empty`, `ModelAnmWrapperSlots::operator[]`, `ModelAnmWrapperSlots::size`,
-`ModelAnmWrapperSlots::end`, `ModelAnmWrapperSlots::begin` or the destructors of `ModelAnmWrapperSlots`, `ModelNode` and
-`FixedArray<ModelAnmWrapper*>`.
+No session enters `empty`, `operator[]`, `size`, `end` and `begin` of `FixedList<ModelAnmWrapper*, 4>`, its destructors, or those of
+`ModelNode` and `FixedArray<ModelAnmWrapper*>`.
 
 ## `src/game/minigames/cow_music_node.cpp`
 

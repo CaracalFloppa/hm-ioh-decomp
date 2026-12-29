@@ -67,15 +67,15 @@ bool EggRecord::is_free()
 /* An egg on a coop map lies on the coop variant STAT_COOP_SIZE selects. */
 void EggRecord::map_resolve()
 {
-    int maps[COOP_SIZE_COUNT] = {
+    MapId maps[COOP_SIZE_COUNT] = {
         /* COOP_SIZE_SMALL */ MAP_COOP_SMALL_ROOM,
         /* COOP_SIZE_MEDIUM */ MAP_COOP_MEDIUM_ROOM,
         /* COOP_SIZE_XL */ MAP_COOP_XL_ROOM,
     };
-    int resolved;
+    MapId resolved;
     int id;
 
-    resolved = -1;
+    resolved = MAP_NONE;
     id = map_id;
     switch (id) {
     case MAP_COOP_SMALL_ROOM:
@@ -84,7 +84,7 @@ void EggRecord::map_resolve()
         resolved = maps[GameState::instance()->stat_get(STAT_COOP_SIZE)];
         break;
     }
-    if (resolved == -1)
+    if (resolved == MAP_NONE)
         return;
     map_id_set(resolved);
 }

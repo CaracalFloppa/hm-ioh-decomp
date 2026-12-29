@@ -3,7 +3,7 @@
 #ifndef IOH_SCRIPT_ACTOR_POOL_HPP
 #define IOH_SCRIPT_ACTOR_POOL_HPP
 
-#include "common/fixed_array.hpp"
+#include "common/fixed_list.hpp"
 #include "common/types.h"
 
 #include "game/animals/slot_pool.hpp"
@@ -20,53 +20,13 @@ template <class T> class ActorMaker
     T *make(int type, int x, int z) const; /* for ScriptIdleActor and ScriptActor */
 };
 
-/* The slots of the animal actors a field script is moving. */
-class ScriptActorSlots : public FixedArray<ActorSlot>
-{
-  public:
-    virtual bool empty() const
-    {
-        return false;
-    }
-    virtual ActorSlot *end()
-    {
-        return entries + ARRAY_COUNT(entries);
-    }
-    virtual const ActorSlot *end() const
-    {
-        return entries + ARRAY_COUNT(entries);
-    }
-    virtual ActorSlot *begin()
-    {
-        return entries;
-    }
-    virtual const ActorSlot *begin() const
-    {
-        return entries;
-    }
-    virtual u32 size() const
-    {
-        return ARRAY_COUNT(entries);
-    }
-    virtual ActorSlot &operator[](u32 i)
-    {
-        return entries[i];
-    }
-    virtual const ActorSlot &operator[](u32 i) const
-    {
-        return entries[i];
-    }
-
-    ActorSlot entries[SCRIPT_ACTORS];
-};
-IOH_CHECK_SIZE(ScriptActorSlots, 0x84);
-
 /* The 16 animal actors a field script is moving (AnimalManager::script_actors). */
 class ScriptActorPool : public PoolBase
 {
   public:
     ScriptActorPool();
     virtual ~ScriptActorPool();
+    /* `type` is an AnimalType. */
     int create_actor(int type, int x, int z);      /* a ScriptActor; its slot or -1 */
     int create_idle_actor(int type, int x, int z); /* a ScriptIdleActor */
     int adopt(AnimalActorBase *actor);             /* into the first free slot, moving */
@@ -93,7 +53,7 @@ class ScriptActorPool : public PoolBase
     void clear();                        /* unused */
     template <class T> int create(ActorMaker<T> maker, int type, int x, int z);
 
-    ScriptActorSlots slots;
+    FixedList<ActorSlot, SCRIPT_ACTORS> slots;
 };
 IOH_CHECK_OFFSET(ScriptActorPool, slots, 0x04);
 IOH_CHECK_SIZE(ScriptActorPool, 0x88);

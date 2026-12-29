@@ -1227,7 +1227,7 @@ steps = [
     "write fade_unk_0216a3ce:1 0",
     "write s_unk_02169360+0xC 0x0216A3BE",
     "write s_unk_02169360+0xC+4 0x55555555",
-    "call _ZN11ActorShadowC1Eii s_unk_02169360+0xC 0 3",
+    "call _ZN11ActorShadowC1E15ActorShadowKindi s_unk_02169360+0xC 0 3",
     "expect fade_unk_0216a3ce:1 == 0x0",
     "expect s_unk_02169360+0xC+4 == 0x3",
     "expect [[s_unk_02169360+0xC]+0x14]+0x1E:1 == 0xf",

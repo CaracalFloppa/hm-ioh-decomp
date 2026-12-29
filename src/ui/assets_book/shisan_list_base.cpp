@@ -41,7 +41,7 @@ void ShisanListBase::create_arrows(int z, u16 touch_key, u8 x, u8 y, u8 step)
     arrows = ShisanArrow::array_create(this, z, touch_key, x, y, step);
 }
 
-ShisanArrow *ShisanListBase::arrow_get(int index)
+ShisanArrow *ShisanListBase::arrow_get(ShisanArrowDirection index)
 {
     return &arrows[index];
 }

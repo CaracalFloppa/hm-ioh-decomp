@@ -58,7 +58,7 @@ struct BoxSuteki : BoxBase {
     void to_weapon();   /* phase */
     void from_weapon(); /* phase */
     void tool_set(int page, int slot);
-    void charlie_message_show(int id);
+    void charlie_message_show(CharlieMessageId id);
     BoxSutekiWeapon *weapon_get();
     u8 tool_page_get();
     u8 tool_slot_get();

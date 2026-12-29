@@ -10,6 +10,7 @@
 #include <nnsys/g2d/fmt/g2d_Anim_data.h>
 
 #include "common/types.h"
+#include "game/items/item_stack.hpp"
 
 /* Cell::draw_flags: how the widget list ticks and draws a cell (WidgetList::add / update /
  * draw_cell). */
@@ -94,8 +95,8 @@ struct Cell {
     /* The item boxes' slot circle: play the circle's animation for the item class and hold state
      * (the equipment slots' form also for the selected slot); a null cell is ignored. Defined in
      * item_circle.cpp. */
-    void rucksack_circle_play(int item_class, int hold_state);
-    void equip_circle_play(int item_class, int hold_state, int selected);
+    void rucksack_circle_play(ItemClass item_class, int hold_state);
+    void equip_circle_play(ItemClass item_class, int hold_state, int selected);
 };
 
 IOH_CHECK_OFFSET(Cell, first_cell_oam_count, 0x00);

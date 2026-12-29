@@ -208,7 +208,7 @@ The [boundary audit](../audits/animals.md) lists each unchecked access.
 - A facing is 0..7, a pose 0..8. `ActorMove::set_facing` turns a script's 7, or any higher number, into 0
   ([bug](../bugs.md#animals)). `SCRIPT_CMD_ACTOR_SET_POSE`, `FieldActor::set_facing` and `AnimalPose::request` check
   nothing.
-- An actor has four behaviors. A fifth needs a larger `BehaviorSlots`.
+- An actor has four behaviors. A fifth needs a higher `BEHAVIOR_SLOTS`.
 - Scripts can have 16 actors. No command checks for a 17th: `ACTOR_CREATE` already turns actor -1 before it gives the
   -1 back, so count them yourself.
 - `ACTOR_GET_SERIAL` works only on an actor made from an animal. On one from `ACTOR_CREATE` it crashes.

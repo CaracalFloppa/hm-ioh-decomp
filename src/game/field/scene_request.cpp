@@ -169,7 +169,7 @@ bool SceneRequest::begin(int scene_id, bool fade)
 }
 
 /* Begin, with the SubEvent card's page and title (read back after commit). */
-bool SceneRequest::submit(int scene_id, int page, int title, bool fade)
+bool SceneRequest::submit(SceneId scene_id, int page, int title, bool fade)
 {
     if (s_record.state != SCENE_STATE_READY) {
         return false;

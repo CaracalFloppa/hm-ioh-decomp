@@ -1729,12 +1729,12 @@ void Ground::break_object_hits_clear()
     }
 }
 
-void Ground::tool_op_run(int index, int operation, int value)
+void Ground::tool_op_run(int index, FieldToolOp operation, int value)
 {
     (this->*sFieldToolOps[operation])(index, value);
 }
 
-void Ground::tool_op_run_at_point(VecFx32 *point, int operation, int value)
+void Ground::tool_op_run_at_point(VecFx32 *point, FieldToolOp operation, int value)
 {
     (this->*sFieldToolOps[operation])(index_at_point(point), value);
 }
@@ -2575,7 +2575,7 @@ void Ground::debris_place(bool new_game)
         do {
             for (int group = 0; group < FORAGE_TYPE_COUNT; group++) {
                 bool placed = false;
-                int type = map_forage_type_crop_type(group);
+                CropType type = map_forage_type_crop_type(group);
 
                 /* The FORAGE_NIGHT_ kinds run on any night: the season's table untills a few cells
                  * and breaks some lumber on ordinary days. A storm only raises the counts. */
@@ -2620,7 +2620,7 @@ void Ground::debris_place(bool new_game)
                         tree_count = 0;
                     }
                 }
-                if (type != -1) {
+                if (type != CROP_NONE) {
                     if (!crop_type_is_2x2(type)) {
                         if (counts[group] > 0) {
                             for (i = 0; i < cell_count; i++) {
@@ -2678,7 +2678,7 @@ void Ground::debris_place(bool new_game)
 /* Build a new mine floor: how many finds are buried, how many rocks stand and how many ores and
  * gems they hold is rolled from the floor's number, then each goes to a random cell. Last, the
  * cell where the player arrives, with the ladder up beside it. */
-void Ground::mine_floor_build(int map_id)
+void Ground::mine_floor_build(MapId map_id)
 {
     int buried[MINE_FIND_BURY_COUNT];
     int ores[MINE_MINERAL_COUNT];
@@ -3421,7 +3421,7 @@ bool Ground::is_field_area()
     bool result = false;
     bool or_minee, or_mined, or_minec, or_mineb, or_minea, or_greenhouse_xl, or_greenhouse_small,
         ranch;
-    int map_id;
+    MapId map_id;
 
     if (map == 0)
         return result;

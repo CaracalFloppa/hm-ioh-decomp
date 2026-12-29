@@ -36,7 +36,7 @@ enum OnpuColor {
 
 /* OnpuNode: a musical note (ONPU). */
 struct OnpuNode : LoopingEffectNode {
-    OnpuNode(int color); /* an OnpuColor */
+    OnpuNode(OnpuColor color);
     virtual ~OnpuNode();
     static void *operator new(size_t size);
 };

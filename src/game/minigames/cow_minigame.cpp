@@ -173,7 +173,7 @@ void CowMinigame::post_update()
 }
 
 /* Shows a hidden icon of `pool` at (x, y). */
-void CowMinigame::show_icon(int pool, int x, int y)
+void CowMinigame::show_icon(CowPool pool, int x, int y)
 {
     ObjectPoolEntry &entry = Minigame::instance()->pool_list.pools[pool];
     entry.check();

@@ -46,7 +46,7 @@ void DebugAssertCtx::report(const char *file, int line, const char *func, const 
                             const char *fmt, ...)
 {
     va_list arguments;
-    int status;
+    DebugAssertAction status;
 
     if (is_ignored(file, line, func))
         return;
@@ -99,8 +99,8 @@ void DebugAssertCtx::ignore(const char *file, int line)
 }
 
 /* The base shows nothing. */
-int DebugAssertCtx::display(const char *file, int line, const char *func, const char *cond,
-                            const char *message)
+DebugAssertAction DebugAssertCtx::display(const char *file, int line, const char *func,
+                                          const char *cond, const char *message)
 {
     return DEBUG_ASSERT_HALT;
 }

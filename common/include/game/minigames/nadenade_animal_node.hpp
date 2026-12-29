@@ -46,7 +46,7 @@ struct NadenadeAnimalBody : NadenadeAnimalPart {
     void load(ModelNode *model, int animal_type); /* an intro and a loop for each */
     virtual void update();                        /* empty */
     virtual void post_update();                   /* the queued animation, or the loop */
-    void queue(int next);                         /* a NadenadeBodyAnim */
+    void queue(int next);                         /* a NadenadeBodyAnim, or -1 for none */
     void set_anim(int next);                      /* its intro if it has one */
     void play(int with_intro);
     int channel(int index, int with_intro);
@@ -82,7 +82,7 @@ struct NadenadeAnimalCheek : NadenadeAnimalPart {
     void load(ModelNode *model, int animal_type); /* slot 2 */
     virtual void update();
     virtual void post_update(); /* empty */
-    void set_state(int cheek);  /* a NadenadeCheek */
+    void set_state(NadenadeCheek cheek);
 
     s32 hold; /* fx32 */
 };
@@ -131,7 +131,7 @@ struct NadenadeAnimalNode : ObjectNode {
     virtual void render();                  /* the model's */
     static void *operator new(size_t size); /* a block of NADENADE_POOL_ANIMAL */
     int progress_stage(); /* hand_node.cpp: the first threshold the progress has not passed */
-    void set_pose(int next);
+    void set_pose(NadenadePose next);
     void load();
     void free_parts();
     void place_camera();
@@ -170,7 +170,7 @@ struct NadenadeAnimalNode : ObjectNode {
     int animal_type; /* an AnimalType (model_of gives its directory and tables) */
     int hotspot_x;   /* the head on the screen */
     int hotspot_y;
-    int pose;
+    NadenadePose pose;
     u16 turn; /* the model's turn per frame */
 };
 IOH_CHECK_OFFSET(NadenadeAnimalNode, model, 0x14);

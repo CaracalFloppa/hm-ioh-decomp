@@ -116,8 +116,8 @@ void SubFishing::show_fish(int fish_index)
     int length;
     int centimeters;
     int x;
-    int palette;
-    int row;
+    SubFontPalette palette;
+    SubFontRow row;
 
     glyph_cursor = 0;
     fish = fish_index;

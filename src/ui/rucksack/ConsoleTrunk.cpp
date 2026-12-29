@@ -20,7 +20,7 @@
 // --------------------
 
 /* Constructor (the owning console and `position`). */
-ConsoleTrunk::ConsoleTrunk(ConsoleBase *console, int position)
+ConsoleTrunk::ConsoleTrunk(ConsoleBase *console, ConsoleTrunkPosition position)
 {
     this->console = console;
     this->position = position;

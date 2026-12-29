@@ -38,7 +38,7 @@ extern const u32 animal_kind_actor_counts[ANIMAL_KINDS];
 /* What each animal type has. */
 extern const int animal_type_motion_cell_counts[ANIMAL_TYPE_COUNT]; /* the cells of its sprite */
 extern const int animal_type_effect_heights[ANIMAL_TYPE_COUNT];     /* how high its icon stands */
-extern const int animal_type_kinds[ANIMAL_TYPE_COUNT];              /* AnimalKind */
+extern const AnimalKind animal_type_kinds[ANIMAL_TYPE_COUNT];
 /* What animal_type_shadows gives a type (AnimalActorBase::shadow_load, shadow_place). */
 enum AnimalShadowType {
     ANIMAL_SHADOW_NONE,
@@ -46,7 +46,7 @@ enum AnimalShadowType {
     ANIMAL_SHADOW_CELL,   /* the cell effect "<type name>_shadow.xbb" */
 };
 
-extern const int animal_type_shadows[ANIMAL_TYPE_COUNT];       /* AnimalShadowType */
+extern const AnimalShadowType animal_type_shadows[ANIMAL_TYPE_COUNT];
 extern const int animal_type_shadow_kinds[ANIMAL_TYPE_COUNT];  /* the ActorShadow's size */
 extern const int animal_type_sound_streams[ANIMAL_TYPE_COUNT]; /* its happy call, 0 none */
 extern const int animal_type_cry_streams[ANIMAL_TYPE_COUNT];   /* its cry, 0 none */
@@ -94,22 +94,6 @@ struct IdlePoseChoice {
     u8 delay_level;
 };
 
-/* The pose modes AnimalPose::request takes (animal_pose_info's rows; animal_pose_sequences gives
- * each type's cell sequence for each, -1 for none). */
-enum AnimalPoseId {
-    ANIMAL_POSE_STAND,
-    ANIMAL_POSE_LIE_DOWN, /* from a standing pose into a lying one */
-    ANIMAL_POSE_LYING,    /* IDLE_LIE's, and a pregnant animal's rest (rest_pose_take) */
-    ANIMAL_POSE_GET_UP,   /* from a lying pose back up */
-    ANIMAL_POSE_WALK,     /* also the player's horse walk, a push */
-    ANIMAL_POSE_RUN,      /* also the player's horse run */
-    ANIMAL_POSE_EAT,      /* at the food (AnimalIdleBehavior::walk_to_food); the dog's: it barks */
-    /* the night idle choice; the Zzz effect goes with it (AnimalPose::is_sleeping) */
-    ANIMAL_POSE_SLEEP,
-    ANIMAL_POSE_ATTACK, /* the dogs' only: DogActorBase::attack_target */
-    ANIMAL_POSE_COUNT
-};
-
 /* AnimalActor::walk_step's result (the player's push and ride). */
 #define WALK_STEP_NONE 0 /* not admitted to the follow registry */
 /* admitted, no step taken (a pregnant animal, no length, a blocked probe) */
@@ -120,7 +104,7 @@ extern const AnimalPoseInfo animal_pose_info[ANIMAL_POSE_COUNT];
 /* Each animal type's cell sequence for each pose, -1 = the type has none. */
 extern const s32 animal_pose_sequences[ANIMAL_TYPE_COUNT][ANIMAL_POSE_COUNT];
 /* The pose mode of each idle choice. */
-extern const s32 animal_idle_pose_modes[IDLE_CHOICES];
+extern const AnimalPoseId animal_idle_pose_modes[IDLE_CHOICES];
 /* The idle choices' weights by animal type, night (before 6:00 or from 21:00) and sickness. */
 #define IDLE_POSE_TIMES 2  /* day, night */
 #define IDLE_POSE_HEALTH 2 /* well, sick */
@@ -157,7 +141,7 @@ struct AnimalActor : AnimalActorBase {
     virtual bool hit(int charged, bool by_tool);
     virtual bool can_be_pushed();
     virtual bool is_not_held();
-    virtual int walk_step(const VecFx32 *step, int new_pose);
+    virtual int walk_step(const VecFx32 *step, AnimalPoseId new_pose);
     virtual void let_go(bool canceled);
     bool wild_dog_target_add();    /* join the wild dog's targets */
     void wild_dog_target_remove(); /* leave it */

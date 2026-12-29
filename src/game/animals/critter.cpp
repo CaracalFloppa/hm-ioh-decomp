@@ -124,7 +124,8 @@ bool ButterflyBehavior::target_behind()
 Cicada::Cicada(int x, int z) : AnimalActorBase(ANIMAL_CICADA, x, z), behavior(this)
 {
     Map3d *map;
-    int map_id, lift;
+    MapId map_id;
+    int lift;
 
     selector.assign(BEHAVIOR_IDLE, &behavior);
     selector.select(BEHAVIOR_IDLE, 0);

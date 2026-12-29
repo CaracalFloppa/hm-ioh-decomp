@@ -521,7 +521,7 @@ void test_running()
 void test_stack()
 {
     // 100 entries: a push onto a full stack is dropped; a pop of an empty one keeps depth 0.
-    ScriptStack st;
+    FixedStack<int, 100> st;
     for (int i = 0; i < 101; i++)
         st.push(i);
     CHECK(st.depth == 100 && st.top() == 99);

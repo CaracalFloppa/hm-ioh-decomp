@@ -5,9 +5,11 @@
 #ifndef IOH_MESSAGEMANAGER_HPP
 #define IOH_MESSAGEMANAGER_HPP
 
+#include "common/message_ids.hpp"
 #include "common/singleton.h"
 #include "common/types.h"
 
+#include "system/text/Msg.hpp"
 #include "system/text/sjis.hpp"
 
 /* The callers' buffers for a number's decimal text (itoa, then create_text or slot_set): a 32-bit
@@ -29,10 +31,10 @@ struct MessageManager : Singleton<MessageManager> {
 
     void reload_language();
     static void release_texts();
-    Msg *create_msg(int bank, int id, int x, int y, int mode, u8 color, bool sprites);
-    Msg *create_text(const char *text, int x, int y, int mode, u8 color, bool sprites);
+    Msg *create_msg(int bank, int id, int x, int y, MsgMode mode, u8 color, bool sprites);
+    Msg *create_text(const char *text, int x, int y, MsgMode mode, u8 color, bool sprites);
     void copy_text(int bank, int id, char *text, int unused);
-    char *diary_text_load(int bank, int id);
+    char *diary_text_load(MessageBank bank, int id);
     void slot_set(u8 slot, const char *text);
     char *slot_get(int slot);
     void slot_set_int(int slot, int value);

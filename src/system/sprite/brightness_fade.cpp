@@ -139,9 +139,9 @@ bool brightness_fade_active(int screen)
     return fade_active[screen] != 0;
 }
 
-void brightness_fade_stop(int screen)
+void brightness_fade_stop(FadeScreen screen)
 {
-    if (screen != 0)
+    if (screen != FADE_SCREEN_SUB)
         GX_SetMasterBrightness(0);
     else
         GXS_SetMasterBrightness(0);
@@ -150,7 +150,7 @@ void brightness_fade_stop(int screen)
 
 /* One step of the current screen's fade toward its end (a FadeStepDirection). It then waits here
  * for the V-blank and writes the brightness, so the frame's update stops until then. */
-void brightness_fade_step(int direction)
+void brightness_fade_step(FadeStepDirection direction)
 {
     int screen = fade_current_screen;
 

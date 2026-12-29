@@ -3,6 +3,7 @@
 #ifndef IOH_DIARY_H
 #define IOH_DIARY_H
 
+#include "common/message_ids.hpp"
 #include "common/object_manager.hpp"
 #include "common/types.h"
 
@@ -101,7 +102,7 @@ struct DiaryScreen : ObjectNode {
     SubDiary *sub_diary_get();
     /* The slot record's own check and its sub-diary summary's (TitleMain calls it too). */
     static bool slot_record_check(SaveSlotRecord *record);
-    static void message_show(MsgTalk *text_box, int id); /* a DiaryMessageId, typed out */
+    static void message_show(MsgTalk *text_box, DiaryMessageId id); /* typed out */
     static void question_show(MsgTalk *text_box); /* the opening question: Save, Load or Go back */
     /* Load slot `slot`; 0 when it does not read, else the slot is recorded in the game state. */
     static bool slot_load_request(int slot);

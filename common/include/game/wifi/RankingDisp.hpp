@@ -202,7 +202,7 @@ struct RankingDisp : ObjectNode {
     s32 frame;                           /* render frame counter */
     s32 state;                           /* RankingState */
     s32 done;                            /* 1 when the page finished (RANKING_STATE_LEAVE) */
-    s32 detail_mode;                     /* RankingDetailMode */
+    RankingDetailMode detail_mode;
     s32 tab_pressed_frames[RANKING_COLUMN_COUNT]; /* frames left of the tabs' pressed looks */
     s32 unk_0F4[6];                               /* no code touches it */
     /* frames left of the arrows' pressed looks (RANKING_ARROW_PRESSED_FRAMES) */
@@ -221,12 +221,12 @@ struct RankingDisp : ObjectNode {
     s32 record_count; /* records the window moves over: RANK_GRID_PLACES or RECORDS_STAT_COUNT */
     s32 unk_16C[10];  /* no code touches it */
     s32 icon_sequences[RANKING_LIST_ROWS]; /* per-row icon frame, -1 = hidden */
-    s32 message_record; /* the record whose description the message window shows, -1 none */
-    s32 active;         /* page active flag: 0 = inactive (update returns) */
-    s32 delay;          /* frame delay of the current step */
-    s32 scroll_dir;     /* RANKING_TOUCH_UP_ARROW / _DOWN_ARROW, _NONE */
-    s32 scroll_repeat;  /* arrow auto-repeat timer (RANKING_SCROLL_REPEAT_FRAMES) */
-    s32 rows_left;      /* rows this window still has to build */
+    s32 message_record;      /* the record whose description the message window shows, -1 none */
+    s32 active;              /* page active flag: 0 = inactive (update returns) */
+    s32 delay;               /* frame delay of the current step */
+    RankingTouch scroll_dir; /* RANKING_TOUCH_UP_ARROW / _DOWN_ARROW, _NONE */
+    s32 scroll_repeat;       /* arrow auto-repeat timer (RANKING_SCROLL_REPEAT_FRAMES) */
+    s32 rows_left;           /* rows this window still has to build */
 };
 
 IOH_CHECK_OFFSET(RankingQualityCell, quality_rank, 0x00);

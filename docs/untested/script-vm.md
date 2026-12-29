@@ -24,7 +24,7 @@ No session enters `FixedList<FieldObject*, 50>::operator[]`, `FixedList<FieldObj
 | `ScriptVm::parse` | a condition reversed |
 | `ScriptJumpEntry* lower_bound<ScriptJumpEntry*, int, ScriptJumpKeyLess>` | a number one higher |
 
-No session enters `ScriptVm::close` or the destructors of `ScriptStack` and `ScriptVm`.
+No session enters `ScriptVm::close` or the destructors of `FixedStack<int, 100>` and `ScriptVm`.
 
 ## `src/game/script/DSFarmScriptPlayer.cpp`
 

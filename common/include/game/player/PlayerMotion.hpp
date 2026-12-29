@@ -9,6 +9,7 @@
 #include "game/animals/actor_shadow.hpp"
 #include "game/field/ground.hpp"
 
+#include "game/player/motion.hpp"
 #include "system/filesystem/File.hpp"
 
 struct XbbTable;
@@ -66,8 +67,8 @@ struct PlayerMotion {
     void cells_layer_update(int over_horse);
     void cells_place(VecFx32 *pos);
     void load_step();
-    int set_motion(int motion);
-    int set_cell(int animation, int sequence);
+    MotionResult set_motion(int motion);
+    MotionResult set_cell(int animation, int sequence);
     int cell_sequence_set(int sequence);
     void release_base_motion();
     void release_motion();
@@ -88,9 +89,9 @@ struct PlayerMotion {
     void cells_anims_load(XbbTable *table);
     void cells_palette_load(XbbTable *table, int palette);
     void cells_animation_create();
-    void *cell_data(XbbTable *table, int index, int file);
-    int cell_data_size(XbbTable *table, int index, int file);
-    int cell_file_index(XbbTable *unused, int index, int file);
+    void *cell_data(XbbTable *table, int index, MotionCellFile file);
+    int cell_data_size(XbbTable *table, int index, MotionCellFile file);
+    int cell_file_index(XbbTable *unused, int index, MotionCellFile file);
     void active_cell_pause(bool paused);
 
     File base_motion_file;
@@ -108,8 +109,8 @@ struct PlayerMotion {
     s32 motion;    /* the loaded one besides the base motion, 0 for none */
     s32 cell_base; /* the index of its first cell in cells[] */
     s32 cell_count;
-    s32 anim;          /* the PlayerAnim on the screen */
-    s32 load_state;    /* a MotionLoadStep */
+    s32 anim; /* the PlayerAnim on the screen */
+    MotionLoadStep load_state;
     u8 unk_208[8];     /* no code touches these bytes */
     OSTick load_ticks; /* how long the last build_cells took */
 };

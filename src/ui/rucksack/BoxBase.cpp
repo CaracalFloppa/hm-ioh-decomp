@@ -27,7 +27,7 @@ static const ConsoleReturnButtonDesc sBoxReturnButton = {12, CONSOLE_TOUCH_KEY_R
 // --------------------
 
 /* `with_return` adds the return button. */
-BoxBase::BoxBase(FieldScene *scene, int kind, int with_return) : ConsoleBase(scene, kind)
+BoxBase::BoxBase(FieldScene *scene, ConsoleKind kind, int with_return) : ConsoleBase(scene, kind)
 {
     gfx_table = 0;
     gfx = 0;
@@ -54,11 +54,11 @@ bool BoxBase::update()
 }
 
 /* Show choice message `message` (from message bank `bank`); the console waits for it. */
-void BoxBase::question_show(int message, int bank)
+void BoxBase::question_show(int message, MessageBank bank)
 {
     input_enabled_set(0);
     MsgTalk *text_box = text_box_get();
-    text_box->show_message_choices(bank, message, 0, MSG_BANK_CHOICES, MSG_CHOICE_YES,
+    text_box->show_message_choices(bank, message, MSG_MODE_TYPED, MSG_BANK_CHOICES, MSG_CHOICE_YES,
                                    MSG_CHOICE_NO, -1, -1);
     ready_set(0);
 }

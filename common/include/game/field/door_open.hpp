@@ -2,6 +2,9 @@
 #ifndef IOH_DOOR_OPEN_HPP
 #define IOH_DOOR_OPEN_HPP
 
+#include "common/map_ids.hpp"
+#include "common/npc_ids.hpp"
+
 /* The island's doors, as SCRIPT_CMD_DOOR_IS_OPEN names them. The NONE ones lead nowhere the game
  * checks; no script asks for them, nor for the mine's. */
 enum MapDoor {
@@ -52,10 +55,10 @@ enum MapDoor {
 #define DOORS_LOCK_HOUR 23
 
 bool is_door_open(int door);
-int door_map(int door);
-bool map_closed_for_festival(int map);
-bool map_closed_by_schedule(int map);
-bool inhabitant_scheduled_in(int inhabitant, int map);
-bool is_starry_night_host_map(int map);
+MapId door_map(int door);
+bool map_closed_for_festival(MapId map);
+bool map_closed_by_schedule(MapId map);
+bool inhabitant_scheduled_in(NpcId inhabitant, MapId map);
+bool is_starry_night_host_map(MapId map);
 
 #endif

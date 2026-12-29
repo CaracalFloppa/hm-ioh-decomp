@@ -30,11 +30,11 @@ enum ShopArrowState {
  * hands it to ShopMain::arrow_press. */
 struct ShopArrowWidget : MenuWidget {
     ShopArrowWidget(const char *tiles_path, const char *palette_path, const char *cells_path,
-                    const char *anims_path, ShopMain *owner, int kind, int x, int y, s16 touch_dx,
-                    s16 touch_dy, s16 touch_width, s16 touch_height, u8 z);
+                    const char *anims_path, ShopMain *owner, ShopArrowKind kind, int x, int y,
+                    s16 touch_dx, s16 touch_dy, s16 touch_width, s16 touch_height, u8 z);
     ShopArrowWidget(void *tiles, void *palette, void *cells, void *anims, const char *tiles_name,
                     const char *palette_name, const char *cells_name, const char *anims_name,
-                    ShopMain *owner, int kind, int x, int y, s16 touch_dx, s16 touch_dy,
+                    ShopMain *owner, ShopArrowKind kind, int x, int y, s16 touch_dx, s16 touch_dy,
                     s16 touch_width, s16 touch_height, u8 z);
     virtual ~ShopArrowWidget();
     virtual bool update(); /* draw the cell unless hidden */
@@ -47,13 +47,13 @@ struct ShopArrowWidget : MenuWidget {
     void visible_set(int visible); /* SHOP_ARROW_HIDDEN */
     void enabled_set(int enabled); /* SHOP_ARROW_DISABLED */
     void pressed_set(int pressed);
-    int kind_get();
+    ShopArrowKind kind_get();
     bool is_visible();
-    void sequence_set(int kind, int pressed); /* the kind's animation, plain or pressed */
+    void sequence_set(ShopArrowKind kind, int pressed); /* the kind's animation, plain or pressed */
 
     ShopMain *owner;
     Cell *cell;
-    s32 kind;          /* a ShopArrowKind */
+    ShopArrowKind kind;
     u32 unk_1C;        /* no code touches it */
     u8 widget_flags;   /* ShopArrowState bits */
     bool keep_buffers; /* Cell::release's keep_buffers: 0 from files, 1 from data in memory */

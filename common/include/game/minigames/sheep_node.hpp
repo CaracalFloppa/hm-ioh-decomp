@@ -82,7 +82,7 @@ enum SheepShearStage {
 int sheep_run_speed(int sheared); /* the run speed */
 int sheep_run_frame_step(int sheared);
 int sheep_fanim_frame(int sheared);
-int sheep_shear_stage(unsigned int sheared); /* a SheepShearStage */
+SheepShearStage sheep_shear_stage(unsigned int sheared);
 void sheep_ring_points_init(void);
 void sheep_ring_points_pick(VecFx32 *start, VecFx32 *target);
 int sheep_progress_limit(void); /* SHEEP_PROGRESS_LIMIT */

@@ -26,6 +26,7 @@ class GroundObject : public FieldObject
     bool set_done();
     bool regrows();
     void regrow_sprites_create();
+    /* `type` is a CropType. */
     void crop_sprites_create(int type, int stage);
     void fruit_sprite_create(int type, int stage);
     void break_object_sprite_create(int type);

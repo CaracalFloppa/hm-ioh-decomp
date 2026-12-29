@@ -93,7 +93,7 @@ int fish_bite_delay_base(void)
 
 /* Catch something: pick what can bite here now, and roll its length and grades. False when
  * nothing can. `reel_polls` is how long the player took to reel it in. */
-bool fish_catch_roll(int map_type, int season, int reel_polls, int rarity_roll, FishingLine *out)
+bool fish_catch_roll(MapId map_type, int season, int reel_polls, int rarity_roll, FishingLine *out)
 {
     int matches[FISH_SPECIES_COUNT];
     int i;
@@ -167,7 +167,7 @@ static const Clock squid_until = {4, 0};
 
 /* Whether a species can bite here now, for this rarity roll. The king fish (FISH_SPECIES_KING_FIRST
  * on), all but the Huchen, have conditions of their own. */
-bool fish_can_bite(int map_type, int season, int rarity_roll, int fish)
+bool fish_can_bite(MapId map_type, int season, int rarity_roll, int fish)
 {
     bool catchable;
 

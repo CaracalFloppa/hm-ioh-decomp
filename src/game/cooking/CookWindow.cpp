@@ -331,7 +331,7 @@ bool CookWindow::dish_result_apply()
 bool CookWindow::offer_overwrite()
 {
     text_box->finish();
-    text_box->show_message_choices(MSG_BANK_FIELD, MSG_FIELD_COOK_OVERWRITE_PROMPT, 0,
+    text_box->show_message_choices(MSG_BANK_FIELD, MSG_FIELD_COOK_OVERWRITE_PROMPT, MSG_MODE_TYPED,
                                    MSG_BANK_CHOICES, MSG_CHOICE_YES, MSG_CHOICE_NO, -1, -1);
     step = &CookWindow::overwrite_choice;
     return false;
@@ -471,7 +471,7 @@ int CookWindow::name_x(const char *name)
 }
 
 /* Show message `message` of MSG_BANK_FIELD in the text box. */
-void CookWindow::message_show(MsgTalk *box, int message)
+void CookWindow::message_show(MsgTalk *box, FieldMessageId message)
 {
     box->show_message_typed_fast(MSG_BANK_FIELD, message);
 }

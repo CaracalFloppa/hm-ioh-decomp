@@ -371,9 +371,9 @@ u8 ShisanBuildCard::card_y(int kind)
 }
 
 /* The extension panel's ExtensionPage of card `kind`. */
-int ShisanBuildCard::extension_page(int kind)
+ExtensionPage ShisanBuildCard::extension_page(int kind)
 {
-    int result = EXTENSION_PAGE_COOP;
+    ExtensionPage result = EXTENSION_PAGE_COOP;
 
     switch (kind) {
     case SHISAN_BUILD_HOUSE:

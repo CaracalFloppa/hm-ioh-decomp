@@ -129,7 +129,7 @@ static const s32 ui_layer_z_table[SCENE_UI_LAYER_COUNT] = {
 };
 
 /* The z depth of UI layer `layer`; the minigames' cell and sprite handles sit at it. */
-s32 MinigameScene::ui_layer_z(int layer)
+s32 MinigameScene::ui_layer_z(SceneUiLayer layer)
 {
     return ui_layer_z_table[layer];
 }

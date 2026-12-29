@@ -5,6 +5,7 @@
 
 #include "common/types.h"
 
+#include "game/development/SubExtension.hpp"
 #include "ui/menu_widget.hpp"
 
 struct Cell;
@@ -56,7 +57,7 @@ struct ShisanBuildCard : MenuWidget {
     void cursor_clear();
     static u8 card_x(int kind);
     static u8 card_y(int kind);
-    static int extension_page(int kind); /* the extension panel's page */
+    static ExtensionPage extension_page(int kind); /* the extension panel's page */
 
     bool built;         /* the card shows its figure */
     u8 kind;            /* ShisanBuildKind */

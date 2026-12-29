@@ -3,12 +3,15 @@
 #ifndef IOH_PLAYER_H
 #define IOH_PLAYER_H
 
+#include "common/event_ids.hpp"
+#include "common/item_ids.hpp"
 #include "common/types.h"
 
 #include "game/animals/actor_shadow.hpp"
 #include "game/calendar/game_clock.hpp"
 #include "game/field/field_object.hpp"
 #include "game/items/item_stack.hpp"
+#include "game/mines/mine_tables.hpp"
 #include "game/player/player_tool_swing.hpp"
 #include "game/player/PlayerMotion.hpp"
 
@@ -323,24 +326,24 @@ struct Player : FieldObject, PlayerMotion {
     virtual void set_facing_direction(int dir);
 
     bool action_ring_queue_command(int command, int ring_wait_frames, int pause_frames,
-                                   int message_bank, int message_id, int event);
+                                   int message_bank, int message_id, EventId event);
     void action_ring_clear();
     void action_ring_push(struct PlayerActionRingEntry *entry);
     bool action_ring_pop(struct PlayerActionRingEntry *entry);
-    int action_ring_entry_init(PlayerActionRingEntry *entry, int command);
+    int action_ring_entry_init(PlayerActionRingEntry *entry, PlayerAction command);
     bool action_ring_command_execute(struct PlayerActionRingEntry *ring_entry);
     void throw_point_set(int x, int z);
     void held_item_toss_update();
     bool throw_target_point_get(VecFx32 *hit_pos);
     bool action_cancel(int command);
     bool charge_release(int command);
-    void tool_use_start(int action);
+    void tool_use_start(PlayerAction action);
     void pending_use_start(int action);
     void action_ring_drain_execute();
     bool early_release_use();
     int action_animation_select(int action);
     int action_command_motion(int action);
-    int item_motion(unsigned int item);
+    PlayerMotionFile item_motion(unsigned int item);
     bool is_tool_charging();
     bool is_tool_raising();
     bool anim_state_allows_update();
@@ -409,7 +412,7 @@ struct Player : FieldObject, PlayerMotion {
     void crop_plant_from_toolbar(VecFx32 *point);
     void target_marks_update(bool preview);
     void target_marks_hide();
-    bool mine_find_dug_up_at(VecFx32 *point, int find);
+    bool mine_find_dug_up_at(VecFx32 *point, MineFind find);
     bool pitfall_at(VecFx32 *point);
     void mine_floor_events_update();
     void script_event_under_update();
@@ -421,8 +424,8 @@ struct Player : FieldObject, PlayerMotion {
     void stamina_gauge_reset();
     void fullness_gauge_reset();
     void action_stamina_cost(int action);
-    int stamina_gauge_step_down();
-    int fullness_gauge_step_down();
+    PlayerAction stamina_gauge_step_down();
+    PlayerAction fullness_gauge_step_down();
     void gauges_update();
     void night_stamina_drain_update();
     void fullness_drain_update();
@@ -461,7 +464,7 @@ struct Player : FieldObject, PlayerMotion {
     void kappa_pendant_fullness_max_apply();
     void witch_princess_pendant_max_apply();
     void accessory_regen_tick();
-    int toolbar_item_count(int id);
+    int toolbar_item_count(ItemId id);
     void pedometer_step_increment();
     bool stack_is_coin(ItemStack *stack);
     bool position_in_rice_field(VecFx32 *point);
@@ -478,7 +481,7 @@ struct Player : FieldObject, PlayerMotion {
     void held_item_stow();
     bool is_point_blocked(VecFx32 *from, VecFx32 *point);
     bool tool_is_empty_watering_can();
-    s32 &requested_gait();
+    PlayerAction &requested_gait();
     void footstep_timer_update();
     void toolbar_slot_put_back(ItemStack *stack, u8 slot);
     bool ground_blocks_landing(VecFx32 *point);
@@ -494,12 +497,12 @@ struct Player : FieldObject, PlayerMotion {
     PlayerToolSwing tool_swing;
     s8 prev_facing_direction;
 
-    s32 gait_current;      /* ACTION_IDLE, ACTION_WALK, ACTION_RUN or ACTION_WALK_BLOCKED */
-    s32 gait_requested;    /* this frame's */
-    s32 move_step;         /* world units a frame */
-    s8 moving;             /* walking this frame */
-    s8 facing_quarter;     /* a FacingQuarter */
-    s8 action_in_progress; /* from a command's start until the ring is empty: no walking */
+    PlayerAction gait_current;   /* ACTION_IDLE, ACTION_WALK, ACTION_RUN or ACTION_WALK_BLOCKED */
+    PlayerAction gait_requested; /* this frame's */
+    s32 move_step;               /* world units a frame */
+    s8 moving;                   /* walking this frame */
+    s8 facing_quarter;           /* a FacingQuarter */
+    s8 action_in_progress;       /* from a command's start until the ring is empty: no walking */
     s8 sleep_started;
     bool collapsing; /* a gauge is empty; the player falls as soon as the ring gets there */
     s8 early_release_pending; /* the button was let go while the tool was being raised */
@@ -532,8 +535,8 @@ struct Player : FieldObject, PlayerMotion {
     u8 cell_pause_frames;     /* frames the animation stands still */
     s32 pending_message_bank; /* ACTION_MESSAGE's message, -1 for none */
     s32 pending_message_id;
-    s32 pending_event;    /* ACTION_EVENT's event, -1 for none */
-    s32 cell_pause_phase; /* a CellPausePhase */
+    s32 pending_event; /* ACTION_EVENT's event, -1 for none */
+    CellPausePhase cell_pause_phase;
 
     u8 footstep_timer;     /* frames since the last step's sound */
     u8 unk_565;            /* cleared, never read */

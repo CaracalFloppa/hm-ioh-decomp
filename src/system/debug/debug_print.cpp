@@ -53,8 +53,8 @@ void debug_print_at(int screen, int x, int y, const char *fmt, ...)
 /* The assert screen. Shows the base display, then loops on the sub screen's debug print: R toggles
  * "ignore", holding B + X + Y leaves. (The screen's own line says X ignores the error; the toggle
  * is R.) Nothing in the game calls report, and the prints are empty, so the screen never shows. */
-int DebugAssertDisplayCtx::display(const char *file, int line, const char *func, const char *cond,
-                                   const char *msg)
+DebugAssertAction DebugAssertDisplayCtx::display(const char *file, int line, const char *func,
+                                                 const char *cond, const char *msg)
 {
     int saved_planes;
     bool ignore;

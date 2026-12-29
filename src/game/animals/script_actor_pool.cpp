@@ -33,7 +33,7 @@ int ScriptActorPool::create_idle_actor(int type, int x, int z)
 
 int ScriptActorPool::adopt(AnimalActorBase *actor)
 {
-    const ScriptActorSlots &taken = slots;
+    const FixedList<ActorSlot, SCRIPT_ACTORS> &taken = slots;
     const Predicate<ActorSlot> &present = SlotPresent();
     if ((u32)count_if(taken.begin(), taken.end(), present) < slots.size()) {
         int i = 0;
@@ -231,7 +231,7 @@ template <class T> T *ActorMaker<T>::make(int type, int x, int z) const
 
 template <class T> int ScriptActorPool::create(ActorMaker<T> maker, int type, int x, int z)
 {
-    const ScriptActorSlots &taken = slots;
+    const FixedList<ActorSlot, SCRIPT_ACTORS> &taken = slots;
     const Predicate<ActorSlot> &present = SlotPresent();
     if ((u32)count_if(taken.begin(), taken.end(), present) < slots.size()) {
         int i = 0;

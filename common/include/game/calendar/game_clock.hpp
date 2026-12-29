@@ -102,8 +102,8 @@ IOH_CHECK_SIZE(GameDate, 0x08);
 
 void game_clock_tick(void); /* once a frame */
 void game_clock_set(const Clock *src);
-Clock *game_clock_get(void);    /* &GameState::instance()->clock */
-int game_clock_day_phase(void); /* a DayPhase */
+Clock *game_clock_get(void); /* &GameState::instance()->clock */
+DayPhase game_clock_day_phase(void);
 
 /* Nonzero stops game_clock_tick (scripts, the title, the diary). */
 extern u8 game_clock_paused;

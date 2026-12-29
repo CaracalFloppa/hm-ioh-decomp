@@ -41,10 +41,10 @@ struct NpcWalkBehavior {
     void idle_pose();                  /* put the owner back in its idle pose */
 
     Inhabitant *owner; /* the inhabitant the behavior moves */
-    s32 kind;          /* an NpcWalkKind */
-    s8 step_facing;    /* the step direction: a straight Facing (Inhabitant::step_vector) */
-    s8 pace;           /* an NpcPace: speed()'s step */
-    s32 target_x;      /* the target point the step walks to */
+    NpcWalkKind kind;
+    s8 step_facing; /* the step direction: a straight Facing (Inhabitant::step_vector) */
+    s8 pace;        /* an NpcPace: speed()'s step */
+    s32 target_x;   /* the target point the step walks to */
     s32 target_y;
     s32 target_z;
 };

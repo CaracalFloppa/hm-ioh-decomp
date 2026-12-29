@@ -513,7 +513,7 @@ bool WifiGame::update()
     }
     case WIFI_PAGE_SAVING: {
         /* The save: SaveJobResult. */
-        int result = save_job_update();
+        SaveJobResult result = save_job_update();
 
         if (result != SAVE_JOB_RESULT_RUNNING) {
             shown_parts = 0;
@@ -870,7 +870,7 @@ bool WifiGame::update()
         page = WIFI_PAGE_LOBBY_WAIT;
         break;
     case WIFI_PAGE_LOBBY_WAIT: {
-        int result = chat_lobby->result_get();
+        ChatLobbyResult result = chat_lobby->result_get();
 
         if (result == CHAT_LOBBY_RUNNING)
             break;
@@ -1185,7 +1185,7 @@ bool WifiGame::update()
         break;
     case WIFI_PAGE_ROSTER_SAVING: {
         /* The save: SaveJobResult. */
-        int result = save_job_wifi_update();
+        SaveJobResult result = save_job_wifi_update();
 
         if (result != SAVE_JOB_RESULT_RUNNING) {
             shown_parts = 0;
@@ -1910,7 +1910,7 @@ void WifiGame::records_page_update()
         }
         break;
     case WIFI_RECORDS_SUBMIT_SCORE_WAIT: {
-        int state = wifi_state_get();
+        WifiState state = wifi_state_get();
 
         if (state != WIFI_STATE_RANK_PUT_WAIT) {
             if (state == WIFI_STATE_RANK_IDLE) {
@@ -1988,7 +1988,7 @@ void WifiGame::records_page_update()
         }
         break;
     case WIFI_RECORDS_WEEKLY_ROWS_WAIT: {
-        int state = wifi_state_get();
+        WifiState state = wifi_state_get();
 
         if (state != WIFI_STATE_RANK_GET_WAIT) {
             if (state == WIFI_STATE_RANK_GET_DONE) {
@@ -2049,7 +2049,7 @@ void WifiGame::records_page_update()
         }
         break;
     case WIFI_RECORDS_WEEKLY_PLACES_WAIT: {
-        int state = wifi_state_get();
+        WifiState state = wifi_state_get();
 
         if (state != WIFI_STATE_RANK_GET_WAIT) {
             if (state == WIFI_STATE_RANK_GET_DONE) {
@@ -2109,7 +2109,7 @@ void WifiGame::records_page_update()
         }
         break;
     case WIFI_RECORDS_REGULAR_ROWS_WAIT: {
-        int state = wifi_state_get();
+        WifiState state = wifi_state_get();
 
         if (state != WIFI_STATE_RANK_GET_WAIT) {
             if (state == WIFI_STATE_RANK_GET_DONE) {
@@ -2165,7 +2165,7 @@ void WifiGame::records_page_update()
         }
         break;
     case WIFI_RECORDS_REGULAR_PLACES_WAIT: {
-        int state = wifi_state_get();
+        WifiState state = wifi_state_get();
 
         if (state != WIFI_STATE_RANK_GET_WAIT) {
             if (state == WIFI_STATE_RANK_GET_DONE) {
@@ -2726,7 +2726,7 @@ void WifiGame::connect_page_update()
         break;
     case WIFI_CONNECT_LOGIN_WAIT:
     case WIFI_CONNECT_LOGIN_NEW_WAIT: {
-        int state;
+        WifiState state;
 
         if (wifi_state_get() == WIFI_STATE_LOGGED_IN) {
             window_text_clear();
@@ -2902,7 +2902,7 @@ void WifiGame::error_reset()
 }
 
 /* The connection error's message with OK, then the state the Wi-Fi system goes on in. */
-int WifiGame::error_update()
+WifiErrorState WifiGame::error_update()
 {
     switch (error_state) {
     case WIFI_ERROR_SHOW:
@@ -2948,7 +2948,7 @@ int WifiGame::error_update()
     return error_state;
 }
 
-void WifiGame::friendcode_result_set(int result)
+void WifiGame::friendcode_result_set(WifiFriendcodeResult result)
 {
     friendcode_result = result;
 }
@@ -3086,7 +3086,7 @@ int WifiGame::touch_hit(const short *rects, int start, int end)
 }
 
 /* The touch phase of key, WIFI_TOUCH_NONE when another key is touched. */
-int WifiGame::touch_phase_get(int key)
+WifiTouchPhase WifiGame::touch_phase_get(int key)
 {
     if (touch_key == key)
         return touch_phase;
@@ -3104,7 +3104,7 @@ void WifiGame::return_button_visible_set(bool visible)
 /* True once key is released on it; return_pressed is set while it is held. */
 bool WifiGame::touch_released(int key)
 {
-    int state;
+    WifiTouchPhase state;
 
     state = touch_phase_get(key);
     if (state == WIFI_TOUCH_HELD) {
@@ -3173,7 +3173,7 @@ int WifiGame::text_slot_take()
 }
 
 /* A message of the bank in the window. */
-int WifiGame::message_create(int bank, int id, int x, short y, u8 z, u8 color)
+int WifiGame::message_create(MessageBank bank, int id, int x, short y, u8 z, u8 color)
 {
     char *text = new ("WifiGame.cpp(5886)") char[WIFI_MESSAGE_SIZE];
     int block_count;
@@ -3365,7 +3365,7 @@ void WifiGame::records_collect()
 
 /* The Wonderfuls fitted to the tools on the container's first `pages` pages (the toolbar's four
  * slots, else twelve a page). */
-int WifiGame::container_wonderful_points(int container, int pages)
+int WifiGame::container_wonderful_points(ContainerKind container, int pages)
 {
     ItemStack *stack;
     int sum = 0;

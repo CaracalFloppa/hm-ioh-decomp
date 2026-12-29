@@ -66,107 +66,107 @@
 // --------------------
 
 /* The marriage candidates, by STAT_PLAYER_IS_GIRL: clear, set. */
-static const int candidate_ids_boy[MARRIAGE_CANDIDATE_COUNT] = {NPC_CHELSEA, NPC_JULIA, NPC_NATALIE,
-                                                                NPC_LANNA, NPC_SABRINA};
-static const int candidate_ids_girl[MARRIAGE_CANDIDATE_COUNT] = {NPC_MARK, NPC_VAUGHN, NPC_ELLIOT,
-                                                                 NPC_DENNY, NPC_PIERRE};
+static const NpcId candidate_ids_boy[MARRIAGE_CANDIDATE_COUNT] = {
+    NPC_CHELSEA, NPC_JULIA, NPC_NATALIE, NPC_LANNA, NPC_SABRINA};
+static const NpcId candidate_ids_girl[MARRIAGE_CANDIDATE_COUNT] = {NPC_MARK, NPC_VAUGHN, NPC_ELLIOT,
+                                                                   NPC_DENNY, NPC_PIERRE};
 /* The morning scenes appear_process queues per resident (row id - 1) instead of the arrival, the
  * departure and the return, -1 for none. */
-static const int npc_arrival_event_ids[RESIDENT_COUNT] = {
+static const EventId npc_arrival_event_ids[RESIDENT_COUNT] = {
     /* NPC_MARK */ EVENT_A_KINDRED_SPIRIT_MARK,
     /* NPC_CHELSEA */ EVENT_A_KINDRED_SPIRIT_CHELSEA,
     /* NPC_VAUGHN */ EVENT_THE_ANIMAL_TRADER_OF_FEW_WORDS,
-    /* NPC_ELLIOT */ -1,
+    /* NPC_ELLIOT */ EVENT_NONE,
     /* NPC_DENNY */ EVENT_THE_WANDERING_FISHERMAN,
-    /* NPC_SHEA */ -1,
+    /* NPC_SHEA */ EVENT_NONE,
     /* NPC_PIERRE */ EVENT_THE_LEGENDARY_GOURMET_FAMILY,
     /* NPC_JULIA */ EVENT_NEW_NEIGHBORS,
-    /* NPC_NATALIE */ -1,
+    /* NPC_NATALIE */ EVENT_NONE,
     /* NPC_LANNA */ EVENT_A_POP_STAR_MAKES_HER_ENTRANCE,
     /* NPC_SABRINA */ EVENT_THE_MINING_MAGNATE_APPEARS,
     /* NPC_WITCH_PRINCESS */ EVENT_SOMEONE_WITCHY_THIS_WAY_COMES,
-    /* NPC_CHILD_A */ -1,
-    /* NPC_CHILD_B */ -1,
+    /* NPC_CHILD_A */ EVENT_NONE,
+    /* NPC_CHILD_B */ EVENT_NONE,
     /* NPC_KAREN */ EVENT_FRIENDS_OF_MINERAL_TOWN,
-    /* NPC_POPURI */ -1,
+    /* NPC_POPURI */ EVENT_NONE,
     /* NPC_DR_TRENT */ EVENT_THE_VACATIONING_DOCTOR,
     /* NPC_CLIFF */ EVENT_THE_ISLAND_TOURIST,
-    /* NPC_CHEN */ -1,
+    /* NPC_CHEN */ EVENT_NONE,
     /* NPC_CHARLIE */ EVENT_THE_MERCHANT_FAMILY,
-    /* NPC_FELICIA */ -1,
-    /* NPC_TARO */ -1,
+    /* NPC_FELICIA */ EVENT_NONE,
+    /* NPC_TARO */ EVENT_NONE,
     /* NPC_GANNON */ EVENT_THE_MOUNTAIN_OF_A_MAN,
     /* NPC_ELIZA */ EVENT_BEAUTY_AND_THE_BEAST,
-    /* NPC_NATHAN */ -1,
+    /* NPC_NATHAN */ EVENT_NONE,
     /* NPC_ALISA */ EVENT_A_CHURCH_ON_THE_ISLAND,
-    /* NPC_MIRABELLE */ -1,
-    /* NPC_REGIS */ -1,
-    /* NPC_WADA */ -1,
-    /* NPC_HARVEST_GODDESS */ -1,
+    /* NPC_MIRABELLE */ EVENT_NONE,
+    /* NPC_REGIS */ EVENT_NONE,
+    /* NPC_WADA */ EVENT_NONE,
+    /* NPC_HARVEST_GODDESS */ EVENT_NONE,
 };
-static const int npc_departure_event_ids[RESIDENT_COUNT] = {
+static const EventId npc_departure_event_ids[RESIDENT_COUNT] = {
     /* NPC_MARK */ EVENT_GOODBYE_MARK,
     /* NPC_CHELSEA */ EVENT_GOODBYE_CHELSEA,
-    /* NPC_VAUGHN */ -1,
-    /* NPC_ELLIOT */ -1,
+    /* NPC_VAUGHN */ EVENT_NONE,
+    /* NPC_ELLIOT */ EVENT_NONE,
     /* NPC_DENNY */ EVENT_GOODBYE_DENNY,
-    /* NPC_SHEA */ -1,
+    /* NPC_SHEA */ EVENT_NONE,
     /* NPC_PIERRE */ EVENT_GOODBYE_PIERRE,
-    /* NPC_JULIA */ -1,
-    /* NPC_NATALIE */ -1,
+    /* NPC_JULIA */ EVENT_NONE,
+    /* NPC_NATALIE */ EVENT_NONE,
     /* NPC_LANNA */ EVENT_GOODBYE_LANNA,
     /* NPC_SABRINA */ EVENT_GOODBYE_REGIS_AND_SABRINA,
-    /* NPC_WITCH_PRINCESS */ -1,
-    /* NPC_CHILD_A */ -1,
-    /* NPC_CHILD_B */ -1,
+    /* NPC_WITCH_PRINCESS */ EVENT_NONE,
+    /* NPC_CHILD_A */ EVENT_NONE,
+    /* NPC_CHILD_B */ EVENT_NONE,
     /* NPC_KAREN */ EVENT_UNTIL_NEXT_TIME_FRIENDS,
-    /* NPC_POPURI */ -1,
+    /* NPC_POPURI */ EVENT_NONE,
     /* NPC_DR_TRENT */ EVENT_DR_TRENT_GOES_BACK_TO_WORK,
     /* NPC_CLIFF */ EVENT_GOODBYE_CLIFF,
-    /* NPC_CHEN */ -1,
-    /* NPC_CHARLIE */ -1,
-    /* NPC_FELICIA */ -1,
-    /* NPC_TARO */ -1,
-    /* NPC_GANNON */ -1,
-    /* NPC_ELIZA */ -1,
-    /* NPC_NATHAN */ -1,
+    /* NPC_CHEN */ EVENT_NONE,
+    /* NPC_CHARLIE */ EVENT_NONE,
+    /* NPC_FELICIA */ EVENT_NONE,
+    /* NPC_TARO */ EVENT_NONE,
+    /* NPC_GANNON */ EVENT_NONE,
+    /* NPC_ELIZA */ EVENT_NONE,
+    /* NPC_NATHAN */ EVENT_NONE,
     /* NPC_ALISA */ EVENT_GOODBYE_CHURCH_PEOPLE,
-    /* NPC_MIRABELLE */ -1,
-    /* NPC_REGIS */ -1,
-    /* NPC_WADA */ -1,
-    /* NPC_HARVEST_GODDESS */ -1,
+    /* NPC_MIRABELLE */ EVENT_NONE,
+    /* NPC_REGIS */ EVENT_NONE,
+    /* NPC_WADA */ EVENT_NONE,
+    /* NPC_HARVEST_GODDESS */ EVENT_NONE,
 };
-static const int npc_return_event_ids[RESIDENT_COUNT] = {
+static const EventId npc_return_event_ids[RESIDENT_COUNT] = {
     /* NPC_MARK */ EVENT_WELCOME_BACK_MARK,
     /* NPC_CHELSEA */ EVENT_WELCOME_BACK_CHELSEA,
-    /* NPC_VAUGHN */ -1,
-    /* NPC_ELLIOT */ -1,
+    /* NPC_VAUGHN */ EVENT_NONE,
+    /* NPC_ELLIOT */ EVENT_NONE,
     /* NPC_DENNY */ EVENT_WELCOME_BACK_DENNY,
-    /* NPC_SHEA */ -1,
+    /* NPC_SHEA */ EVENT_NONE,
     /* NPC_PIERRE */ EVENT_WELCOME_BACK_PIERRE,
-    /* NPC_JULIA */ -1,
-    /* NPC_NATALIE */ -1,
+    /* NPC_JULIA */ EVENT_NONE,
+    /* NPC_NATALIE */ EVENT_NONE,
     /* NPC_LANNA */ EVENT_WELCOME_BACK_LANNA,
     /* NPC_SABRINA */ EVENT_REGIS_AND_SABRINA_RETURN,
-    /* NPC_WITCH_PRINCESS */ -1,
-    /* NPC_CHILD_A */ -1,
-    /* NPC_CHILD_B */ -1,
+    /* NPC_WITCH_PRINCESS */ EVENT_NONE,
+    /* NPC_CHILD_A */ EVENT_NONE,
+    /* NPC_CHILD_B */ EVENT_NONE,
     /* NPC_KAREN */ EVENT_TWO_BEST_FRIENDS_BACK_AGAIN,
-    /* NPC_POPURI */ -1,
+    /* NPC_POPURI */ EVENT_NONE,
     /* NPC_DR_TRENT */ EVENT_WELCOME_BACK_DOCTOR,
     /* NPC_CLIFF */ EVENT_WELCOME_BACK_CLIFF,
-    /* NPC_CHEN */ -1,
-    /* NPC_CHARLIE */ -1,
-    /* NPC_FELICIA */ -1,
-    /* NPC_TARO */ -1,
-    /* NPC_GANNON */ -1,
-    /* NPC_ELIZA */ -1,
-    /* NPC_NATHAN */ -1,
+    /* NPC_CHEN */ EVENT_NONE,
+    /* NPC_CHARLIE */ EVENT_NONE,
+    /* NPC_FELICIA */ EVENT_NONE,
+    /* NPC_TARO */ EVENT_NONE,
+    /* NPC_GANNON */ EVENT_NONE,
+    /* NPC_ELIZA */ EVENT_NONE,
+    /* NPC_NATHAN */ EVENT_NONE,
     /* NPC_ALISA */ EVENT_ALISA_AND_NATHAN_BACK_AGAIN,
-    /* NPC_MIRABELLE */ -1,
-    /* NPC_REGIS */ -1,
-    /* NPC_WADA */ -1,
-    /* NPC_HARVEST_GODDESS */ -1,
+    /* NPC_MIRABELLE */ EVENT_NONE,
+    /* NPC_REGIS */ EVENT_NONE,
+    /* NPC_WADA */ EVENT_NONE,
+    /* NPC_HARVEST_GODDESS */ EVENT_NONE,
 };
 
 // --------------------
@@ -200,7 +200,7 @@ void InhabitantManager::reload_all_saved()
 
 /* Spawn every inhabitant whose current step stands on `map`; the spouse or a child in bed in the
  * player's house is asleep. */
-void InhabitantManager::spawn_scheduled(int map)
+void InhabitantManager::spawn_scheduled(MapId map)
 {
     GameDate date;
 
@@ -252,9 +252,9 @@ void InhabitantManager::touch_update()
     Inhabitant *inhabitant;
     bool holds_item;
     int id;
-    int item_class;
+    ItemClass item_class;
     int reaction;
-    int animal_type;
+    AnimalType animal_type;
 
     if (GameState::instance()->menu_lock == 1) {
         return;
@@ -360,7 +360,7 @@ Inhabitant *InhabitantManager::touch_select()
 
 /* Apply littering friendship penalties for `map_id` to used, present inhabitants selected by the
  * current map (no proximity check). */
-void InhabitantManager::litter_penalty_apply(int map_id)
+void InhabitantManager::litter_penalty_apply(MapId map_id)
 {
     int i;
     GameState *game_state = GameState::instance();
@@ -690,7 +690,7 @@ void InhabitantManager::reload_all_today()
 }
 
 /* Reload inhabitant `index`'s schedule: today's. */
-void InhabitantManager::reload_one_today(int index)
+void InhabitantManager::reload_one_today(NpcId index)
 {
     slot_release(index);
     ScheduleLoader loader;
@@ -700,7 +700,7 @@ void InhabitantManager::reload_one_today(int index)
 /* Spawn the inhabitant with `model` at (x, z), despawning a live copy. */
 void InhabitantManager::spawn_model(int model, int x, int z, s8 facing)
 {
-    int id;
+    NpcId id;
 
     id = inhabitant_of_model(model);
     if (InhabitantManager::s_instance->live_find(id) != 0)
@@ -718,7 +718,7 @@ void InhabitantManager::despawn_if_live(int id)
 
 /* Whether inhabitant `id` is a marriage candidate: the spouse once married, else the
  * player's gender's five candidates (the dialogue box shows their hearts). */
-bool InhabitantManager::is_marriage_candidate(int id)
+bool InhabitantManager::is_marriage_candidate(NpcId id)
 {
     unsigned int i;
     GameState *game_state = GameState::instance();
@@ -749,7 +749,7 @@ static inline const ScheduleStep &step_at(const Schedule &entry, int i)
 /* The map index (npc_place_map_get) of a present inhabitant's schedule step at the current time
  * (the first step's when none covers it), or -1. A step runs from its time to the next step's, the
  * last one to SCHEDULE_DAY_END_MINUTES (30:00). */
-int InhabitantManager::scheduled_map_get(int index)
+int InhabitantManager::scheduled_map_get(NpcId index)
 {
     int now;
     Schedule *schedule;
@@ -984,7 +984,7 @@ void InhabitantManager::appear_process(AppearData *appear, int id)
         if (!appear->arrive_conds_hold(id))
             return;
         if (InhabitantManager::s_instance->is_resident(id)) {
-            if (npc_arrival_event_ids[id - 1] != -1) {
+            if (npc_arrival_event_ids[id - 1] != EVENT_NONE) {
                 state->morning_event_add(npc_arrival_event_ids[id - 1]);
                 return;
             }
@@ -1009,9 +1009,9 @@ void InhabitantManager::appear_process(AppearData *appear, int id)
 
     case INHABITANT_PRESENT:
         if (InhabitantManager::s_instance->is_resident(id)) {
-            if (state->engagement_state(id) != 0)
+            if (state->engagement_state(id) != COUPLE_NONE)
                 return;
-            if (state->marriage_state(id) != 0)
+            if (state->marriage_state(id) != COUPLE_NONE)
                 return;
         }
         if (!appear->leave_conds_hold(id))
@@ -1021,7 +1021,7 @@ void InhabitantManager::appear_process(AppearData *appear, int id)
          * more, and someone who gets engaged meanwhile still leaves. The wedding is held all the
          * same, and the player's new spouse is away from the island. */
         if (InhabitantManager::s_instance->is_resident(id)) {
-            if (npc_departure_event_ids[id - 1] != -1) {
+            if (npc_departure_event_ids[id - 1] != EVENT_NONE) {
                 state->morning_event_add(npc_departure_event_ids[id - 1]);
                 return;
             }
@@ -1053,7 +1053,7 @@ void InhabitantManager::appear_process(AppearData *appear, int id)
         if (!appear->return_conds_hold(id))
             return;
         if (InhabitantManager::s_instance->is_resident(id)) {
-            if (npc_return_event_ids[id - 1] != -1) {
+            if (npc_return_event_ids[id - 1] != EVENT_NONE) {
                 state->morning_event_add(npc_return_event_ids[id - 1]);
                 return;
             }

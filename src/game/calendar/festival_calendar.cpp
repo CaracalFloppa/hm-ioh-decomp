@@ -18,7 +18,7 @@
 bool festival_gathering_active(void)
 {
     GameDate date;
-    int festival;
+    FestivalId festival;
 
     if (GameState::instance()->stat_get(STAT_FESTIVAL_ACTIVE) == 0)
         return false;
@@ -35,7 +35,7 @@ bool festival_gathering_active(void)
 bool festival_any_active(void)
 {
     GameDate date;
-    int festival;
+    FestivalId festival;
 
     if (GameState::instance()->stat_get(STAT_FESTIVAL_ACTIVE) == 0)
         return false;
@@ -48,7 +48,7 @@ bool festival_any_active(void)
 bool is_festival_date(void)
 {
     GameDate date;
-    int festival;
+    FestivalId festival;
 
     game_date_get(&date);
     festival = festival_of_date(&date);
@@ -56,7 +56,7 @@ bool is_festival_date(void)
 }
 
 /* The festival on `date`'s season and day, held or not, or FESTIVAL_NONE. */
-int festival_of_date(const GameDate *date)
+FestivalId festival_of_date(const GameDate *date)
 {
     s8 season = date->season;
 
@@ -109,9 +109,9 @@ int festival_of_date(const GameDate *date)
 
 /* The festival held on `date`, or FESTIVAL_NONE: its date's festival when its conditions hold. Most
  * need Kalen met; the Thanksgivings and the Starry Night need nothing. */
-int festival_resolve(GameDate *date)
+FestivalId festival_resolve(GameDate *date)
 {
-    int idx;
+    FestivalId idx;
     int residents_come;
     GameState *game_state;
 

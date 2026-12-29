@@ -3,6 +3,7 @@
 #ifndef IOH_COOKWINDOW_HPP
 #define IOH_COOKWINDOW_HPP
 
+#include "common/message_ids.hpp"
 #include "common/types.h"
 
 #include "system/sprite/cell_files.hpp"
@@ -91,7 +92,7 @@ struct CookWindow {
     u8 state_get();                     /* a CookWindowState */
 
     static int name_x(const char *name);
-    static void message_show(MsgTalk *box, int message);
+    static void message_show(MsgTalk *box, FieldMessageId message);
 
     /* Stamina, Fullness: -1 when the dish restores more than the written-down recipe, 0 the same, 1
      * less */

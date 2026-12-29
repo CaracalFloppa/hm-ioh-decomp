@@ -244,7 +244,7 @@ CellSprite *BoxSutekiWeapon::picture_create()
 /* Read the tool's stack: the toolbar's (TOOL_PAGE_TOOLBAR) or the rucksack page's. */
 void BoxSutekiWeapon::stack_read()
 {
-    int container;
+    ContainerKind container;
     u8 page;
     if (tool_page == TOOL_PAGE_TOOLBAR) {
         container = CONTAINER_TOOLBAR;
@@ -261,7 +261,7 @@ void BoxSutekiWeapon::stack_write()
 {
     u8 page = tool_page;
     u8 slot = tool_slot;
-    int container;
+    ContainerKind container;
     u8 container_page;
     if (page == TOOL_PAGE_TOOLBAR) {
         container = CONTAINER_TOOLBAR;

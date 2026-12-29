@@ -21,7 +21,7 @@ enum ConsoleTrunkPosition {
  * update() and render() run the shown page's update() and render(). The box trunks (BoxTrunkRuck,
  * BoxTrunkCook, BoxTrunkEquip, BoxTrunkStorage) derive from it. */
 struct ConsoleTrunk {
-    ConsoleTrunk(ConsoleBase *console, int position);
+    ConsoleTrunk(ConsoleBase *console, ConsoleTrunkPosition position);
     virtual ~ConsoleTrunk();
     virtual void turn(int direction); /* a ConsoleArrowDirection */
     virtual bool accepts(int item_class);

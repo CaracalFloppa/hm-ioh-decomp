@@ -11,8 +11,14 @@
 // FUNCTIONS
 // --------------------
 
-/* Loads the whole file. Nothing in the game calls it. */
+/* Nothing in the game calls it. */
 ResourceBankInMemory::ResourceBankInMemory(const char *path)
+{
+    load(path);
+}
+
+/* Reads the whole file into memory. */
+void ResourceBankInMemory::load(const char *path)
 {
     File file;
     u32 len;

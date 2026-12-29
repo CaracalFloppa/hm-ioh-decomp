@@ -47,6 +47,15 @@ class ObjectPoolList
     void render();
     void vblank();
 
+    ObjectPoolEntry &entry(int index)
+    {
+        return pools[index];
+    }
+    const ObjectPoolEntry &entry(int index) const
+    {
+        return pools[index];
+    }
+
     HeapArray<ObjectPoolEntry> pools;
 };
 IOH_CHECK_SIZE(ObjectPoolList, 0x0C);

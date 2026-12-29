@@ -127,6 +127,7 @@ void ground_object_break_gfx_release(void);
 CellSprite *tree_growth_sprite_create(int stage, VecFx32 *pos);
 CellSprite *seed_sprite_create(VecFx32 *pos);
 CellSprite *rice_seed_sprite_create(VecFx32 *pos);
+/* A `type` here is a CropType, a number because the ground keeps it in a signed byte. */
 CellSprite *ground_object_sprite_create(int type, int stage, VecFx32 *pos, bool second_sprite);
 CellSprite *dead_crop_sprite_create(VecFx32 *pos);
 CellSprite *dead_rice_sprite_create(VecFx32 *pos);
@@ -154,8 +155,8 @@ bool crop_type_is_break_object(int type);
 bool crop_type_is_pickup_item(int type);
 bool crop_type_is_2x2(int type);
 bool crop_type_is_mine_rock(int type);
-int crop_tree_type_to_fruit(int type);
-int crop_fruit_to_tree_type(int type);
+CropType crop_tree_type_to_fruit(int type);
+CropType crop_fruit_to_tree_type(int type);
 bool crop_tree_fruit_ready(int type, int days, int sun, int water);
 int crop_tree_fruit_count(int type);
 int break_object_hp(int type);

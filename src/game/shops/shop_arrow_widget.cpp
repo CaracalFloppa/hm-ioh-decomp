@@ -15,7 +15,7 @@
 
 ShopArrowWidget::ShopArrowWidget(const char *tiles_path, const char *palette_path,
                                  const char *cells_path, const char *anims_path, ShopMain *owner,
-                                 int kind, int x, int y, s16 touch_dx, s16 touch_dy,
+                                 ShopArrowKind kind, int x, int y, s16 touch_dx, s16 touch_dy,
                                  s16 touch_width, s16 touch_height, u8 z)
 {
     this->owner = owner;
@@ -34,7 +34,7 @@ ShopArrowWidget::ShopArrowWidget(const char *tiles_path, const char *palette_pat
 ShopArrowWidget::ShopArrowWidget(void *tiles, void *palette, void *cells, void *anims,
                                  const char *tiles_name, const char *palette_name,
                                  const char *cells_name, const char *anims_name, ShopMain *owner,
-                                 int kind, int x, int y, s16 touch_dx, s16 touch_dy,
+                                 ShopArrowKind kind, int x, int y, s16 touch_dx, s16 touch_dy,
                                  s16 touch_width, s16 touch_height, u8 z)
 {
     this->owner = owner;
@@ -100,7 +100,7 @@ void ShopArrowWidget::pressed_set(int pressed)
     sequence_set(kind, pressed);
 }
 
-int ShopArrowWidget::kind_get()
+ShopArrowKind ShopArrowWidget::kind_get()
 {
     return kind;
 }
@@ -129,7 +129,7 @@ void ShopArrowWidget::not_touching()
     sequence_set(kind, 0);
 }
 
-void ShopArrowWidget::sequence_set(int kind, int pressed)
+void ShopArrowWidget::sequence_set(ShopArrowKind kind, int pressed)
 {
     if (kind == SHOP_ARROW_UP)
         cell->sequence_set((unsigned short)pressed);

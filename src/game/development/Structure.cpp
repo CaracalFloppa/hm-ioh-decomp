@@ -65,8 +65,8 @@ void Structure::free()
 void Structure::load(int forage_type)
 {
     {
-        int crop = map_forage_type_crop_type(forage_type);
-        if (crop != -1 && !crop_type_is_mushroom(crop)) {
+        CropType crop = map_forage_type_crop_type(forage_type);
+        if (crop != CROP_NONE && !crop_type_is_mushroom(crop)) {
             sprite = ground_object_sprite_create(crop, 0, pos(), 0);
             sprite->draw_flags_set(CELL_SPRITE_LIT_BRIGHT);
             return;

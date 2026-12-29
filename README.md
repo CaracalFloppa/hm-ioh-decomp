@@ -75,7 +75,7 @@ every change.
   `game` and `library`. Its overall data figure is 99.98%: dsd's 17 gap units (196 B: the link holes and alignment
   padding) belong to no category.
 - **Names.** Most names are not the developers'. 4,592 are the original ones, proven by the game's bytes or by library
-  files that match them. 897 follow from how the code is built, such as a class's destructor. 7,149 were inferred from what
+  files that match them. 897 follow from how the code is built, such as a class's destructor. 7,143 were inferred from what
   the code does, and any of those can be wrong. 23 are placeholders. `symbols/ioh_abje_confidence.tsv` lists every one.
 
 ## Building it

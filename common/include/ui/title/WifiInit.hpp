@@ -33,8 +33,8 @@ struct WifiInit : ObjectNode {
     u8 *gfx;
     CellSprite *window; /* com_window00 */
     Msg *texts[2];      /* only [0] is used */
-    s32 state;          /* a WifiInitState */
-    s32 wait;           /* frames before a touch closes the message; never set */
+    WifiInitState state;
+    s32 wait; /* frames before a touch closes the message; never set */
 };
 IOH_CHECK_OFFSET(WifiInit, gfx_table, 0x14);
 IOH_CHECK_OFFSET(WifiInit, window, 0x1C);

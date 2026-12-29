@@ -40,7 +40,7 @@
 
 /* No page yet; SHISAN_MODE_BOOK makes the page menu, and every mode requests its
  * first page. Missing fonts are made here. */
-ShisanMain::ShisanMain(FieldScene *owner, int mode, FontManager *fonts, s32 cook_page_arg)
+ShisanMain::ShisanMain(FieldScene *owner, ShisanMode mode, FontManager *fonts, s32 cook_page_arg)
 {
     this->mode = mode;
     this->owner = owner;

@@ -148,7 +148,7 @@ static inline u32 animal_actor_count()
     return total;
 }
 
-inline void FieldScene::start_first_event(int map)
+inline void FieldScene::start_first_event(MapId map)
 {
     start_event(EVENT_MAP_ENTRY, map, 0, 0, 0, 0, 0, 0);
 }
@@ -558,9 +558,9 @@ void FieldScene::exit_to(WorldSceneId target)
 
 /* Show `item` at (x, z) when the building has at least `min_slots` slots (`count_stat`) and the
  * last of these is filled. */
-inline void FieldScene::facility_item_place_if_filled(GameState *game_state, int first_slot,
-                                                      int count_stat, int min_slots, int item,
-                                                      int x, int z)
+inline void FieldScene::facility_item_place_if_filled(GameState *game_state, GameStatId first_slot,
+                                                      GameStatId count_stat, int min_slots,
+                                                      ItemId item, int x, int z)
 {
     if (game_state->stat_get(first_slot + min_slots - 1) != 0 &&
         game_state->stat_get(count_stat) >= (unsigned int)min_slots)
@@ -569,7 +569,7 @@ inline void FieldScene::facility_item_place_if_filled(GameState *game_state, int
 
 /* Show what the ranch's buildings hold: the feed in the feeders, the Fodder in the birthing
  * pens, the eggs in the incubators, the greenhouse's sun. */
-void FieldScene::facility_items_place(int map)
+void FieldScene::facility_items_place(MapId map)
 {
     GameState *game_state = GameState::instance();
 
@@ -742,9 +742,9 @@ static inline GameDate game_date_now()
  * season's. */
 int FieldScene::music_id_get()
 {
-    int id;
+    MapId id;
     int weather;
-    int phase;
+    DayPhase phase;
 
     id = map3d->type;
     GameDate date = game_date_now();
@@ -926,7 +926,7 @@ void FieldScene::day_light_update()
     gx_light_color_set(red, green, blue);
 }
 
-int FieldScene::light_channel_get(int day_phase, int channel)
+int FieldScene::light_channel_get(int day_phase, GxLightChannel channel)
 {
     const unsigned char (*table)[GX_LIGHT_CHANNEL_COUNT];
     int level;
@@ -983,7 +983,7 @@ bool FieldScene::exit_is_petting()
 }
 
 /* Show `item` lying at (x, z), in tenths of a unit. */
-void FieldScene::facility_item_place(int item, int x, int z)
+void FieldScene::facility_item_place(ItemId item, int x, int z)
 {
     ItemStack stack;
     VecFx32 pos = {0, 0, 0};

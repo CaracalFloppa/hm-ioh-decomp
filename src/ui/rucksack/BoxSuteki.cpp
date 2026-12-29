@@ -298,8 +298,8 @@ void BoxSuteki::detail_show(ItemCell *cell)
 
 /* A message of Charlie's and the expression on the portrait. */
 struct CharlieMessage {
-    int id;
-    int expression;
+    CharlieMessageId id;
+    FaceExpression expression;
 };
 
 static const CharlieMessage sCharlieMessages[] = {
@@ -316,10 +316,10 @@ static const CharlieMessage sCharlieMessages[] = {
 };
 
 /* Show message `id` with the expression its table entry gives Charlie; the console waits. */
-void BoxSuteki::charlie_message_show(int id)
+void BoxSuteki::charlie_message_show(CharlieMessageId id)
 {
     input_enabled_set(0);
-    int expression = EXPRESSION_NONE;
+    FaceExpression expression = EXPRESSION_NONE;
     for (unsigned int i = 0; i < ARRAY_COUNT(sCharlieMessages); i++) {
         if (sCharlieMessages[i].id == id) {
             expression = sCharlieMessages[i].expression;

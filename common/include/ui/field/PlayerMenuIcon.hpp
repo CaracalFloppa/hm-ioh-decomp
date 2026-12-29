@@ -73,7 +73,7 @@ class MenuRegion
     }
 
     s8 pressed;
-    s32 state;      /* MenuRegionState */
+    MenuRegionState state;
     s8 delay;       /* frames before the slide starts */
     float slide;    /* the slide offset in pixels */
     RegionBox rect; /* the touch rectangle */
@@ -154,7 +154,7 @@ class PlayerMenuIcon
     void play_sound(int id);
     bool is_active();
 
-    s32 state; /* PlayerMenuState */
+    PlayerMenuState state;
     FieldScene *scene;
     PlayerUser *player;
     u8 *gfx; /* the menu's .bin of pictures, by language */

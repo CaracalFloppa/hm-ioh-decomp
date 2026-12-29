@@ -56,7 +56,7 @@ Cell *rucksack_circle_create(short x, short y)
 }
 
 /* Play the circle's animation for the item class and hold state (null circle: none). */
-void Cell::rucksack_circle_play(int item_class, int hold_state)
+void Cell::rucksack_circle_play(ItemClass item_class, int hold_state)
 {
     bool all_held;
     u16 result;
@@ -94,7 +94,7 @@ Cell *equip_circle_create(short x, short y)
 
 /* Cell::rucksack_circle_play for an equipment slot: the animation also depends
  * on whether the cell is the selected slot. */
-void Cell::equip_circle_play(int item_class, int hold_state, int selected)
+void Cell::equip_circle_play(ItemClass item_class, int hold_state, int selected)
 {
     u16 result;
 

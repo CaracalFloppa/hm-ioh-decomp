@@ -84,7 +84,7 @@ typedef enum FestivalId {
 bool festival_gathering_active(void);
 bool festival_any_active(void);
 bool is_festival_date(void);
-int festival_of_date(const GameDate *date);
-int festival_resolve(GameDate *date);
+FestivalId festival_of_date(const GameDate *date);
+FestivalId festival_resolve(GameDate *date);
 
 #endif /* IOH_FESTIVAL_CALENDAR_HPP */

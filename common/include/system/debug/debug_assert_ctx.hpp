@@ -33,8 +33,8 @@ class DebugAssertCtx
     virtual void install();
     virtual bool is_ignored(const char *file, int line, const char *unused);
     virtual void ignore(const char *file, int line);
-    virtual int display(const char *file, int line, const char *func, const char *cond,
-                        const char *message); /* a DebugAssertAction */
+    virtual DebugAssertAction display(const char *file, int line, const char *func,
+                                      const char *cond, const char *message);
 
     char *message;
     DebugAssertIgnore *ignored;

@@ -53,7 +53,7 @@ struct Font {
     virtual ~Font();
 
     /* the TextTokenKind of the token at `text` */
-    int text_token_size(unsigned char *text);
+    TextTokenKind text_token_size(unsigned char *text);
     int glyph16_lookup(u16 *key);                /* a 2-byte code's index in font2x2.bin, or 0 */
     int glyph8_lookup(unsigned char *character); /* a 1-byte code's index in font1x2.bin, or 0 */
     /* One text token at `cursor`: its kind to *len, its glyph (or control code) to *out; the

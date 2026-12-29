@@ -116,8 +116,8 @@ bool DragBlock::drop(ItemCell *cell)
     ConsoleBase *console = cell->console_get();
     ItemCell *target =
         static_cast<ItemCell *>(console->touch_get()->find_row(CONSOLE_TOUCH_KEY_CELL));
-    int held_class;
-    int target_class;
+    ItemClass held_class;
+    ItemClass target_class;
 
     if (target == 0) {
         console->drop_held(0, 1);

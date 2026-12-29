@@ -816,10 +816,10 @@ bool crop_type_is_mine_rock(int type)
     return (type >= CROP_MINE_ROCK_FIRST && type <= CROP_MINE_ROCK_LAST);
 }
 
-int crop_tree_type_to_fruit(int type)
+CropType crop_tree_type_to_fruit(int type)
 {
     if (!crop_type_is_fruit_tree(type))
-        return -1;
+        return CROP_NONE;
     switch (type) {
     case CROP_PEACH:
         return CROP_PEACH_FRUIT;
@@ -832,13 +832,13 @@ int crop_tree_type_to_fruit(int type)
     case CROP_GRAPE:
         return CROP_GRAPE_FRUIT;
     }
-    return -1;
+    return CROP_NONE;
 }
 
-int crop_fruit_to_tree_type(int type)
+CropType crop_fruit_to_tree_type(int type)
 {
     if (!crop_type_is_fruit(type))
-        return -1;
+        return CROP_NONE;
     switch (type) {
     case CROP_PEACH_FRUIT:
         return CROP_PEACH;
@@ -851,7 +851,7 @@ int crop_fruit_to_tree_type(int type)
     case CROP_GRAPE_FRUIT:
         return CROP_GRAPE;
     }
-    return -1;
+    return CROP_NONE;
 }
 
 /* Whether a grown tree drops its fruit tonight: its needs are met, in its fruit season. */

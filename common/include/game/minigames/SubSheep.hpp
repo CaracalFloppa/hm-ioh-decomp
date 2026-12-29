@@ -4,6 +4,7 @@
 #ifndef IOH_SUBSHEEP_HPP
 #define IOH_SUBSHEEP_HPP
 
+#include "common/map_ids.hpp"
 #include "common/object_manager.hpp"
 #include "common/types.h"
 
@@ -40,7 +41,7 @@ enum SubSheepStream {
 /* The shearing minigame's upper screen: an object node with two more bases, a SubScreenBase and
  * a SpriteScreen. Its members are in src/game/minigames/SubSheep.cpp. */
 struct SubSheep : ObjectNode, SubScreenBase, SpriteScreen {
-    SubSheep(int map); /* on map `map` */
+    SubSheep(MapId map); /* on map `map` */
     virtual ~SubSheep();
     virtual bool update(); /* returns 1 */
     virtual void render();

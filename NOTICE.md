@@ -58,13 +58,14 @@ that folder have terms of their own (last two rows of the table).
 | Rijndael reference code, rijndael-alg-fst.c v3.0 (Rijmen, Bosselaers, Barreto), as read in FreeBSD's [sys/crypto/rijndael/rijndael-alg-fst.c](https://github.com/freebsd/freebsd-src/blob/main/sys/crypto/rijndael/rijndael-alg-fst.c) ($KAME 1.10) | `rijndael-alg-fst.c` and `.h` in `src/lib/wifi/setup/` | public domain ("This code is hereby placed in the public domain."); the authors' notice is kept in the file |
 | RSA Data Security, Inc. MD5 Message-Digest Algorithm (RFC 1321 md5c.c), as read in `vendor/gamespy/src/GameSpy/md5c.c` | `src/lib/wifi/setup/md5.c`, and `md5c.c` in `src/lib/wifi/gamespy/` | RSA's license: copy and use granted if identified as the "RSA Data Security, Inc. MD5 Message-Digest Algorithm"; the notice is kept in the files |
 
-Other projects helped without a line of their code in this repository:
+Other projects helped. But for the stack named below, no line of their code is in this repository:
 
 - [rayanht/mwcc](https://github.com/rayanht/mwcc) and [JackPriceBurns/mwcc](https://github.com/JackPriceBurns/mwcc)
   (both CC0), decompilations of CodeWarrior's GameCube compiler: how the compiler orders and colors registers
   ([docs/mwcc.md](docs/mwcc.md)).
 - [StanHash/fomt](https://github.com/StanHash/fomt) (no license file), the decompilation of *Friends of Mineral Town*:
-  it has the same script machine, and `ScriptStack` in `src/game/script/` is its name for the class.
+  it has the same script machine. The stack of that machine (`common/fixed_stack.hpp`) follows its source: the same three
+  short functions under the same names, because both games' code does the same there.
 - [liolu/harvest-moon-ds-decomp](https://github.com/liolu/harvest-moon-ds-decomp) (CC0), the decompilation of *Harvest
   Moon DS*: a comparison of the two games' code, to see what they share.
 

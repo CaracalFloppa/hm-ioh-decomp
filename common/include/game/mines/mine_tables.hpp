@@ -2,6 +2,8 @@
 #ifndef IOH_MINE_TABLES_HPP
 #define IOH_MINE_TABLES_HPP
 
+#include "game/field/crop_data.hpp"
+
 /* What a mine cell hides (GroundCell::buried_find). */
 enum MineFind {
     MINE_FIND_STAIRS = 0,
@@ -49,12 +51,13 @@ enum MineMineral {
 
 struct CellSprite;
 
-int mine_break_roll(int ore, int floor);
+/* `mineral` is a MineMineral, `find` a MineFind, `type` a CropType. */
+int mine_break_roll(int mineral, int floor);
 int mine_bury_roll(int find, int floor);
 int mine_buried_find(int buried, int find);
 int mine_find_count_roll(int item_id);
 int mine_find_to_item(int find);
-int mine_mineral_to_rock_type(int mineral);
+CropType mine_mineral_to_rock_type(int mineral);
 CellSprite *mine_ore_dig_sprite_load(void);
 CellSprite *mine_ore_hole_sprite_load(void);
 CellSprite *mine_ore_ladder_sprite_load(void);

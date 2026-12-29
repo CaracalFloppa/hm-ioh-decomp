@@ -43,7 +43,7 @@ struct WordsNode : ObjectNode {
     void enter_state();
     void update_state();
     void leave_state();
-    void set_state(int next); /* leave, switch, enter */
+    void set_state(WordsState next); /* leave, switch, enter */
     /* Starts right of the screen, with the finish sound once the minigame has finished. */
     void enter_scroll_in();
     void update_scroll_in();   /* to the middle, then hold */
@@ -57,7 +57,7 @@ struct WordsNode : ObjectNode {
     bool scroll_to(int limit); /* one step to the left; 1 once at `limit` */
     static int current_pool(); /* words_pool */
 
-    s32 state; /* a WordsState */
+    WordsState state;
     CellHandle cell;
     s32 x;          /* pixels */
     s32 width;      /* the cell's width */

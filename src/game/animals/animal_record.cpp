@@ -90,8 +90,8 @@ template <class T> void swap(T &first, T &second)
 }
 
 /* The birthing pens' game-stat ids and the counters' limits. */
-static const int birthing_pen_stat_ids[BIRTHING_PENS] = {STAT_BIRTHING_PEN_0, STAT_BIRTHING_PEN_1,
-                                                         STAT_BIRTHING_PEN_2, STAT_BIRTHING_PEN_3};
+static const GameStatId birthing_pen_stat_ids[BIRTHING_PENS] = {
+    STAT_BIRTHING_PEN_0, STAT_BIRTHING_PEN_1, STAT_BIRTHING_PEN_2, STAT_BIRTHING_PEN_3};
 const int animal_counter_limits[ANIMAL_COUNTER_COUNT] = {
     /* ANIMAL_COUNTER_SICK_DAYS */ ANIMAL_SICK_DAYS_MAX,
     /* ANIMAL_COUNTER_FED_DAYS */ 19,
@@ -105,7 +105,7 @@ const int animal_counter_limits[ANIMAL_COUNTER_COUNT] = {
 IOH_CHECK_COUNT(animal_counter_limits, ANIMAL_COUNTER_COUNT);
 
 /* Birthing pen `index`'s game-stat id. */
-int birthing_pen_stat_id(int index)
+GameStatId birthing_pen_stat_id(int index)
 {
     return birthing_pen_stat_ids[index];
 }
@@ -285,7 +285,7 @@ void AnimalRecord::night_update()
 /* The player enters map `map` (AnimalManager, for every record on a map): a held animal
  * (marks[ANIMAL_MARK_HELD]) comes along, and the dog carried into a mine takes the floor
  * (set_dog_mine_floor). */
-void AnimalRecord::map_changed(int map)
+void AnimalRecord::map_changed(MapId map)
 {
     if (marks[ANIMAL_MARK_HELD] != 0) {
         set_map_id(map);
@@ -309,11 +309,11 @@ bool AnimalRecord::is_free()
     return name[0] == 0;
 }
 
-/* Whether the animal is on map `map` (-1: on any map), in use and not away at a festival
+/* Whether the animal is on map `map` (MAP_NONE: on any map), in use and not away at a festival
  * (marks[ANIMAL_MARK_AT_FESTIVAL]); the dog in a mine also has to be on the current floor. */
-bool AnimalRecord::is_on_map(int map)
+bool AnimalRecord::is_on_map(MapId map)
 {
-    bool any_map = (map == -1);
+    bool any_map = (map == MAP_NONE);
     int matches = (map == map_id);
     bool result = false;
 
@@ -1104,7 +1104,7 @@ void AnimalRecord::clear_mark(int index)
 }
 
 /* Places the animals on `map`, and every pregnant one in its pen, when the map loads. */
-void animals_place(int map)
+void animals_place(MapId map)
 {
     unsigned int i;
     AnimalRecord *record;
@@ -1144,7 +1144,7 @@ void animals_food_assign(void)
              order[rand_range(0, ANIMAL_RECORD_COUNT - 1)]);
     for (u32 i = 0; i < ANIMAL_RECORD_COUNT; i++) {
         AnimalRecord *animal = &game_state->animals[order[i]];
-        if (animal->is_on_map(-1))
+        if (animal->is_on_map(MAP_NONE))
             animal->food_assign();
     }
 }
@@ -1439,7 +1439,7 @@ bool AnimalRecord::is_birthing_pen_stat(int value)
 }
 
 /* Whether counter `index` reached its limit (animal_counter_limits). */
-bool AnimalRecord::counter_is_full(int index)
+bool AnimalRecord::counter_is_full(AnimalCounter index)
 {
     return counters[index] >= animal_counter_limits[index];
 }
@@ -1880,7 +1880,7 @@ int animal_growth_days(int type)
 
 /* An animal's home map by type: chickens the coop, cows and sheep the barn, the dog and the horse
  * the Stable, else the Ranch. */
-int animal_home_map(int type)
+MapId animal_home_map(int type)
 {
     switch (type) {
     case ANIMAL_CHICK:
@@ -1902,7 +1902,7 @@ int animal_home_map(int type)
 }
 
 /* The mines' floor maps. */
-bool is_mine_map(int map_id)
+bool is_mine_map(MapId map_id)
 {
     bool mine = false;
 
@@ -2226,7 +2226,7 @@ void BirthingPenDeck::taken_pens_mark()
         u32 j = 0;
         AnimalRecord *animal = game_state->animals;
         for (; !pens_taken[i] && j < ANIMAL_RECORD_COUNT; animal++, j++) {
-            if (animal->is_on_map(-1) && animal->is_pregnant(1)) {
+            if (animal->is_on_map(MAP_NONE) && animal->is_pregnant(1)) {
                 int index;
 
                 index = animal->pen_index();

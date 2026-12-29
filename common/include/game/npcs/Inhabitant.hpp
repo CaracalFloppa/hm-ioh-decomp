@@ -69,6 +69,7 @@ enum NpcActionAnim {
 struct Inhabitant : FieldActor {
     static void *operator new(size_t size);
 
+    /* `id` and `model` are NpcIds. */
     Inhabitant(int id, ScheduleStep *step);         /* from a schedule step */
     Inhabitant(int model, int x, int z, s8 facing); /* at (x, z) */
     virtual ~Inhabitant();
@@ -93,8 +94,8 @@ struct Inhabitant : FieldActor {
     int walk_finish();
     void walk_stop();
     /* Facing, poses and showing. */
-    void face_actor(int other);
-    void keep_facing(int actor);
+    void face_actor(NpcId other);
+    void keep_facing(NpcId actor);
     void set_visible(int visible);
     void set_shadow_visible(int visible);
     void sleep_begin();
@@ -110,7 +111,7 @@ struct Inhabitant : FieldActor {
     s32 model_id; /* the model's id, NPC_NONE: the inhabitant's own */
     bool talking;
     u32 actor_flags;    /* INHABITANT_* bits */
-    s32 faced_actor;    /* NPC_NONE: none */
+    NpcId faced_actor;  /* NPC_NONE: none */
     s32 z_offset;       /* added to the cell's depth (set_z_offset); 3 while asleep */
     s8 anim_speed_mode; /* the animation speed mode, anim_speed_set */
     NpcWalkBehavior *walk;

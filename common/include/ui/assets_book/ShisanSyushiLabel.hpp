@@ -42,7 +42,7 @@ struct ShisanSyushiLabel {
     void y_below_set();
     void visible_set(u8 visible);
 
-    static int amount_x(int index);
+    static int amount_x(SyushiColumn index);
     static int digit_x(int index);
     static int mark_x(int index);
     static int row_y(int index);

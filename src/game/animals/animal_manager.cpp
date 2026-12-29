@@ -66,7 +66,7 @@ void AnimalManager::scene_set(FieldScene *scene)
 }
 
 /* Map `map_id`'s animals, the field critters, the wild dog and the eggs. */
-void AnimalManager::setup(int map_id)
+void AnimalManager::setup(MapId map_id)
 {
     GameState *const game_state = GameState::instance();
     unsigned int i;
@@ -74,7 +74,7 @@ void AnimalManager::setup(int map_id)
 
     record = game_state->animals;
     for (i = 0; i < ANIMAL_RECORD_COUNT; i++, record++) {
-        if (record->is_on_map(-1))
+        if (record->is_on_map(MAP_NONE))
             record->map_changed(map_id);
     }
     animals_place(map_id);
@@ -162,7 +162,7 @@ bool AnimalManager::animals_brush_in_box(RegionBox *box, bool sweep)
             return true;
     }
     if (sweep && scene->field_mode == FIELD_MODE_NONE) {
-        const ScriptActorSlots &slots = script_actors.slots;
+        const FixedList<ActorSlot, SCRIPT_ACTORS> &slots = script_actors.slots;
         const Predicate<ActorSlot> &present = SlotPresent();
         if (count_if(slots.begin(), slots.end(), present) != 0)
             scene->start_event(EVENT_BRUSH_CHARGED, 0, 0, 0, 0, 0, 0, 0);
@@ -352,16 +352,6 @@ bool AnimalManager::has_animal_on_cell(int index) const
     return found;
 }
 
-u32 AnimalCellList::size() const
-{
-    return ANIMAL_CELL_COUNT;
-}
-
-const s32 &AnimalCellList::operator[](u32 i) const
-{
-    return entries[i];
-}
-
 /* The player's dog may chase the wild dog: it is out and not reacting to a hit, and the dog is not
  * answering the bell. */
 bool AnimalManager::dog_chase_ready()
@@ -490,11 +480,6 @@ void AnimalManager::animal_cell_add(int index)
     while (animal_cells[i] >= 0)
         i++;
     animal_cells[i] = index;
-}
-
-s32 &AnimalCellList::operator[](u32 i)
-{
-    return entries[i];
 }
 
 void AnimalManager::animal_cells_clear()
@@ -673,18 +658,18 @@ enum CritterWeather {
 };
 
 struct CritterMap {
-    int id;
+    MapId id;
     unsigned int spawn_count;
     CritterPosition positions[CRITTER_POSITIONS];
 
-    void spawn(int actor_type) const;
+    void spawn(AnimalType actor_type) const;
 };
 
 struct CritterRule {
-    int season;
+    Season season;
     int night;
     int weather_group; /* CritterWeather */
-    int actor_type;
+    AnimalType actor_type;
     const CritterMap *maps;
     unsigned int map_count;
 };
@@ -1085,7 +1070,7 @@ static inline bool matches_rule(const CritterRule &rule, int season, int night, 
     return rule.season == season && rule.night == night && rule.weather_group == weather_group;
 }
 
-static inline const CritterMap *find_critter_map(const CritterRule &rule, int id)
+static inline const CritterMap *find_critter_map(const CritterRule &rule, MapId id)
 {
     for (unsigned int i = 0; i < rule.map_count; ++i) {
         if (id == rule.maps[i].id)
@@ -1094,7 +1079,7 @@ static inline const CritterMap *find_critter_map(const CritterRule &rule, int id
     return 0;
 }
 
-inline void CritterMap::spawn(int actor_type) const
+inline void CritterMap::spawn(AnimalType actor_type) const
 {
     if (actor_type == ANIMAL_DRAGONFLY) {
         int hour = game_clock_get()->hour;
@@ -1148,7 +1133,7 @@ inline void CritterMap::spawn(int actor_type) const
 
 /* Spawn the field critters (butterflies, cicadas, fireflies, dragonflies, frogs) for the
  * current map, season, time of day and weather (critter_rules). */
-void AnimalManager::spawn_critters(int map_id)
+void AnimalManager::spawn_critters(MapId map_id)
 {
     bool night;
     int season = game_date_season_get();
@@ -1222,7 +1207,7 @@ void AnimalManager::spawn_wild_dog()
     wild_dog = new WildDogActor(x, z, patience);
 }
 
-void AnimalManager::spawn_eggs(int map_id)
+void AnimalManager::spawn_eggs(MapId map_id)
 {
     EggRecord *record;
     unsigned int i;
@@ -1241,9 +1226,9 @@ void AnimalManager::spawn_eggs(int map_id)
 /* After a Milker (ANIMAL_MINIGAME_MILKING) or Clipper (ANIMAL_MINIGAME_SHEARING) sweep that took a
  * product, with no script running: a single animal that offers `minigame` starts it, otherwise the
  * caller's event runs; then no swept animal offers `minigame` any more. */
-bool AnimalManager::tool_sweep_finish(int minigame, EventId event)
+bool AnimalManager::tool_sweep_finish(AnimalMinigame minigame, EventId event)
 {
-    const ScriptActorSlots &slots = script_actors.slots;
+    const FixedList<ActorSlot, SCRIPT_ACTORS> &slots = script_actors.slots;
     const Predicate<ActorSlot> &present = SlotPresent();
     u32 count = count_if(slots.begin(), slots.end(), present);
     bool result = false;

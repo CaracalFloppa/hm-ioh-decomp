@@ -90,7 +90,7 @@ void RuckItem::tap()
     ItemCell *cell;
     ConsoleTrunk *other;
     int item_id;
-    int item_class;
+    ItemClass item_class;
 
     console = console_get();
     switch (hold_state_get()) {

@@ -30,11 +30,11 @@ enum ShopButtonKind {
  * touch ends on it it reports itself to the owner (ShopMain::button_choose). */
 struct ShopButtonWidget : MenuWidget {
     ShopButtonWidget(const char *tiles_path, const char *palette_path, const char *cells_path,
-                     const char *anims_path, ShopMain *owner, int kind, s16 x, s16 y, s16 touch_dx,
-                     s16 touch_dy, s16 touch_width, s16 touch_height, u8 z);
+                     const char *anims_path, ShopMain *owner, ShopButtonKind kind, s16 x, s16 y,
+                     s16 touch_dx, s16 touch_dy, s16 touch_width, s16 touch_height, u8 z);
     ShopButtonWidget(void *tiles, void *palette, void *cells, void *anims, const char *tiles_name,
                      const char *palette_name, const char *cells_name, const char *anims_name,
-                     ShopMain *owner, int kind, s16 x, s16 y, s16 touch_dx, s16 touch_dy,
+                     ShopMain *owner, ShopButtonKind kind, s16 x, s16 y, s16 touch_dx, s16 touch_dy,
                      s16 touch_width, s16 touch_height, u8 z);
     virtual ~ShopButtonWidget();
     virtual bool update();       /* draw the cell */
@@ -49,7 +49,7 @@ struct ShopButtonWidget : MenuWidget {
 
     ShopMain *owner;
     Cell *cell;
-    s32 kind;          /* a ShopButtonKind */
+    ShopButtonKind kind;
     u8 widget_flags;   /* ShopButtonState bits */
     bool keep_buffers; /* Cell::release's keep_buffers: 0 from files, 1 from data in memory */
 };

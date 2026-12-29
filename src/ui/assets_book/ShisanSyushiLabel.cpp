@@ -281,7 +281,7 @@ void ShisanSyushiLabel::visible_set(u8 visible)
 }
 
 /* The x of amount `index`. */
-int ShisanSyushiLabel::amount_x(int index)
+int ShisanSyushiLabel::amount_x(SyushiColumn index)
 {
     return index * SYUSHI_AMOUNT_STEP + SYUSHI_AMOUNT_X;
 }

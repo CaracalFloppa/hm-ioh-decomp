@@ -105,8 +105,8 @@ bool AppearData::leave_conds_hold(int idx)
      * conditions leaves the morning after it arrives, and the engaged / married test below never
      * runs. */
     for (i = 0; i < records[idx].leave_count; i++) {
-        if (GameState::instance()->engagement_state(idx) != 0 ||
-            GameState::instance()->marriage_state(idx) != 0)
+        if (GameState::instance()->engagement_state(idx) != COUPLE_NONE ||
+            GameState::instance()->marriage_state(idx) != COUPLE_NONE)
             return false;
         if (!condition_eval(idx, cond))
             return false;
@@ -623,7 +623,7 @@ bool AppearData::condition_eval(int idx, AppearCond *cond)
     case APPEAR_COND_ANY_ENGAGEMENT:
         value = 0;
         for (i = NPC_MARK; i < NPC_NOE; i++) {
-            if (GameState::instance()->engagement_state(i) != 0) {
+            if (GameState::instance()->engagement_state(i) != COUPLE_NONE) {
                 value = 1;
                 break;
             }

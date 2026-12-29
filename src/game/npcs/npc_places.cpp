@@ -124,7 +124,7 @@ int npc_place_map_get(int place)
     return -1;
 }
 
-int npc_map_place_get(int map)
+int npc_map_place_get(MapId map)
 {
     return map_places[map];
 }
@@ -134,7 +134,7 @@ int npc_weather_class_get(int index)
     return weather_classes[index];
 }
 
-int npc_marriage_class_get(int marriage_state)
+int npc_marriage_class_get(CoupleState marriage_state)
 {
     return marriage_classes[marriage_state];
 }

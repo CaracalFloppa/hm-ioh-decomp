@@ -54,14 +54,14 @@ struct RingEffect {
 /* The head's node, whose matrix gives the hotspot. */
 static const char s_head_null[16] = "head_null";
 /* The tables below are by the progress stage (progress_stage). The petting pose's cheeks: */
-static const int s_petted_cheek[NADENADE_PROGRESS_STAGES] = {
+static const NadenadeCheek s_petted_cheek[NADENADE_PROGRESS_STAGES] = {
     NADENADE_CHEEK_PLAIN, NADENADE_CHEEK_PLAIN, NADENADE_CHEEK_PLAIN, NADENADE_CHEEK_BLUSH,
     NADENADE_CHEEK_BLUSH, NADENADE_CHEEK_BLUSH, NADENADE_CHEEK_BLUSH,
 };
 /* The petting pose's face: a frame of fanim.nsbta. */
 static const int s_petted_frame[NADENADE_PROGRESS_STAGES] = {0, 3, 3, 3, 3, 2, 2};
 /* The closing pose's body animation. */
-static const int s_closing_anim[NADENADE_PROGRESS_STAGES] = {
+static const NadenadeBodyAnim s_closing_anim[NADENADE_PROGRESS_STAGES] = {
     NADENADE_BODY_SIT, NADENADE_BODY_SIT, NADENADE_BODY_CRY,     NADENADE_BODY_CRY,
     NADENADE_BODY_CRY, NADENADE_BODY_CRY, NADENADE_BODY_CLOSING,
 };
@@ -103,7 +103,7 @@ static const RingEffect s_ring_effects[NADENADE_PROGRESS_STAGES][NADENADE_RING_P
 // --------------------
 
 NadenadeAnimalNode::NadenadeAnimalNode(int animal_type)
-    : animal_type(animal_type), hotspot_x(0), hotspot_y(0), pose(0), turn(0)
+    : animal_type(animal_type), hotspot_x(0), hotspot_y(0), pose(NADENADE_POSE_PETTED), turn(0)
 {
     place_camera();
     load();
@@ -137,7 +137,7 @@ void *NadenadeAnimalNode::operator new(size_t size)
     return ObjectNode::operator new(size, entry.pool);
 }
 
-void NadenadeAnimalNode::set_pose(int next)
+void NadenadeAnimalNode::set_pose(NadenadePose next)
 {
     switch (next) {
     case NADENADE_POSE_PETTED:
@@ -475,7 +475,7 @@ void NadenadeAnimalCheek::post_update()
 {
 }
 
-void NadenadeAnimalCheek::set_state(int cheek)
+void NadenadeAnimalCheek::set_state(NadenadeCheek cheek)
 {
     switch (cheek) {
     case NADENADE_CHEEK_BLUSH:

@@ -12,8 +12,8 @@ No sites.
 
 | Function | Check | Code | Detail | Verdict |
 |---|---|---|---|---|
-| `AnimalActor::wild_dog_target_add` | table-index | `int kind = animal_type_kinds[type]` | animal_type_kinds[type]: type unchecked | safe: data: the type is 0..17 (ANIMAL_TYPE_COUNT, the tables' 18): ActorMove::set_type refuses a type past the last, and a record's type comes from the scripts (animal_add, ANIMAL_GROUP_SET_TYPE) and the night's growth steps, all AnimalType values |
-| `AnimalActor::door_transfer` | table-index | `int kind = animal_type_kinds[type]` | animal_type_kinds[type]: type unchecked | safe: data: the type is 0..17 (ANIMAL_TYPE_COUNT, the tables' 18): ActorMove::set_type refuses a type past the last, and a record's type comes from the scripts (animal_add, ANIMAL_GROUP_SET_TYPE) and the night's growth steps, all AnimalType values |
+| `AnimalActor::wild_dog_target_add` | table-index | `AnimalKind kind = animal_type_kinds[type]` | animal_type_kinds[type]: type unchecked | safe: data: the type is 0..17 (ANIMAL_TYPE_COUNT, the tables' 18): ActorMove::set_type refuses a type past the last, and a record's type comes from the scripts (animal_add, ANIMAL_GROUP_SET_TYPE) and the night's growth steps, all AnimalType values |
+| `AnimalActor::door_transfer` | table-index | `AnimalKind kind = animal_type_kinds[type]` | animal_type_kinds[type]: type unchecked | safe: data: the type is 0..17 (ANIMAL_TYPE_COUNT, the tables' 18): ActorMove::set_type refuses a type past the last, and a record's type comes from the scripts (animal_add, ANIMAL_GROUP_SET_TYPE) and the night's growth steps, all AnimalType values |
 | `AnimalActor::door_transfer` | table-index | `case EVENT_DOOR_BARN: if (kind == ANIMAL_KIND_BARN) dest = barn_maps[GameState::instance()->stat_get(STAT_BARN_SIZE)]` | barn_maps[GameState :: instance ( ) -> stat_get ( STAT_BARN_SIZE )]: instance, stat_get unchecked | safe: data: STAT_BARN_SIZE is 0..2: the scripts only STAT_SET it to 1 and 2 |
 | `AnimalActor::door_transfer` | table-index | `case EVENT_DOOR_COOP: if (kind == ANIMAL_KIND_COOP) dest = coop_maps[GameState::instance()->stat_get(STAT_COOP_SIZE)]` | coop_maps[GameState :: instance ( ) -> stat_get ( STAT_COOP_SIZE )]: instance, stat_get unchecked | safe: data: STAT_COOP_SIZE is 0..2: the scripts only STAT_SET it to 1 and 2 |
 
@@ -49,7 +49,7 @@ No sites.
 
 | Function | Check | Code | Detail | Verdict |
 |---|---|---|---|---|
-| `AnimalCellList::operator []` | table-index | `return entries[i]` | entries[i]: i unchecked | safe: callers: the slot list's users read entries below the 27 (animal_cell_add's search, which a -1 entry ends) |
+| `FixedList<long, 27>::operator []` | table-index | `return entries[i]` | entries[i]: i unchecked | safe: callers: the slot list's users read entries below the 27 (animal_cell_add's search, which a -1 entry ends) |
 | `AnimalManager::wild_dog_entrance_random` | table-index | `return &s_wild_dog_entrances[index]` | s_wild_dog_entrances[index]: index (from rand_range()) unchecked | safe: guarded: rand_range(0, 1) or 0: the two anchors |
 | `AnimalManager::wild_dog_ranch_position_random` | table-index | `return &s_wild_dog_ranch_positions[rand_range(0, 1)]` | s_wild_dog_ranch_positions[rand_range ( 0 , 1 )]: rand_range unchecked | safe: guarded: rand_range(0, 1): the two anchors |
 | `AnimalManager::animal_cell_add` | table-index | `while (animal_cells[i] >= 0) i++` | animal_cells[i]: i counted up in a loop that only the data ends | safe: callers: clear_slots sets all 27 entries to -1 and animal_cells_rebuild appends one per live animal actor, at most the pool's 24, so a -1 entry is always left to end the search |

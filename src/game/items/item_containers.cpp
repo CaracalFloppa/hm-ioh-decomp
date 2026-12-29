@@ -139,7 +139,7 @@ bool ItemStack::take_units(int container, int match_grades)
  * so there only the empty slots count. */
 int ItemStack::room_in(int container, int match_grades)
 {
-    int stack_class;
+    ItemClass stack_class;
     int total;
     unsigned char page;
     unsigned char slot;
@@ -330,7 +330,7 @@ bool ItemStack::store_units(int container)
 {
     u8 page = 0xFF;
     u8 slot = 0xFF;
-    int stack_class = item_class();
+    ItemClass stack_class = item_class();
 
     if (stack_class == ITEM_CLASS_TOOL || stack_class == ITEM_CLASS_ANIMAL) {
         if (!item_find_next(-1, container, &page, &slot, true)) {
@@ -372,12 +372,12 @@ bool ItemStack::store_units(int container)
 
 /* The pages of a storage piece: STORAGE_PAGES_PER_LEVEL, and as many again for each upgrade
  * level. */
-u8 storage_page_count(int level)
+u8 storage_page_count(StorageUpgrade level)
 {
     return (u8)((level + 1) * STORAGE_PAGES_PER_LEVEL);
 }
 
-int ItemStack::quality_rank()
+QualityRank ItemStack::quality_rank()
 {
     unsigned short value = quality + size + freshness;
     if (value >= QUALITY_RANK_S_MIN)
@@ -391,7 +391,7 @@ int ItemStack::quality_rank()
     return QUALITY_RANK_D;
 }
 
-int ItemStack::item_class()
+ItemClass ItemStack::item_class()
 {
     if (is_empty())
         return ITEM_CLASS_NONE;
@@ -618,17 +618,17 @@ bool item_find_in_toolbar(int id, u8 *slot, bool from_start)
     return stacks_find_or_reset(id, &page, slot, base, 1, TOOLBAR_SLOT_COUNT, from_start);
 }
 
-int item_count_in_rucksack(int item_id)
+int item_count_in_rucksack(ItemId item_id)
 {
     return container_count_units(item_id, CONTAINER_RUCKSACK);
 }
 
-int item_count_in_toolbar(int item_id)
+int item_count_in_toolbar(ItemId item_id)
 {
     return container_count_units(item_id, CONTAINER_TOOLBAR);
 }
 
-int item_count_in_tool_box(int item_id)
+int item_count_in_tool_box(ItemId item_id)
 {
     return container_count_units(item_id, CONTAINER_TOOL_BOX);
 }

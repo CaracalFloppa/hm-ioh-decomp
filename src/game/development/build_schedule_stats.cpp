@@ -85,7 +85,7 @@ void BuildSchedule::update_stats()
 /* Which condition list decides an entry at the building's DevelopmentStage, BUILD_LIST_NONE for
  * none (an entry without a stat, or a stage with nothing to do). The cases are nearly equal: the
  * buildings differ only in which stages have a list. */
-int BuildSchedule::list_for_stage(int slot)
+BuildScheduleList BuildSchedule::list_for_stage(int slot)
 {
     s32 stage;
 

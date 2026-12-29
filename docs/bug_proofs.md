@@ -471,7 +471,7 @@ execute's SCRIPT_OP_SWITCH (arm9 0x0204279C) pops the value, binary-searches the
 case's target, or to default_target when that is positive; the no-match path (`ldr r0, [r4, #4]; cmp r0, #0;
 strgt r0, [r5, #12]`, then `mov r0, #0`) returns SCRIPT_RESULT_CONTINUE with pc unchanged, never adding the
 instruction's 5 bytes. step() calls execute again while it returns SCRIPT_RESULT_CONTINUE, so the switch runs
-again on the next stack value; ScriptStack::pop stops at depth 0, where top() reads entries[-1], the stack's own
+again on the next stack value; FixedStack::pop stops at depth 0, where top() reads entries[-1], the stack's own
 vtable pointer, which no case key equals. step() never returns and the frame never ends. The shipped scripts have
 35 switch tables without a default, and each is reached only with values its cases cover (a cooking-pot result
 stat set to 0, 1 or 2 only, menu choices with a case per entry, item reactions tested for 1..3 first).

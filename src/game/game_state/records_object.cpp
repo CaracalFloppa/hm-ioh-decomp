@@ -33,7 +33,7 @@ static const u16 records_stat_cipher_table[] = {
 };
 
 /* The items the shipping stats count, then the items of the best-quality stats. */
-static const int shipping_stat_item_id_table[2 * RECORDS_SHIPPING_STATS] = {
+static const ItemId shipping_stat_item_id_table[2 * RECORDS_SHIPPING_STATS] = {
     ITEM_CABBAGE, ITEM_PINEAPPLE, ITEM_BELL_PEPPER, ITEM_APPLE,     ITEM_MATSUTAKE,
     ITEM_RICE,    ITEM_WHEAT,     ITEM_SOYBEAN,     ITEM_BUCKWHEAT, ITEM_EDAMAME,
     ITEM_TURNIP,  ITEM_TOMATO,    ITEM_YAM,         ITEM_GRAPE,     ITEM_TOADSTOOL,
@@ -271,7 +271,7 @@ int RecordsObject::shipping_quality_stat_index(int id)
     int stat = RECORDS_STAT_NONE;
 
     for (i = 0; i < RECORDS_SHIPPING_STATS; i++) {
-        int item = shipping_stat_item_id_table[i + RECORDS_SHIPPING_STATS];
+        ItemId item = shipping_stat_item_id_table[i + RECORDS_SHIPPING_STATS];
         if (id == item) {
             stat = i + RECORDS_STAT_QUALITY_FIRST;
             break;

@@ -232,10 +232,10 @@ struct Map3d : ObjectNode {
     bool triangle_ray_hit(MapTriangle *triangle, VecFx32 *point, VecFx32 origin, VecFx32 dir,
                           s32 *distance, VecFx32 *hit); /* ITCM */
     bool locator_place_model_at(ModelInstance *model, char *key, char *name, int any, int index);
-    void anim_play(char *name, int slot, int play);
-    void anim_stop(char *name, int slot);
+    void anim_play(char *name, Map3dObjectSlot slot, int play);
+    void anim_stop(char *name, Map3dObjectSlot slot);
 
-    bool is_type(s32 map_type) const
+    bool is_type(MapId map_type) const
     {
         return type == map_type;
     }
@@ -283,7 +283,7 @@ struct Map3d : ObjectNode {
     u8 unk_787C[0x10]; /* no code reads it */
     Map3dLocator *locators;
     s32 model_count; /* the ground models in the file */
-    s32 door_state;  /* a MapDoorState */
+    MapDoorState door_state;
     s32 door;
     bool change_map; /* build next_type's map when this one is deleted */
     u8 unk_789D;     /* the constructor clears it; nothing reads it */

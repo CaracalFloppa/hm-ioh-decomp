@@ -12,6 +12,7 @@ union GameDate;
  * the Assets book (SubShisanMain) shows it + 1, at most 255. */
 #define CHILD_BIRTH_YEAR_MAX 254
 
+/* `id` is an NpcId. */
 int birthday_season_get(int id);
 int birthday_day_get(int id);
 bool is_player_birthday(GameDate *date);

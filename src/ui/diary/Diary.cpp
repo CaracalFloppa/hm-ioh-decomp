@@ -694,7 +694,7 @@ SubDiary *DiaryScreen::sub_diary_get()
 }
 
 /* Show a DiaryMessageId in the talk text box. */
-void DiaryScreen::message_show(MsgTalk *text_box, int id)
+void DiaryScreen::message_show(MsgTalk *text_box, DiaryMessageId id)
 {
     text_box->show_message_typed_fast(MSG_BANK_DIARY, id);
 }
@@ -702,8 +702,9 @@ void DiaryScreen::message_show(MsgTalk *text_box, int id)
 /* Ask the opening question: save, load or go back. */
 void DiaryScreen::question_show(MsgTalk *text_box)
 {
-    text_box->show_message_choices(MSG_BANK_DIARY, MSG_DIARY_SAVE_OR_LOAD, 0, MSG_BANK_DIARY,
-                                   MSG_DIARY_SAVE, MSG_DIARY_LOAD, MSG_DIARY_GO_BACK, -1);
+    text_box->show_message_choices(MSG_BANK_DIARY, MSG_DIARY_SAVE_OR_LOAD, MSG_MODE_TYPED,
+                                   MSG_BANK_DIARY, MSG_DIARY_SAVE, MSG_DIARY_LOAD,
+                                   MSG_DIARY_GO_BACK, -1);
 }
 
 /* Load slot `slot` (save_slot_load): a slot that does not read gives 0; a loaded one raises the

@@ -2,6 +2,7 @@
 #ifndef IOH_GAME_STAT_LIMITS_HPP
 #define IOH_GAME_STAT_LIMITS_HPP
 
+/* `id` is a GameStatId. */
 int game_stat_default_get(int id);
 int game_stat_max_get(int id);
 

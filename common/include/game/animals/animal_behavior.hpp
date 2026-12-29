@@ -7,7 +7,7 @@
 
 #include "common/animal_types.hpp"
 #include "common/event_ids.hpp"
-#include "common/fixed_array.hpp"
+#include "common/fixed_list.hpp"
 #include "common/fx.hpp"
 #include "common/types.h"
 
@@ -30,6 +30,22 @@ struct FieldObject;
 union PoseStep {
     s32 v[3];
     VecFx32 vec;
+};
+
+/* The pose modes AnimalPose::request takes (animal_pose_info's rows; animal_pose_sequences gives
+ * each type's cell sequence for each, -1 for none). */
+enum AnimalPoseId {
+    ANIMAL_POSE_STAND,
+    ANIMAL_POSE_LIE_DOWN, /* from a standing pose into a lying one */
+    ANIMAL_POSE_LYING,    /* IDLE_LIE's, and a pregnant animal's rest (rest_pose_take) */
+    ANIMAL_POSE_GET_UP,   /* from a lying pose back up */
+    ANIMAL_POSE_WALK,     /* also the player's horse walk, a push */
+    ANIMAL_POSE_RUN,      /* also the player's horse run */
+    ANIMAL_POSE_EAT,      /* at the food (AnimalIdleBehavior::walk_to_food); the dog's: it barks */
+    /* the night idle choice; the Zzz effect goes with it (AnimalPose::is_sleeping) */
+    ANIMAL_POSE_SLEEP,
+    ANIMAL_POSE_ATTACK, /* the dogs' only: DogActorBase::attack_target */
+    ANIMAL_POSE_COUNT
 };
 
 /* The base of an animal actor's behaviors, and the actor it drives. */
@@ -70,7 +86,7 @@ class AnimalPose : public Behavior
     bool is_sleeping();
     int pose_step_distance(int pose);
     bool is_lying_pose(int pose);
-    int rest_pose_take();
+    AnimalPoseId rest_pose_take();
     int frames_left_get();
     void walk();
     void tick();
@@ -150,47 +166,6 @@ enum BehaviorSlot {
     BEHAVIOR_SLOTS
 };
 
-/* The selector's four behavior slots, a FixedArray<AnimalBehavior *>. */
-class BehaviorSlots : public FixedArray<AnimalBehavior *>
-{
-  public:
-    virtual bool empty() const
-    {
-        return false;
-    }
-    virtual AnimalBehavior *const &operator[](u32 i) const
-    {
-        return entries[i];
-    }
-    virtual AnimalBehavior *&operator[](u32 i)
-    {
-        return entries[i];
-    }
-    virtual u32 size() const
-    {
-        return BEHAVIOR_SLOTS;
-    }
-    virtual AnimalBehavior *const *end() const
-    {
-        return entries + BEHAVIOR_SLOTS;
-    }
-    virtual AnimalBehavior **end()
-    {
-        return entries + BEHAVIOR_SLOTS;
-    }
-    virtual AnimalBehavior *const *begin() const
-    {
-        return entries;
-    }
-    virtual AnimalBehavior **begin()
-    {
-        return entries;
-    }
-
-    AnimalBehavior *entries[BEHAVIOR_SLOTS];
-};
-IOH_CHECK_SIZE(BehaviorSlots, 0x14);
-
 /* The actor's behavior selector: four behavior slots, the running one and its slot. Its update
  * runs the current behavior. */
 class BehaviorSelector : public Behavior
@@ -200,14 +175,14 @@ class BehaviorSelector : public Behavior
     virtual ~BehaviorSelector();
     virtual void update();
 
-    void assign(int index, AnimalBehavior *behavior);
-    void select(int index, int restart);
-    bool is_current(int index);
+    void assign(BehaviorSlot index, AnimalBehavior *behavior);
+    void select(BehaviorSlot index, int restart);
+    bool is_current(BehaviorSlot index);
     AnimalBehavior *current_get();
 
     AnimalBehavior *current;
-    s32 index; /* current's slot */
-    BehaviorSlots slots;
+    BehaviorSlot index; /* current's slot */
+    FixedList<AnimalBehavior *, BEHAVIOR_SLOTS> slots;
 };
 IOH_CHECK_OFFSET(BehaviorSelector, current, 0x08);
 IOH_CHECK_OFFSET(BehaviorSelector, index, 0x0C);
@@ -275,14 +250,14 @@ class AnimalHitBehavior : public AnimalBehavior
     /* mode: the reaction (its icon, its cry and the rest pose), then the running about */
     enum Mode { MODE_REACT, MODE_RUN_ABOUT };
 
-    void set_mode(int mode);
+    void set_mode(Mode mode);
     void react_start();
     void react_update();
     void run_about_start();
     void run_about_update();
     bool can_run_about(); /* no record, or not pregnant */
 
-    s32 mode;
+    Mode mode;
     s32 runs_left; /* rounds left (start: 4..5) */
 };
 IOH_CHECK_OFFSET(AnimalHitBehavior, mode, 0x08);
@@ -403,7 +378,7 @@ class AnimalActorBase : public FieldActor
     {
         return true;
     }
-    virtual int walk_step(const VecFx32 *step, int new_pose)
+    virtual int walk_step(const VecFx32 *step, AnimalPoseId new_pose)
     {
         return 0;
     }

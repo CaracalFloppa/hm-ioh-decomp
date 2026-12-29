@@ -126,7 +126,7 @@ bool DogActor::is_not_held()
     return (record->marks[ANIMAL_MARK_HELD] == 0);
 }
 
-int DogActor::walk_step(const VecFx32 *step, int new_pose)
+int DogActor::walk_step(const VecFx32 *step, AnimalPoseId new_pose)
 {
     int z = step->z;
     int y = step->y;
@@ -160,7 +160,7 @@ void DogActor::let_go(bool canceled)
     answering_bell = 0;
 }
 
-void DogActor::selector_mode_set(int mode)
+void DogActor::selector_mode_set(DogSelectorMode mode)
 {
     AnimalBehavior *behavior = 0;
 

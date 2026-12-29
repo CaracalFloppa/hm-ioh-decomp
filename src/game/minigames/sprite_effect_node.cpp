@@ -6,7 +6,7 @@
 // FUNCTIONS
 // --------------------
 
-SpriteEffectNode::SpriteEffectNode(const char *tiles, const char *palette, int layer)
+SpriteEffectNode::SpriteEffectNode(const char *tiles, const char *palette, SceneUiLayer layer)
 {
     sprite.create(tiles, palette, 0x200, 0x180, layer);
 }

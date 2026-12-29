@@ -110,7 +110,7 @@ void ShopPanel::stack_set(int from_enlarge, int index, ItemStack *shown)
     else
         id = shown->item_id;
     content_choose(from_enlarge, index, id);
-    int kind;
+    ShopPanelKind kind;
     switch (content) {
     default:
         kind = SHOP_PANEL_KIND_DETAIL;
@@ -129,7 +129,7 @@ void ShopPanel::stack_set(int from_enlarge, int index, ItemStack *shown)
     active = 1;
 }
 
-void ShopPanel::show_material_order(int message_id)
+void ShopPanel::show_material_order(UpgradesMessageId message_id)
 {
     wanted_kind = SHOP_PANEL_KIND_DETAIL;
     content = SHOP_PANEL_UPGRADE;
@@ -176,7 +176,7 @@ void ShopPanel::fill()
  * order in the piece's current StorageMaterial. */
 void ShopPanel::content_choose(int from_enlarge, int index, int item_id)
 {
-    int content;
+    ShopPanelContent content;
     int id = 0;
     int material;
 

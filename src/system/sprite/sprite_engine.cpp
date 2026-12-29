@@ -193,7 +193,7 @@ int ObjStream::state_get() const
 
 /* Load a .knch file's characters into OBJ VRAM at `offset` (engine 1 main, else sub) and
  * note the offset in `owner`; returns their size. */
-int sprite_obj_vram_upload(char *knch, int engine, int offset, ObjStream *owner)
+int sprite_obj_vram_upload(char *knch, SpriteEngineMask engine, int offset, ObjStream *owner)
 {
     ObjCharBlock *block = &((KnchFile *)knch)->block;
     u16 size = block->data_size;
@@ -234,7 +234,7 @@ void sprite_layer_bounds_set(int left, int top, int right, int bottom)
 
 /* The OAM the layers drain into: `count` entries at `oam`, on `engine` (SPRITE_ENGINE_MAIN or
  * _SUB). */
-void sprite_screen_configure(GXOamAttr *oam, int count, int engine)
+void sprite_screen_configure(GXOamAttr *oam, int count, SpriteEngineMask engine)
 {
     g_sprite_layer_state.oam = oam;
     g_sprite_layer_state.oam_left = count;

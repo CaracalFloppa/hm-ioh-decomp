@@ -60,10 +60,10 @@ struct SubItemDetail : ObjectNode, SpriteScreen, UnkClass_020688B0, SubBgScroll,
     virtual void set_tool_stack(ItemStack *stack);
     virtual void build_tool(ItemStack *stack);
     void clear_item(); /* an empty stack */
-    void quality_rank_label_set(int quality_rank);
+    void quality_rank_label_set(QualityRank quality_rank);
     void quality_rank_update();
     void quality_rank_palette_load();
-    void grade_bar_draw(int bar, int grade);
+    void grade_bar_draw(ItemGradeBar bar, int grade);
     void axe_effects(ItemStack *stack);
     void sickle_effects(ItemStack *stack);
     void hoe_effects(ItemStack *stack);
@@ -95,8 +95,8 @@ struct SubItemDetail : ObjectNode, SpriteScreen, UnkClass_020688B0, SubBgScroll,
     u8 quality_rank_timer;      /* reloaded from quality_rank_frame_timers[quality_rank_frame] */
     bool quality_rank_palette_dirty; /* 1 = load the rank label's palette */
     bool has_content;                /* 1 = stack non-empty */
-    s32 pending_build;               /* SubItemDetailKind */
-    s32 pending_text;                /* SubItemDetailKind */
+    SubItemDetailKind pending_build;
+    SubItemDetailKind pending_text;
     ItemStack item_stack;
     ItemStack tool_stack;
     s32 upgrade_message_id; /* an UpgradesMessageId (MSG_BANK_UPGRADES) */

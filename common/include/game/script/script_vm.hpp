@@ -5,6 +5,7 @@
 #ifndef IOH_SCRIPT_VM_HPP
 #define IOH_SCRIPT_VM_HPP
 
+#include "common/fixed_stack.hpp"
 #include "common/types.h"
 
 #include "game/script/script_commands.hpp"
@@ -92,39 +93,6 @@ struct ScriptJumpTable {
     ScriptJumpEntry entries[1];
 };
 
-/* The VM's operand stack. top() of an empty stack reads entries[-1]; pop() of an empty stack and
- * push() onto a full one do nothing. */
-class ScriptStack
-{
-  public:
-    ScriptStack() : depth(0)
-    {
-    }
-    virtual ~ScriptStack()
-    {
-    }
-    int &top()
-    {
-        return entries[depth - 1];
-    }
-    void pop()
-    {
-        if (depth != 0) {
-            depth--;
-        }
-    }
-    void push(const int &value)
-    {
-        if (depth < ARRAY_COUNT(entries)) {
-            entries[depth++] = value;
-        }
-    }
-
-    int entries[100];
-    u32 depth;
-};
-IOH_CHECK_SIZE(ScriptStack, 0x198);
-
 /* ScriptVm::state: whether a script runs. */
 enum ScriptVmState {
     SCRIPT_VM_IDLE,
@@ -139,13 +107,13 @@ class ScriptVm
     ScriptVm();
     virtual ~ScriptVm();
     virtual void close();                                     /* empty */
-    virtual int step();                                       /* the ScriptVmState after the run */
+    virtual ScriptVmState step();                             /* the state after the run */
     virtual ScriptResult dispatch(ScriptCommand command) = 0; /* SCRIPT_OP_CALL's command */
 
     /* Take the RIFF "SCR " segment at data (its CODE, STR and JUMP chunks); 0 when it
      * is not one or has no CODE chunk, else reset the run state and return 1. */
     bool parse(u8 *data, u32 flag);
-    int get_state();            /* a ScriptVmState */
+    ScriptVmState get_state();
     int opcode();               /* code[pc]'s low 7 bits */
     bool operand_is_relative(); /* code[pc]'s bit 7: the operand adds base */
     int operand32();            /* the little-endian word after the opcode */
@@ -157,7 +125,7 @@ class ScriptVm
      * (SCRIPT_OP_CALL). */
     ScriptResult execute();
 
-    int state;     /* a ScriptVmState */
+    ScriptVmState state;
     u8 *code;      /* the CODE chunk's code (after its first word) */
     int pc;        /* the offset into code */
     u32 code_word; /* the CODE chunk's first word */
@@ -167,7 +135,7 @@ class ScriptVm
     /* how many tables the JUMP chunk has; nothing checks a switch's number against it */
     u32 jump_count;
     u8 *jump_table; /* its tables' offsets, then the tables (case count, default, entries) */
-    ScriptStack stack;
+    FixedStack<int, 100> stack;
     int vars[100]; /* the script's variables; parse clears them */
     int base;      /* a relative operand's base; only parse sets it (to 0) */
     u8 flag;       /* parse's flag argument */

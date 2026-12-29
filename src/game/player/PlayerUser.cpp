@@ -333,7 +333,7 @@ void PlayerUser::input_handler()
 
 /* A button is pressed on a toolbar slot: it swaps with a slot already picked, else it is picked
  * itself. Nothing while the player is busy or rides, nor a pick while a tool is charged. */
-PlayerExecMode PlayerUser::slot_key_press(int slot)
+PlayerExecMode PlayerUser::slot_key_press(ToolbarSlot slot)
 {
     PlayerExecMode mode;
 
@@ -363,7 +363,7 @@ PlayerExecMode PlayerUser::slot_key_press(int slot)
 }
 
 /* The button is let go: act on its slot when the press had picked one. */
-PlayerExecMode PlayerUser::slot_key_release(int slot)
+PlayerExecMode PlayerUser::slot_key_release(ToolbarSlot slot)
 {
     idle_frames = 0;
     if (action_state != PLAYER_TAP_SLOT_KEY) {
@@ -767,14 +767,14 @@ void PlayerUser::exec_mode_run(PlayerExecMode mode)
         if (menu_icon->is_active())
             return;
         if (is_carrying_animal(held_stack())) {
-            action_ring_queue_command(ACTION_THROW, 0, 0, -1, 0, -1);
+            action_ring_queue_command(ACTION_THROW, 0, 0, -1, 0, EVENT_NONE);
             pending_equip = PENDING_EQUIP_AFTER_THROW;
             return;
         }
-        action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, EVENT_NONE);
         sel = GameState::instance()->toolbar_slot_selected();
         GameState::instance()->toolbar_slot_selected_set(toolbar_ctx.equipped_slot);
-        if (!action_ring_queue_command(ACTION_EQUIP, 0, 0, -1, 0, -1)) {
+        if (!action_ring_queue_command(ACTION_EQUIP, 0, 0, -1, 0, EVENT_NONE)) {
             GameState::instance()->toolbar_slot_selected_set(sel);
         } else {
             GameState *game_state;
@@ -784,14 +784,15 @@ void PlayerUser::exec_mode_run(PlayerExecMode mode)
                 ITEM_PEDOMETER) {
                 field_scene_ptr->text_box->slot_set_int_font(
                     0, GameState::instance()->pedometer_steps);
-                action_ring_queue_command(ACTION_MESSAGE, 0, 0, MSG_BANK_ITEMS, ITEM_PEDOMETER, -1);
+                action_ring_queue_command(ACTION_MESSAGE, 0, 0, MSG_BANK_ITEMS, ITEM_PEDOMETER,
+                                          EVENT_NONE);
             } else {
                 game_state = GameState::instance();
                 if (game_state->toolbar_slot(game_state->toolbar_slot_selected())->item_id ==
                     ITEM_TELEPORT_STONE) {
                     if (field_scene_ptr->field_mode != FIELD_MODE_NONE)
                         action_ring_queue_command(ACTION_MESSAGE, 0, 0, MSG_BANK_FIELD,
-                                                  MSG_FIELD_CANNOT_MOVE_NOW, -1);
+                                                  MSG_FIELD_CANNOT_MOVE_NOW, EVENT_NONE);
                     else
                         action_ring_queue_command(ACTION_EVENT, 0, 0, -1, 0, EVENT_TELEPORT_STONE);
                 }
@@ -805,23 +806,23 @@ void PlayerUser::exec_mode_run(PlayerExecMode mode)
             return;
         if (menu_icon->is_active())
             return;
-        action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, EVENT_NONE);
         front_action_start(toolbar_stack_selected());
         return;
     }
     case PLAYER_EXEC_CHARGE_RELEASE:
-        action_ring_queue_command(ACTION_CHARGE_RELEASE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_CHARGE_RELEASE, 0, 0, -1, 0, EVENT_NONE);
         return;
     case PLAYER_EXEC_CANCEL:
         action_state = PLAYER_TAP_NONE;
-        action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, EVENT_NONE);
         return;
     case PLAYER_EXEC_GO_TO_BED:
         input_enabled = 0;
-        action_ring_queue_command(ACTION_GO_TO_BED, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_GO_TO_BED, 0, 0, -1, 0, EVENT_NONE);
         return;
     case PLAYER_EXEC_SLOT_SWAP:
-        action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, EVENT_NONE);
         toolbar_ctx.slots_swap(toolbar_ctx.swap_second_slot, toolbar_ctx.pressed_slot);
         toolbar_ctx.circle_sequences_set();
         sound_play(SEQ_RAISE, SOUND_VOICE_SE);
@@ -834,23 +835,23 @@ void PlayerUser::exec_mode_run(PlayerExecMode mode)
              * item is lost, the animal walks off, and the animal's own slot keeps it as an item. The
              * take-out that is still to come finds the emptied slot and freezes the game, unless the
              * menu is opened during the wait. */
-            action_ring_queue_command(ACTION_THROW, 0, 0, -1, 0, -1);
+            action_ring_queue_command(ACTION_THROW, 0, 0, -1, 0, EVENT_NONE);
             pending_take_out = 1;
             return;
         }
         {
             if (GameState::instance()->held_item.holds_item()) {
-                action_ring_queue_command(ACTION_PUT_BACK, 0, 0, -1, 0, -1);
+                action_ring_queue_command(ACTION_PUT_BACK, 0, 0, -1, 0, EVENT_NONE);
                 GameState::instance()->toolbar_slot_selected();
                 GameState::instance()->toolbar_slot_selected_set(toolbar_ctx.equipped_slot);
                 held_stack_store(toolbar_stack_held(), 1);
             } else {
                 int sel;
-                action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, -1);
+                action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, EVENT_NONE);
                 sel = GameState::instance()->toolbar_slot_selected();
                 GameState::instance()->toolbar_slot_selected_set(toolbar_ctx.equipped_slot);
                 held_stack_store(toolbar_stack_held(), 0);
-                if (!action_ring_queue_command(ACTION_TAKE_OUT, 0, 0, -1, 0, -1))
+                if (!action_ring_queue_command(ACTION_TAKE_OUT, 0, 0, -1, 0, EVENT_NONE))
                     GameState::instance()->toolbar_slot_selected_set(sel);
             }
         }
@@ -900,9 +901,9 @@ void PlayerUser::exec_mode_run(PlayerExecMode mode)
                 }
             }
         }
-        action_ring_queue_command(ACTION_THROW, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_THROW, 0, 0, -1, 0, EVENT_NONE);
         if (toolbar_stack_selected().count > 1)
-            action_ring_queue_command(ACTION_TAKE_OUT, 0, 0, -1, 0, -1);
+            action_ring_queue_command(ACTION_TAKE_OUT, 0, 0, -1, 0, EVENT_NONE);
         return;
     }
     case PLAYER_EXEC_PUT_IN:
@@ -912,22 +913,22 @@ void PlayerUser::exec_mode_run(PlayerExecMode mode)
             GameState::instance()->toolbar_slot_clear(toolbar_ctx.equipped_slot);
             toolbar_ctx.slot_teardown(toolbar_ctx.equipped_slot);
             toolbar_ctx.circle_sequences_set();
-            action_ring_queue_command(ACTION_PUT_IN, 0, 0, -1, 0, -1);
+            action_ring_queue_command(ACTION_PUT_IN, 0, 0, -1, 0, EVENT_NONE);
         } else {
             message_queue(MSG_FIELD_NO_ROOM_IN_RUCKSACK);
         }
         return;
     case PLAYER_EXEC_PICK_UP:
-        action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, -1);
-        action_ring_queue_command(ACTION_ITEM_RAISE, 0, 0, -1, 0, -1);
-        action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, -1);
-        action_ring_queue_command(ACTION_WAIT, PICKUP_SHOW_FRAMES, 0, -1, 0, -1);
-        action_ring_queue_command(ACTION_PUT_IN, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, EVENT_NONE);
+        action_ring_queue_command(ACTION_ITEM_RAISE, 0, 0, -1, 0, EVENT_NONE);
+        action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, EVENT_NONE);
+        action_ring_queue_command(ACTION_WAIT, PICKUP_SHOW_FRAMES, 0, -1, 0, EVENT_NONE);
+        action_ring_queue_command(ACTION_PUT_IN, 0, 0, -1, 0, EVENT_NONE);
         return;
     case PLAYER_EXEC_EAT: {
-        action_ring_queue_command(ACTION_EAT, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_EAT, 0, 0, -1, 0, EVENT_NONE);
         if (toolbar_stack_selected().count > 1)
-            action_ring_queue_command(ACTION_TAKE_OUT, 0, 0, -1, 0, -1);
+            action_ring_queue_command(ACTION_TAKE_OUT, 0, 0, -1, 0, EVENT_NONE);
         return;
     }
     case PLAYER_EXEC_EVENT:
@@ -938,19 +939,19 @@ void PlayerUser::exec_mode_run(PlayerExecMode mode)
     case PLAYER_EXEC_THROW_AT_TARGET:
         if (held_stack()->item_class() != ITEM_CLASS_ANIMAL) {
             toss_empties_stack = 1;
-            action_ring_queue_command(ACTION_THROW, 0, 0, -1, 0, -1);
+            action_ring_queue_command(ACTION_THROW, 0, 0, -1, 0, EVENT_NONE);
         } else {
             message_queue(MSG_FIELD_CANNOT_MOVE_HERE);
         }
         return;
     case PLAYER_EXEC_HORSE_MOUNT:
-        action_ring_queue_command(ACTION_HORSE_MOUNT, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_HORSE_MOUNT, 0, 0, -1, 0, EVENT_NONE);
         return;
     case PLAYER_EXEC_HORSE_DISMOUNT:
-        action_ring_queue_command(ACTION_HORSE_DISMOUNT, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_HORSE_DISMOUNT, 0, 0, -1, 0, EVENT_NONE);
         return;
     case PLAYER_EXEC_ITEM_RAISE:
-        action_ring_queue_command(ACTION_ITEM_RAISE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_ITEM_RAISE, 0, 0, -1, 0, EVENT_NONE);
         return;
     }
 }
@@ -963,20 +964,20 @@ void PlayerUser::front_action_start(const ItemStack &stack)
 
     switch (id) {
     case ITEM_SICKLE:
-        action_ring_queue_command(ACTION_SICKLE_RAISE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_SICKLE_RAISE, 0, 0, -1, 0, EVENT_NONE);
         break;
     case ITEM_HOE:
-        action_ring_queue_command(ACTION_HOE_RAISE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_HOE_RAISE, 0, 0, -1, 0, EVENT_NONE);
         break;
     case ITEM_AXE:
-        action_ring_queue_command(ACTION_AXE_RAISE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_AXE_RAISE, 0, 0, -1, 0, EVENT_NONE);
         break;
     case ITEM_HAMMER:
-        action_ring_queue_command(ACTION_HAMMER_RAISE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_HAMMER_RAISE, 0, 0, -1, 0, EVENT_NONE);
         break;
     case ITEM_WATERING_CAN:
         if (is_water_ahead()) {
-            action_ring_queue_command(ACTION_WATERING_CAN_REFILL, 0, 0, -1, 0, -1);
+            action_ring_queue_command(ACTION_WATERING_CAN_REFILL, 0, 0, -1, 0, EVENT_NONE);
             break;
         }
         if (toolbar_stack_selected().water == 0) {
@@ -984,19 +985,19 @@ void PlayerUser::front_action_start(const ItemStack &stack)
                 break;
             }
         }
-        action_ring_queue_command(ACTION_WATERING_CAN_RAISE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_WATERING_CAN_RAISE, 0, 0, -1, 0, EVENT_NONE);
         break;
     case ITEM_BRUSH:
-        action_ring_queue_command(ACTION_BRUSH_RAISE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_BRUSH_RAISE, 0, 0, -1, 0, EVENT_NONE);
         break;
     case ITEM_MILKER:
-        action_ring_queue_command(ACTION_MILKER_RAISE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_MILKER_RAISE, 0, 0, -1, 0, EVENT_NONE);
         break;
     case ITEM_CLIPPER:
-        action_ring_queue_command(ACTION_CLIPPER_RAISE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_CLIPPER_RAISE, 0, 0, -1, 0, EVENT_NONE);
         break;
     case ITEM_BELL:
-        action_ring_queue_command(ACTION_BELL_USE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_BELL_USE, 0, 0, -1, 0, EVENT_NONE);
         break;
     case ITEM_ANIMAL_MEDICINE:
         medicine_use();
@@ -1038,7 +1039,7 @@ void PlayerUser::front_action_start(const ItemStack &stack)
     case ITEM_WHEAT_SEEDS:
     case ITEM_SOYBEAN_SEEDS:
     case ITEM_BUCKWHEAT_SEEDS:
-        action_ring_queue_command(ACTION_SEEDS_USE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_SEEDS_USE, 0, 0, -1, 0, EVENT_NONE);
         break;
     default:
         break;
@@ -1306,7 +1307,7 @@ bool PlayerUser::is_throw_target_touched()
         return false;
     }
 
-    int id = map3d->target_under_screen_point(&g_touch_x, &g_touch_y, THROW_TOUCH_RADIUS, 0);
+    EventId id = map3d->target_under_screen_point(&g_touch_x, &g_touch_y, THROW_TOUCH_RADIUS, 0);
     switch (id) {
     case EVENT_SHIPPING_BIN:
     case EVENT_TRASH_CAN_HOUSE:
@@ -1385,7 +1386,7 @@ void PlayerUser::touch_facing_update()
 void PlayerUser::face_touch_point()
 {
     if (anim == PLAYER_ANIM_IDLE_LONG) {
-        action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, EVENT_NONE);
     }
     face_angle(FX_Atan2Idx(g_touch_x - SCREEN_CENTER_X, g_touch_y - SCREEN_CENTER_Y));
 }
@@ -1458,7 +1459,7 @@ void PlayerUser::idle_timer_update()
     if (idle_frames++ < LONG_IDLE_FRAMES) {
         return;
     }
-    action_ring_queue_command(ACTION_IDLE_LONG, 0, 0, -1, 0, -1);
+    action_ring_queue_command(ACTION_IDLE_LONG, 0, 0, -1, 0, EVENT_NONE);
     idle_frames = 0;
 }
 
@@ -1489,7 +1490,7 @@ ItemStack PlayerUser::toolbar_stack_held()
 }
 
 /* Show a message of MSG_BANK_FIELD. */
-void PlayerUser::message_queue(int message)
+void PlayerUser::message_queue(FieldMessageId message)
 {
     field_scene_ptr->start_event(EVENT_FIELD_MESSAGE, MSG_BANK_FIELD, message, 0, 0, 0, 0, 0);
 }
@@ -1602,7 +1603,7 @@ bool PlayerUser::script_walk_step()
     }
     set_pos(&next_pos);
     if (arrived) {
-        action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, EVENT_NONE);
         bound_walking = 0;
     }
     return arrived;
@@ -1648,7 +1649,7 @@ void PlayerUser::throw_hint_update()
 /* Whether something under the stylus takes the held item; `hit_pos` gets the point for the hint. */
 bool PlayerUser::throw_hint_point_get(VecFx32 *hit_pos)
 {
-    int id;
+    EventId id;
 
     if (field_scene_ptr->map3d == 0) {
         return false;

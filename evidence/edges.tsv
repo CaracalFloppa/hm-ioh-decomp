@@ -1,0 +1,363 @@
+module	address	file before	file after	verdict	evidence
+main	0x0203b1c0	global_objects.cpp	FarmMain.cpp	open	none
+main	0x0203bac0	FarmMain.cpp	gx_display_init.cpp	open	an unread word closes the first file's .bss, larger variables before it; an unread word lies between their .bss; but the functions beside the cut could be on either side
+main	0x0203bd58	gx_display_init.cpp	memory_manager.c	open	an unread word lies between their .bss; but the functions beside the cut could be on either side
+main	0x0203c17c	memory_manager.c	File.cpp	likely	the developers' names of both files; an unread word lies between their .bss; but a few functions beside the cut are tied to neither file
+main	0x0203c474	File.cpp	input_touch_init.cpp	open	none
+main	0x0203c4a4	input_touch_init.cpp	input.cpp	open	none
+main	0x0203c788	input.cpp	Memory.cpp	proven	an unread word closes the first file's .bss, larger variables before it; an unread word lies between their .bss
+main	0x0203c8b0	Memory.cpp	cellVramTrans.cpp	open	the developers' names of both files; an unread word lies between their .bss; but the functions beside the cut could be on either side
+main	0x0203caa8	cellVramTrans.cpp	sprite.cpp	open	two pools of .data; the developers' names of both files; an unread word lies between their .bss; but the functions beside the cut could be on either side
+main	0x0203e31c	sprite.cpp	texture_size.cpp	likely	two pools of .data; but a few functions beside the cut are tied to neither file
+main	0x0203e464	texture_size.cpp	cell.cpp	open	none
+main	0x0203ec0c	cell.cpp	widget_list.cpp	open	none
+main	0x0203ef50	widget_list.cpp	widget_renderer.cpp	likely	an unread word lies between their .bss
+main	0x0203f01c	widget_renderer.cpp	loader.cpp	likely	an unread word lies between their .bss
+main	0x02041448	loader.cpp	DSFarmScriptPlayer.cpp	open	two pools of .data; the developers' names of both files; but the functions beside the cut could be on either side
+main	0x020423b4	DSFarmScriptPlayer.cpp	script_vm.cpp	proven	two pools of .data
+main	0x02043250	script_vm.cpp	resource_bank.cpp	likely	their vtables stand in the order of the code
+main	0x02043b7c	resource_bank.cpp	min_u32.cpp	open	none
+main	0x02043b90	min_u32.cpp	Font.cpp	open	none
+main	0x02044608	Font.cpp	model.cpp	proven	two pools of .data; the developers' names of both files; an unread word closes the first file's .bss, larger variables before it; an unread word lies between their .bss; the second file begins with the constructor of another class
+main	0x02044e5c	model.cpp	debug_print.cpp	open	two pools of .data; but the functions beside the cut could be on either side
+main	0x02045164	debug_print.cpp	debug_assert_ctx.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020454ac	debug_assert_ctx.cpp	object_node.cpp	proven	an unread word closes the first file's .bss, larger variables before it; their vtables stand in the order of the code; an unread word lies between their .bss
+main	0x02045870	object_node.cpp	scene_manager.cpp	proven	two pools of .data; an unread word lies between their .bss; the second file begins with the constructor of another class
+main	0x02045d04	scene_manager.cpp	game_state.cpp	proven	two pools of .data; an unread word closes the first file's .bss, larger variables before it; an unread word lies between their .bss; the second file begins with the constructor of another class
+main	0x02049424	game_state.cpp	game_clock.cpp	likely	an unread word lies between their .bss
+main	0x02049b90	game_clock.cpp	random.cpp	open	none
+main	0x02049c84	random.cpp	weather.cpp	open	none
+main	0x02049fcc	weather.cpp	field_scene_commands.cpp	open	none
+main	0x02056f4c	field_scene_commands.cpp	sound.cpp	open	none
+main	0x02057530	sound.cpp	screen_entries_copy.cpp	open	none
+main	0x02057578	screen_entries_copy.cpp	unknown_class.cpp	open	none
+main	0x020575c8	unknown_class.cpp	sprite_engine.cpp	open	none
+main	0x02057f44	sprite_engine.cpp	sprite_transfer_queue_append.cpp	open	none
+main	0x02057f80	sprite_transfer_queue_append.cpp	sprite_obj_char_shift_get.cpp	open	none
+main	0x0205801c	sprite_obj_char_shift_get.cpp	xbb_table.cpp	open	none
+main	0x02058270	xbb_table.cpp	xbb_name_hash.cpp	open	none
+main	0x020582d4	xbb_name_hash.cpp	brightness_fade.cpp	open	none
+main	0x020587bc	brightness_fade.cpp	ground_object.cpp	open	none
+main	0x02059ac0	ground_object.cpp	schedule.cpp	likely	the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+main	0x0205a888	schedule.cpp	crop_data.cpp	open	none
+main	0x0205c1f8	crop_data.cpp	save_backup.cpp	open	none
+main	0x0205c74c	save_backup.cpp	PlayerMotion.cpp	open	none
+main	0x0205d72c	PlayerMotion.cpp	motion.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x0205e218	motion.cpp	animal_behavior.cpp	proven	two pools of .data
+main	0x02061d60	animal_behavior.cpp	InhabitantManager.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020638f4	InhabitantManager.cpp	EffectWeather.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x02064024	EffectWeather.cpp	festival_calendar.cpp	open	none
+main	0x020646dc	festival_calendar.cpp	birthday.cpp	open	none
+main	0x02064990	birthday.cpp	game_stat_bank_get.cpp	open	none
+main	0x02064a00	game_stat_bank_get.cpp	game_stat_limits.cpp	open	none
+main	0x02064b20	game_stat_limits.cpp	game_stats_daily_refresh.cpp	open	none
+main	0x02066e10	game_stats_daily_refresh.cpp	gift_reaction.cpp	open	none
+main	0x02066ebc	gift_reaction.cpp	file_cache.cpp	open	none
+main	0x020671f4	file_cache.cpp	item_containers.cpp	proven	two pools of .data; two static initializers
+main	0x02068718	item_containers.cpp	container_slots.cpp	open	none
+main	0x020688b0	container_slots.cpp	item_detail_base.cpp	open	none
+main	0x020688dc	item_detail_base.cpp	sub_bg_scroll.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x020689b8	sub_bg_scroll.cpp	item_helpers.cpp	open	none
+main	0x02068b58	item_helpers.cpp	console_sprites.cpp	open	none
+main	0x02068de4	console_sprites.cpp	InputScreenKeyMode.cpp	open	none
+main	0x0206907c	InputScreenKeyMode.cpp	TouchManager.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+main	0x0206935c	TouchManager.cpp	touch_manager_row.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x02069480	touch_manager_row.cpp	InputScreenDispChar.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x02069a88	InputScreenDispChar.cpp	ManageList.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x02069f14	ManageList.cpp	InputScreenKeyBoardChar.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x0206a240	InputScreenKeyBoardChar.cpp	MsgTalk.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+main	0x0206ae08	MsgTalk.cpp	AppearData.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x0206cd60	AppearData.cpp	friend_roster.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x0206d4f0	friend_roster.cpp	animal_manager.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x0206f074	animal_manager.cpp	sub_screen_base.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x0206f42c	sub_screen_base.cpp	SubCalendar.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x0206fc74	SubCalendar.cpp	SubFontManager.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x020700bc	SubFontManager.cpp	SubItemDetail.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x0207314c	SubItemDetail.cpp	sprite_screen.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x0207325c	sprite_screen.cpp	SubShisanMain.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x02074390	SubShisanMain.cpp	PlayerEquipmentIcon.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x0207517c	PlayerEquipmentIcon.cpp	PlayerUser.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x02079494	PlayerUser.cpp	player_base.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x02084270	player_base.cpp	Effect.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020848e4	Effect.cpp	effect_manager.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020853b0	effect_manager.cpp	field_actor.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020856ec	field_actor.cpp	field_actor_step.cpp	open	none
+main	0x020863f4	field_actor_step.cpp	scene_request.cpp	open	none
+main	0x02087444	scene_request.cpp	inhabitant_of_model.cpp	open	none
+main	0x0208748c	inhabitant_of_model.cpp	PlayerMenuIcon.cpp	open	none
+main	0x02088fe8	PlayerMenuIcon.cpp	SubAnimal.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x02089a1c	SubAnimal.cpp	SubBalance.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x0208a17c	SubBalance.cpp	SubExtension.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x0208bd80	SubExtension.cpp	SubFishing.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x0208c5d4	SubFishing.cpp	SubInhabitant.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x0208c9e4	SubInhabitant.cpp	SubMine.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x0208cf00	SubMine.cpp	SubRecipe.cpp	likely	two pools of .data; the developers' names of both files; but a few functions beside the cut are tied to neither file
+main	0x0208d8f4	SubRecipe.cpp	scene_camera.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x0208e010	scene_camera.cpp	MessageManager.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x0208e680	MessageManager.cpp	Msg.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x0208f4d8	Msg.cpp	MsgCharacter.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x0208ff1c	MsgCharacter.cpp	MsgSelect.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x02090858	MsgSelect.cpp	text_window.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x02090bc8	text_window.cpp	door_open.cpp	open	none
+main	0x020913d4	door_open.cpp	npc_places.cpp	open	none
+main	0x0209149c	npc_places.cpp	player_tool_swing.cpp	open	none
+main	0x0209515c	player_tool_swing.cpp	ItemDataBase.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020955e8	ItemDataBase.cpp	triangle_test.cpp	open	none
+main	0x02095754	triangle_test.cpp	BuildSchedule.cpp	open	none
+main	0x02095bac	BuildSchedule.cpp	build_schedule_stats.cpp	open	none
+main	0x02095f98	build_schedule_stats.cpp	build_schedule_conditions.cpp	open	none
+main	0x02096480	build_schedule_conditions.cpp	input_screen_ok.cpp	open	none
+main	0x020966b8	input_screen_ok.cpp	input_screen_keyboard.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x02096cc0	input_screen_keyboard.cpp	InputScreenDisp.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x02097690	InputScreenDisp.cpp	input_screen_bg.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x02097808	input_screen_bg.cpp	InputScreen.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x02097db4	InputScreen.cpp	menu_widget.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x0209804c	menu_widget.cpp	bitmap_to_tiles.cpp	open	none
+main	0x02098224	bitmap_to_tiles.cpp	FishDataBase.cpp	open	none
+main	0x0209869c	FishDataBase.cpp	pedometer_milestone_check.cpp	open	none
+main	0x02098718	pedometer_milestone_check.cpp	shipping_milestone_check.cpp	open	none
+main	0x020987e8	shipping_milestone_check.cpp	fish_book_milestone_check.cpp	open	none
+main	0x0209887c	fish_book_milestone_check.cpp	offering_milestone_check.cpp	open	none
+main	0x02098904	offering_milestone_check.cpp	completion_checks.cpp	open	none
+main	0x02098aac	completion_checks.cpp	thrown_item_milestone_check.cpp	open	none
+main	0x02098b34	thrown_item_milestone_check.cpp	collapse_milestone_check.cpp	open	none
+main	0x02098bc4	collapse_milestone_check.cpp	witch_princess_gift_milestone_check.cpp	open	none
+main	0x02098c44	witch_princess_gift_milestone_check.cpp	player_collapse_handle.cpp	open	none
+main	0x02098d2c	player_collapse_handle.cpp	ShopMain.cpp	open	none
+main	0x0209e630	ShopMain.cpp	game_state_record_banks.cpp	open	none
+main	0x0209e8e4	game_state_record_banks.cpp	script_item_list.cpp	open	none
+main	0x0209ebb0	script_item_list.cpp	script_actor.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x0209ec08	script_actor.cpp	save_data.cpp	proven	two pools of .data
+main	0x0209f660	save_data.cpp	pool_base.cpp	likely	two pools of .data; but a few functions beside the cut are tied to neither file
+main	0x0209f68c	pool_base.cpp	script_actor_pool.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x020a01b0	script_actor_pool.cpp	map_forage_tables.cpp	open	none
+main	0x020a0590	map_forage_tables.cpp	StructureData.cpp	open	none
+main	0x020a11f4	StructureData.cpp	Structure.cpp	proven	two pools of .data; the developers' names of both files
+main	0x020a14c8	Structure.cpp	fade_overlay.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020a17b0	fade_overlay.cpp	screen_fade.cpp	likely	their vtables stand in the order of the code; but a few functions beside the cut are tied to neither file
+main	0x020a1a5c	screen_fade.cpp	forage_manager.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x020a2458	forage_manager.cpp	ShopMainMenu.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020a324c	ShopMainMenu.cpp	shop_enlarge_row.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020a3774	shop_enlarge_row.cpp	shop_arrow_widget.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x020a3b6c	shop_arrow_widget.cpp	shop_button_widget.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x020a3f0c	shop_button_widget.cpp	animal_record.cpp	proven	two pools of .data
+main	0x020a8034	animal_record.cpp	fish_catch.cpp	open	none
+main	0x020a8628	fish_catch.cpp	script_idle_actor.cpp	open	none
+main	0x020a86cc	script_idle_actor.cpp	SubEvent.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020a8d80	SubEvent.cpp	actor_shadow.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020a9268	actor_shadow.cpp	animal_actor.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020aa060	animal_actor.cpp	Properties.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020aa578	Properties.cpp	wild_dog_actor.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020aa8b4	wild_dog_actor.cpp	Staffroll.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020aaecc	Staffroll.cpp	wild_dog_target_pool.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x020ab3a8	wild_dog_target_pool.cpp	Diary.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020aca40	Diary.cpp	dog_actor_base.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+main	0x020acd34	dog_actor_base.cpp	diary_return_button.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x020acf00	diary_return_button.cpp	DiaryButton.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020ad390	DiaryButton.cpp	DiaryLabel.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+main	0x020ade24	DiaryLabel.cpp	dog_actor.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+main	0x020ae484	dog_actor.cpp	diary_message_row.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020ae6c0	diary_message_row.cpp	minigame_scene.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+main	0x020aec20	minigame_scene.cpp	map3d_object_rules.cpp	open	none
+main	0x020b06c4	map3d_object_rules.cpp	object_pool_list.cpp	open	none
+main	0x020b0bf8	object_pool_list.cpp	RankingDisp.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020b37f4	RankingDisp.cpp	mine_tables.cpp	likely	an unread word lies between their .bss
+main	0x020b40c4	mine_tables.cpp	nadenade_minigame.cpp	open	none
+main	0x020b44f8	nadenade_minigame.cpp	cow_minigame.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020b49a4	cow_minigame.cpp	SubDiary.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+main	0x020b58a4	SubDiary.cpp	words_node.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020b5d8c	words_node.cpp	ActionPattern.cpp	likely	the second file begins with the constructor of another class
+main	0x020b5f0c	ActionPattern.cpp	SubSheep.cpp	proven	the developers' names of both files; the second file begins with the constructor of another class
+main	0x020b6a54	SubSheep.cpp	npc_schedule_follower.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020b6f14	npc_schedule_follower.cpp	npc_goto.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x020b728c	npc_goto.cpp	SubNameBirth.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020b7a00	SubNameBirth.cpp	npc_action_pattern_walker.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020b7d5c	npc_action_pattern_walker.cpp	shop_panel.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x020b895c	shop_panel.cpp	SubTutorial.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020b8bb8	SubTutorial.cpp	SubCow.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x020b98e0	SubCow.cpp	summit_sky.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020b9d5c	summit_sky.cpp	OpeningScreen.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020b9f2c	OpeningScreen.cpp	critter.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x020baa00	critter.cpp	npc_model.cpp	proven	two pools of .data
+main	0x020bab80	npc_model.cpp	Egg.cpp	proven	two pools of .data
+main	0x020bae74	Egg.cpp	npc_walk_behavior.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+main	0x020bb054	npc_walk_behavior.cpp	egg_record.cpp	likely	the second file begins with the constructor of another class
+main	0x020bb208	egg_record.cpp	records_object.cpp	likely	the second file begins with the constructor of another class
+main	0x020bbd9c	records_object.cpp	game_state_item_storage.cpp	open	none
+main	0x020bca5c	game_state_item_storage.cpp	MiniMap.cpp	open	none
+main	0x020be794	MiniMap.cpp	tool_range_grid.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020bf068	tool_range_grid.cpp	language_back.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020bf548	language_back.cpp	LanguageLabel.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+main	0x020bf750	LanguageLabel.cpp	LanguageMain.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x020bfae0	LanguageMain.cpp	LanguageWindow.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x020bfeb4	LanguageWindow.cpp	LanguageButton.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+main	0x020c028c	LanguageButton.cpp	LicenseLogo.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+main	0x020c0524	LicenseLogo.cpp	NATLogo.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+itcm	0x01ff8ab8	sprite.cpp	widget_list.cpp	open	none
+itcm	0x01ff8d6c	widget_list.cpp	model.cpp	open	none
+itcm	0x01ff8f80	model.cpp	world_to_screen.cpp	open	none
+itcm	0x01ff9108	world_to_screen.cpp	triangle_collision.cpp	open	none
+itcm	0x01ff97ec	triangle_collision.cpp	map3d.cpp	open	none
+itcm	0x01ffa420	map3d.cpp	ground.cpp	open	none
+ov002	0x0216c294	Calendar.cpp	BoxTrunkEquip.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x0216c3b8	BoxTrunkEquip.cpp	CalendarDay.cpp	proven	two pools of .data; the developers' names of both files
+ov002	0x0216cebc	CalendarDay.cpp	drag_block.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x0216d2b4	drag_block.cpp	item_circle.cpp	open	none
+ov002	0x0216d52c	item_circle.cpp	Cook.cpp	open	none
+ov002	0x0216e628	Cook.cpp	CookArrow.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x0216e8c8	CookArrow.cpp	CookWindow.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x0216f528	CookWindow.cpp	CookButton.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x0216f89c	CookButton.cpp	cook_restores.cpp	open	none
+ov002	0x0216fa1c	cook_restores.cpp	CookUtil.cpp	open	none
+ov002	0x021706d8	CookUtil.cpp	BoxCook.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02170d70	BoxCook.cpp	BoxCookButton.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x021710e4	BoxCookButton.cpp	cook_pane.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x02171680	cook_pane.cpp	BoxItemCookRuck.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02171854	BoxItemCookRuck.cpp	BoxItemCookEquip.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02171ab8	BoxItemCookEquip.cpp	BoxItemCookFridge.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02171c88	BoxItemCookFridge.cpp	BoxItemCook.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x021721fc	BoxItemCook.cpp	cook_cell.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0217257c	cook_cell.cpp	BoxCookChange.cpp	likely	two pools of .data; but a few functions beside the cut are tied to neither file
+ov002	0x02172708	BoxCookChange.cpp	BoxTrunkCook.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02172f18	BoxTrunkCook.cpp	ShisanCook.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x02173234	ShisanCook.cpp	shisan_cook_background.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0217338c	shisan_cook_background.cpp	ShisanCookLabel.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02173adc	ShisanCookLabel.cpp	ShisanCookList.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x021742ec	ShisanCookList.cpp	ShisanCookMenuTab.cpp	likely	two pools of .data; the developers' names of both files; but a few functions beside the cut are tied to neither file
+ov002	0x02174778	ShisanCookMenuTab.cpp	ShisanCookMenu.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02174b98	ShisanCookMenu.cpp	ShisanFish.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02174dd0	ShisanFish.cpp	ShisanBuildCard.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02175840	ShisanBuildCard.cpp	shisan_syushi_list.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x02175d14	shisan_syushi_list.cpp	ShisanSyushiLabel.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0217654c	ShisanSyushiLabel.cpp	ShisanInhabitantList.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x02176c0c	ShisanInhabitantList.cpp	shisan_inhabitant_background.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x02176e1c	shisan_inhabitant_background.cpp	ShisanInhabitantLabel.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02177c88	ShisanInhabitantLabel.cpp	shisan_syushi_background.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x02177f48	shisan_syushi_background.cpp	ShisanSyushi.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02178124	ShisanSyushi.cpp	ShisanBuild.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02178468	ShisanBuild.cpp	shisan_build_background.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x021786ac	shisan_build_background.cpp	ShisanInhabitant.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02178a1c	ShisanInhabitant.cpp	ShisanFishList.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02179034	ShisanFishList.cpp	shisan_cursor.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x021794b8	shisan_cursor.cpp	ShisanFishLabel.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02179d58	ShisanFishLabel.cpp	shisan_fish_background.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x02179f84	shisan_fish_background.cpp	ShisanMineral.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0217a324	ShisanMineral.cpp	shisan_mineral_list.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0217a844	shisan_mineral_list.cpp	ShisanArrow.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x0217ab58	ShisanArrow.cpp	shisan_list_base.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov002	0x0217aca8	shisan_list_base.cpp	shisan_mineral_background.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0217ae48	shisan_mineral_background.cpp	ShisanMineralLabel.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0217b3d4	ShisanMineralLabel.cpp	shisan_animal_background.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x0217b5c0	shisan_animal_background.cpp	ShisanAnimalMenu.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0217b8ac	ShisanAnimalMenu.cpp	ShisanAnimalMenuTab.cpp	likely	two pools of .data; the developers' names of both files; but a few functions beside the cut are tied to neither file
+ov002	0x0217bee4	ShisanAnimalMenuTab.cpp	suteki_background.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0217c054	suteki_background.cpp	ShisanAnimal.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0217cad4	ShisanAnimal.cpp	BoxSutekiWeapon.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x0217d650	BoxSutekiWeapon.cpp	ShisanAnimalList.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x0217de50	ShisanAnimalList.cpp	ShisanAnimalLabel.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x0217f094	ShisanAnimalLabel.cpp	BoxItemSuteki.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x0217f684	BoxItemSuteki.cpp	RuckItemEquip.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x0217fa6c	RuckItemEquip.cpp	console_background.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0217fc70	console_background.cpp	BoxBase.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0217ffec	BoxBase.cpp	suteki_cell.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov002	0x02180294	suteki_cell.cpp	BoxItemSutekiRuck.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x02180468	BoxItemSutekiRuck.cpp	BoxItemSutekiEquip.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x021806fc	BoxItemSutekiEquip.cpp	BoxTrunkRuck.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02180a98	BoxTrunkRuck.cpp	ruck_cell.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x02180d7c	ruck_cell.cpp	ConsolePage.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x021810ec	ConsolePage.cpp	ruck_drag_cell.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov002	0x02181334	ruck_drag_cell.cpp	ConsoleTrunk.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x021818d8	ConsoleTrunk.cpp	ConsoleArrow.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02181c08	ConsoleArrow.cpp	BoxSuteki.cpp	likely	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x021825e4	BoxSuteki.cpp	ConsoleBase.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02182f98	ConsoleBase.cpp	box_drag_cell.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov002	0x02183130	box_drag_cell.cpp	item_cell.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov002	0x02184384	item_cell.cpp	console_return_button.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov002	0x02184580	console_return_button.cpp	BoxPageRuck.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02184af8	BoxPageRuck.cpp	BoxItem.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02184f50	BoxItem.cpp	storage_cell.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x02185248	storage_cell.cpp	BoxPage.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02185714	BoxPage.cpp	box_trunk_storage.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02185f30	box_trunk_storage.cpp	BoxItemRuck.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x02186114	BoxItemRuck.cpp	BoxItemEquip.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x021863a8	BoxItemEquip.cpp	equip_page.cpp	likely	their vtables stand in the order of the code; but a few functions beside the cut are tied to neither file
+ov002	0x021868c4	equip_page.cpp	calendar_title.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02186d34	calendar_title.cpp	ShisanMenuIcon.cpp	likely	two pools of .data; but a few functions beside the cut are tied to neither file
+ov002	0x021871e8	ShisanMenuIcon.cpp	xbb_arc_entry.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x021872f4	xbb_arc_entry.cpp	XbbArcManager.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02187584	XbbArcManager.cpp	RuckItem.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02187900	RuckItem.cpp	BoxTool.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02187c58	BoxTool.cpp	RuckButton.cpp	likely	two pools of .data; the developers' names of both files; but a few functions beside the cut are tied to neither file
+ov002	0x02187f94	RuckButton.cpp	shisan_syukka_list.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x021885dc	shisan_syukka_list.cpp	ShisanSyukkaLabel.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov002	0x02188e90	ShisanSyukkaLabel.cpp	ShisanSyukkaMenuTab.cpp	likely	two pools of .data; the developers' names of both files; but a few functions beside the cut are tied to neither file
+ov002	0x021892b4	ShisanSyukkaMenuTab.cpp	shisan_return_button.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02189464	shisan_return_button.cpp	calendar_return_button.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov002	0x02189618	calendar_return_button.cpp	FontManager.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02189834	FontManager.cpp	ShisanSyukkaMenu.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02189c00	ShisanSyukkaMenu.cpp	ShisanShisan.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x0218a200	ShisanShisan.cpp	shisan_shisan_background.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0218a43c	shisan_shisan_background.cpp	ShisanShisanIcon.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0218acb4	ShisanShisanIcon.cpp	ShisanSyukka.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x0218ae1c	ShisanSyukka.cpp	shisan_syukka_background.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0218afa0	shisan_syukka_background.cpp	ShisanMain.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0218b944	ShisanMain.cpp	ShisanBasePart.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x0218bc18	ShisanBasePart.cpp	FontNode.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x0218c2e0	FontNode.cpp	ShisanMenu.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x0218c630	ShisanMenu.cpp	Game.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x0218f244	Game.cpp	input_birthday_button.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov002	0x0218f3b8	input_birthday_button.cpp	InputBirthdaySeason.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x0218f640	InputBirthdaySeason.cpp	InputBirthdayDay.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x0218f9f8	InputBirthdayDay.cpp	Inhabitant.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x0219093c	Inhabitant.cpp	input_birthday_bg.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02190b6c	input_birthday_bg.cpp	input_birthday_ok.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02190dc4	input_birthday_ok.cpp	InputBirthday.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02191460	InputBirthday.cpp	Item.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov002	0x02192414	Item.cpp	input_birthday_date.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov002	0x02192958	input_birthday_date.cpp	field_object.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov002	0x02192a98	field_object.cpp	map3d.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov002	0x02197568	map3d.cpp	ruck.cpp	proven	two pools of .data; the developers' names of both files
+ov002	0x021979d8	ruck.cpp	ground.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov003	0x0216c040	minigame.cpp	full_screen_sprite.cpp	likely	the second file begins with the constructor of another class
+ov003	0x0216c0dc	full_screen_sprite.cpp	hand_node.cpp	likely	the second file begins with the constructor of another class
+ov003	0x0216c4f4	hand_node.cpp	end_button_node.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov003	0x0216c604	end_button_node.cpp	looping_effect_node.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov003	0x0216c8d4	looping_effect_node.cpp	nadenade_closing_node.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov003	0x0216c9e4	nadenade_closing_node.cpp	cow_music_node.cpp	likely	two pools of .data; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov003	0x0216cf0c	cow_music_node.cpp	nadenade_animal_node.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov003	0x0216dd24	nadenade_animal_node.cpp	words_paw_node.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov003	0x0216def4	words_paw_node.cpp	milking_machine_node.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov003	0x0216e16c	milking_machine_node.cpp	touch_button_node.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov003	0x0216e438	touch_button_node.cpp	paw_button_node.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov003	0x0216e534	paw_button_node.cpp	cell_sprite_handles.cpp	likely	the second file begins with the constructor of another class
+ov003	0x0216e9a8	cell_sprite_handles.cpp	effect_node.cpp	likely	the second file begins with the constructor of another class
+ov003	0x0216eab0	effect_node.cpp	model_effect_node.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov003	0x0216ed18	model_effect_node.cpp	icon_node.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov003	0x0216ef44	icon_node.cpp	sprite_effect_node.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class; but a few functions beside the cut are tied to neither file
+ov003	0x0216f054	sprite_effect_node.cpp	milk_bottle_row.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov003	0x0216f86c	milk_bottle_row.cpp	minigame_camera.cpp	likely	the second file begins with the constructor of another class
+ov003	0x0216fa40	minigame_camera.cpp	model_node.cpp	likely	the second file begins with the constructor of another class
+ov003	0x0216fe28	model_node.cpp	model_anm_wrapper.cpp	likely	their vtables stand in the order of the code; the second file begins with the constructor of another class
+ov003	0x02170544	model_anm_wrapper.cpp	sheep_minigame.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov003	0x021709c4	sheep_minigame.cpp	sheep_node.cpp	proven	two pools of .data
+ov003	0x02171334	sheep_node.cpp	model_node_index.cpp	open	none
+ov003	0x0217134c	model_node_index.cpp	kemuri_node.cpp	open	none
+ov003	0x02171460	kemuri_node.cpp	sheep_wool_node.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov004	0x0216c264	title_logo.cpp	TitleLabel.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov004	0x0216c6e0	TitleLabel.cpp	MMVLogo.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov004	0x0216c94c	MMVLogo.cpp	TitleMain.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov004	0x0216cdf8	TitleMain.cpp	10thLogo.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov004	0x0216d064	10thLogo.cpp	TitleBack.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov004	0x0216d93c	TitleBack.cpp	title_fade.cpp	open	none
+ov004	0x0216da6c	title_fade.cpp	title_scene.cpp	open	none
+ov004	0x0216e510	title_scene.cpp	WifiInit.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov005	0x02175414	wm_exchange_node.cpp	WifiGame.cpp	proven	two pools of .data; the second file begins with the constructor of another class
+ov005	0x0217c47c	WifiGame.cpp	Friendcode.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov005	0x0217cf70	Friendcode.cpp	FriendList.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov005	0x0217e464	FriendList.cpp	wifi_voice_chat.cpp	open	none
+ov005	0x0217e8b0	wifi_voice_chat.cpp	ChatLobby.cpp	open	none
+ov005	0x0217ffb0	ChatLobby.cpp	SubFriendList.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov005	0x021809e0	SubFriendList.cpp	SubVChatRoom.cpp	proven	two pools of .data; the developers' names of both files; the second file begins with the constructor of another class
+ov007	0x0216c1e8	test3d_scene.cpp	sheep_head_hide.cpp	open	none
+ov007	0x0216c270	sheep_head_hide.cpp	sheep_wool_model_node.cpp	likely	an unread word lies between their .bss
+ov007	0x0216c3f0	sheep_wool_model_node.cpp	Test3DSheepWool.cpp	proven	two pools of .data; the second file begins with the constructor of another class

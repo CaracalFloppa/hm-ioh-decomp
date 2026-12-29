@@ -89,7 +89,7 @@ void NadenadeMinigame::next_step()
 
 void nadenade_effect_show(int effect, VecFx32 *pos, fx32 scale)
 {
-    const int pools[NADENADE_EFFECT_COUNT] = {
+    const NadenadePool pools[NADENADE_EFFECT_COUNT] = {
         /* NADENADE_EFFECT_ONPU */ NADENADE_POOL_ONPU,
         /* NADENADE_EFFECT_HEART */ NADENADE_POOL_HEARTS,
         /* NADENADE_EFFECT_KIRAKIRA */ NADENADE_POOL_KIRAKIRA,
@@ -131,7 +131,7 @@ void NadenadeMinigame::create_nodes()
     NadenadeAnimalNode *model = new NadenadeAnimalNode(animal_type);
     new HandNode(model);
     new NadenadeClosingNode(model);
-    const int colors[] = {ONPU_PINK, ONPU_PINK, ONPU_PINK};
+    const OnpuColor colors[] = {ONPU_PINK, ONPU_PINK, ONPU_PINK};
     for (u32 i = 0; i < (u32)s_pool_shapes[NADENADE_POOL_ONPU].block_count; i++)
         new OnpuNode(colors[i]);
     for (u32 i = 0; i < (u32)s_pool_shapes[NADENADE_POOL_HEARTS].block_count; i++)

@@ -33,13 +33,13 @@ class DogActor : public DogActorBase
                      bool by_tool); /* costs friendship points: a tool hit 10, a bite 2 */
     virtual bool can_be_pushed();
     virtual bool is_not_held();
-    virtual int walk_step(const VecFx32 *step, int new_pose); /* follow along `step` */
+    virtual int walk_step(const VecFx32 *step, AnimalPoseId new_pose); /* follow along `step` */
     virtual void let_go(bool canceled);
     virtual void chase_start();  /* a 3-5 s chase run */
     virtual void chase_missed(); /* ANIMAL_POSE_EAT, the bark, for 2-3 s */
     virtual bool target_reached();
 
-    void selector_mode_set(int mode); /* BEHAVIOR_IDLE = a DogSelectorMode's behavior */
+    void selector_mode_set(DogSelectorMode mode); /* BEHAVIOR_IDLE = a DogSelectorMode's behavior */
 
     AnimalIdleBehavior idle;        /* BEHAVIOR_IDLE */
     AnimalHitBehavior hit_behavior; /* BEHAVIOR_HIT */

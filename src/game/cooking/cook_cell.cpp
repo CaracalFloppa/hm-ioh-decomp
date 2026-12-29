@@ -56,7 +56,7 @@ void CookCell::render()
 void CookCell::press()
 {
     BoxCook *console;
-    int item_class;
+    ItemClass item_class;
     int item_id;
     CookPane *pane;
 

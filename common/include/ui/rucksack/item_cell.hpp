@@ -58,7 +58,7 @@ struct ItemCell : MenuWidget {
     virtual void contents_changed();                 /* a drop done */
     virtual ItemStack *stack_read(ItemStack *stack); /* the stack itself */
     virtual u16 count();
-    virtual int depth(); /* an ItemCellDepth */
+    virtual ItemCellDepth depth();
     virtual void deselect();
     virtual void on_select(); /* none */
     virtual u8 slot_x() = 0;  /* pixels */
@@ -96,7 +96,7 @@ struct ItemCell : MenuWidget {
     u8 enabled_get();
     ItemStack *item_stack();
     ItemStack *slot_stack(); /* item_stack's copy for the slot cells */
-    int item_class_get();
+    ItemClass item_class_get();
     CellSprite *icon_get();
     s8 hold_state_get();
     void touch_row_create(u16 key); /* centered on the cell */

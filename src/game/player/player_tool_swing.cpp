@@ -139,7 +139,7 @@ void PlayerToolSwing::tick(Ground *new_ground)
     ground = new_ground;
     if (running == 0)
         return;
-    if (ground != 0 || ForageManager::instance()->map != -1) {
+    if (ground != 0 || ForageManager::instance()->map != MAP_NONE) {
         running = (this->*handler)();
         if (running != 0)
             return;
@@ -301,7 +301,7 @@ bool PlayerToolSwing::sickle_update()
         return rows_apply();
     }
 
-    if (ForageManager::instance()->map != -1) {
+    if (ForageManager::instance()->map != MAP_NONE) {
         forage.reset();
         forage_manager = ForageManager::instance();
         index = forage_manager->index_near(&pos);
@@ -441,7 +441,7 @@ bool PlayerToolSwing::axe_update()
         return rows_apply();
     }
 
-    if (ForageManager::instance()->map != -1) {
+    if (ForageManager::instance()->map != MAP_NONE) {
         forage.reset();
         forage_manager = ForageManager::instance();
         index = forage_manager->index_near(&pos);
@@ -541,7 +541,7 @@ bool PlayerToolSwing::hammer_update()
         return rows_apply();
     }
 
-    if (ForageManager::instance()->map != -1) {
+    if (ForageManager::instance()->map != MAP_NONE) {
         forage.reset();
         forage_manager = ForageManager::instance();
         index = forage_manager->index_near(&pos);
@@ -636,7 +636,7 @@ bool PlayerToolSwing::watering_can_update()
         }
         return rows_apply();
     } else {
-        if (ForageManager::instance()->map != -1) {
+        if (ForageManager::instance()->map != MAP_NONE) {
             if (source_tool->orange != CAN_ORANGE_NO_DRAIN) {
                 amount = tool.yellow + 1;
                 water = source_tool->water - amount;

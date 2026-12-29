@@ -4,9 +4,11 @@
 
 #include "common/types.h"
 
+#include "game/calendar/festival_calendar.hpp"
 #include "game/calendar/game_clock.hpp"
 
 #include "system/filesystem/xbb_file.hpp"
+#include "system/sprite/cell_files.hpp"
 #include "system/sprite/sprite_types.hpp"
 
 #include "ui/menu_widget.hpp"
@@ -70,7 +72,7 @@ IOH_CHECK_OFFSET(CalendarDay, icons, 0x1C);
 IOH_CHECK_OFFSET(CalendarDay, cursor, 0x24);
 IOH_CHECK_SIZE(CalendarDay, 0x28);
 
-char *calendar_chara_file(int id, int file_kind);
-char *calendar_icon_file(int id);
+char *calendar_chara_file(int id, CellFileKind file_kind);
+char *calendar_icon_file(FestivalId id);
 
 #endif

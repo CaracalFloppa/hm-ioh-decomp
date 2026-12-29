@@ -147,9 +147,10 @@ struct ScheduleLoader {
     ScheduleLoader();
     ~ScheduleLoader();
     void load_all_today();
-    void load_one_today(int index);
+    void load_one_today(NpcId index);
     void load_all_saved();
-    void schedules_load(int index, int unused); /* or SCHEDULE_ALL_INHABITANTS */
+    void schedules_load(NpcId index, int unused); /* or SCHEDULE_ALL_INHABITANTS */
+    /* `index` and `id` are NpcIds. */
     void inhabitant_load(XbbTable *archive, int index, ScheduleList *list);
     bool schedules_expand(XbbTable *container, int index, ScheduleList *out);
     void schedule_install(int index, ScheduleList *list, int sel);

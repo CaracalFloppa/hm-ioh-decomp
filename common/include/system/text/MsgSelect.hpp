@@ -76,12 +76,12 @@ struct MsgSelect {
 
     MsgSelectItem *items; /* MSG_SELECT_ITEMS of them */
     s32 wide;             /* a text is too long for the narrow window: all take the wide one */
-    s32 state;            /* a MsgSelectState */
-    u8 count;             /* items in use */
-    u8 select_flags;      /* MsgSelectFlag bits */
-    s8 cursor;            /* the chosen item */
-    u8 depth;             /* the depth of the choices' text and frames */
-    s16 x;                /* the list's center: the items slide to x */
+    MsgSelectState state;
+    u8 count;        /* items in use */
+    u8 select_flags; /* MsgSelectFlag bits */
+    s8 cursor;       /* the chosen item */
+    u8 depth;        /* the depth of the choices' text and frames */
+    s16 x;           /* the list's center: the items slide to x */
     s16 y;
     s32 timer; /* the frames since the choice (finish) */
 };

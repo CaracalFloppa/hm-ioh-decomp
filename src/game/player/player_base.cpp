@@ -170,7 +170,7 @@ enum WaterEdgeBank {
 // FUNCTIONS
 // --------------------
 
-inline s32 &Player::requested_gait()
+inline PlayerAction &Player::requested_gait()
 {
     return gait_requested;
 }
@@ -209,7 +209,7 @@ Player::Player(FieldScene *scene)
       sleep_started(0), collapsing(0), early_release_pending(0), bed_walk_timer(0), jump_timer(0),
       horse_mount_timer(0), horse_dismount_timer(0), held_item_stashed(0), ring_wait(0),
       cell_pause_frames(0), pending_message_bank(-1), pending_message_id(0), pending_event(-1),
-      cell_pause_phase(0), footstep_timer(0), unk_565(0), held_from_script(0),
+      cell_pause_phase(CELL_PAUSE_IDLE), footstep_timer(0), unk_565(0), held_from_script(0),
       toss_keeps_toolbar(0), stairs_latch(1), ladder_latch(1), pitfall_latch(1), pending_equip(0),
       pending_take_out(0), equip_display_pending(0), bound_walking(0), walk_scale(FX32_ONE),
       reach_check_off(0), picked_next(0), picked_count(0), charge_effect(0), water_edge_effect(0),
@@ -390,7 +390,7 @@ void Player::set_facing_direction(int dir)
 /* Queue an action unless ACTION_CHARGE_RELEASE or ACTION_CANCEL takes it. While an action is in
  * progress only the strike and the cast's animations accept one. */
 bool Player::action_ring_queue_command(int command, int ring_wait_frames, int pause_frames,
-                                       int message_bank, int message_id, int event)
+                                       int message_bank, int message_id, EventId event)
 {
     if (action_cancel(command) || charge_release(command)) {
         return true;
@@ -461,7 +461,7 @@ bool Player::action_ring_pop(PlayerActionRingEntry *entry)
 }
 
 /* Fill an entry for action_ring_push: the command, no waits, no arguments (-1, 0, -1). */
-int Player::action_ring_entry_init(PlayerActionRingEntry *entry, int command)
+int Player::action_ring_entry_init(PlayerActionRingEntry *entry, PlayerAction command)
 {
     entry->command = command;
     entry->wait.frames[1] = 0;
@@ -538,7 +538,7 @@ bool Player::action_ring_command_execute(PlayerActionRingEntry *ring_entry)
 
     if (collapsed == 0) {
         if (set_cell(anim, motion_sequence((s8)anim, facing_direction, ring_entry->command)) < 0) {
-            action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, -1);
+            action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, EVENT_NONE);
             return false;
         }
     }
@@ -546,7 +546,7 @@ bool Player::action_ring_command_execute(PlayerActionRingEntry *ring_entry)
     int mode = action_command_motion(ring_entry->command);
 
     if (mode != -1) {
-        int motion = set_motion(mode);
+        MotionResult motion = set_motion(mode);
 
         if (motion == MOTION_BUSY || motion == MOTION_OUT_OF_RANGE) {
             return false;
@@ -789,7 +789,7 @@ void Player::held_item_toss_update()
     FieldScene *scene = field_scene_ptr;
 
     if (scene->map3d != 0) {
-        int kind = scene->map3d->type;
+        MapId kind = scene->map3d->type;
 
         if ((kind == MAP_RANCH_AREA || kind == MAP_GREENHOUSE_SMALL_ROOM ||
              kind == MAP_GREENHOUSE_XL_ROOM) &&
@@ -853,7 +853,7 @@ void Player::held_item_toss_update()
  * Quality Improver, which an item cannot be aimed at. */
 bool Player::throw_target_point_get(VecFx32 *hit_pos)
 {
-    int id;
+    EventId id;
     FieldScene *scene = field_scene_ptr;
     Map3d *map3d = scene->map3d;
 
@@ -972,7 +972,7 @@ bool Player::charge_release(int command)
 }
 
 /* Use a tool: its action now, the frames until it takes effect, and the idle after it. */
-void Player::tool_use_start(int action)
+void Player::tool_use_start(PlayerAction action)
 {
     PlayerActionRingEntry record;
     int angle;
@@ -1300,7 +1300,7 @@ void Player::action_ring_drain_execute()
  * the tool uncharged. */
 bool Player::early_release_use()
 {
-    int tool_action;
+    PlayerAction tool_action;
 
     if (early_release_pending == 0) {
         return false;
@@ -1484,9 +1484,9 @@ int Player::action_command_motion(int action)
 
 /* The motion file (PlayerMotionFile) of a tool's item id: the seeds share one, and any other item
  * gives the Hoe's. */
-int Player::item_motion(unsigned int item)
+PlayerMotionFile Player::item_motion(unsigned int item)
 {
-    int result = PLAYER_MOTION_HOE;
+    PlayerMotionFile result = PLAYER_MOTION_HOE;
 
     switch (item) {
     case ITEM_SICKLE:
@@ -1925,7 +1925,7 @@ void Player::move_update()
         footstep_timer = 0;
     }
     if (on_horseback()) {
-        int pose = 0;
+        AnimalPoseId pose = ANIMAL_POSE_STAND;
         VecFx32 zero;
 
         memset(&zero, 0, sizeof(zero));
@@ -1950,7 +1950,7 @@ void Player::move_update()
         VecFx32 held;
 
         memset(&held, 0, sizeof(held));
-        animal->walk_step(&held, 0);
+        animal->walk_step(&held, ANIMAL_POSE_STAND);
         z = pos()->z;
         y = pos()->y + FX32_CONST(10);
         x = pos()->x;
@@ -2302,7 +2302,7 @@ void Player::up_all_night_check()
     if (is_minigame_active())
         return;
     if (on_horseback()) {
-        action_ring_queue_command(ACTION_HORSE_DISMOUNT, 0, 0, -1, 0, -1);
+        action_ring_queue_command(ACTION_HORSE_DISMOUNT, 0, 0, -1, 0, EVENT_NONE);
         return;
     }
     if (is_carrying_animal(held_stack())) {
@@ -2376,7 +2376,7 @@ bool Player::obstacle_jump_try(s8 crop_type)
     if (!point_clear(pos(), &point))
         return false;
     jump_start(&point);
-    action_ring_queue_command(ACTION_JUMP, 0, 0, -1, 0, -1);
+    action_ring_queue_command(ACTION_JUMP, 0, 0, -1, 0, EVENT_NONE);
     return true;
 }
 
@@ -2571,7 +2571,7 @@ void Player::animal_toss_update()
 
     if (animal_in_flight == 0)
         return;
-    animal->walk_step(&still, 0);
+    animal->walk_step(&still, ANIMAL_POSE_STAND);
     VecFx32 pos = *animal->pos();
     toss_speed_y += TOSS_GRAVITY;
     VecFx32 next = *animal->pos();
@@ -2868,7 +2868,7 @@ void Player::target_marks_update(bool preview)
         Map3d *map3d = field_scene_ptr->map3d;
 
         if (map3d != 0) {
-            int type = map3d->type;
+            MapId type = map3d->type;
 
             if ((type == MAP_STABLE_ROOM || type == MAP_BARN_SMALL_ROOM ||
                  type == MAP_BARN_MEDIUM_ROOM || type == MAP_BARN_XL_ROOM ||
@@ -2927,7 +2927,7 @@ void Player::target_marks_hide()
 }
 
 /* Whether a dug-up ladder or stairs (`find`) lies on the cell at a point. */
-inline bool Player::mine_find_dug_up_at(VecFx32 *point, int find)
+inline bool Player::mine_find_dug_up_at(VecFx32 *point, MineFind find)
 {
     Ground *ground = field_scene_ptr->ground;
     int index = ground->index_at_point(point);
@@ -2970,7 +2970,7 @@ void Player::mine_floor_events_update()
             if (!ladder_latch) {
                 if (mine_find_dug_up_at(pos(), MINE_FIND_LADDER)) {
                     ladder_latch = true;
-                    action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, -1);
+                    action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, EVENT_NONE);
                     action_ring_clear();
                     field_scene_ptr->mine_ladder_event();
                 }
@@ -2980,7 +2980,7 @@ void Player::mine_floor_events_update()
 
             if (!pitfall_latch) {
                 if (pitfall_at(pos())) {
-                    action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, -1);
+                    action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, EVENT_NONE);
                     action_ring_clear();
                     VecFx32 *player_pos = pos();
                     Ground *ground = field_scene_ptr->ground;
@@ -2995,7 +2995,7 @@ void Player::mine_floor_events_update()
             if (!stairs_latch) {
                 if (mine_find_dug_up_at(pos(), MINE_FIND_STAIRS)) {
                     stairs_latch = true;
-                    action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, -1);
+                    action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, EVENT_NONE);
                     action_ring_clear();
                     field_scene_ptr->mine_descend_event(false);
                 }
@@ -3351,9 +3351,9 @@ void Player::action_stamina_cost(int action)
 
 /* The Stamina bar steps down when the Stamina has fallen to it: returns the action that shows
  * it, ACTION_NONE for none. */
-int Player::stamina_gauge_step_down()
+PlayerAction Player::stamina_gauge_step_down()
 {
-    int action = ACTION_NONE;
+    PlayerAction action = ACTION_NONE;
     GameState *game_state = GameState::s_instance;
 
     if (game_state->stamina > 0) {
@@ -3380,9 +3380,9 @@ int Player::stamina_gauge_step_down()
 }
 
 /* The same for the fullness bar; a step sets fullness_gauge_stepped. */
-int Player::fullness_gauge_step_down()
+PlayerAction Player::fullness_gauge_step_down()
 {
-    int action = ACTION_NONE;
+    PlayerAction action = ACTION_NONE;
     GameState *game_state = GameState::s_instance;
 
     if (game_state->fullness > 0) {
@@ -3417,8 +3417,8 @@ int Player::fullness_gauge_step_down()
 void Player::gauges_update()
 {
     PlayerActionRingEntry record;
-    int tired_action;
-    int fullness_action;
+    PlayerAction tired_action;
+    PlayerAction fullness_action;
 
     if (action_busy()) {
         return;
@@ -3453,9 +3453,9 @@ void Player::gauges_update()
         collapsing = 1;
         held_item_stow();
         if (on_horseback()) {
-            action_ring_queue_command(ACTION_HORSE_DISMOUNT, 0, 0, -1, 0, -1);
+            action_ring_queue_command(ACTION_HORSE_DISMOUNT, 0, 0, -1, 0, EVENT_NONE);
         } else if (is_tool_charging()) {
-            action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, -1);
+            action_ring_queue_command(ACTION_CANCEL, 0, 0, -1, 0, EVENT_NONE);
         }
     }
     action_ring_entry_init(&record, tired_action);
@@ -4275,7 +4275,7 @@ void Player::accessory_regen_tick()
 }
 
 /* How many of the four toolbar slots hold item `id`. */
-int Player::toolbar_item_count(int id)
+int Player::toolbar_item_count(ItemId id)
 {
     int count = 0;
     int i;
@@ -4399,7 +4399,7 @@ bool Player::is_on_beach_pier()
  * the effects EFFECT_MENTALICON_0C to _1B, two for each facing. */
 void Player::footstep_effects_spawn()
 {
-    static const int footprint_by_facing[FACING_COUNT] = {
+    static const EffectId footprint_by_facing[FACING_COUNT] = {
         /* FACING_DOWN */ EFFECT_MENTALICON_10,
         /* FACING_DOWN_RIGHT */ EFFECT_MENTALICON_16,
         /* FACING_RIGHT */ EFFECT_MENTALICON_12,

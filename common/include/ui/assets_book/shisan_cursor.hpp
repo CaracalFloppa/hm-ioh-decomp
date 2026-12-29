@@ -21,7 +21,7 @@ enum ShisanCursorKind {
  * it to its own y and draws it. The game's files call these pictures both *_choice and *_cursor
  * (zouchiku_cursor). */
 struct ShisanCursor {
-    ShisanCursor(int kind, XbbTable *gfx_table); /* a ShisanCursorKind */
+    ShisanCursor(ShisanCursorKind kind, XbbTable *gfx_table);
     virtual ~ShisanCursor();
     bool draw();                     /* queue the cell on the widget list */
     void y_set(short y);             /* the row's y plus the kind's offset */

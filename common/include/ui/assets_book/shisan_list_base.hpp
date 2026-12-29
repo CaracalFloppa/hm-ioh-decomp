@@ -3,6 +3,7 @@
 #define IOH_SHISAN_LIST_BASE_HPP
 
 #include "common/types.h"
+#include "ui/assets_book/ShisanArrow.hpp"
 
 struct ShisanArrow;
 struct TouchManager;
@@ -23,7 +24,7 @@ struct ShisanListBase {
     virtual bool update();                  /* the two arrows */
     virtual TouchManager *touch_get() = 0;  /* the page's touch rows */
     void create_arrows(int z, u16 touch_key, u8 x, u8 y, u8 step);
-    ShisanArrow *arrow_get(int index);
+    ShisanArrow *arrow_get(ShisanArrowDirection index);
 
     ShisanArrow *arrows; /* the two scroll arrows (ShisanArrow::array_create) */
 };

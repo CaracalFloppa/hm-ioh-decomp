@@ -61,7 +61,7 @@ void ModelNode::free_model()
     clear_slots();
 }
 
-void ModelNode::set_slot(int index, ModelAnmWrapper *anm)
+void ModelNode::set_slot(ModelNodeSlot index, ModelAnmWrapper *anm)
 {
     slots[index] = anm;
 }

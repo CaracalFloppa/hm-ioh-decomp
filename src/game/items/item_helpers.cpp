@@ -60,7 +60,7 @@ u8 item_grade_weighted_average(u8 current, int current_count, u8 added, int adde
 
 /* Whether each takes a slot of its own: tools and held animals. Nothing (ITEM_CLASS_NONE) counts
  * too. */
-bool item_class_is_single(int item_class)
+bool item_class_is_single(ItemClass item_class)
 {
     bool result = false;
     switch (item_class) {

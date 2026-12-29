@@ -150,7 +150,7 @@ static CellFiles s_row_cells = {"diary_01.NCBR", "diary_01.NCLR", "diary_01.NCER
 
 /* Bind the label to the screen as row `index` in layout `style`: its touch row, its row
  * cell, then the record's text (an empty slot's message, or the record). */
-void DiaryLabel::build(DiaryScreen *owner, int index, int style, SaveSlotRecord *record)
+void DiaryLabel::build(DiaryScreen *owner, int index, DiaryLabelStyle style, SaveSlotRecord *record)
 {
     char text[24];
 

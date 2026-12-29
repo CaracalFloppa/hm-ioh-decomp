@@ -3,6 +3,8 @@
 #ifndef IOH_FIELD_ACTOR_HPP
 #define IOH_FIELD_ACTOR_HPP
 
+#include "common/facing.hpp"
+#include "common/object_manager.hpp"
 #include "common/types.h"
 
 #include "game/field/field_object.hpp"
@@ -56,10 +58,10 @@ struct FieldActor : FieldObject {
     /* The same, the map's ground placement deciding */
     bool is_step_blocked_ground(VecFx32 *step, VecFx32 *out);
     /* Does another object of pool `pool_index` have `point` in reach? */
-    bool is_point_in_reach_of_pool(VecFx32 *point, int pool_index);
-    int facing_toward_point(VecFx32 *point); /* for the shown pose */
+    bool is_point_in_reach_of_pool(VecFx32 *point, ObjectPoolId pool_index);
+    Facing facing_toward_point(VecFx32 *point); /* for the shown pose */
     /* For pose `pose`, rounded to its 8 or 4 facings */
-    int facing_toward_point_for_pose(VecFx32 *point, int pose);
+    Facing facing_toward_point_for_pose(VecFx32 *point, int pose);
 
     /* Does a field cell beside the actor or along the step of `distance` along `dir` block it? */
     bool field_cell_blocks_step(VecFx32 *dir, int distance);

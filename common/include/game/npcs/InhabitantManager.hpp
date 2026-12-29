@@ -9,6 +9,7 @@
 #ifndef IOH_INHABITANTMANAGER_HPP
 #define IOH_INHABITANTMANAGER_HPP
 
+#include "common/map_ids.hpp"
 #include "common/npc_ids.hpp"
 #include "common/singleton.h"
 #include "common/types.h"
@@ -27,11 +28,12 @@ struct InhabitantManager : Singleton<InhabitantManager> {
     InhabitantManager();
     virtual ~InhabitantManager();
     void reload_all_saved();
-    void spawn_scheduled(int map);
+    void spawn_scheduled(MapId map);
     void live_list_release();
     void touch_update();
     Inhabitant *touch_select();
-    void litter_penalty_apply(int map_id);
+    void litter_penalty_apply(MapId map_id);
+    /* `id` and `index` are NpcIds, an inhabitant's; `model` can be one of its models too. */
     ObjectNode *live_find(int id);
     void slot_install(int index, Schedule *src);
     void slot_release(int index);
@@ -42,11 +44,11 @@ struct InhabitantManager : Singleton<InhabitantManager> {
     void relationship_daily_update();
     void presence_update_all();
     void reload_all_today();
-    void reload_one_today(int index);
+    void reload_one_today(NpcId index);
     void spawn_model(int model, int x, int z, s8 facing);
     void despawn_if_live(int id);
-    bool is_marriage_candidate(int id);
-    int scheduled_map_get(int index);
+    bool is_marriage_candidate(NpcId id);
+    int scheduled_map_get(NpcId index);
     int resident_map_get(int id);
     bool is_used_id(int id);
     bool is_resident(int id);

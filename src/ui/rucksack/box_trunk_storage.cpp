@@ -49,7 +49,7 @@ enum BoxMessageText {
 // --------------------
 
 /* Constructor; BoxTool makes it. */
-BoxTrunkStorage::BoxTrunkStorage(ConsoleBase *console, int level, int material)
+BoxTrunkStorage::BoxTrunkStorage(ConsoleBase *console, StorageUpgrade level, int material)
     : ConsoleTrunk(console, CONSOLE_TRUNK_LOWER)
 {
     static CellFiles board_files = {
@@ -268,7 +268,7 @@ char *BoxTrunkStorage::title_name(int kind)
 
 /* File `file` (a CellFileKind) of the box's picture: the Quality Improver's, else the storage
  * box's by its StorageMaterial (wood, stone, gold, sage). */
-const char *BoxTrunkStorage::box_picture_name(int kind, int material, int file)
+const char *BoxTrunkStorage::box_picture_name(int kind, int material, CellFileKind file)
 {
     static const char *quality_improver[CELL_FILE_KIND_COUNT] = {
         /* CELL_FILE_TILES */ "tbox_quality_up.NCBR",

@@ -247,7 +247,7 @@ void Inhabitant::begin_talking()
 {
     talking = true;
     set_action_anim(NPC_ACTION_ANIM_STOP);
-    face_actor(0);
+    face_actor(NPC_PLAYER);
     player_face_toward();
 }
 
@@ -271,7 +271,7 @@ void Inhabitant::begin_gift_talk()
 {
     talking = true;
     set_action_anim(NPC_ACTION_ANIM_STOP);
-    face_actor(0);
+    face_actor(NPC_PLAYER);
     player_face_toward();
 }
 
@@ -312,18 +312,18 @@ void Inhabitant::walk_stop()
     static_cast<NpcGoto *>(walk)->reset();
 }
 
-/* Face the player (`other` 0) or the inhabitant `other`. */
-void Inhabitant::face_actor(int other)
+/* Face the player (NPC_PLAYER) or the inhabitant `other`. */
+void Inhabitant::face_actor(NpcId other)
 {
-    if (other == 0) {
+    if (other == NPC_PLAYER) {
         face_player();
         return;
     }
     face_point(static_cast<FieldObject *>(InhabitantManager::instance()->live_find(other))->pos());
 }
 
-/* Keeps the inhabitant turned toward `actor` (an NpcId, 0 the player); NPC_NONE: no longer. */
-void Inhabitant::keep_facing(int actor)
+/* Keeps the inhabitant turned toward `actor`, NPC_PLAYER too; NPC_NONE: no longer. */
+void Inhabitant::keep_facing(NpcId actor)
 {
     if (actor == NPC_NONE) {
         actor_flags &= ~INHABITANT_KEEPS_FACING;

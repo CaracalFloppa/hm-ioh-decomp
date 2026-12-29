@@ -15,7 +15,7 @@ struct SubItemDetail;
  * Improver's (`kind`, CONSOLE_KIND_TOOL_BOX .. _QUALITY_IMPROVER); the detail panel shows the held
  * cell's stack. Built by SceneRequest::screen_create. */
 struct BoxTool : BoxBase {
-    BoxTool(struct FieldScene *scene, int kind);
+    BoxTool(struct FieldScene *scene, ConsoleKind kind);
     virtual ~BoxTool();
     virtual void detail_show(ItemCell *cell);
     virtual void detail_clear();

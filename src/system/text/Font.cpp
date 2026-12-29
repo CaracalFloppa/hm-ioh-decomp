@@ -88,7 +88,7 @@ Font::~Font()
 
 /* The kind of the text token at `text` (TextTokenKind), told by its first byte: '@' starts a
  * control code, a Shift-JIS lead byte a two-byte code. */
-int Font::text_token_size(unsigned char *text)
+TextTokenKind Font::text_token_size(unsigned char *text)
 {
     unsigned char lead_byte = *text;
 
@@ -163,7 +163,7 @@ FontFile::~FontFile()
  * control code) to *out. Returns the byte count, -1 at the end of the text. */
 int Font::text_token_decode(unsigned char *cursor, s16 *out, unsigned char *len)
 {
-    int kind;
+    TextTokenKind kind;
     /* its address is taken for glyph16_lookup; each case starts by clearing it */
     unsigned int token;
 

@@ -46,9 +46,9 @@ class CowMinigame : public Minigame
 
     /* The bottle row's icons (milk_bottle_row.cpp calls them): show a hidden GOOD or BAD icon at
      * (x, y). */
-    static void show_good_icon(int x, int y);      /* COW_POOL_GOOD_ICONS */
-    static void show_bad_icon(int x, int y);       /* COW_POOL_BAD_ICONS */
-    static void show_icon(int pool, int x, int y); /* a hidden icon of `pool` */
+    static void show_good_icon(int x, int y);          /* COW_POOL_GOOD_ICONS */
+    static void show_bad_icon(int x, int y);           /* COW_POOL_BAD_ICONS */
+    static void show_icon(CowPool pool, int x, int y); /* a hidden icon of `pool` */
 
     /* 0..3: next_step's next row of s_pool_steps; the step on show is the one before it */
     u32 step;

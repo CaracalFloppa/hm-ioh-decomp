@@ -254,6 +254,66 @@ enum ShopStockIndex {
     SHOP_STOCK_GODHAND = 190,
 };
 
+/* The lines of the enlarge table (rom/shop/ShopEnlargeMenu<lang>.bin: ShopMain::enlarge,
+ * ShopMain::enlarge_row_create and a row's index_get()), named for the building's page that lists
+ * them (ShopMain::enlarge_page_*_build) and their English text. */
+enum ShopEnlargeEntry {
+    /* "Upgrade": the house's sizes 1..3 (the third only when married) */
+    SHOP_ENLARGE_HOUSE_1 = 0,
+    SHOP_ENLARGE_HOUSE_2 = 1,
+    SHOP_ENLARGE_HOUSE_3 = 2,
+    /* "Add a Bath" */
+    SHOP_ENLARGE_HOUSE_BATH = 3,
+    /* "Add a Restroom" */
+    SHOP_ENLARGE_HOUSE_RESTROOM = 4,
+    SHOP_ENLARGE_COOP_1 = 5,
+    SHOP_ENLARGE_COOP_2 = 6,
+    SHOP_ENLARGE_COOP_FEEDER = 7,
+    SHOP_ENLARGE_COOP_INCUBATOR = 8,
+    /* "Upgrade Feed Dispenser", twice */
+    SHOP_ENLARGE_COOP_DISPENSER_1 = 9,
+    SHOP_ENLARGE_COOP_DISPENSER_2 = 10,
+    SHOP_ENLARGE_COOP_SHIPPING_BIN = 11,
+    SHOP_ENLARGE_BARN_1 = 12,
+    SHOP_ENLARGE_BARN_2 = 13,
+    SHOP_ENLARGE_BARN_FEEDER = 14,
+    SHOP_ENLARGE_BARN_BIRTHING_PEN = 15,
+    SHOP_ENLARGE_BARN_DISPENSER_1 = 16,
+    SHOP_ENLARGE_BARN_DISPENSER_2 = 17,
+    SHOP_ENLARGE_BARN_SHIPPING_BIN = 18,
+    SHOP_ENLARGE_STABLE_DISPENSER_1 = 19,
+    SHOP_ENLARGE_STABLE_DISPENSER_2 = 20,
+    /* "Upgrade Capacity" */
+    SHOP_ENLARGE_SUPPLY_SHED_CAPACITY = 21,
+    /* "Hold Material Stone" */
+    SHOP_ENLARGE_SUPPLY_SHED_MATERIAL_STONE = 22,
+    /* "Hold Gold Lumber" */
+    SHOP_ENLARGE_SUPPLY_SHED_GOLD_LUMBER = 23,
+    SHOP_ENLARGE_MAKER_SHED_1 = 24,
+    SHOP_ENLARGE_MAKER_SHED_SHIPPING_BIN = 25,
+    SHOP_ENLARGE_GREENHOUSE_1 = 26,
+    SHOP_ENLARGE_GREENHOUSE_SHIPPING_BIN = 27,
+    /* "Add a Water Spigot" */
+    SHOP_ENLARGE_GREENHOUSE_WATER_SPIGOT = 28,
+    /* the storage pieces: "Upgrade" x 3 and "Change Material" (the materials' window) each */
+    SHOP_ENLARGE_TOOL_BOX_1 = 29,
+    SHOP_ENLARGE_TOOL_BOX_2 = 30,
+    SHOP_ENLARGE_TOOL_BOX_3 = 31,
+    SHOP_ENLARGE_TOOL_BOX_MATERIAL = 32,
+    SHOP_ENLARGE_REFRIGERATOR_1 = 33,
+    SHOP_ENLARGE_REFRIGERATOR_2 = 34,
+    SHOP_ENLARGE_REFRIGERATOR_3 = 35,
+    SHOP_ENLARGE_REFRIGERATOR_MATERIAL = 36,
+    SHOP_ENLARGE_CABINET_1 = 37,
+    SHOP_ENLARGE_CABINET_2 = 38,
+    SHOP_ENLARGE_CABINET_3 = 39,
+    SHOP_ENLARGE_CABINET_MATERIAL = 40,
+    SHOP_ENLARGE_BEAUTY_BOX_1 = 41,
+    SHOP_ENLARGE_BEAUTY_BOX_2 = 42,
+    SHOP_ENLARGE_BEAUTY_BOX_3 = 43,
+    SHOP_ENLARGE_BEAUTY_BOX_MATERIAL = 44
+};
+
 /* The grade a shop row's item carries: the quality, size and freshness of the ItemStack it shows;
  * returned by value by ShopMainMenu::grade_get. */
 struct ShopItemGrade {
@@ -265,7 +325,7 @@ struct ShopItemGrade {
 /* One entry of a shop kind's list (ShopMain.cpp's tables): the line of the ShopMainMenu table its
  * row shows and the id the row carries (ShopMain::row_create). */
 struct ShopEntry {
-    s32 stock_index;
+    ShopStockIndex stock_index;
     s32 item_id;
 };
 
@@ -360,7 +420,7 @@ enum ShopMainResult {
 /* The shop screen, built by the scene request with the shop's kind (SceneRequest::screen_create)
  * in a block of POOL_SHOP_MAIN. */
 struct ShopMain : ObjectNode {
-    ShopMain(FieldScene *scene, int kind);
+    ShopMain(FieldScene *scene, ShopKind kind);
     virtual ~ShopMain();
     virtual bool update();
     virtual void render();
@@ -393,7 +453,7 @@ struct ShopMain : ObjectNode {
     u8 selected_row_size();
     u8 selected_row_freshness();
     u8 selected_row_wonderful_slots();
-    int selected_row_value(int column);
+    int selected_row_value(ShopRowColumn column);
     int enlarge_row_index();
     int stock_price_get(int i);
     unsigned char stock_category_get(int i);
@@ -401,7 +461,7 @@ struct ShopMain : ObjectNode {
     int total_price_get();
     char first_row_get();
     int enlarge_row_material_count();
-    int enlarge_row_value(int column);
+    int enlarge_row_value(ShopEnlargeColumn column);
     void money_display_update();
     void selection_cancel();
     void quantity_buttons_release();
@@ -415,9 +475,9 @@ struct ShopMain : ObjectNode {
     void arrow_press(ShopArrowWidget *button);
     void widgets_create();
     bool row_pool_build_step();
-    void row_create(int index, int item_id);
+    void row_create(ShopStockIndex index, int item_id);
     void row_append(int index);
-    void enlarge_row_create(int index);
+    void enlarge_row_create(ShopEnlargeEntry index);
     void rows_clear();
     bool enlarge_rows_release();
     void quantity_display_update(int quantity);
@@ -454,7 +514,7 @@ struct ShopMain : ObjectNode {
     void enlarge_page_beauty_box_build();
 
     FieldScene *scene; /* the field scene the shop opens in (SceneRequest::screen_create) */
-    int kind;
+    ShopKind kind;
     u8 *gfx;
     XbbTable *gfx_table; /* the console .bin's XBB table */
     ShopStockEntry *stock;

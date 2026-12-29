@@ -154,6 +154,7 @@ struct MiniMap : ObjectNode {
     void clear_block(int x, int y, int w, int h);         /* BG1 clear */
     void submit_sprite(int x, int y, ObjStream *sprite);
     int area_of_map(int map);
+    /* `id` is an NpcId. */
     int inhabitant_map(int id);
     void place_inhabitant_icons();
     void update_landmarks();

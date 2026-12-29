@@ -240,7 +240,7 @@ void MsgTalk::show_string(const char *text)
     talk_flags |= MSG_TALK_CHOICES;
 }
 
-void MsgTalk::show_message_choices(int msg_bank, int msg_id, int mode, int bank, int choice_1,
+void MsgTalk::show_message_choices(int msg_bank, int msg_id, MsgMode mode, int bank, int choice_1,
                                    int choice_2, int choice_3, int choice_4)
 {
     show_message(msg_bank, msg_id, mode);
@@ -308,12 +308,12 @@ void MsgTalk::slot_set_int(int slot, int value)
 
 /* The speaker on `side`: the face of inhabitant `face_id` (0xFF none) with `expression` and the
  * name of inhabitant `name_id`. */
-void MsgTalk::character_place(int side, int face_id, int name_id, int expression)
+void MsgTalk::character_place(int side, NpcId face_id, NpcId name_id, int expression)
 {
     characters[side]->place(face_id, name_id, expression);
 }
 
-void MsgTalk::character_face_show(int side, int face_id, int expression)
+void MsgTalk::character_face_show(int side, NpcId face_id, int expression)
 {
     characters[side]->face_show(face_id, expression);
 }
@@ -323,7 +323,7 @@ void MsgTalk::character_expression_set(int side, int expression)
     characters[side]->expression_set(expression);
 }
 
-void MsgTalk::character_name_set(int side, int name_id)
+void MsgTalk::character_name_set(int side, NpcId name_id)
 {
     characters[side]->name_set(name_id);
 }
@@ -335,7 +335,7 @@ void MsgTalk::tail_side_set(int side, bool on)
 
 /* Every show_message_* and show_message_choices: the message in the window, with a sound for
  * each glyph. */
-void MsgTalk::show_message(int bank, int id, int mode)
+void MsgTalk::show_message(int bank, int id, MsgMode mode)
 {
     delete msg;
     msg = MessageManager::instance()->create_msg(bank, id, 8, 8, mode, 0, 1);

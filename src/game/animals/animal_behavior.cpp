@@ -277,8 +277,8 @@ unsigned int walk_step_result_max(unsigned int current, unsigned int value)
 }
 
 struct DoorStat {
-    int door;
-    int stat;
+    EventId door;
+    GameStatId stat;
 };
 
 #define DOOR_STATS 15
@@ -551,12 +551,12 @@ void AnimalActorBase::icon_hide()
  * left for a pregnant animal in its pen, else one of four) and the resting pose. */
 void AnimalActorBase::pose_init()
 {
-    int start_facing;
+    Facing start_facing;
 
     set_effect_height(animal_type_effect_heights[type]);
     sprite_load();
     shadow_load();
-    start_facing = 0;
+    start_facing = FACING_DOWN;
     if (record != 0 && record->is_pregnant(1)) {
         start_facing = rand_percent(50) ? FACING_RIGHT : FACING_LEFT;
     } else {
@@ -964,7 +964,7 @@ void AnimalPose::step_clear()
 /* The step distance along the facing; a dragonfly flies twice as fast. */
 void AnimalPose::step_distance_set(int value)
 {
-    int type;
+    AnimalType type;
     step_distance = value;
     walked_distance_clear();
     type = owner->type;
@@ -1061,7 +1061,7 @@ bool AnimalPose::is_lying_pose(int pose)
 
 /* The pose to rest in: asleep, once, for an animal that slept when it was last on the field
  * (animal_asleep), lying for a pregnant cow or sheep, else standing. */
-int AnimalPose::rest_pose_take()
+AnimalPoseId AnimalPose::rest_pose_take()
 {
     AnimalActorBase *owner = this->owner;
     if (owner->record != 0) {
@@ -1165,7 +1165,7 @@ bool AnimalPose::has_pending_pose()
 
 int AnimalPose::pose_sequence_get(int slot)
 {
-    int row = owner->type;
+    AnimalType row = owner->type;
     return animal_pose_sequences[row][slot];
 }
 
@@ -1328,7 +1328,8 @@ int ActorMove::axis_step(int from, int to, int step)
     return result;
 }
 
-BehaviorSelector::BehaviorSelector(AnimalActorBase *owner) : Behavior(owner), current(0), index(0)
+BehaviorSelector::BehaviorSelector(AnimalActorBase *owner)
+    : Behavior(owner), current(0), index(BEHAVIOR_IDLE)
 {
     for (AnimalBehavior **slot = slots.begin(); slot != slots.end(); slot++)
         *slot = 0;
@@ -1346,7 +1347,7 @@ void BehaviorSelector::update()
 
 /* Puts `behavior` in slot `index`; when that slot runs, the running behavior stops and the new one
  * starts. */
-void BehaviorSelector::assign(int index, AnimalBehavior *behavior)
+void BehaviorSelector::assign(BehaviorSlot index, AnimalBehavior *behavior)
 {
     if (slots[index] == behavior)
         return;
@@ -1360,7 +1361,7 @@ void BehaviorSelector::assign(int index, AnimalBehavior *behavior)
 }
 
 /* Switches to slot `index`'s behavior; `restart` restarts the running one. */
-void BehaviorSelector::select(int index, int restart)
+void BehaviorSelector::select(BehaviorSlot index, int restart)
 {
     AnimalBehavior *next = slots[index];
     if (current != 0 && restart == 0 && index == this->index)
@@ -1374,7 +1375,7 @@ void BehaviorSelector::select(int index, int restart)
     this->index = index;
 }
 
-bool BehaviorSelector::is_current(int index)
+bool BehaviorSelector::is_current(BehaviorSlot index)
 {
     return this->index == index;
 }
@@ -1458,7 +1459,7 @@ void AnimalIdleBehavior::pose_select()
     const IdlePoseChoice *choices;
     bool elsewhere, indoors, scared;
     AnimalRecord *record = owner->record;
-    int type = owner->type;
+    AnimalType type = owner->type;
     int hour = game_clock_get()->hour;
     int night;
     if (hour >= ANIMAL_DAY_FIRST_HOUR && hour < ANIMAL_NIGHT_FIRST_HOUR)
@@ -1637,7 +1638,7 @@ bool AnimalIdleBehavior::walkers_have_room()
 }
 
 AnimalHitBehavior::AnimalHitBehavior(AnimalActorBase *owner)
-    : AnimalBehavior(owner), mode(0), runs_left(0)
+    : AnimalBehavior(owner), mode(MODE_REACT), runs_left(0)
 {
 }
 
@@ -1669,7 +1670,7 @@ void AnimalHitBehavior::stop()
     owner->icon_hide();
 }
 
-void AnimalHitBehavior::set_mode(int mode)
+void AnimalHitBehavior::set_mode(Mode mode)
 {
     this->mode = mode;
     switch (mode) {
@@ -1896,7 +1897,7 @@ void AnimalApproachBehavior::walk_toward()
 /* A held animal draws in front of the player, and has no shadow of its own. */
 void AnimalActorBase::held_draw_update()
 {
-    int animal_type = type;
+    AnimalType animal_type = type;
     AnimalRecord *animal = record;
     PlayerUser *player;
     VecFx32 *player_pos;

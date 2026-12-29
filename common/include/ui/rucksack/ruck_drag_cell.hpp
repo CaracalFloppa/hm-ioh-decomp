@@ -18,7 +18,7 @@ struct RuckDragCell : RuckCell, DragBlock {
     virtual void outside();      /* follow the touch */
     virtual void not_touching(); /* released: end the drag */
     virtual void drag_finish();  /* onto a side button, or drop the item here */
-    virtual int depth();
+    virtual ItemCellDepth depth();
     virtual void deselect(); /* none */
     virtual u8 slot_x();     /* the touch */
     virtual u8 slot_y();

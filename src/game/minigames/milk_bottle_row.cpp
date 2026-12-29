@@ -16,7 +16,7 @@
 
 /* A bottle's place in one of the three layouts. */
 struct BottleSlot {
-    s32 size;
+    MilkBottleSize size;
     s32 x;
 };
 
@@ -238,7 +238,7 @@ int BottleArrow::get_x()
     return x;
 }
 
-MilkBottle::MilkBottle() : size(0), x(0), highlighted(0), claimed(0)
+MilkBottle::MilkBottle() : size(MILK_BOTTLE_L), x(0), highlighted(0), claimed(0)
 {
 }
 
@@ -247,7 +247,7 @@ MilkBottle::~MilkBottle()
     release();
 }
 
-void MilkBottle::configure(int size, int x)
+void MilkBottle::configure(MilkBottleSize size, int x)
 {
     this->size = size;
     this->x = x;

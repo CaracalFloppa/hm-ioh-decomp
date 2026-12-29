@@ -92,7 +92,7 @@ class BuildSchedule
     void load();
     void free();
     void update_stats();
-    int list_for_stage(int slot);
+    BuildScheduleList list_for_stage(int slot);
     /* build_schedule_conditions.cpp */
     bool build_conditions_hold(int slot);     /* every condition of the entry's build list holds */
     bool remodel_conditions_hold(int slot);   /* ... of its first remodel list */

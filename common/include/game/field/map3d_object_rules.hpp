@@ -2,8 +2,10 @@
 #ifndef IOH_MAP3D_OBJECT_RULES_HPP
 #define IOH_MAP3D_OBJECT_RULES_HPP
 
+#include "common/map_ids.hpp"
+
 /* The model an object shows, -1 for none. */
-int map_object_variant_get(int map_type, int object);
+int map_object_variant_get(MapId map_type, int object);
 int map_object_variant_ranch_area(int object);
 int map_object_variant_forest_area(int object);
 int map_object_variant_west_town_area(int object);
@@ -19,7 +21,7 @@ int map_object_variant_maker_shed_xl_room(int object);
 int map_object_variant_greenhouse_room(int object);
 
 /* The animation frame an object starts on. */
-int map_object_first_frame(int map_type, int object);
+int map_object_first_frame(MapId map_type, int object);
 int map_object_first_frame_my01_room(int object);
 int map_object_first_frame_my02_room(int object);
 int map_object_first_frame_my03_room(int object);
@@ -27,8 +29,8 @@ int map_object_first_frame_my04_room(int object);
 int map_object_first_frame_west_town_area(int object);
 int map_object_first_frame_east_town_area(int object);
 
-bool map_object_anim_loops(int map_type, int object);
-bool map_object_lights_at_night(int map_type, int object);
+bool map_object_anim_loops(MapId map_type, int object);
+bool map_object_lights_at_night(MapId map_type, int object);
 
 /* The ranch's signs, in the order of the map's locators (rom/maps/Pasture_area.lot), and the
  * event each runs. */

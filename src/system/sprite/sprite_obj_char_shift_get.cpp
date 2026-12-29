@@ -1,6 +1,7 @@
 /* sprite_obj_char_shift_get.cpp: how far apart two OBJ character names are in VRAM, by the
  * display's mapping mode. */
 #include <nitro/gx/gx.h>
+#include "system/sprite/sprite_engine.hpp"
 
 // --------------------
 // CONSTANTS
@@ -20,11 +21,11 @@
 
 /* An engine's OBJ character name step, as a shift (sprite_screen_configure's char_shift), from its
  * OBJ character VRAM mode. */
-int sprite_obj_char_shift_get(int engine)
+int sprite_obj_char_shift_get(SpriteEngineMask engine)
 {
     GXOBJVRamModeChar mapping;
 
-    if (engine == 1)
+    if (engine == SPRITE_ENGINE_MAIN)
         mapping = GX_GetOBJVRamModeChar();
     else
         mapping = GXS_GetOBJVRamModeChar();

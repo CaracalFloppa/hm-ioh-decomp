@@ -227,7 +227,7 @@ void MotionCellSet::cells_animation_create()
 
 /* One of a cell's files (MotionCellFile). The archive has each cell's files in turn, then the
  * palettes. */
-void *MotionCellSet::cell_data(XbbTable *table, int index, int file)
+void *MotionCellSet::cell_data(XbbTable *table, int index, MotionCellFile file)
 {
     int file_index = 0;
 
@@ -245,7 +245,7 @@ void *MotionCellSet::cell_data(XbbTable *table, int index, int file)
 }
 
 /* Where cell_data's file is in the archive. */
-int MotionCellSet::cell_file_index(XbbTable *unused, int index, int file)
+int MotionCellSet::cell_file_index(XbbTable *unused, int index, MotionCellFile file)
 {
     int file_index = 0;
 

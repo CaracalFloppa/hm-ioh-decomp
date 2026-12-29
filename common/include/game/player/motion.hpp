@@ -38,9 +38,14 @@ class MotionCellSet
     void cells_anims_load(XbbTable *table);
     void cells_palette_load(XbbTable *table, int position, int palette);
     void cells_animation_create();
-    void *cell_data(XbbTable *table, int index, int file);
-    int cell_file_index(XbbTable *unused, int index, int file);
+    void *cell_data(XbbTable *table, int index, MotionCellFile file);
+    int cell_file_index(XbbTable *unused, int index, MotionCellFile file);
     u32 cell_count();
+
+    int facing_count(int index) const /* how many facings the cell is drawn in */
+    {
+        return cells[index]->anim_bank->numSequences;
+    }
 
     CachedFile *container;
     HeapArray<Cell *> cells;

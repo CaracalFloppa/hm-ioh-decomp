@@ -32,7 +32,7 @@ class CellHandle
     ~CellHandle(); /* release */
 
     void create(const char *tiles, const char *cells, const char *anims, const char *palette, int x,
-                int y, int layer);
+                int y, SceneUiLayer layer);
     void release(); /* frees the cell, keeping its loaded files */
     void submit();  /* add the cell to the widget list */
     void set_pos(int x, int y);
@@ -53,9 +53,9 @@ class SpriteHandle
     SpriteHandle();
     ~SpriteHandle(); /* release */
 
-    void create(const char *tiles, const char *palette, int x, int y, int layer);
+    void create(const char *tiles, const char *palette, int x, int y, SceneUiLayer layer);
     void create_sized(const char *tiles, const char *palette, int x, int y, int w, int h,
-                      int layer);
+                      SceneUiLayer layer);
     void release();
     void submit(); /* queue on the billboard draw list */
     void set_pos(int x, int y);

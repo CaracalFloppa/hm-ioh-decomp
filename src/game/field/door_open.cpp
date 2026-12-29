@@ -20,9 +20,9 @@
 /* A door that leads nowhere the game checks is always open. */
 bool is_door_open(int door)
 {
-    int map = door_map(door);
+    MapId map = door_map(door);
 
-    if (map == -1)
+    if (map == MAP_NONE)
         return true;
     if (map_closed_for_festival(map))
         return false;
@@ -31,7 +31,7 @@ bool is_door_open(int door)
 
 /* The map behind a door, or -1. The inn, the hotel and the mansion change theirs when they are
  * remodeled. */
-int door_map(int door)
+MapId door_map(int door)
 {
     GameState *game_state = GameState::instance();
 
@@ -42,7 +42,7 @@ int door_map(int door)
     case MAP_DOOR_NONE_5:
     case MAP_DOOR_NONE_7:
     case MAP_DOOR_NONE_9:
-        return -1;
+        return MAP_NONE;
     case MAP_DOOR_MIRABELLE_SHOP:
         return MAP_ANIMAL_STORE_ROOM;
     case MAP_DOOR_TARO_HOUSE:
@@ -52,7 +52,7 @@ int door_map(int door)
     case MAP_DOOR_INN:
         switch (game_state->stat_get(STAT_INN_STAGE)) {
         case DEVELOPMENT_NOT_BUILT:
-            return -1;
+            return MAP_NONE;
         case DEVELOPMENT_BUILT:
             return MAP_INN_SMALL_ROOM;
         case DEVELOPMENT_REMODELED:
@@ -68,7 +68,7 @@ int door_map(int door)
     case MAP_DOOR_HOTEL:
         switch (game_state->stat_get(STAT_HOTEL_STAGE)) {
         case DEVELOPMENT_NOT_BUILT:
-            return -1;
+            return MAP_NONE;
         case DEVELOPMENT_BUILT:
             return MAP_HOTEL_SMALL_ROOM;
         case DEVELOPMENT_REMODELED:
@@ -86,7 +86,7 @@ int door_map(int door)
     case MAP_DOOR_MANSION:
         switch (game_state->stat_get(STAT_MANSION_STAGE)) {
         case DEVELOPMENT_NOT_BUILT:
-            return -1;
+            return MAP_NONE;
         case DEVELOPMENT_BUILT:
             return MAP_RICH01_ROOM;
         case DEVELOPMENT_REMODELED:
@@ -117,14 +117,14 @@ int door_map(int door)
     case MAP_DOOR_NONE_35:
     case MAP_DOOR_NONE_36:
     case MAP_DOOR_NONE_37:
-        return -1;
+        return MAP_NONE;
     }
-    return -1;
+    return MAP_NONE;
 }
 
 /* Whether the day's festival shuts the map. On Starry Night the host the player accepted opens
  * the door only from 18:00 to 22:00. */
-bool map_closed_for_festival(int map)
+bool map_closed_for_festival(MapId map)
 {
     GameDate today;
     GameDate date;
@@ -145,7 +145,7 @@ bool map_closed_for_festival(int map)
 /* Whether the hour or the schedules shut the map. The doors lock at 23:00 and are still locked
  * at 6:00 itself; by day a map with no one listed here is always open. The Starry Night
  * host's is never shut here, not even at night. */
-bool map_closed_by_schedule(int map)
+bool map_closed_by_schedule(MapId map)
 {
     Clock clock;
 
@@ -225,7 +225,7 @@ bool map_closed_by_schedule(int map)
 }
 
 /* Whether the day's schedule puts the inhabitant on `map` now, wherever the actor is. */
-bool inhabitant_scheduled_in(int inhabitant, int map)
+bool inhabitant_scheduled_in(NpcId inhabitant, MapId map)
 {
     int scheduled;
 
@@ -234,7 +234,7 @@ bool inhabitant_scheduled_in(int inhabitant, int map)
 }
 
 /* Whether `map` is the home of the Starry Night host the player accepted. */
-bool is_starry_night_host_map(int map)
+bool is_starry_night_host_map(MapId map)
 {
     switch (GameState::instance()->stat_get(STAT_STARRY_NIGHT_HOST)) {
     case STARRY_NIGHT_HOST_NATALIE:

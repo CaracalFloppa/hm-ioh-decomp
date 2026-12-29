@@ -2206,7 +2206,7 @@ int item_reaction_get(int index, int item_id)
 
 /* Inhabitant `index`'s reaction to an animal held out to them. Only the dog has a table; a chick or a
  * chicken gets GIFT_NONE. */
-int animal_reaction_get(int index, int animal_type)
+int animal_reaction_get(int index, AnimalType animal_type)
 {
     switch (animal_type) {
     case ANIMAL_DOG:

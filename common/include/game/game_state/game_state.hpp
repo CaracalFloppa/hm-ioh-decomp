@@ -16,6 +16,7 @@
 #include "game/animals/egg_record.hpp"
 #include "game/calendar/game_clock.hpp"
 #include "game/development/StructureData.hpp"
+#include "game/field/festival_decoration.hpp"
 #include "game/field/ground.hpp"
 #include "game/items/item_stack.hpp"
 
@@ -352,8 +353,8 @@ struct GameState : Singleton<GameState> {
     void target_preview_visible_set(bool visible);
     void right_handed_set(bool right_handed);
     void income_paid_set(bool paid);
-    int festival_decoration_get(int event); /* Map3d's record variant, -1 = none */
-    void child_name_reset();                /* "child1" */
+    FestivalDecoration festival_decoration_get(int event); /* Map3d's record variant */
+    void child_name_reset();                               /* "child1" */
     void child_name_set(const char *name);
     int child_nights_get();
     void child_growth_tick();
@@ -362,7 +363,7 @@ struct GameState : Singleton<GameState> {
     /* The inhabitants and the animals (game_state.cpp). */
     void inhabitant_records_reset();
     void inhabitant_friendship_add(int npc, int amount); /* scaled, 0..0xFFFF or 0..0xFF */
-    void inhabitant_friendship_set(int npc, int value);
+    void inhabitant_friendship_set(NpcId npc, int value);
     u32 inhabitant_friendship_get(int npc); /* NPC_CHILD: the child's own record */
     void inhabitant_state_set(int npc, int state);
     int inhabitant_state_get(int npc);
@@ -373,7 +374,7 @@ struct GameState : Singleton<GameState> {
     void inhabitant_talked_today_set(int npc, bool value);
     bool inhabitant_talked_today(int npc);
     void inhabitant_talked_here_set(int npc, bool value);
-    bool inhabitant_talked_here(int npc);
+    bool inhabitant_talked_here(NpcId npc);
     void inhabitant_neglect_set(int npc, int value);
     int inhabitant_neglect_get(int npc);
     void inhabitant_away_days_left_set(int npc, int value);
@@ -389,10 +390,10 @@ struct GameState : Singleton<GameState> {
     bool inhabitant_met(int npc);
     void inhabitant_schedule_set(int npc, int schedule);
     int inhabitant_schedule_get(int npc);
-    int engagement_state(int inhabitant); /* a CoupleState */
-    int marriage_state(int inhabitant);   /* a CoupleState */
-    bool expecting_child(int family);     /* an ExpectingFamily */
-    bool residents_and_family_come();     /* the other protagonist, the child, the residents */
+    CoupleState engagement_state(int inhabitant);
+    CoupleState marriage_state(int inhabitant);
+    bool expecting_child(ExpectingFamily family);
+    bool residents_and_family_come(); /* the other protagonist, the child, the residents */
     bool residents_all_come();
     bool visitors_all_come();
     void init_animals(); /* empty (init_once's step) */
@@ -401,7 +402,7 @@ struct GameState : Singleton<GameState> {
     void animals_night_update();
     bool has_animal(AnimalType type);
     u32 animal_count(AnimalType type);
-    int animal_category_count(int category);
+    int animal_category_count(AnimalType category);
     int animal_serial_by_type(AnimalType type); /* the serial, or -1 */
 
     /* The wild dog's record (wild_dog) (game_state.cpp). */
@@ -421,14 +422,14 @@ struct GameState : Singleton<GameState> {
     void island_name_reset(); /* the first of the five defaults */
     void island_name_set(const char *name);
 
-    /* The game stats (ids 0..0x313 in four banks, game_stat_bank_get) and the two queues
+    /* The game stats (GameStatId, 0..0x313 in four banks, game_stat_bank_get) and the two queues
      * (game_state.cpp). */
     void stats_defaults_apply();
     void stat_set(int id, int value);
     u32 stat_get(int id);
     void stat_add_clamped(int id, unsigned int amount); /* capped at the stat's maximum */
     void stat_sub_clamped(int id, unsigned int amount); /* floored at 0 */
-    int stat_max_get(int id);
+    int stat_max_get(GameStatId id);
     void pending_queues_init();
     void morning_event_add(int id); /* unless queued already */
     int morning_event_pop();
@@ -449,8 +450,8 @@ struct GameState : Singleton<GameState> {
     int fish_catches_total();  /* capped */
     int fish_species_caught(); /* the fish caught at least once */
 
-    /* The recipe journal (a dish's record: learned, written in the recipe book, its recorded
-     * ingredients and its best dish) and the collected-item counters (game_state.cpp). */
+    /* The recipe journal (a dish's record, by its ItemId: learned, written in the recipe book, its
+     * recorded ingredients and its best dish) and the collected-item counters (game_state.cpp). */
     void recipe_journal_clear();                /* every ingredient -1 */
     void recipe_known_set(int dish, int known); /* SCRIPT_CMD_RECIPE_LEARN */
     bool recipe_known_get(int dish);
@@ -479,8 +480,8 @@ struct GameState : Singleton<GameState> {
     int shipping_total(); /* capped */
     int shipping_total_rice();
     int shipping_total_ores();
-    int shipping_total_crops(int season);
-    int shipping_total_fruit(int season);
+    int shipping_total_crops(Season season);
+    int shipping_total_fruit(Season season);
     void shipping_best_set(int item, u8 *grades);
     u8 *shipping_best_get(int item);
 
@@ -564,10 +565,10 @@ struct GameState : Singleton<GameState> {
     void quality_improver_stack_reset(u8 page, u8 slot);
     void toolbar_slot_clear(int slot);            /* puts the tool away when selected */
     void toolbar_stack_reset(u8 unused, u8 slot); /* the page is ignored */
-    int tool_box_upgrade_level();
-    int refrigerator_upgrade_level();
-    int cabinet_upgrade_level();
-    int beauty_box_upgrade_level();
+    StorageUpgrade tool_box_upgrade_level();
+    StorageUpgrade refrigerator_upgrade_level();
+    StorageUpgrade cabinet_upgrade_level();
+    StorageUpgrade beauty_box_upgrade_level();
     void rucksack_clear();
     void tool_box_clear();
     void refrigerator_clear();
@@ -604,8 +605,8 @@ struct GameState : Singleton<GameState> {
     Clock clock;      /* one minute on every 12 * time_scale frames (game_clock_get) */
     s32 weather[WEATHER_FORECAST_DAYS]; /* [0] today; shifted by weather_forecast_shift_day */
     s32 weather_yesterday;              /* weather_day_get(-1) */
-    VecFx32 player_pos; /* Player::set_pos / set_xyz store it, Player::pos returns it */
-    s32 current_map; /* a MapId (-1 at reset); game_state_map_is_indoor tests >= MAP_ROOM_FIRST */
+    VecFx32 player_pos;   /* Player::set_pos / set_xyz store it, Player::pos returns it */
+    MapId current_map;    /* MAP_NONE at reset; game_state_map_is_indoor tests >= MAP_ROOM_FIRST */
     char player_name[13]; /* SaveSlotRecord::build */
     /* The gauges. A gauge's maximum is its base (100 in a new game, 250 at most) plus the pendants'
      * bonus. */
@@ -848,8 +849,8 @@ extern const s32 shipping_total_max;   /* 1,000,000,000 */
 #define RANCHER_TITLE_LEVEL_DIGITS 2 /* the level after the title, two decimal digits */
 
 struct RancherTitleGroup {
-    s32 first; /* inhabitant record indices first..last */
-    s32 last;
+    NpcId first; /* inhabitant record indices first..last */
+    NpcId last;
 };
 extern u32 rancher_title_points[RANCHER_TITLE_COUNT];
 extern const RancherTitleGroup rancher_title_groups[RANCHER_TITLE_GROUP_COUNT];

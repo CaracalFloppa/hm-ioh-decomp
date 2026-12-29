@@ -25,7 +25,7 @@ enum TutorialPage {
  * rom/console/SubTutorial<Name>_Eng.bin for a TutorialPage and copies its palette, characters
  * and screen to the sub BG0. */
 struct SubTutorial : ObjectNode {
-    SubTutorial(int page);
+    SubTutorial(TutorialPage page);
     virtual ~SubTutorial();
     virtual bool update(); /* always 1 */
     virtual void render(); /* nothing */

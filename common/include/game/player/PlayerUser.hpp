@@ -2,6 +2,7 @@
 #define IOH_PLAYERUSER_HPP
 
 #include "common/event_ids.hpp"
+#include "common/message_ids.hpp"
 #include "common/types.h"
 
 #include "game/player/player.hpp"
@@ -33,8 +34,8 @@ class PlayerUser : public Player
 
     bool not_at_station_event();
     void input_handler();
-    PlayerExecMode slot_key_press(int slot);
-    PlayerExecMode slot_key_release(int slot);
+    PlayerExecMode slot_key_press(ToolbarSlot slot);
+    PlayerExecMode slot_key_release(ToolbarSlot slot);
     PlayerExecMode touch_press_handler();
     PlayerExecMode touch_release_handler();
     PlayerExecMode horse_mount_resolve();
@@ -73,7 +74,7 @@ class PlayerUser : public Player
     bool stack_uses_tool_equip(ItemStack *stack);
     ItemStack toolbar_stack_selected();
     ItemStack toolbar_stack_held();
-    void message_queue(int message);
+    void message_queue(FieldMessageId message);
     void fishing_line_set(const FishingLine *record);
     void bound_walk_to_x(int x, int pace, bool unused);
     void bound_walk_to_z(int z, int pace, bool unused);

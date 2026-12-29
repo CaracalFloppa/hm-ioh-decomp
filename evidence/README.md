@@ -1,6 +1,6 @@
 # Evidence
 
-That the game matches is checked by the build. This folder is about something else: does the project *understand* a file?
+That the game matches is checked by the build. This folder is mostly about something else: does the project *understand* a file?
 Its answer is a test. Change the code a little, play the game, and see whether anyone notices. If a check notices most of
 the changes, the page about that system, the comments and the names rest on something.
 
@@ -12,6 +12,7 @@ the changes, the page about that system, the comments and the names rest on some
 | `mutant_marks.toml` | Changes to the code that no test could ever notice, each with the reason |
 | `library_bugs.toml` | Bugs of the libraries, whose files take no comments of ours |
 | `script_bugs.toml` | Bugs of the game's event scripts, which are data and have no source for a comment |
+| [`edges.tsv`](edges.tsv) | Where one of our source files ends and the next begins, and how sure it is that the original's files were divided there: 177 of the 362 places are proven, 92 likely and 93 open. [docs/mwcc.md](../docs/mwcc.md#where-a-file-ended) explains the evidence |
 | `host_tests/` | Tests that run the game's sources on a PC. The program that builds and runs them isn't in this repository ([below](#the-programs)) |
 
 ## What "understood" takes

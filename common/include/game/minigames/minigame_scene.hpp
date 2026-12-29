@@ -4,9 +4,11 @@
 
 #include "common/types.h"
 
+#include "game/minigames/cell_sprite_handles.hpp"
 #include "game/minigames/minigame_camera.hpp"
 
 #include "system/objects/object_node.hpp"
+#include "system/scene/scene_manager.hpp"
 
 class Minigame;
 
@@ -25,9 +27,9 @@ struct MinigameScene : ObjectNode {
     void fade_out(); /* fade out; the update waits for the fades */
     /* A block of g_scene_pool_table[WORLD_SCENE_MINIGAME]. */
     static void *operator new(size_t size);
-    s32 ui_layer_z(int layer); /* a UI layer's z depth */
-    void init_hook();          /* empty, from the constructor */
-    void create_minigame();    /* the minigame for active_minigame_get */
+    s32 ui_layer_z(SceneUiLayer layer); /* a UI layer's z depth */
+    void init_hook();                   /* empty, from the constructor */
+    void create_minigame();             /* the minigame for active_minigame_get */
     void play_sequence(int group, int sequence);
     void frame_reset();      /* before each update */
     bool exit_requested();   /* an exit scene is set */
@@ -35,8 +37,9 @@ struct MinigameScene : ObjectNode {
 
     Minigame *minigame; /* made by create_minigame, deleted by the destructor */
     MinigameCamera camera;
-    s32 exit_scene_id; /* the world scene the destructor requests; WORLD_SCENE_NONE until then */
-    bool fading_out;   /* set by fade_out: the minigame stops updating */
+    /* the world scene the destructor requests; WORLD_SCENE_NONE until then */
+    WorldSceneId exit_scene_id;
+    bool fading_out; /* set by fade_out: the minigame stops updating */
 };
 IOH_CHECK_OFFSET(MinigameScene, minigame, 0x14);
 IOH_CHECK_OFFSET(MinigameScene, camera, 0x18);

@@ -893,7 +893,7 @@ static const int road_palette_offsets[MINIMAP_ROAD_COUNT] = {
 };
 static const GXRgb road_colors[] = {/* paved */ GX_RGB(26, 22, 13), /* dirt */ GX_RGB(22, 16, 8)};
 
-static inline void road_color_set(int stat, int road)
+static inline void road_color_set(GameStatId stat, MiniMapRoad road)
 {
     if (GameState::instance()->stat_get(stat) < BUILD_DONE)
         MIi_CpuCopy16(&road_colors[1], (GXRgb *)(HW_DB_BG_PLTT + road_palette_offsets[road]), 2);

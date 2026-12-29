@@ -804,7 +804,7 @@ ScriptResult FieldScene::cmd_npc_actor(ScriptCommand command)
     }
 
     case SCRIPT_CMD_NPC_FACE_NPC: {
-        int target = inhabitant_of_model(pop());
+        NpcId target = inhabitant_of_model(pop());
         Inhabitant *npc = live_inhabitant(pop());
         npc->face_actor(target);
         return SCRIPT_RESULT_CONTINUE;
@@ -817,7 +817,7 @@ ScriptResult FieldScene::cmd_npc_actor(ScriptCommand command)
     }
 
     case SCRIPT_CMD_NPC_KEEP_FACING: {
-        int actor = inhabitant_of_model(pop());
+        NpcId actor = inhabitant_of_model(pop());
         Inhabitant *npc = live_inhabitant(pop());
         npc->keep_facing(actor);
         return SCRIPT_RESULT_CONTINUE;
@@ -861,7 +861,7 @@ ScriptResult FieldScene::cmd_npc_actor(ScriptCommand command)
     case SCRIPT_CMD_NPC_WALK_X: {
         int pace = (s8)pop();
         float x = static_cast<float>(pop() / 10);
-        int id = inhabitant_of_model(pop());
+        NpcId id = inhabitant_of_model(pop());
         if (id == NPC_PLAYER) {
             player->bound_walk_to_x(FX_F32_TO_FX32(x), pace, 0);
         } else {
@@ -875,7 +875,7 @@ ScriptResult FieldScene::cmd_npc_actor(ScriptCommand command)
     case SCRIPT_CMD_NPC_WALK_Z: {
         int pace = (s8)pop();
         float z = static_cast<float>(pop() / 10);
-        int id = inhabitant_of_model(pop());
+        NpcId id = inhabitant_of_model(pop());
         if (id == NPC_PLAYER) {
             player->bound_walk_to_z(FX_F32_TO_FX32(z), pace, 0);
         } else {
@@ -889,7 +889,7 @@ ScriptResult FieldScene::cmd_npc_actor(ScriptCommand command)
     case SCRIPT_CMD_NPC_WALK_X_KEEP_FACING: {
         int pace = (s8)pop();
         float x = static_cast<float>(pop() / 10);
-        int id = inhabitant_of_model(pop());
+        NpcId id = inhabitant_of_model(pop());
         if (id == NPC_PLAYER) {
             player->bound_walk_to_x(FX_F32_TO_FX32(x), pace, 1);
         } else {
@@ -903,7 +903,7 @@ ScriptResult FieldScene::cmd_npc_actor(ScriptCommand command)
     case SCRIPT_CMD_NPC_WALK_Z_KEEP_FACING: {
         int pace = (s8)pop();
         float z = static_cast<float>(pop() / 10);
-        int id = inhabitant_of_model(pop());
+        NpcId id = inhabitant_of_model(pop());
         if (id == NPC_PLAYER) {
             player->bound_walk_to_z(FX_F32_TO_FX32(z), pace, 1);
         } else {
@@ -915,7 +915,7 @@ ScriptResult FieldScene::cmd_npc_actor(ScriptCommand command)
     }
 
     case SCRIPT_CMD_NPC_WALK_RUNNING: {
-        int id = inhabitant_of_model(pop());
+        NpcId id = inhabitant_of_model(pop());
         if (id == NPC_PLAYER) {
             push(!player->script_walk_step());
         } else {
@@ -1032,7 +1032,7 @@ ScriptResult FieldScene::cmd_npc_actor(ScriptCommand command)
     }
 
     case SCRIPT_CMD_NPC_GET_HANDLE: {
-        int id = inhabitant_of_model(pop());
+        NpcId id = inhabitant_of_model(pop());
         int handle;
 
         if (id == NPC_PLAYER) {
@@ -1131,7 +1131,8 @@ ScriptResult FieldScene::cmd_text(ScriptCommand command)
         int choice_bank = pop();
         int message = pop();
         int bank = pop();
-        text_box->show_message_choices(bank, message, 0, choice_bank, choice_1, choice_2, -1, -1);
+        text_box->show_message_choices(bank, message, MSG_MODE_TYPED, choice_bank, choice_1,
+                                       choice_2, -1, -1);
         return SCRIPT_RESULT_WAIT;
     }
     case SCRIPT_CMD_TEXT_SHOW_CHOICES_3: {
@@ -1141,8 +1142,8 @@ ScriptResult FieldScene::cmd_text(ScriptCommand command)
         int choice_bank = pop();
         int message = pop();
         int bank = pop();
-        text_box->show_message_choices(bank, message, 0, choice_bank, choice_1, choice_2, choice_3,
-                                       -1);
+        text_box->show_message_choices(bank, message, MSG_MODE_TYPED, choice_bank, choice_1,
+                                       choice_2, choice_3, -1);
         return SCRIPT_RESULT_WAIT;
     }
     case SCRIPT_CMD_TEXT_SHOW_CHOICES_4: {
@@ -1153,8 +1154,8 @@ ScriptResult FieldScene::cmd_text(ScriptCommand command)
         int choice_bank = pop();
         int message = pop();
         int bank = pop();
-        text_box->show_message_choices(bank, message, 0, choice_bank, choice_1, choice_2, choice_3,
-                                       choice_4);
+        text_box->show_message_choices(bank, message, MSG_MODE_TYPED, choice_bank, choice_1,
+                                       choice_2, choice_3, choice_4);
         return SCRIPT_RESULT_WAIT;
     }
     case SCRIPT_CMD_TEXT_SHOW_CHOICES_2_INSTANT: {
@@ -1311,25 +1312,25 @@ ScriptResult FieldScene::cmd_text_window(ScriptCommand command)
     switch (command) {
     case SCRIPT_CMD_TEXT_CHARACTER_PLACE_LEFT: {
         int expression = pop();
-        int name = inhabitant_of_model(pop());
-        int face = inhabitant_of_model(pop());
+        NpcId name = inhabitant_of_model(pop());
+        NpcId face = inhabitant_of_model(pop());
         text_box->character_place(0, face, name, expression);
         return SCRIPT_RESULT_CONTINUE;
     }
     case SCRIPT_CMD_TEXT_CHARACTER_PLACE_RIGHT: {
         int expression = pop();
-        int name = inhabitant_of_model(pop());
-        int face = inhabitant_of_model(pop());
+        NpcId name = inhabitant_of_model(pop());
+        NpcId face = inhabitant_of_model(pop());
         text_box->character_place(1, face, name, expression);
         return SCRIPT_RESULT_CONTINUE;
     }
     case SCRIPT_CMD_TEXT_CHARACTER_NAME_LEFT: {
-        int name = inhabitant_of_model(pop());
+        NpcId name = inhabitant_of_model(pop());
         text_box->character_name_set(0, name);
         return SCRIPT_RESULT_CONTINUE;
     }
     case SCRIPT_CMD_TEXT_CHARACTER_NAME_RIGHT: {
-        int name = inhabitant_of_model(pop());
+        NpcId name = inhabitant_of_model(pop());
         text_box->character_name_set(1, name);
         return SCRIPT_RESULT_CONTINUE;
     }
@@ -1351,13 +1352,13 @@ ScriptResult FieldScene::cmd_text_window(ScriptCommand command)
     }
     case SCRIPT_CMD_TEXT_CHARACTER_FACE_LEFT: {
         int expression = pop();
-        int face = inhabitant_of_model(pop());
+        NpcId face = inhabitant_of_model(pop());
         text_box->character_face_show(0, face, expression);
         return SCRIPT_RESULT_CONTINUE;
     }
     case SCRIPT_CMD_TEXT_CHARACTER_FACE_RIGHT: {
         int expression = pop();
-        int face = inhabitant_of_model(pop());
+        NpcId face = inhabitant_of_model(pop());
         text_box->character_face_show(1, face, expression);
         return SCRIPT_RESULT_CONTINUE;
     }
@@ -2359,7 +2360,7 @@ ScriptResult FieldScene::cmd_player_action(ScriptCommand command)
         int facing = (signed char)pop();
 
         player->set_facing_direction(player_facing_by_script_facing[facing]);
-        player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, -1);
+        player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, EVENT_NONE);
         return SCRIPT_RESULT_WAIT;
     }
     case SCRIPT_CMD_PLAYER_FACE_NPC: {
@@ -2371,7 +2372,7 @@ ScriptResult FieldScene::cmd_player_action(ScriptCommand command)
         return SCRIPT_RESULT_CONTINUE;
     }
     case SCRIPT_CMD_PLAYER_ACTION:
-        player->action_ring_queue_command(pop(), 0, 0, -1, 0, -1);
+        player->action_ring_queue_command(pop(), 0, 0, -1, 0, EVENT_NONE);
         return SCRIPT_RESULT_WAIT;
     case SCRIPT_CMD_PLAYER_ACTION_RUNNING:
         push(player->action_in_progress == 1);
@@ -2461,7 +2462,7 @@ ScriptResult FieldScene::cmd_player_action(ScriptCommand command)
         if (holding) {
             player->hand_clear();
             GameState::s_instance->motion_set = MOTION_SET_ON_FOOT;
-            player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, -1);
+            player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, EVENT_NONE);
             GameState::s_instance->toolbar_slot_selected_set(TOOLBAR_SLOT_NONE);
             player->toolbar_ctx.circle_sequences_set();
         }
@@ -2524,7 +2525,7 @@ ScriptResult FieldScene::cmd_player_action(ScriptCommand command)
         player->held_eat_kind_update(1);
         player->set_facing_direction(0);
         player->set_motion(player->action_command_motion(ACTION_ITEM_RAISE));
-        player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, -1);
+        player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, EVENT_NONE);
         return SCRIPT_RESULT_CONTINUE;
     }
     case SCRIPT_CMD_HELD_RESTORE:
@@ -2532,7 +2533,7 @@ ScriptResult FieldScene::cmd_player_action(ScriptCommand command)
             player->held_stack_store(*player->stashed_held_item_take(), 0);
             player->held_item_object_create(0);
             GameState::s_instance->motion_set = MOTION_SET_HOLDING;
-            player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, -1);
+            player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, EVENT_NONE);
         }
         return SCRIPT_RESULT_CONTINUE;
     case SCRIPT_CMD_PLAYER_MOTION_LOADING:
@@ -2559,7 +2560,7 @@ ScriptResult FieldScene::cmd_player_action(ScriptCommand command)
                     if (holding) {
                         player->hand_clear();
                         GameState::s_instance->motion_set = MOTION_SET_ON_FOOT;
-                        player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, -1);
+                        player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, EVENT_NONE);
                     }
                 }
                 player->toolbar_ctx.circle_sequences_set();
@@ -2661,17 +2662,17 @@ ScriptResult FieldScene::cmd_player_action(ScriptCommand command)
         int slot = GameState::s_instance->toolbar_slot_selected();
 
         player->throw_point_set(FX_F32_TO_FX32(x), FX_F32_TO_FX32(z));
-        player->action_ring_queue_command(ACTION_THROW, 0, 0, -1, 0, -1);
-        player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, -1);
+        player->action_ring_queue_command(ACTION_THROW, 0, 0, -1, 0, EVENT_NONE);
+        player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, EVENT_NONE);
         push(slot);
         return SCRIPT_RESULT_WAIT;
     }
     case SCRIPT_CMD_TOOLBAR_STORE_HELD: {
         int slot = pop();
 
-        player->action_ring_queue_command(ACTION_TAKE_OUT, 0, 0, -1, 0, -1);
+        player->action_ring_queue_command(ACTION_TAKE_OUT, 0, 0, -1, 0, EVENT_NONE);
         GameState::s_instance->motion_set = MOTION_SET_HOLDING;
-        player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, -1);
+        player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, EVENT_NONE);
         GameState::s_instance->toolbar_slot_selected_set(slot & 0xff);
         {
             GameState *game_state = GameState::s_instance;
@@ -2688,8 +2689,8 @@ ScriptResult FieldScene::cmd_player_action(ScriptCommand command)
     case SCRIPT_CMD_TOOLBAR_STORE_HELD_RAISE: {
         int slot = pop();
 
-        player->action_ring_queue_command(ACTION_ITEM_RAISE, 0, 0, -1, 0, -1);
-        player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, -1);
+        player->action_ring_queue_command(ACTION_ITEM_RAISE, 0, 0, -1, 0, EVENT_NONE);
+        player->action_ring_queue_command(ACTION_IDLE, 0, 0, -1, 0, EVENT_NONE);
         GameState::s_instance->toolbar_slot_selected_set(slot & 0xff);
         {
             GameState *game_state = GameState::s_instance;
@@ -2813,7 +2814,7 @@ ScriptResult FieldScene::cmd_fishing(ScriptCommand command)
             return SCRIPT_RESULT_WAIT;
         }
         if (rand_percent(fish_catch_weather_bias[weather_get(0)] + FISH_CATCH_CHANCE_BASE)) {
-            int water = map3d->type;
+            MapId water = map3d->type;
             int season = game_date_season_get();
             int rarity = rand_range(1, 6);
 
@@ -3133,7 +3134,7 @@ ScriptResult FieldScene::cmd_inhabitant_record(ScriptCommand command)
 
     case SCRIPT_CMD_INHABITANT_ADD_FRIENDSHIP: {
         int value = pop();
-        int id = inhabitant_of_model(pop());
+        NpcId id = inhabitant_of_model(pop());
         if (GameState::s_instance->inhabitant_state_get(id) != INHABITANT_PRESENT &&
             force_record_write == 0)
             return SCRIPT_RESULT_CONTINUE;
@@ -3143,7 +3144,7 @@ ScriptResult FieldScene::cmd_inhabitant_record(ScriptCommand command)
 
     case SCRIPT_CMD_INHABITANT_SET_FRIENDSHIP: {
         int friendship = pop();
-        int id = inhabitant_of_model(pop());
+        NpcId id = inhabitant_of_model(pop());
         if (GameState::s_instance->inhabitant_state_get(id) != INHABITANT_PRESENT &&
             force_record_write == 0)
             return SCRIPT_RESULT_CONTINUE;
@@ -3189,7 +3190,7 @@ ScriptResult FieldScene::cmd_inhabitant_record(ScriptCommand command)
         return SCRIPT_RESULT_CONTINUE;
 
     case SCRIPT_CMD_INHABITANT_SET_MET: {
-        int id = inhabitant_of_model(pop());
+        NpcId id = inhabitant_of_model(pop());
         if (GameState::s_instance->inhabitant_state_get(id) != INHABITANT_PRESENT &&
             force_record_write == 0)
             return SCRIPT_RESULT_CONTINUE;
@@ -3229,7 +3230,7 @@ ScriptResult FieldScene::cmd_inhabitant_record(ScriptCommand command)
         return SCRIPT_RESULT_CONTINUE;
 
     case SCRIPT_CMD_INHABITANT_SET_GIFT_TODAY: {
-        int id = inhabitant_of_model(pop());
+        NpcId id = inhabitant_of_model(pop());
         if (GameState::s_instance->inhabitant_state_get(id) != INHABITANT_PRESENT &&
             force_record_write == 0)
             return SCRIPT_RESULT_CONTINUE;
@@ -3238,7 +3239,7 @@ ScriptResult FieldScene::cmd_inhabitant_record(ScriptCommand command)
     }
 
     case SCRIPT_CMD_INHABITANT_CLEAR_GIFT_TODAY: {
-        int id = inhabitant_of_model(pop());
+        NpcId id = inhabitant_of_model(pop());
         if (GameState::s_instance->inhabitant_state_get(id) != INHABITANT_PRESENT &&
             force_record_write == 0)
             return SCRIPT_RESULT_CONTINUE;
@@ -3299,7 +3300,7 @@ ScriptResult FieldScene::cmd_inhabitant_record(ScriptCommand command)
         return SCRIPT_RESULT_CONTINUE;
 
     case SCRIPT_CMD_INHABITANT_BIRTHDAY_TODAY: {
-        int id = inhabitant_of_model(pop());
+        NpcId id = inhabitant_of_model(pop());
         game_date_get(&today);
         date = today;
         if (id == NPC_NONE)
@@ -3756,6 +3757,12 @@ static inline ScriptActorPool &script_actors()
     return AnimalManager::s_instance->script_actors;
 }
 
+/* How many animal actors a script is moving. */
+inline int occupied_slots(const FixedList<ActorSlot, SCRIPT_ACTORS> &slots)
+{
+    return count_if(slots.begin(), slots.end(), SlotPresent());
+}
+
 /* FieldScene::cmd_animals: commands
  * SCRIPT_CMD_ACTOR_CREATE..SCRIPT_CMD_ANIMAL_MINIGAME_CLEAR, the script's animal actors (by
  * actor slot) and the game state's animal records (by index).
@@ -3810,7 +3817,7 @@ ScriptResult FieldScene::cmd_animals(ScriptCommand command)
     }
     case SCRIPT_CMD_ACTOR_FACE: {
         int slot = pop();
-        int npc = inhabitant_of_model(pop());
+        NpcId npc = inhabitant_of_model(pop());
         FieldObject *target;
         if (npc == NPC_PLAYER)
             target = player;
@@ -3839,7 +3846,7 @@ ScriptResult FieldScene::cmd_animals(ScriptCommand command)
     case SCRIPT_CMD_ACTOR_SET_POSE: {
         int pose = pop();
         int slot = pop();
-        int poses[] = {
+        AnimalPoseId poses[] = {
             ANIMAL_POSE_STAND,  ANIMAL_POSE_LIE_DOWN, ANIMAL_POSE_LYING,
             ANIMAL_POSE_GET_UP, ANIMAL_POSE_WALK,     ANIMAL_POSE_RUN,
             ANIMAL_POSE_EAT,    ANIMAL_POSE_SLEEP,    ANIMAL_POSE_ATTACK,
@@ -3912,8 +3919,8 @@ ScriptResult FieldScene::cmd_animals(ScriptCommand command)
     }
     case SCRIPT_CMD_NPC_ANIMAL_GIFT_REACTION: {
         int item = pop();
-        int inhabitant = inhabitant_of_model(pop());
-        int animal;
+        NpcId inhabitant = inhabitant_of_model(pop());
+        AnimalType animal;
         switch (item) {
         case ITEM_DOG:
             animal = ANIMAL_DOG;
@@ -4162,12 +4169,9 @@ ScriptResult FieldScene::cmd_animals(ScriptCommand command)
     case SCRIPT_CMD_ANIMAL_LEAVE_BUILDING_SITE:
         animals_leave_building_site(pop());
         return SCRIPT_RESULT_CONTINUE;
-    case SCRIPT_CMD_ACTOR_COUNT: {
-        const ScriptActorSlots &slots = AnimalManager::s_instance->script_actors.slots;
-        const Predicate<ActorSlot> &present = SlotPresent();
-        push(count_if(slots.begin(), slots.end(), present));
+    case SCRIPT_CMD_ACTOR_COUNT:
+        push(occupied_slots(AnimalManager::s_instance->script_actors.slots));
         return SCRIPT_RESULT_CONTINUE;
-    }
     case SCRIPT_CMD_ANIMAL_DAY_CHANGE: {
         GameState *state = GameState::s_instance;
         int i;
@@ -4182,7 +4186,7 @@ ScriptResult FieldScene::cmd_animals(ScriptCommand command)
     }
     case SCRIPT_CMD_ANIMAL_GROUP_ANY: {
         int group = pop();
-        int groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
+        AnimalEventGroup groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
         push(GameState::s_instance->animal_event_groups[groups[group]].any_used());
         return SCRIPT_RESULT_CONTINUE;
     }
@@ -4190,28 +4194,28 @@ ScriptResult FieldScene::cmd_animals(ScriptCommand command)
         int type = pop();
         int slot = pop();
         int group = pop();
-        int groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
+        AnimalEventGroup groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
         GameState::s_instance->animal_event_groups[groups[group]].slot_animal(slot)->set_type(type);
         return SCRIPT_RESULT_CONTINUE;
     }
     case SCRIPT_CMD_ANIMAL_GROUP_GET_TYPE: {
         int slot = pop();
         int group = pop();
-        int groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
+        AnimalEventGroup groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
         push(GameState::s_instance->animal_event_groups[groups[group]].slot_animal(slot)->type);
         return SCRIPT_RESULT_CONTINUE;
     }
     case SCRIPT_CMD_ANIMAL_GROUP_SLOT_USED: {
         int slot = pop();
         int group = pop();
-        int groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
+        AnimalEventGroup groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
         push(GameState::s_instance->animal_event_groups[groups[group]].slot_animal(slot) != 0);
         return SCRIPT_RESULT_CONTINUE;
     }
     case SCRIPT_CMD_ANIMAL_GROUP_GET_NAME: {
         int slot = pop();
         int group = pop();
-        int groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
+        AnimalEventGroup groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
         push(
             (int)GameState::s_instance->animal_event_groups[groups[group]].slot_animal(slot)->name);
         return SCRIPT_RESULT_CONTINUE;
@@ -4219,7 +4223,7 @@ ScriptResult FieldScene::cmd_animals(ScriptCommand command)
     case SCRIPT_CMD_ANIMAL_GROUP_GET_FRIENDSHIP: {
         int slot = pop();
         int group = pop();
-        int groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
+        AnimalEventGroup groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
         push(GameState::s_instance->animal_event_groups[groups[group]]
                  .slot_animal(slot)
                  ->friendship_x10 /
@@ -4228,7 +4232,7 @@ ScriptResult FieldScene::cmd_animals(ScriptCommand command)
     }
     case SCRIPT_CMD_ANIMAL_GROUP_FREE: {
         int group = pop();
-        int groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
+        AnimalEventGroup groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
         int i;
         for (i = 0; i < ANIMAL_EVENT_GROUP_SLOTS; i++) {
             AnimalRecord *record =
@@ -4255,8 +4259,8 @@ ScriptResult FieldScene::cmd_animals(ScriptCommand command)
         return SCRIPT_RESULT_CONTINUE;
     }
     case SCRIPT_CMD_INCUBATOR_EGG_DUE: {
-        int eggs[STAT_INCUBATORS] = {STAT_INCUBATOR_0, STAT_INCUBATOR_1, STAT_INCUBATOR_2,
-                                     STAT_INCUBATOR_3};
+        GameStatId eggs[STAT_INCUBATORS] = {STAT_INCUBATOR_0, STAT_INCUBATOR_1, STAT_INCUBATOR_2,
+                                            STAT_INCUBATOR_3};
         int days[STAT_INCUBATORS] = {STAT_INCUBATOR_NIGHTS_0, STAT_INCUBATOR_NIGHTS_0 + 1,
                                      STAT_INCUBATOR_NIGHTS_0 + 2, STAT_INCUBATOR_NIGHTS_0 + 3};
         int ready = 0;
@@ -4272,7 +4276,7 @@ ScriptResult FieldScene::cmd_animals(ScriptCommand command)
         return SCRIPT_RESULT_CONTINUE;
     }
     case SCRIPT_CMD_ANIMAL_GROUPS_CLEAR: {
-        int groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
+        AnimalEventGroup groups[SCRIPT_ANIMAL_GROUP_COUNT] = SCRIPT_ANIMAL_GROUPS;
         unsigned int i;
         for (i = 0; i < SCRIPT_ANIMAL_GROUP_COUNT; i++)
             GameState::s_instance->animal_event_groups[groups[i]].clear();
@@ -4336,7 +4340,7 @@ ScriptResult FieldScene::cmd_game_stat(ScriptCommand command)
         return SCRIPT_RESULT_CONTINUE;
     }
     case SCRIPT_CMD_WEDDING: {
-        int partner = inhabitant_of_model(pop());
+        NpcId partner = inhabitant_of_model(pop());
         GameState *game_state = GameState::s_instance;
         wedding = game_date();
         game_state->stat_set(STAT_MARRIED, 1);
@@ -4685,7 +4689,7 @@ ScriptResult FieldScene::cmd_screens(ScriptCommand command)
     case SCRIPT_CMD_SHOP_SELECTED_VALUE: {
         int column = pop();
         ShopMain *shop = static_cast<ShopMain *>(built_screen());
-        int columns[SHOP_ROW_COLUMNS] = {
+        ShopRowColumn columns[SHOP_ROW_COLUMNS] = {
             /* SHOP_COLUMN_PRICE */ SHOP_COLUMN_PRICE,
             /* SHOP_COLUMN_MATERIALS */ SHOP_COLUMN_MATERIALS,
             /* SHOP_COLUMN_MATERIALS_PRICE */ SHOP_COLUMN_MATERIALS_PRICE,
@@ -4715,7 +4719,7 @@ ScriptResult FieldScene::cmd_screens(ScriptCommand command)
     case SCRIPT_CMD_SHOP_ENLARGE_VALUE: {
         int column = pop();
         ShopMain *shop = static_cast<ShopMain *>(built_screen());
-        int columns[SHOP_ENLARGE_COLUMNS] = {
+        ShopEnlargeColumn columns[SHOP_ENLARGE_COLUMNS] = {
             /* SHOP_ENLARGE_PRICE_LUMBER */ SHOP_ENLARGE_PRICE_LUMBER,
             /* SHOP_ENLARGE_PRICE_MATERIAL_STONE */ SHOP_ENLARGE_PRICE_MATERIAL_STONE,
             /* SHOP_ENLARGE_PRICE_GOLD_LUMBER */ SHOP_ENLARGE_PRICE_GOLD_LUMBER,

@@ -237,7 +237,7 @@ void PlayerMotion::load_step()
 }
 
 /* Start to load another motion instead of the loaded one, or say why not (MotionResult). */
-int PlayerMotion::set_motion(int motion)
+MotionResult PlayerMotion::set_motion(int motion)
 {
     if (load_state != MOTION_LOAD_DONE)
         return MOTION_BUSY;
@@ -259,7 +259,7 @@ static inline int cell_count_of(int motion)
 
 /* Show an animation at one of its sequences, or say why not (MotionResult). Its tiles are
  * unpacked in the scratch area and sent to its motion's VRAM block. */
-int PlayerMotion::set_cell(int animation, int sequence)
+MotionResult PlayerMotion::set_cell(int animation, int sequence)
 {
     int base;
     const MICompressionHeader *compressed;
@@ -583,7 +583,7 @@ void PlayerMotion::cells_animation_create()
 
 /* One of a cell's files (MotionCellFile). The archive has each cell's files in turn, then the
  * palettes. */
-void *PlayerMotion::cell_data(XbbTable *table, int index, int file)
+void *PlayerMotion::cell_data(XbbTable *table, int index, MotionCellFile file)
 {
     int value = 0;
     switch (file) {
@@ -599,7 +599,7 @@ void *PlayerMotion::cell_data(XbbTable *table, int index, int file)
     return table->data_at(value);
 }
 
-int PlayerMotion::cell_data_size(XbbTable *table, int index, int file)
+int PlayerMotion::cell_data_size(XbbTable *table, int index, MotionCellFile file)
 {
     int value = 0;
     switch (file) {
@@ -616,7 +616,7 @@ int PlayerMotion::cell_data_size(XbbTable *table, int index, int file)
 }
 
 /* Where cell_data's file is in the archive. */
-int PlayerMotion::cell_file_index(XbbTable *unused, int index, int file)
+int PlayerMotion::cell_file_index(XbbTable *unused, int index, MotionCellFile file)
 {
     int value = 0;
     switch (file) {

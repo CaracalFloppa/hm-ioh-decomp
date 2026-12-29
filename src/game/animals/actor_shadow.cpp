@@ -72,7 +72,7 @@ ActorShadow::ActorShadow() : effect(0), y_offset(0)
 {
 }
 
-ActorShadow::ActorShadow(int kind, int y_offset) : effect(0), y_offset(0)
+ActorShadow::ActorShadow(ActorShadowKind kind, int y_offset) : effect(0), y_offset(0)
 {
     spawn(kind, y_offset);
 }

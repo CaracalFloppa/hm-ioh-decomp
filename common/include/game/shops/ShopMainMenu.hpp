@@ -40,7 +40,7 @@ enum ShopRowLook {
  * in the upper screen's panel (ShopMain::row_choose) and sets SHOP_ROW_FOCUSED; a second tap
  * confirms it (SHOP_ROW_CONFIRMED), which not_touching reports. */
 struct ShopMainMenu : MenuWidget {
-    ShopMainMenu(ShopMain *owner, XbbTable *gfx_table, int index, int item_id,
+    ShopMainMenu(ShopMain *owner, XbbTable *gfx_table, ShopStockIndex index, int item_id,
                  ShopStockEntry stock_entry, int x, int y, u8 z);
     virtual ~ShopMainMenu();
     virtual bool update();       /* the cursor while first-tapped */
@@ -56,14 +56,14 @@ struct ShopMainMenu : MenuWidget {
     void enabled_set(int enabled); /* SHOP_ROW_DISABLED */
     void focus_set(int focused);   /* the focused look, FOCUSED | CONFIRMED */
     int y_get();
-    int index_get();
+    ShopStockIndex index_get();
     int item_id_get();
     ShopItemGrade grade_get();
     char *name_get();
-    int column_get(int column); /* by ShopRowColumn */
+    int column_get(ShopRowColumn column);
     u8 wonderful_slots_get();
-    bool is_focused();       /* FOCUSED or CONFIRMED */
-    void look_set(int look); /* the frame's animation and the texts */
+    bool is_focused();               /* FOCUSED or CONFIRMED */
+    void look_set(ShopRowLook look); /* the frame's animation and the texts */
 
     ShopMain *owner;
     XbbTable *gfx_table; /* XBB table the cells are looked up in */
@@ -75,12 +75,12 @@ struct ShopMainMenu : MenuWidget {
     XbbArcManager *item_gfx; /* item icon cells (rom/pics/item/item.bin), deleted with the row */
     CellSprite *icon;        /* the item icon sprite */
     s32 price;               /* stock price, times the tool's Wonderful slots for the tool rows */
-    s32 index;               /* the stock line's index in ShopMain::stock */
+    ShopStockIndex index;    /* the stock line's index in ShopMain::stock */
     s32 item_id;
     ShopStockEntry stock_entry; /* the stock line, copied */
     s16 x;                      /* the row's position (MenuWidget::x/y are its touch rectangle) */
     s16 y;
-    s32 idle_look; /* ShopRowLook when not focused */
+    ShopRowLook idle_look; /* when not focused */
     u8 z;
     u8 widget_flags;     /* ShopRowState bits */
     ShopItemGrade grade; /* the row item's grade (quality, size, freshness) */

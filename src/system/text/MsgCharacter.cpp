@@ -92,7 +92,7 @@ MsgCharacter::MsgCharacter(int side, u8 z)
     hearts_create(&s_parts[PART_HEARTS], side);
     MI_CpuFill8(faces, 0, sizeof(faces));
     this->side = side;
-    face = 0xFF;
+    face = NPC_NONE;
     expression = EXPRESSION_NONE;
     draw_flags = 0;
 }
@@ -107,7 +107,7 @@ MsgCharacter::~MsgCharacter()
     hearts_release();
     glyphs_free();
     delete font;
-    face = 0xFF;
+    face = NPC_NONE;
     expression = EXPRESSION_NONE;
     draw_flags = 0;
 }
@@ -119,7 +119,7 @@ void MsgCharacter::stop()
     for (i = 0; i < ARRAY_COUNT(faces); i++)
         face_release(i);
     glyphs_free();
-    face = 0xFF;
+    face = NPC_NONE;
     expression = EXPRESSION_NONE;
     draw_flags = 0;
 }
@@ -144,12 +144,12 @@ void MsgCharacter::draw()
         BillboardDrawList::instance()->submit(&glyphs[i]);
 }
 
-int MsgCharacter::place(int face_id, int name_id, int expr)
+int MsgCharacter::place(NpcId face_id, NpcId name_id, int expr)
 {
     int new_flags;
 
     face_show(face_id, expr);
-    if (face_id != 0xFF || name_id != 0xFF) {
+    if (face_id != NPC_NONE || name_id != NPC_NONE) {
         name_set(name_id);
         new_flags = draw_flags | MSG_CHARACTER_SHOWN;
         draw_flags = new_flags;
@@ -162,7 +162,7 @@ int MsgCharacter::place(int face_id, int name_id, int expr)
 
 /* Show face `face_id` with expression `expr` in the next ring slot (with the hearts for a marriage
  * candidate), then release the face it replaces. */
-void MsgCharacter::face_show(int face_id, int expr)
+void MsgCharacter::face_show(NpcId face_id, int expr)
 {
     u8 old = slot;
 
@@ -173,7 +173,7 @@ void MsgCharacter::face_show(int face_id, int expr)
         if (slot >= ARRAY_COUNT(faces))
             slot = 0;
     }
-    if (face_id != 0xFF) {
+    if (face_id != NPC_NONE) {
         face_add(&s_parts[PART_FACE], side, face_id, expr);
         if (InhabitantManager::instance()->is_marriage_candidate(face_id)) {
             hearts_show(face_id);
@@ -199,7 +199,7 @@ void MsgCharacter::expression_set(int expr)
 }
 
 /* The name plate of inhabitant `name_id`. */
-void MsgCharacter::name_set(int name_id)
+void MsgCharacter::name_set(NpcId name_id)
 {
     if (glyphs)
         glyphs_free();
@@ -227,7 +227,7 @@ void MsgCharacter::set_depth(int z)
     this->depth = z;
 }
 
-void MsgCharacter::face_add(const MsgCharacterPart *part, int side, int face_id, int expr)
+void MsgCharacter::face_add(const MsgCharacterPart *part, int side, NpcId face_id, int expr)
 {
     char names[CELL_FILE_KIND_COUNT][0x20];
     int picture;
@@ -261,7 +261,7 @@ void MsgCharacter::hearts_create(const MsgCharacterPart *part, int side)
 
 /* Build the glyphs of name `name_id` (the default name for 0xFF) from (x, y); the right side's
  * name ends at x. */
-void MsgCharacter::glyphs_build(int name_id, int side, int x, int y)
+void MsgCharacter::glyphs_build(NpcId name_id, int side, int x, int y)
 {
     CellSprite glyph;
     s16 token = 0;
@@ -271,7 +271,7 @@ void MsgCharacter::glyphs_build(int name_id, int side, int x, int y)
     u8 pen_x;
     u8 name_y;
 
-    text = name_id != 0xFF ? npc_name_format(name_id) : s_default_name;
+    text = name_id != NPC_NONE ? npc_name_format(name_id) : s_default_name;
     len = strlen(text);
     glyphs = new ("MsgCharacter.cpp(399)") CellSprite[len];
     count = 0;
@@ -333,9 +333,9 @@ void MsgCharacter::glyphs_free()
 }
 
 /* The heart color of `face_id`'s friendship points. */
-void MsgCharacter::hearts_show(int face_id)
+void MsgCharacter::hearts_show(NpcId face_id)
 {
-    int level;
+    HeartColor level;
     unsigned int friendship = GameState::instance()->inhabitant_friendship_get(face_id);
 
     if (friendship < HEART_PURPLE_FRIENDSHIP)

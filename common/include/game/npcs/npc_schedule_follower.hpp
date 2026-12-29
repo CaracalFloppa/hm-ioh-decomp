@@ -44,11 +44,11 @@ struct NpcScheduleFollower : NpcWalkBehavior {
     static const s32 face_delay;           /* 60: facing_restore_tick's countdown, two seconds */
     static const s32 wander_radius_indoor; /* 10 world units: the other maps */
 
-    NpcSchedulePoint home; /* the schedule point (the inhabitant's start) */
-    s32 wait;              /* frames before wander_start (-1: never) */
-    s32 state;             /* an NpcFollowerState: update's dispatch */
-    s16 timer;             /* facing_restore_tick's countdown, 60 updates = two seconds */
-    ScheduleStep schedule; /* the schedule step it was made from */
+    NpcSchedulePoint home;  /* the schedule point (the inhabitant's start) */
+    s32 wait;               /* frames before wander_start (-1: never) */
+    NpcFollowerState state; /* update's dispatch */
+    s16 timer;              /* facing_restore_tick's countdown, 60 updates = two seconds */
+    ScheduleStep schedule;  /* the schedule step it was made from */
 };
 IOH_CHECK_OFFSET(NpcScheduleFollower, home, 0x1C);
 IOH_CHECK_OFFSET(NpcScheduleFollower, wait, 0x28);

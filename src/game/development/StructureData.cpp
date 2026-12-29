@@ -248,7 +248,7 @@ struct ForageQuota {
 int map_forage_quota_roll(int forage_type, int map, int start_file)
 {
     char name[32];
-    int step;
+    int step; /* the columns of a season's table */
     int idx;
     int quota;
 
@@ -360,7 +360,7 @@ int forage_weather_column(void)
 }
 
 /* A forage type's field look as a crop type (ForageType -> CropType), -1 for none. */
-int map_forage_type_crop_type(int forage_type)
+CropType map_forage_type_crop_type(int forage_type)
 {
     switch (forage_type) {
     case FORAGE_WEEDS1:
@@ -378,31 +378,31 @@ int map_forage_type_crop_type(int forage_type)
     case FORAGE_ROCK:
         return CROP_ROCK;
     case FORAGE_MOON_DROP:
-        return -1;
+        return CROP_NONE;
     case FORAGE_PINKCAT_FLOWER:
-        return -1;
+        return CROP_NONE;
     case FORAGE_BLUE_MAGIC_FLOWER:
-        return -1;
+        return CROP_NONE;
     case FORAGE_RED_MAGIC_FLOWER:
-        return -1;
+        return CROP_NONE;
     case FORAGE_TOYFLOWER:
-        return -1;
+        return CROP_NONE;
     case FORAGE_BLUE_GRASS:
-        return -1;
+        return CROP_NONE;
     case FORAGE_GREEN_GRASS:
-        return -1;
+        return CROP_NONE;
     case FORAGE_RED_GRASS:
-        return -1;
+        return CROP_NONE;
     case FORAGE_YELLOW_GRASS:
-        return -1;
+        return CROP_NONE;
     case FORAGE_ORANGE_GRASS:
-        return -1;
+        return CROP_NONE;
     case FORAGE_PURPLE_GRASS:
-        return -1;
+        return CROP_NONE;
     case FORAGE_INDIGO_GRASS:
-        return -1;
+        return CROP_NONE;
     case FORAGE_WHITE_GRASS:
-        return -1;
+        return CROP_NONE;
     case FORAGE_SHIITAKE:
         return CROP_SHIITAKE;
     case FORAGE_MATSUTAKE:
@@ -410,13 +410,13 @@ int map_forage_type_crop_type(int forage_type)
     case FORAGE_TOADSTOOL:
         return CROP_TOADSTOOL;
     case FORAGE_NIGHT_UNTILL:
-        return -1;
+        return CROP_NONE;
     case FORAGE_NIGHT_LUMBER_BREAK:
-        return -1;
+        return CROP_NONE;
     case FORAGE_NIGHT_TREE_FELL:
-        return -1;
+        return CROP_NONE;
     default:
-        return -1;
+        return CROP_NONE;
     }
 }
 
@@ -518,7 +518,7 @@ int map_forage_type_effect(int forage_type)
 }
 
 /* The address of map-forage record `index` of the table of `map`. */
-MapForageRecord *map_forage_record(int index, int map)
+MapForageRecord *map_forage_record(int index, MapId map)
 {
     map_forage_record_count(map); /* result unused: index is not checked */
     return GameState::instance()->forage_table_at(map) + index;

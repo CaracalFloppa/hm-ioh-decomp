@@ -36,11 +36,11 @@ template <class T> class HeapArray : public FixedArray<T>
     {
         return count;
     }
-    virtual const T &operator[](u32 i) const
+    virtual T &operator[](u32 i)
     {
         return data[i];
     }
-    virtual T &operator[](u32 i)
+    virtual const T &operator[](u32 i) const
     {
         return data[i];
     }

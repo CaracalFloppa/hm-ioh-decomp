@@ -1174,35 +1174,11 @@ src/system/sprite/cellVramTrans.cpp:
     .data start:0x020cf750 end:0x020cf7a0
     .bss start:0x02107c88 end:0x02107c8c
 
-src/system/sprite/sprite@0203caa8.cpp:
+src/system/sprite/sprite.cpp:
     complete
-    .text start:0x0203caa8 end:0x0203e0cc
+    .text start:0x0203caa8 end:0x0203e31c
     .data start:0x020cf7a0 end:0x020cf878
     .bss start:0x02107c90 end:0x02107ca4
-
-src/system/sprite/sprite@0203e0cc.cpp:
-    complete
-    .text start:0x0203e0cc end:0x0203e0e0
-
-src/system/sprite/sprite@0203e0e0.cpp:
-    complete
-    .text start:0x0203e0e0 end:0x0203e20c
-
-src/system/sprite/sprite@0203e20c.cpp:
-    complete
-    .text start:0x0203e20c end:0x0203e270
-
-src/system/sprite/sprite@0203e270.cpp:
-    complete
-    .text start:0x0203e270 end:0x0203e2b4
-
-src/system/sprite/sprite@0203e2b4.cpp:
-    complete
-    .text start:0x0203e2b4 end:0x0203e2fc
-
-src/system/sprite/sprite@0203e2fc.cpp:
-    complete
-    .text start:0x0203e2fc end:0x0203e31c
 
 src/system/render/texture_size.cpp:
     complete
@@ -1215,19 +1191,11 @@ src/system/sprite/cell.cpp:
     .text start:0x0203e464 end:0x0203ec0c
     .data start:0x020cf898 end:0x020cf908
 
-src/system/render/widget_list@0203ec0c.cpp:
+src/system/render/widget_list.cpp:
     complete
-    .text start:0x0203ec0c end:0x0203eef0
+    .text start:0x0203ec0c end:0x0203ef50
     .data start:0x020cf908 end:0x020cf928
     .bss start:0x02107ca8 end:0x02107cb0
-
-src/system/render/widget_list@0203eef0.cpp:
-    complete
-    .text start:0x0203eef0 end:0x0203ef04
-
-src/system/render/widget_list@0203ef04.cpp:
-    complete
-    .text start:0x0203ef04 end:0x0203ef50
 
 src/system/render/widget_renderer.cpp:
     complete
@@ -1242,109 +1210,21 @@ src/system/filesystem/loader.cpp:
     .data start:0x020cf928 end:0x020cf9c8
     .bss start:0x02107cc0 end:0x02115108
 
-src/game/script/DSFarmScriptPlayer@02041448.cpp:
+src/game/script/DSFarmScriptPlayer.cpp:
     complete
-    .text start:0x02041448 end:0x0204144c
-
-src/game/script/DSFarmScriptPlayer@0204144c.cpp:
-    complete
-    .text start:0x0204144c end:0x020423b4
-    .rodata.after_strtold start:0x020c6c0c end:0x020c6c10
+    .text start:0x02041448 end:0x020423b4
     .data start:0x020cf9c8 end:0x020cfa24
+    .rodata.after_strtold start:0x020c6c0c end:0x020c6c10
 
-src/game/script/script_vm@020423b4.cpp:
+src/game/script/script_vm.cpp:
     complete
-    .text start:0x020423b4 end:0x020423b8
+    .text start:0x020423b4 end:0x02043250
     .data start:0x020cfa24 end:0x020cfa5c
 
-src/game/script/script_vm@020423b8.cpp:
+src/system/filesystem/resource_bank.cpp:
     complete
-    .text start:0x020423b8 end:0x02043250
-
-src/system/filesystem/resource_bank@02043250.cpp:
-    complete
-    .text start:0x02043250 end:0x020432ac
+    .text start:0x02043250 end:0x02043b7c
     .data start:0x020cfa5c end:0x020cfbf4
-
-src/system/filesystem/resource_bank@020432ac.cpp:
-    complete
-    .text start:0x020432ac end:0x020437f0
-
-src/system/filesystem/resource_bank@020437f0.cpp:
-    complete
-    .text start:0x020437f0 end:0x0204383c
-
-src/system/filesystem/resource_bank@0204383c.cpp:
-    complete
-    .text start:0x0204383c end:0x02043880
-
-src/system/filesystem/resource_bank@02043880.cpp:
-    complete
-    .text start:0x02043880 end:0x02043894
-
-src/system/filesystem/resource_bank@02043894.cpp:
-    complete
-    .text start:0x02043894 end:0x02043898
-
-src/system/filesystem/resource_bank@02043898.cpp:
-    complete
-    .text start:0x02043898 end:0x0204389c
-
-src/system/filesystem/resource_bank@0204389c.cpp:
-    complete
-    .text start:0x0204389c end:0x020438b0
-
-src/system/filesystem/resource_bank@020438b0.cpp:
-    complete
-    .text start:0x020438b0 end:0x020438b4
-
-src/system/filesystem/resource_bank@020438b4.cpp:
-    complete
-    .text start:0x020438b4 end:0x020438b8
-
-src/system/filesystem/resource_bank@020438b8.cpp:
-    complete
-    .text start:0x020438b8 end:0x020438cc
-
-src/system/filesystem/resource_bank@020438cc.cpp:
-    complete
-    .text start:0x020438cc end:0x020438d0
-
-src/system/filesystem/resource_bank@020438d0.cpp:
-    complete
-    .text start:0x020438d0 end:0x020438dc
-
-src/system/filesystem/resource_bank@020438dc.cpp:
-    complete
-    .text start:0x020438dc end:0x020438ec
-
-src/system/filesystem/resource_bank@020438ec.cpp:
-    complete
-    .text start:0x020438ec end:0x020438fc
-
-src/system/filesystem/resource_bank@020438fc.cpp:
-    complete
-    .text start:0x020438fc end:0x02043904
-
-src/system/filesystem/resource_bank@02043904.cpp:
-    complete
-    .text start:0x02043904 end:0x02043910
-
-src/system/filesystem/resource_bank@02043910.cpp:
-    complete
-    .text start:0x02043910 end:0x02043920
-
-src/system/filesystem/resource_bank@02043920.cpp:
-    complete
-    .text start:0x02043920 end:0x02043930
-
-src/system/filesystem/resource_bank@02043930.cpp:
-    complete
-    .text start:0x02043930 end:0x02043938
-
-src/system/filesystem/resource_bank@02043938.cpp:
-    complete
-    .text start:0x02043938 end:0x02043b7c
 
 src/system/text/Font.cpp:
     complete
@@ -1354,15 +1234,11 @@ src/system/text/Font.cpp:
     .data start:0x020cfbf4 end:0x020cfe98
     .bss start:0x02115108 end:0x021151a4
 
-src/system/render/model@02044608.cpp:
+src/system/render/model.cpp:
     complete
-    .text start:0x02044608 end:0x02044e10
+    .text start:0x02044608 end:0x02044e5c
     .data start:0x020cfe98 end:0x020cff88
     .bss start:0x021151a4 end:0x021151a8
-
-src/system/render/model@02044e10.cpp:
-    complete
-    .text start:0x02044e10 end:0x02044e5c
 
 src/system/debug/debug_print.cpp:
     complete
@@ -1383,23 +1259,11 @@ src/system/objects/object_node.cpp:
     .data start:0x020d00a8 end:0x020d00d4
     .bss start:0x021151d0 end:0x021151d8
 
-src/system/scene/scene_manager@02045870.cpp:
+src/system/scene/scene_manager.cpp:
     complete
-    .text start:0x02045870 end:0x02045c68
+    .text start:0x02045870 end:0x02045d04
     .data start:0x020d00d4 end:0x020d0134
     .bss start:0x021151d8 end:0x02115200
-
-src/system/scene/scene_manager@02045c68.cpp:
-    complete
-    .text start:0x02045c68 end:0x02045c88
-
-src/system/scene/scene_manager@02045c88.cpp:
-    complete
-    .text start:0x02045c88 end:0x02045cac
-
-src/system/scene/scene_manager@02045cac.cpp:
-    complete
-    .text start:0x02045cac end:0x02045d04
 
 src/game/game_state/game_state.cpp:
     complete
@@ -1419,15 +1283,11 @@ src/game/calendar/weather.cpp:
     .text start:0x02049c84 end:0x02049fcc
     .rodata.after_strtold start:0x020c6d14 end:0x020c6e3c
 
-src/game/script/field_scene_commands@02049fcc.cpp:
+src/game/script/field_scene_commands.cpp:
     complete
-    .text start:0x02049fcc end:0x020550b0
-    .rodata.after_strtold start:0x020c6e3c end:0x020c708c
+    .text start:0x02049fcc end:0x02056f4c
     .data start:0x020d02f4 end:0x020d053c
-
-src/game/script/field_scene_commands@020550b0.cpp:
-    complete
-    .text start:0x020550b0 end:0x02056f4c
+    .rodata.after_strtold start:0x020c6e3c end:0x020c708c
 
 src/system/sound/sound.cpp:
     complete
@@ -1503,31 +1363,19 @@ src/game/player/PlayerMotion.cpp:
     .rodata.after_strtold start:0x020c726c end:0x020c72b8
     .data start:0x020d106c end:0x020d16a4
 
-src/game/player/motion@0205d72c.cpp:
+src/game/player/motion.cpp:
     complete
-    .text start:0x0205d72c end:0x0205e20c
+    .text start:0x0205d72c end:0x0205e218
     .data start:0x020d16a4 end:0x020d1734
 
-src/game/player/motion@0205e20c.cpp:
+src/game/animals/animal_behavior.cpp:
     complete
-    .text start:0x0205e20c end:0x0205e218
-
-src/game/animals/animal_behavior@0205e218.cpp:
-    complete
-    .text start:0x0205e218 end:0x020601fc
+    .text start:0x0205e218 end:0x02061d60
     .init start:0x020c0be8 end:0x020c0c38
     .ctor start:0x020ce64c end:0x020ce650
-    .rodata.after_strtold start:0x020c72b8 end:0x020c736c
     .data start:0x020d1734 end:0x020d19e0
     .bss start:0x0216a45c end:0x0216a4d4
-
-src/game/animals/animal_behavior@020601fc.cpp:
-    complete
-    .text start:0x020601fc end:0x0206171c
-
-src/game/animals/animal_behavior@0206171c.cpp:
-    complete
-    .text start:0x0206171c end:0x02061d60
+    .rodata.after_strtold start:0x020c72b8 end:0x020c736c
 
 src/game/npcs/InhabitantManager.cpp:
     complete
@@ -1713,16 +1561,12 @@ src/game/player/PlayerUser.cpp:
     .text start:0x0207517c end:0x02079494
     .data start:0x020d4604 end:0x020d4660
 
-src/game/player/player_base@02079494.cpp:
+src/game/player/player_base.cpp:
     complete
-    .text start:0x02079494 end:0x02084250
-    .rodata.after_strtold start:0x020cc5b4 end:0x020cc714
+    .text start:0x02079494 end:0x02084270
     .data start:0x020d4660 end:0x020d4724
     .bss start:0x0216b800 end:0x0216b82c
-
-src/game/player/player_base@02084250.cpp:
-    complete
-    .text start:0x02084250 end:0x02084270
+    .rodata.after_strtold start:0x020cc5b4 end:0x020cc714
 
 src/system/render/Effect.cpp:
     complete
@@ -1978,18 +1822,10 @@ src/game/animals/pool_base.cpp:
     .text start:0x0209f660 end:0x0209f68c
     .data start:0x020d9a54 end:0x020d9a64
 
-src/game/animals/script_actor_pool@0209f68c.cpp:
+src/game/animals/script_actor_pool.cpp:
     complete
-    .text start:0x0209f68c end:0x020a010c
+    .text start:0x0209f68c end:0x020a01b0
     .data start:0x020d9a64 end:0x020d9b20
-
-src/game/animals/script_actor_pool@020a010c.cpp:
-    complete
-    .text start:0x020a010c end:0x020a0114
-
-src/game/animals/script_actor_pool@020a0114.cpp:
-    complete
-    .text start:0x020a0114 end:0x020a01b0
 
 src/game/field/map_forage_tables.cpp:
     complete
@@ -2097,7 +1933,7 @@ src/ui/title/Staffroll.cpp:
     .rodata.after_strtold start:0x020cda2c end:0x020cda44
     .data start:0x020dae3c end:0x020daf8c
 
-src/game/animals/wild_dog_target_pool@020aaecc.cpp:
+src/game/animals/wild_dog_target_pool.cpp:
     complete
     .text start:0x020aaecc end:0x020ab3a8
     .data start:0x020daf8c end:0x020db048
@@ -2150,18 +1986,10 @@ src/game/field/map3d_object_rules.cpp:
     complete
     .text start:0x020aec20 end:0x020b06c4
 
-src/system/objects/object_pool_list@020b06c4.cpp:
+src/system/objects/object_pool_list.cpp:
     complete
-    .text start:0x020b06c4 end:0x020b0b6c
+    .text start:0x020b06c4 end:0x020b0bf8
     .data start:0x020db878 end:0x020db8d8
-
-src/system/objects/object_pool_list@020b0b6c.cpp:
-    complete
-    .text start:0x020b0b6c end:0x020b0be0
-
-src/system/objects/object_pool_list@020b0be0.cpp:
-    complete
-    .text start:0x020b0be0 end:0x020b0bf8
 
 src/game/wifi/RankingDisp.cpp:
     complete

@@ -5,6 +5,7 @@
 #include "common/types.h"
 
 #include "system/sprite/cell.hpp"
+#include "system/sprite/cell_files.hpp"
 #include "system/sprite/sprite_types.hpp"
 
 #include "ui/rucksack/BoxPage.hpp"
@@ -46,8 +47,7 @@ struct BoxTrunkCook : ConsoleTrunk {
     CellSprite *page_sprite_get(int index);
     Cell *backdrop_get();
     CellSprite *title_get();
-    static const char *backdrop_file(int material,
-                                     int file); /* a StorageMaterial, a CellFileKind */
+    static const char *backdrop_file(int material, CellFileKind file); /* a StorageMaterial */
 
     static void digit_x_set(Cell *cell, int x);
     static int digit_x(int index, unsigned int count);

@@ -93,7 +93,7 @@ static const ShopRowOffset shop_row_offsets[SHOP_ROW_PARTS] = {
 
 /* Build a row for one stock line: the price (times the Wonderful slots for a tool's row), the
  * cursor cell, the item icon, the touch rectangle and the row's grades. */
-ShopMainMenu::ShopMainMenu(ShopMain *owner, XbbTable *gfx_table, int index, int item_id,
+ShopMainMenu::ShopMainMenu(ShopMain *owner, XbbTable *gfx_table, ShopStockIndex index, int item_id,
                            ShopStockEntry stock_entry, int x, int y, u8 z)
 {
     int icon_item_id;
@@ -404,7 +404,7 @@ int ShopMainMenu::y_get()
 }
 
 /* The stock line's index in ShopMain::stock. */
-int ShopMainMenu::index_get()
+ShopStockIndex ShopMainMenu::index_get()
 {
     return index;
 }
@@ -427,7 +427,7 @@ char *ShopMainMenu::name_get()
 }
 
 /* One of the row's costs, by ShopRowColumn. */
-int ShopMainMenu::column_get(int column)
+int ShopMainMenu::column_get(ShopRowColumn column)
 {
     int value = 0;
     switch (column) {
@@ -498,7 +498,7 @@ void ShopMainMenu::not_touching()
 /* Build the frame cell if needed, then set its animation for the look and rebuild the name and
  * price texts. An accessory shows its Orichalc as the price; a building, a road or a price of -1
  * shows none. */
-void ShopMainMenu::look_set(int look)
+void ShopMainMenu::look_set(ShopRowLook look)
 {
     char text[UINT_TEXT_SIZE] = {0};
     u8 color;

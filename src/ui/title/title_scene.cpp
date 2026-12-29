@@ -88,7 +88,7 @@ TitleScene::~TitleScene()
 bool TitleScene::update()
 {
     int i;
-    int scene;
+    WorldSceneId scene;
     GameState *game_state;
 
     frame_reset();
@@ -313,7 +313,7 @@ bool title_page_request(u8 id, bool fade)
 /* The same for a page that has faded the screens itself and ends itself (its update returns false):
  * no fade out and no release step. title_page_state.fade keeps the last request's value, so the new
  * page still fades in when that request had asked for a fade. */
-bool title_page_request_no_release(int id)
+bool title_page_request_no_release(TitlePageId id)
 {
     if (title_page_state.step != TITLE_PAGE_STEP_IDLE)
         return false;

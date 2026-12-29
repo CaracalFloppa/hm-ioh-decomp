@@ -80,6 +80,7 @@ No sites.
 
 | Function | Check | Code | Detail | Verdict |
 |---|---|---|---|---|
+| `ModelAnmWrapper::set_channel` | table-index | `channels[index].build(model, path)` | channels[index]: index unchecked | safe: callers: each caller has just had bind_model make the channels: bind sets channel 0 of one, or its loop index below count; NadenadeAnimalBody::load sets channels 0..7 of its eight (two for each of the four animations) |
 | `ModelAnmWrapper::play` | table-index | `ModelAnmChannel &channel = channels[index]` | channels[index]: index unchecked | safe: callers: every caller plays a channel it bound: 0 after a bind of one or more (the effects, the sheep, the face and cheek animations), CowMusicAnim a progress stage 0..4 of its five names, NadenadeAnimalBody channel(row, intro) of a row 0..3 of its eight (two a row) |
 
 ## `src/game/minigames/model_effect_node.cpp`

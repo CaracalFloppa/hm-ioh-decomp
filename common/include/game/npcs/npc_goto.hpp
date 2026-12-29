@@ -32,7 +32,7 @@ struct NpcGoto : NpcWalkBehavior {
     void step();                /* one step toward the target */
     void facing_restore_tick(); /* count down, then turn the owner to `facing` */
 
-    s32 state;      /* an NpcGotoState */
+    NpcGotoState state;
     s16 timer;      /* facing_restore_tick's countdown, 60 updates (two seconds) */
     u8 kept_facing; /* written by Inhabitant::walk_to; never read */
     s8 facing;      /* the facing arrive kept, turned back to */

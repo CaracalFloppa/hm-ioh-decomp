@@ -3,7 +3,7 @@
 #ifndef IOH_MILK_BOTTLE_ROW_HPP
 #define IOH_MILK_BOTTLE_ROW_HPP
 
-#include "common/fixed_array.hpp"
+#include "common/fixed_list.hpp"
 #include "common/types.h"
 
 #include "game/minigames/cell_sprite_handles.hpp"
@@ -58,7 +58,7 @@ class MilkBottle
   public:
     MilkBottle();
     ~MilkBottle();
-    void configure(int size, int x);
+    void configure(MilkBottleSize size, int x);
     void release();
     void update(const BottleArrow *arrow); /* the highlight */
     void render();
@@ -68,7 +68,7 @@ class MilkBottle
 
     CellHandle frame;
     SpriteHandle bottle;
-    s32 size;
+    MilkBottleSize size;
     s32 x;
     u8 highlighted;
     bool claimed;
@@ -79,47 +79,6 @@ IOH_CHECK_OFFSET(MilkBottle, x, 0x0C);
 IOH_CHECK_OFFSET(MilkBottle, highlighted, 0x10);
 IOH_CHECK_OFFSET(MilkBottle, claimed, 0x11);
 IOH_CHECK_SIZE(MilkBottle, 0x14);
-
-/* The row's three bottles, a FixedArray<MilkBottle> held in the row. */
-class MilkBottleArray : public FixedArray<MilkBottle>
-{
-  public:
-    virtual bool empty() const
-    {
-        return false;
-    }
-    virtual const MilkBottle &operator[](u32 i) const
-    {
-        return entries[i];
-    }
-    virtual MilkBottle &operator[](u32 i)
-    {
-        return entries[i];
-    }
-    virtual u32 size() const
-    {
-        return ARRAY_COUNT(entries);
-    }
-    virtual MilkBottle *end()
-    {
-        return entries + ARRAY_COUNT(entries);
-    }
-    virtual const MilkBottle *end() const
-    {
-        return entries + ARRAY_COUNT(entries);
-    }
-    virtual MilkBottle *begin()
-    {
-        return entries;
-    }
-    virtual const MilkBottle *begin() const
-    {
-        return entries;
-    }
-
-    MilkBottle entries[MILK_ROW_BOTTLES];
-};
-IOH_CHECK_SIZE(MilkBottleArray, 0x40);
 
 /* MilkBottleRow: the milking minigame's row of three milk bottles (one of three random layouts)
  * under a sliding arrow; a press on the button (PawButtonNode) scores the highlighted one. */
@@ -137,7 +96,7 @@ class MilkBottleRow : public ObjectNode
     void post_update();          /* empty */
 
     BottleArrow arrow;
-    MilkBottleArray bottles;
+    FixedList<MilkBottle, MILK_ROW_BOTTLES> bottles;
 };
 IOH_CHECK_OFFSET(MilkBottleRow, arrow, 0x14);
 IOH_CHECK_OFFSET(MilkBottleRow, bottles, 0x20);

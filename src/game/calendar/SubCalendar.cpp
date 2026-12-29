@@ -93,10 +93,10 @@ void SubCalendar::date_show(GameDate *date)
 {
     char crop_name[16];
     int who;
-    int festival;
-    int index;
+    FestivalId festival;
+    Season index;
     int crop;
-    int id;
+    CalendarMessageId id;
     GameState *game_state;
     int day_text_y;
     const char *name;

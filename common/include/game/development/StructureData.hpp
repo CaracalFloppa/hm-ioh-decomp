@@ -5,6 +5,7 @@
 #include "common/fx.hpp"
 #include "common/map_ids.hpp"
 #include "common/types.h"
+#include "game/field/crop_data.hpp"
 
 /* The forage tables' sizes, by field map (map_forage_record_count; GameState's MapForageTables),
  * and the number of maps with files of their own in dropData.bin (forage_area_names). */
@@ -70,10 +71,10 @@ void map_forage_random_position(int map, VecFx32 *out);
 
 /* The map-forage records and the forage types. */
 int map_forage_record_count(int map);
-int map_forage_type_crop_type(int forage_type);
+CropType map_forage_type_crop_type(int forage_type);
 int map_forage_type_item_id(int forage_type);
 int map_forage_type_effect(int forage_type);
-MapForageRecord *map_forage_record(int index, int map);
+MapForageRecord *map_forage_record(int index, MapId map);
 bool map_forage_type_sickle_cuts(int type);
 
 #endif

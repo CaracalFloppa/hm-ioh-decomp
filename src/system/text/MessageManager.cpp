@@ -89,7 +89,8 @@ void MessageManager::release_texts()
 }
 
 /* A text object showing message `id` of bank `bank`. */
-Msg *MessageManager::create_msg(int bank, int id, int x, int y, int mode, u8 color, bool sprites)
+Msg *MessageManager::create_msg(int bank, int id, int x, int y, MsgMode mode, u8 color,
+                                bool sprites)
 {
     char *text = text_load(bank, id);
     Msg *msg = new Msg(text, x, y, mode, color, sprites);
@@ -99,7 +100,8 @@ Msg *MessageManager::create_msg(int bank, int id, int x, int y, int mode, u8 col
 }
 
 /* A text object showing `text`. */
-Msg *MessageManager::create_text(const char *text, int x, int y, int mode, u8 color, bool sprites)
+Msg *MessageManager::create_text(const char *text, int x, int y, MsgMode mode, u8 color,
+                                 bool sprites)
 {
     return new Msg(text, x, y, mode, color, sprites);
 }
@@ -119,7 +121,7 @@ void MessageManager::copy_text(int bank, int id, char *text, int unused)
 }
 
 /* text_load, for the diary. */
-char *MessageManager::diary_text_load(int bank, int id)
+char *MessageManager::diary_text_load(MessageBank bank, int id)
 {
     return text_load(bank, id);
 }

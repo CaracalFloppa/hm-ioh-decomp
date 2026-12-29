@@ -3,6 +3,8 @@
 #ifndef IOH_NPC_PLACES_HPP
 #define IOH_NPC_PLACES_HPP
 
+#include "game/game_state/game_state.hpp"
+
 /* The schedule places the code names: the player's house at its current size (npc_place_map_get
  * turns it into MAP_MY01_ROOM .. MAP_MY04_ROOM by STAT_HOUSE_SIZE; the other places come from
  * map_places), the place of the house's maps and the mine's. */
@@ -13,8 +15,9 @@ enum NpcPlace {
 };
 
 int npc_place_map_get(int place); /* -1 none */
-int npc_map_place_get(int map);
+int npc_map_place_get(MapId map);
+/* `index` is a Weather. */
 int npc_weather_class_get(int index);
-int npc_marriage_class_get(int marriage_state); /* the identity */
+int npc_marriage_class_get(CoupleState marriage_state); /* the identity */
 
 #endif /* IOH_NPC_PLACES_HPP */

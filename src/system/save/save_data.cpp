@@ -56,16 +56,16 @@ void save_job_start_wifi_page(int slot)
 }
 
 /* The save job's step under the name the Wi-Fi game calls. */
-int save_job_wifi_update(void)
+SaveJobResult save_job_wifi_update(void)
 {
     return save_job_update();
 }
 
 /* Each page is probed, built and handed to the backup device in one step, then polled until it is
  * written; the main page comes first, unless the job writes only the Wi-Fi page. */
-int save_job_update(void)
+SaveJobResult save_job_update(void)
 {
-    int result = SAVE_JOB_RESULT_RUNNING;
+    SaveJobResult result = SAVE_JOB_RESULT_RUNNING;
     int probe;
     int status;
 
@@ -150,9 +150,9 @@ int save_job_update(void)
 
 /* Load slot `slot`: read its main page, check the tag and checksum, apply the record, then load its
  * Wi-Fi data page. The failing page's SaveLoadResult, the main page's first. */
-int save_slot_load(int slot)
+SaveLoadResult save_slot_load(int slot)
 {
-    int result;
+    SaveLoadResult result;
     int i;
     bool valid;
     SaveMainPage *page;
@@ -196,10 +196,10 @@ int save_slot_load(int slot)
 
 /* Load slot `slot`'s Wi-Fi data page into the friend roster and the records object. A
  * SaveLoadResult; a bad checksum also sets wifi_page_corrupt. */
-int save_wifi_page_load(int slot)
+SaveLoadResult save_wifi_page_load(int slot)
 {
     bool valid;
-    int result;
+    SaveLoadResult result;
     SaveWifiPage *page;
     int i;
     u16 checksum;
@@ -265,9 +265,9 @@ bool save_wifi_page_init(int slot)
 
 /* Read slot `slot`'s main page, check its tag and checksum and copy the first `size` bytes after
  * the page header (the slot's SaveSlotRecord) to dst. A SaveLoadResult. */
-int save_slot_record_read(int slot, SaveSlotRecord *dst, int size)
+SaveLoadResult save_slot_record_read(int slot, SaveSlotRecord *dst, int size)
 {
-    int result;
+    SaveLoadResult result;
     bool valid;
     SaveMainPage *page;
     int i;

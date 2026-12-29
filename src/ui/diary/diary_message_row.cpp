@@ -76,7 +76,7 @@ bool DiaryMessageRow::update()
     return true;
 }
 
-char *DiaryMessageRow::text_load(int id)
+char *DiaryMessageRow::text_load(DiaryMessageId id)
 {
     return MessageManager::instance()->diary_text_load(MSG_BANK_DIARY, id);
 }

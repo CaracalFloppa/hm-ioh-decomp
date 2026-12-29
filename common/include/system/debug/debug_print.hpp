@@ -27,8 +27,8 @@ class DebugAssertDisplayCtx : public DebugAssertCtx
 
     /* The base display, then the assert screen until B + X + Y; DEBUG_ASSERT_IGNORE when "ignore"
      * is on, else DEBUG_ASSERT_CONTINUE. */
-    virtual int display(const char *file, int line, const char *func, const char *cond,
-                        const char *msg);
+    virtual DebugAssertAction display(const char *file, int line, const char *func,
+                                      const char *cond, const char *msg);
 
     s32 frame_count;
 };

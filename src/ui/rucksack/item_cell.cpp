@@ -162,7 +162,7 @@ void ItemCell::held_drop(ItemCell *other)
  * never comes here: DragBlock::drop swaps even onto the same item. */
 void ItemCell::held_stack_drop(ItemCell *other)
 {
-    int item_class = item_class_get();
+    ItemClass item_class = item_class_get();
 
     if (!accepts(other->item_class_get()) || !other->accepts(item_class)) {
         drop_refused();
@@ -193,7 +193,7 @@ void ItemCell::activate()
     Cell *circle = circle_create();
     this->circle = circle;
     if (circle != 0) {
-        int z = depth();
+        ItemCellDepth z = depth();
         this->circle->set_depth(z);
         circle_refresh();
     }
@@ -236,7 +236,7 @@ void ItemCell::move_from(ItemCell *src)
     src->selected_set(selected);
     if (circle != 0) {
         circle_refresh();
-        int z = depth();
+        ItemCellDepth z = depth();
         circle->set_depth(z);
     }
     icon_build();
@@ -446,7 +446,7 @@ void ItemCell::count_digits_refresh()
         count_digits_release();
         return;
     }
-    int base;
+    ItemCellDepth base;
     int red_offset = 0;
     if (count_digits_are_red())
         red_offset = COUNT_DIGIT_RED;
@@ -516,7 +516,7 @@ void ItemCell::hold_circle_position()
     int x = slot_x();
     int y = slot_y();
     hold_circle->set_position(x, y);
-    int z = depth();
+    ItemCellDepth z = depth();
     hold_circle->set_depth(z + 1);
 }
 
@@ -590,7 +590,7 @@ ItemStack *ItemCell::slot_stack()
     return &stack;
 }
 
-int ItemCell::item_class_get()
+ItemClass ItemCell::item_class_get()
 {
     return stack.item_class();
 }
@@ -661,7 +661,7 @@ bool ItemCell::accepts(u8 item_class)
     return true;
 }
 
-int ItemCell::depth()
+ItemCellDepth ItemCell::depth()
 {
     return ITEM_CELL_DEPTH;
 }

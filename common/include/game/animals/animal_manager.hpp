@@ -3,13 +3,15 @@
 #ifndef IOH_ANIMAL_MANAGER_HPP
 #define IOH_ANIMAL_MANAGER_HPP
 
+#include "common/map_ids.hpp"
 #include "common/singleton.h"
 
 #include "common/event_ids.hpp"
-#include "common/fixed_array.hpp"
+#include "common/fixed_list.hpp"
 #include "common/fx.hpp"
 #include "common/types.h"
 
+#include "game/animals/animal_record.hpp"
 #include "game/animals/script_actor_pool.hpp"
 #include "game/animals/slot_functors.hpp"
 #include "game/animals/slot_pool.hpp"
@@ -25,38 +27,6 @@ struct Egg;
 
 #define ANIMAL_CELL_COUNT 27 /* the ranch's animals (ANIMAL_RECORD_COUNT) and the wild dog */
 
-/* The ground cells animals stand on: rebuilt every frame from their positions, -1 = free. */
-class AnimalCellList : public FixedArray<s32>
-{
-  public:
-    virtual bool empty() const
-    {
-        return false;
-    }
-    virtual s32 *end()
-    {
-        return entries + ARRAY_COUNT(entries);
-    }
-    virtual const s32 *end() const
-    {
-        return entries + ARRAY_COUNT(entries);
-    }
-    virtual s32 *begin()
-    {
-        return entries;
-    }
-    virtual const s32 *begin() const
-    {
-        return entries;
-    }
-    virtual u32 size() const;
-    virtual s32 &operator[](u32 i);
-    virtual const s32 &operator[](u32 i) const;
-
-    s32 entries[ANIMAL_CELL_COUNT];
-};
-IOH_CHECK_SIZE(AnimalCellList, 0x70);
-
 /* The animals on the field: the one global object, a Singleton<AnimalManager> built at
  * startup. The field scene sets it up for a map (setup), ticks it and closes it. */
 class AnimalManager : public Singleton<AnimalManager>
@@ -65,8 +35,8 @@ class AnimalManager : public Singleton<AnimalManager>
     AnimalManager();
     virtual ~AnimalManager();
     void scene_set(FieldScene *scene);
-    void setup(int map_id); /* spawn map `map_id`'s animals */
-    void close();           /* release them */
+    void setup(MapId map_id); /* spawn map `map_id`'s animals */
+    void close();             /* release them */
     void tick();
     bool has_animal_on_cell(int index) const; /* an animal stands on ground cell `index` */
     bool dog_chase_ready();
@@ -83,10 +53,10 @@ class AnimalManager : public Singleton<AnimalManager>
     void wild_dog_state_save();
     void dog_chase_update();                /* sends the dog after the wild dog, or calls it off */
     void spawn_actor(AnimalRecord *record); /* one animal's actor */
-    void spawn_critters(int map_id);
+    void spawn_critters(MapId map_id);
     void spawn_wild_dog_at_entrance();
     void spawn_wild_dog();
-    void spawn_eggs(int map_id); /* an Egg per laid egg on map `map_id` */
+    void spawn_eggs(MapId map_id); /* an Egg per laid egg on map `map_id` */
     int critter_sound_play(int stream, int guard_frames);
     void sound_guard_tick();
 
@@ -101,7 +71,7 @@ class AnimalManager : public Singleton<AnimalManager>
     bool animals_tool_hit_in_box(RegionBox *box, bool charged);
     int animals_push_in_box(const RegionBox &box, VecFx32 *step);
     int animals_push_stop();
-    bool tool_sweep_finish(int minigame, EventId event);
+    bool tool_sweep_finish(AnimalMinigame minigame, EventId event);
     static const VecFx32 *wild_dog_entrance_random();
     static const VecFx32 *wild_dog_ranch_position_random(); /* the 20:00 visit */
     static u32 largest_actor_block_size();
@@ -113,7 +83,8 @@ class AnimalManager : public Singleton<AnimalManager>
     WildDogActor *wild_dog; /* the wild dog, while it is on this map */
     Egg *touched_egg;       /* the egg under the stylus (touched_egg_find) */
     u32 actor_block_size;   /* the largest animal actor's size: the pool's block size */
-    AnimalCellList animal_cells;
+    /* the ground cells animals stand on: rebuilt every frame from their positions, -1 = free */
+    FixedList<s32, ANIMAL_CELL_COUNT> animal_cells;
     s32 sound_guard_frames;     /* critter_sound_play / sound_guard_tick */
     bool wild_dog_night_rolled; /* tonight's visit is decided (wild_dog_night_update) */
 };

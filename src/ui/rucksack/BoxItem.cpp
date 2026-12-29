@@ -186,7 +186,7 @@ bool BoxItem::accepts(u8 item_class)
     return trunk->accepts(item_class);
 }
 
-int BoxItem::depth()
+ItemCellDepth BoxItem::depth()
 {
     return BOX_ITEM_DEPTH;
 }

@@ -162,7 +162,7 @@ struct SaveJob {
     SaveMainPage *page; /* the main page being written */
     int slot;
     int busy;
-    int state;               /* SaveJobState */
+    SaveJobState state;
     SaveWifiPage *wifi_page; /* the Wi-Fi data page being written */
     u8 unk_18[4];            /* no code touches these bytes */
 };
@@ -193,15 +193,15 @@ IOH_CHECK_OFFSET(SaveWifiPage, records, 0x800);
 
 void save_job_start(int slot);
 void save_job_start_wifi_page(int slot);
-int save_job_wifi_update(void);
+SaveJobResult save_job_wifi_update(void);
 /* One step of the save job; a SaveJobResult. */
-int save_job_update(void);
+SaveJobResult save_job_update(void);
 /* A SaveLoadResult. Applies the main page to GameState before validating the Wi-Fi page, so a Wi-Fi
  * page failure does not preserve the previous in-memory GameState. */
-int save_slot_load(int slot);
-int save_wifi_page_load(int slot);
+SaveLoadResult save_slot_load(int slot);
+SaveLoadResult save_wifi_page_load(int slot);
 bool save_wifi_page_init(int slot);
-int save_slot_record_read(int slot, SaveSlotRecord *dst, int size);
+SaveLoadResult save_slot_record_read(int slot, SaveSlotRecord *dst, int size);
 int save_job_is_busy(void);
 u16 save_checksum16(const u8 *data, u32 len);
 u16 animal_friendship_by_type(AnimalType type);

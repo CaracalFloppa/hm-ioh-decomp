@@ -991,7 +991,7 @@ void RankingDisp::quality_cell_format(unsigned int quality, char *text)
         /* LANGUAGE_ITALIAN */ "Grd ",
         /* LANGUAGE_SPANISH */ "clasific. ",
     };
-    int tier = QUALITY_RANK_D;
+    QualityRank tier = QUALITY_RANK_D;
     int len;
 
     if (quality >= QUALITY_RANK_S_MIN)
@@ -1028,7 +1028,7 @@ int RankingDisp::format_rank_cell(int quality, char *text)
         /* LANGUAGE_ITALIAN */ "Grd ",
         /* LANGUAGE_SPANISH */ "clasific. ",
     };
-    int tier = QUALITY_RANK_D;
+    QualityRank tier = QUALITY_RANK_D;
     int len;
     int digits;
     int rest;
@@ -1263,7 +1263,7 @@ void RankingDisp::format_number(char *text, unsigned int number, unsigned short 
 int RankingDisp::touch_hit()
 {
     int hit;
-    int key_first =
+    RankingTouch key_first =
         (detail_mode == RANKING_DETAIL_NONE) ? RANKING_TOUCH_TAB_REGULAR : RANKING_TOUCH_RETURN;
     int key_end = (detail_mode == RANKING_DETAIL_NONE) ? RANKING_TOUCH_RETURN + 1
                                                        : RANKING_TOUCH_DETAIL_ROW_2 + 1;

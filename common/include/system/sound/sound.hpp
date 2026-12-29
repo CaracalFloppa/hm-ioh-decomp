@@ -20,15 +20,15 @@ void sound_heap_set_state(int level);
 bool sound_id_is_stream(int id);
 bool sound_load_group(int groupNo);
 bool sound_load_sequence(int seqNo);
-bool sound_play(int seqNo, int voice);
+bool sound_play(int seqNo, SoundVoice voice);
 void sound_set_master_volume(int volume);
-void sound_stop_sequence(int fade_frames, int voice);
+void sound_stop_sequence(int fade_frames, SoundVoice voice);
 void sound_stream_handle_reset(void);
 void sound_stream_setup_player(void);
 int sound_stream_start(int strmNo, int playerNo);
 void sound_system_init(void);
 void sound_update(void);
-bool sound_voice_is_used(int voice);
+bool sound_voice_is_used(SoundVoice voice);
 void sound_voices_clear(void);
 
 #endif

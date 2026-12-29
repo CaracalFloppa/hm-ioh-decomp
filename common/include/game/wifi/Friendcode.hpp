@@ -80,7 +80,7 @@ struct Friendcode : ObjectNode {
     void groups_build();
     void message_show(FriendcodeError error);
 
-    int state;                         /* FriendcodeState */
+    FriendcodeState state;
     int frames;                        /* render counter: the length cursor blinks */
     int length;                        /* digits entered, 0..12 */
     int highlight_frames;              /* frames the pressed-key highlight stays */

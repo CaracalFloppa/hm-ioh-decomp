@@ -31,34 +31,34 @@ void *wifi_mem_alloc(DWCAllocType name, u32 size, int align);
 void wifi_mem_free(DWCAllocType name, void *memory, u32 size);
 bool wifi_account_is_valid(void);
 void wifi_error_message_build(void);
-int wifi_state_inet_start(void);
-int wifi_state_inet_wait(void);
-int wifi_state_idle(void);
-int wifi_state_login(void);
-int wifi_state_login_wait(void);
-int wifi_state_logged_in(void);
-int wifi_state_match_anybody(void);
-int wifi_state_match_friends(void);
-int wifi_state_game_server(void);
-int wifi_state_game_server_join(void);
-int wifi_state_match_wait(void);
-int wifi_state_matched(void);
-int wifi_state_close_connections(void);
-int wifi_state_logout(void);
-int wifi_state_rank_init(void);
-int wifi_state_rank_idle(void);
-int wifi_state_rank_put(void);
-int wifi_state_rank_put_wait(void);
-int wifi_state_rank_get_start(void);
-int wifi_state_rank_get_wait(void);
-int wifi_state_rank_get_done(void);
-int wifi_state_rank_cancel(void);
-int wifi_state_rank_stop(void);
+WifiState wifi_state_inet_start(void);
+WifiState wifi_state_inet_wait(void);
+WifiState wifi_state_idle(void);
+WifiState wifi_state_login(void);
+WifiState wifi_state_login_wait(void);
+WifiState wifi_state_logged_in(void);
+WifiState wifi_state_match_anybody(void);
+WifiState wifi_state_match_friends(void);
+WifiState wifi_state_game_server(void);
+WifiState wifi_state_game_server_join(void);
+WifiState wifi_state_match_wait(void);
+WifiState wifi_state_matched(void);
+WifiState wifi_state_close_connections(void);
+WifiState wifi_state_logout(void);
+WifiState wifi_state_rank_init(void);
+WifiState wifi_state_rank_idle(void);
+WifiState wifi_state_rank_put(void);
+WifiState wifi_state_rank_put_wait(void);
+WifiState wifi_state_rank_get_start(void);
+WifiState wifi_state_rank_get_wait(void);
+WifiState wifi_state_rank_get_done(void);
+WifiState wifi_state_rank_cancel(void);
+WifiState wifi_state_rank_stop(void);
 int wifi_rank_result_get(void);
-int wifi_state_shutdown(void);
-int wifi_state_ingamesn_invalid(void);
-int wifi_state_error_message(void);
-int wifi_state_error_route(void);
+WifiState wifi_state_shutdown(void);
+WifiState wifi_state_ingamesn_invalid(void);
+WifiState wifi_state_error_message(void);
+WifiState wifi_state_error_route(void);
 void wifi_error_check(void);
 void wifi_login_callback(DWCError error, int profile_id, void *param);
 int wifi_eval_player_callback(int index, void *param);
@@ -143,7 +143,7 @@ static s32 s_profile_id;     /* the login callback's */
 static s32 s_rank_result;    /* the last DWC ranking call's */
 static s32 s_rank_timeout;
 static s32 s_match_timeout;
-static s32 s_state; /* WifiState */
+static WifiState s_state;
 static WifiInetControl s_inet;
 static WifiError s_error;
 
@@ -533,7 +533,7 @@ bool wifi_vchat_close(void)
 
 /* After an error (WIFI_STATE_ERROR): a disconnect gets the message text (WIFI_STATE_ERROR_MESSAGE),
  * anything else the error screen (WIFI_STATE_ERROR_ROUTE). */
-int wifi_error_show(void)
+WifiState wifi_error_show(void)
 {
     if (s_state == WIFI_STATE_ERROR) {
         if (s_error.unk_09 != 0 || s_error.lost_host) {
@@ -561,7 +561,7 @@ void wifi_error_ack(void)
     s_error.shown = 0;
 }
 
-int wifi_state_get(void)
+WifiState wifi_state_get(void)
 {
     return s_state;
 }
@@ -674,7 +674,7 @@ bool wifi_state_update(void)
 }
 
 /* WIFI_STATE_INET_START: connect to the access point. */
-int wifi_state_inet_start(void)
+WifiState wifi_state_inet_start(void)
 {
     if (!wifi_account_is_valid())
         return WIFI_STATE_GONE;
@@ -685,7 +685,7 @@ int wifi_state_inet_start(void)
 }
 
 /* WIFI_STATE_INET_WAIT: wait for the connection. */
-int wifi_state_inet_wait(void)
+WifiState wifi_state_inet_wait(void)
 {
     DWC_ProcessInet();
     if (DWC_CheckInet() && DWC_GetInetStatus() == DWC_CONNECTINET_STATE_CONNECTED)
@@ -694,13 +694,13 @@ int wifi_state_inet_wait(void)
 }
 
 /* WIFI_STATE_IDLE: idle. */
-int wifi_state_idle(void)
+WifiState wifi_state_idle(void)
 {
     return WIFI_STATE_IDLE;
 }
 
 /* WIFI_STATE_LOGIN: log in. */
-int wifi_state_login(void)
+WifiState wifi_state_login(void)
 {
     FriendRoster *roster = FriendRoster::instance();
 
@@ -715,7 +715,7 @@ int wifi_state_login(void)
 }
 
 /* WIFI_STATE_LOGIN_WAIT: wait for the login, then set the receive buffers. */
-int wifi_state_login_wait(void)
+WifiState wifi_state_login_wait(void)
 {
     int i;
 
@@ -732,14 +732,14 @@ int wifi_state_login_wait(void)
 }
 
 /* WIFI_STATE_LOGGED_IN: logged in. */
-int wifi_state_logged_in(void)
+WifiState wifi_state_logged_in(void)
 {
     DWC_ProcessFriendsMatch();
     return WIFI_STATE_LOGGED_IN;
 }
 
 /* WIFI_STATE_MATCH_ANYBODY: match anybody. */
-int wifi_state_match_anybody(void)
+WifiState wifi_state_match_anybody(void)
 {
     DWC_ProcessFriendsMatch();
     if (DWC_ConnectToAnybodyAsync(WIFI_PLAYERS, 0, wifi_matched_callback, 0, 0, 0) != 0) {
@@ -751,7 +751,7 @@ int wifi_state_match_anybody(void)
 }
 
 /* WIFI_STATE_MATCH_FRIENDS: match friends. */
-int wifi_state_match_friends(void)
+WifiState wifi_state_match_friends(void)
 {
     DWC_ProcessFriendsMatch();
     if (DWC_ConnectToFriendsAsync(s_friend_indices, FRIEND_ROSTER_FRIENDS, WIFI_PLAYERS, TRUE,
@@ -764,7 +764,7 @@ int wifi_state_match_friends(void)
 }
 
 /* WIFI_STATE_GAME_SERVER: be the game server. */
-int wifi_state_game_server(void)
+WifiState wifi_state_game_server(void)
 {
     DWC_ProcessFriendsMatch();
     if (DWC_SetupGameServer(WIFI_PLAYERS, wifi_game_server_matched_callback, 0,
@@ -779,7 +779,7 @@ int wifi_state_game_server(void)
 }
 
 /* WIFI_STATE_GAME_SERVER_JOIN: join a friend's server. */
-int wifi_state_game_server_join(void)
+WifiState wifi_state_game_server_join(void)
 {
     DWC_ProcessFriendsMatch();
     if (DWC_ConnectToGameServerAsync(s_friend_indices[0], wifi_game_server_matched_callback, 0,
@@ -794,7 +794,7 @@ int wifi_state_game_server_join(void)
 }
 
 /* WIFI_STATE_MATCH_WAIT: wait for the match (or time out as the server's client). */
-int wifi_state_match_wait(void)
+WifiState wifi_state_match_wait(void)
 {
     DWC_ProcessFriendsMatch();
     if (s_connected) {
@@ -814,7 +814,7 @@ int wifi_state_match_wait(void)
 
 /* WIFI_STATE_MATCHED: matched; with the voice chat open, follow its members and send the name
  * now and then. */
-int wifi_state_matched(void)
+WifiState wifi_state_matched(void)
 {
     DWC_ProcessFriendsMatch();
     if (s_vchat_open) {
@@ -831,7 +831,7 @@ int wifi_state_matched(void)
 }
 
 /* WIFI_STATE_CLOSE_CONNECTIONS: close the connections. */
-int wifi_state_close_connections(void)
+WifiState wifi_state_close_connections(void)
 {
     wifi_vchat_close();
     DWC_CloseConnectionsAsync();
@@ -839,7 +839,7 @@ int wifi_state_close_connections(void)
 }
 
 /* WIFI_STATE_LOGOUT: log out. */
-int wifi_state_logout(void)
+WifiState wifi_state_logout(void)
 {
     wifi_vchat_close();
     if (s_logged_in) {
@@ -850,7 +850,7 @@ int wifi_state_logout(void)
 }
 
 /* WIFI_STATE_RANK_INIT: start the ranking library. */
-int wifi_state_rank_init(void)
+WifiState wifi_state_rank_init(void)
 {
     int error = DWC_RnkInitialize(WIFI_RANKING_KEY, FriendRoster::instance()->user_data_get());
 
@@ -862,13 +862,13 @@ int wifi_state_rank_init(void)
 }
 
 /* WIFI_STATE_RANK_IDLE: ranking idle. */
-int wifi_state_rank_idle(void)
+WifiState wifi_state_rank_idle(void)
 {
     return WIFI_STATE_RANK_IDLE;
 }
 
 /* WIFI_STATE_RANK_PUT: put the score. */
-int wifi_state_rank_put(void)
+WifiState wifi_state_rank_put(void)
 {
     int error = DWC_RnkPutScoreAsync(s_rank_put_category, DWC_RNK_REGION_JP, s_rank_score,
                                      &s_rank_record, s_rank_record.size);
@@ -881,7 +881,7 @@ int wifi_state_rank_put(void)
 }
 
 /* WIFI_STATE_RANK_PUT_WAIT: wait for the put. */
-int wifi_state_rank_put_wait(void)
+WifiState wifi_state_rank_put_wait(void)
 {
     int result = DWC_RnkProcess();
 
@@ -921,7 +921,7 @@ int wifi_state_rank_put_wait(void)
 }
 
 /* WIFI_STATE_RANK_GET: start the score download and its timeout. */
-int wifi_state_rank_get_start(void)
+WifiState wifi_state_rank_get_start(void)
 {
     int error = DWC_RnkGetScoreAsync(s_rank_mode, s_rank_get_category, DWC_RNK_REGION_JP,
                                      (DWCRnkGetParam *)&s_rank_get);
@@ -934,7 +934,7 @@ int wifi_state_rank_get_start(void)
 }
 
 /* WIFI_STATE_RANK_GET_WAIT: wait for the scores. */
-int wifi_state_rank_get_wait(void)
+WifiState wifi_state_rank_get_wait(void)
 {
     int result = DWC_RnkProcess();
 
@@ -974,13 +974,13 @@ int wifi_state_rank_get_wait(void)
 }
 
 /* WIFI_STATE_RANK_GET_DONE: scores in. */
-int wifi_state_rank_get_done(void)
+WifiState wifi_state_rank_get_done(void)
 {
     return WIFI_STATE_RANK_GET_DONE;
 }
 
 /* WIFI_STATE_RANK_CANCEL: cancel. */
-int wifi_state_rank_cancel(void)
+WifiState wifi_state_rank_cancel(void)
 {
     DWC_RnkCancelProcess();
     return WIFI_STATE_RANK_STOP;
@@ -988,7 +988,7 @@ int wifi_state_rank_cancel(void)
 
 /* WIFI_STATE_RANK_STOP: stop the ranking library. The state becomes WIFI_STATE_LOGGED_IN
  * although the ranking began logged out; the pages only disconnect from here. */
-int wifi_state_rank_stop(void)
+WifiState wifi_state_rank_stop(void)
 {
     if (s_rank_ready) {
         DWC_RnkShutdown();
@@ -1003,7 +1003,7 @@ int wifi_rank_result_get(void)
 }
 
 /* WIFI_STATE_SHUTDOWN: shut everything down. */
-int wifi_state_shutdown(void)
+WifiState wifi_state_shutdown(void)
 {
     int cleanup_running;
 
@@ -1029,23 +1029,23 @@ int wifi_state_shutdown(void)
 }
 
 /* WIFI_STATE_INGAMESN_INVALID. */
-int wifi_state_ingamesn_invalid(void)
+WifiState wifi_state_ingamesn_invalid(void)
 {
     return WIFI_STATE_INGAMESN_INVALID;
 }
 
 /* WIFI_STATE_ERROR_MESSAGE. */
-int wifi_state_error_message(void)
+WifiState wifi_state_error_message(void)
 {
     return s_error.shown ? WIFI_STATE_ERROR_MESSAGE : WIFI_STATE_CLOSE_CONNECTIONS;
 }
 
 /* WIFI_STATE_ERROR_ROUTE: the error is shown; once it is acknowledged, pick where to go back to. */
-int wifi_state_error_route(void)
+WifiState wifi_state_error_route(void)
 {
     int code;
     DWCErrorType type;
-    int next_state;
+    WifiState next_state;
 
     DWC_ProcessFriendsMatch();
     next_state = WIFI_STATE_ERROR_ROUTE;
@@ -1105,7 +1105,7 @@ void wifi_error_message_build(void)
     int code;
     DWCErrorType type;
     int value;
-    int id;
+    WfcMessageId id;
 
     s_error.error = DWC_GetLastErrorEx(&code, &type);
     s_error.code = code;

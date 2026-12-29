@@ -4,6 +4,7 @@
 #ifndef IOH_MSGCHARACTER_HPP
 #define IOH_MSGCHARACTER_HPP
 
+#include "common/npc_ids.hpp"
 #include "common/types.h"
 
 struct Cell;
@@ -50,22 +51,22 @@ class MsgCharacter
     ~MsgCharacter();
     void stop(); /* the faces and the name go, the parts stay */
     void draw();
-    int place(int face_id, int name_id, int expr); /* 0xFF/0xFF hides the speaker */
-    void face_show(int face_id, int expr);
+    int place(NpcId face_id, NpcId name_id, int expr); /* NPC_NONE twice hides the speaker */
+    void face_show(NpcId face_id, int expr);
     void expression_set(int expr);
-    void name_set(int name_id); /* the speaker's name plate */
-    void set_depth(int z);      /* the depth of every part */
+    void name_set(NpcId name_id); /* the speaker's name plate */
+    void set_depth(int z);        /* the depth of every part */
 
   private:
-    void face_add(const MsgCharacterPart *part, int side, int face_id, int expr);
+    void face_add(const MsgCharacterPart *part, int side, NpcId face_id, int expr);
     void plate_create(const MsgCharacterPart *part, int side);
     void hearts_create(const MsgCharacterPart *part, int side);
-    void glyphs_build(int name_id, int side, int x, int y);
+    void glyphs_build(NpcId name_id, int side, int x, int y);
     void face_release(u8 slot);
     void plate_release();
     void hearts_release();
     void glyphs_free();
-    void hearts_show(int face_id);
+    void hearts_show(NpcId face_id);
     s16 name_x() const; /* inline, MsgCharacter.cpp */
     s16 name_y() const;
 
@@ -75,7 +76,7 @@ class MsgCharacter
     Cell *plate;
     CellSprite *glyphs; /* the name's `count` glyphs */
     s32 side;
-    s32 face;       /* 0xFF none */
+    NpcId face;     /* or NPC_NONE */
     s32 expression; /* a FaceExpression */
     u8 draw_flags;  /* MSG_CHARACTER_* bits */
     u8 depth;       /* the depth every cell and glyph is offset by */

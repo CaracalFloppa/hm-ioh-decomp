@@ -242,7 +242,7 @@ void GameState::toolbar_stack_reset(u8 unused, u8 slot)
 
 /* The upgrades built, 0 to 3 (STAT_TOOL_BOX_UPGRADE_1 and the two after it, and so for each piece).
  * Each opens three more pages (storage_page_count). */
-int GameState::tool_box_upgrade_level()
+StorageUpgrade GameState::tool_box_upgrade_level()
 {
     if (stat_get(STAT_TOOL_BOX_UPGRADE_3) == BUILD_DONE)
         return STORAGE_UPGRADE_3;
@@ -252,7 +252,7 @@ int GameState::tool_box_upgrade_level()
                                                            : STORAGE_UPGRADE_NONE;
 }
 
-int GameState::refrigerator_upgrade_level()
+StorageUpgrade GameState::refrigerator_upgrade_level()
 {
     if (stat_get(STAT_REFRIGERATOR_UPGRADE_3) == BUILD_DONE)
         return STORAGE_UPGRADE_3;
@@ -262,7 +262,7 @@ int GameState::refrigerator_upgrade_level()
                                                                : STORAGE_UPGRADE_NONE;
 }
 
-int GameState::cabinet_upgrade_level()
+StorageUpgrade GameState::cabinet_upgrade_level()
 {
     if (stat_get(STAT_CABINET_UPGRADE_3) == BUILD_DONE)
         return STORAGE_UPGRADE_3;
@@ -272,7 +272,7 @@ int GameState::cabinet_upgrade_level()
                                                           : STORAGE_UPGRADE_NONE;
 }
 
-int GameState::beauty_box_upgrade_level()
+StorageUpgrade GameState::beauty_box_upgrade_level()
 {
     if (stat_get(STAT_BEAUTY_BOX_UPGRADE_3) == BUILD_DONE)
         return STORAGE_UPGRADE_3;
@@ -318,7 +318,7 @@ void GameState::toolbar_clear()
 }
 
 /* Set an upgrade level: the first `level` of its three stats BUILD_DONE, the rest BUILD_NONE. */
-void game_state_tool_box_upgrade_level_set(int level)
+void game_state_tool_box_upgrade_level_set(StorageUpgrade level)
 {
     GameState *game = GameState::instance();
 
@@ -346,7 +346,7 @@ void game_state_tool_box_upgrade_level_set(int level)
     }
 }
 
-void game_state_refrigerator_upgrade_level_set(int level)
+void game_state_refrigerator_upgrade_level_set(StorageUpgrade level)
 {
     GameState *game = GameState::instance();
 
@@ -374,7 +374,7 @@ void game_state_refrigerator_upgrade_level_set(int level)
     }
 }
 
-void game_state_cabinet_upgrade_level_set(int level)
+void game_state_cabinet_upgrade_level_set(StorageUpgrade level)
 {
     GameState *game = GameState::instance();
 
@@ -402,7 +402,7 @@ void game_state_cabinet_upgrade_level_set(int level)
     }
 }
 
-void game_state_beauty_box_upgrade_level_set(int level)
+void game_state_beauty_box_upgrade_level_set(StorageUpgrade level)
 {
     GameState *game = GameState::instance();
 

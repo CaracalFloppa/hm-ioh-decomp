@@ -21,7 +21,7 @@
  * object. Every map has an object list of its own (common/map_object_ids.hpp), so each has a
  * function of its own below: buildings and rooms go by their upgrades, the festivals' things by
  * the day. */
-int map_object_variant_get(int map_type, int object)
+int map_object_variant_get(MapId map_type, int object)
 {
     switch (map_type) {
     case MAP_RANCH_AREA:
@@ -400,7 +400,8 @@ int map_object_variant_meadow_area(int object)
 
 /* Which model a piece of storage shows: none before it is bought, then a larger one for each
  * finished upgrade. The four are its stats: owned, then the upgrades in order. */
-static inline int storage_variant(int owned, int medium, int large, int largest)
+static inline int storage_variant(GameStatId owned, GameStatId medium, GameStatId large,
+                                  GameStatId largest)
 {
     int variant = GameState::instance()->stat_get(owned) - 1;
 
@@ -597,7 +598,7 @@ int map_object_variant_greenhouse_room(int object)
  * in the four sizes of the player's house (my01 to my04), the bathroom door in
  * the two larger ones, and the stages of the two
  * towns' roads. 0 for any other map. */
-int map_object_first_frame(int map_type, int object)
+int map_object_first_frame(MapId map_type, int object)
 {
     switch (map_type) {
     case MAP_MY01_ROOM:
@@ -747,7 +748,7 @@ int map_object_first_frame_east_town_area(int object)
 
 /* Whether an object's animation runs from the start: the fish tanks, the Hotel's fountain, and
  * the bird feed dispenser at its last stage. */
-bool map_object_anim_loops(int map_type, int object)
+bool map_object_anim_loops(MapId map_type, int object)
 {
     switch (map_type) {
     case MAP_CAFE_ROOM:
@@ -780,7 +781,7 @@ static inline bool is_visit_weather()
 /* Whether an object lights its windows and lamps in the evening. Only the church and the homes of
  * the Witch Princess, Regis, Lanna, Pierre and Denny ask whether anyone is in: whether the person
  * is on the island and has not moved out, or is there on a visit. All others always do. */
-bool map_object_lights_at_night(int map_type, int object)
+bool map_object_lights_at_night(MapId map_type, int object)
 {
     switch (map_type) {
     case MAP_FOREST_AREA:

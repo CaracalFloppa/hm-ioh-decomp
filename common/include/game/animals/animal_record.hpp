@@ -6,6 +6,8 @@
 #include "common/animal_types.hpp"
 #include "common/event_ids.hpp"
 #include "common/fx.hpp"
+#include "common/game_stat_ids.hpp"
+#include "common/map_ids.hpp"
 #include "common/types.h"
 
 #include "game/calendar/game_clock.hpp"
@@ -126,7 +128,7 @@ struct AnimalRecord {
     void set_feeder(int value);      /* a feeder's stat id or -1 */
     void set_grass_patch(int value); /* past the Ranch's cells: none */
     void clear_food_id();
-    bool counter_is_full(int index);
+    bool counter_is_full(AnimalCounter index);
 
     /* The night update (GameState::animals_night_update, SCRIPT_CMD_ANIMAL_DAY_CHANGE):
      * night_update runs the rest in order. */
@@ -173,20 +175,20 @@ struct AnimalRecord {
     void increment_counter(int index);
 
     /* The field: map changes, the bell, the active animal, its product and its food slot. */
-    void map_changed(int map); /* the player enters `map` */
-    void release();            /* empty the name, a free slot */
-    bool is_free();            /* an empty name */
+    void map_changed(MapId map); /* the player enters `map` */
+    void release();              /* empty the name, a free slot */
+    bool is_free();              /* an empty name */
     bool is_pregnant(
-        bool type_only);      /* the pregnant types; without `type_only` ANIMAL_MARK_PREGNANT too */
-    bool is_on_map(int map);  /* -1 any map; in use, not away */
-    void raise_award_level(); /* award_level + 1 */
-    int class_title_get();    /* the class's title at award_level */
-    void tool_hit_penalty();  /* -10 friendship points, +10 stress */
-    void bite_penalty();      /* -2 friendship points, +10 stress */
-    int product_quality();    /* the Qu bar, 0..200 */
-    int product_size();       /* the Sz bar, 0..200 */
-    int product_freshness();  /* the Fr bar of a new product, 200 */
-    int bell_range();         /* 3..7 by heart band */
+        bool type_only); /* the pregnant types; without `type_only` ANIMAL_MARK_PREGNANT too */
+    bool is_on_map(MapId map); /* MAP_NONE: any map; in use, not away */
+    void raise_award_level();  /* award_level + 1 */
+    int class_title_get();     /* the class's title at award_level */
+    void tool_hit_penalty();   /* -10 friendship points, +10 stress */
+    void bite_penalty();       /* -2 friendship points, +10 stress */
+    int product_quality();     /* the Qu bar, 0..200 */
+    int product_size();        /* the Sz bar, 0..200 */
+    int product_freshness();   /* the Fr bar of a new product, 200 */
+    int bell_range();          /* 3..7 by heart band */
     int approach_frames();
     bool bell_answer_roll();
     void reset_status();                       /* condition and stress 0 */
@@ -262,8 +264,8 @@ IOH_CHECK_OFFSET(AnimalRecord, food_id, 0x2A);
 
 /* A record that is in use and has the given type. */
 struct AnimalTypeIs {
-    int type;
-    AnimalTypeIs(int wanted) : type(wanted)
+    AnimalType type;
+    AnimalTypeIs(AnimalType wanted) : type(wanted)
     {
     }
     bool operator()(AnimalRecord &record) const
@@ -291,15 +293,15 @@ template <class It, class Pred> inline int count_if(It first, It last, Pred pred
 
 /* animal_record.cpp's functions over all animals. */
 int birthing_pen_index(int value);
-int birthing_pen_stat_id(int index);
+GameStatId birthing_pen_stat_id(int index);
 bool is_birthing_pen_taken(int id);
 bool is_birthing_pen_stat_taken(int stat_id);
-void animals_place(int map);
+void animals_place(MapId map);
 EventId minigame_event_get(void);
 void active_minigame_clear(void);
 int animal_growth_days(int type);
-int animal_home_map(int type);
-bool is_mine_map(int map_id);
+MapId animal_home_map(int type);
+bool is_mine_map(MapId map_id);
 bool is_minigame_active(void);
 void animals_food_assign(void);
 void animals_leave_building_site(int building_stat);

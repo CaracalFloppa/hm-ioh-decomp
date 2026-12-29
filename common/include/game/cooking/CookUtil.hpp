@@ -46,6 +46,7 @@ struct CookIngredient {
     void find_best(int item, int pot_choice);
 
     static void recipe_best_set(ItemStack *dish);
+    /* `recipe` is the dish's ItemId. */
     static ItemStack *dish_make(CookIngredient *pot, int recipe, unsigned int count);
     static ItemStack *dish_preview_build(ItemStack *dish, CookIngredient *pot, int recipe);
     static int pot_max_make_count(CookIngredient *pot);

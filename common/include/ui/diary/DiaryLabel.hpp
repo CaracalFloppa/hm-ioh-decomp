@@ -42,7 +42,7 @@ struct DiaryLabel : MenuWidget {
     virtual ~DiaryLabel();
     virtual bool update(); /* queue the cells, return true */
     virtual void press();
-    void build(struct DiaryScreen *owner, int index, int style, SaveSlotRecord *record);
+    void build(struct DiaryScreen *owner, int index, DiaryLabelStyle style, SaveSlotRecord *record);
     void build_record();
     void refresh_date(); /* the live game's date */
     bool chosen_get();

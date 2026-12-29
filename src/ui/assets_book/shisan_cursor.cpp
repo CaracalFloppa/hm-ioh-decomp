@@ -27,7 +27,7 @@ static CellFiles s_cooking_files = {
 
 /* The cell of list kind `kind`, its four files looked up by name in the page's
  * gfx table. */
-ShisanCursor::ShisanCursor(int kind, XbbTable *gfx_table)
+ShisanCursor::ShisanCursor(ShisanCursorKind kind, XbbTable *gfx_table)
 {
     int z = 0;
 

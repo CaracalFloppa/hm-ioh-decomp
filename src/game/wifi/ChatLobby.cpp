@@ -231,7 +231,7 @@ void ChatLobby::vblank()
 {
 }
 
-int ChatLobby::result_get()
+ChatLobbyResult ChatLobby::result_get()
 {
     return result;
 }
@@ -244,7 +244,7 @@ int ChatLobby::joined_friend_get()
 bool ChatLobby::update()
 {
     int old_top;
-    int touch;
+    WifiTouchPhase touch;
     int i;
     int slot;
     u16 full;
@@ -395,7 +395,7 @@ bool ChatLobby::update()
         break;
     }
     case CHAT_LOBBY_STATE_JOIN_WAIT: {
-        int status = wifi_state_get();
+        WifiState status = wifi_state_get();
 
         if (status == WIFI_STATE_MATCHED) {
             scene->window_text_clear();
@@ -624,7 +624,7 @@ bool ChatLobby::friend_poll(int index)
             changed = true;
         }
         if (strlen(name) == WIFI_STATUS_TEXT_LEN) {
-            int sex = FRIEND_FACE_UNKNOWN;
+            FriendFace sex = FRIEND_FACE_UNKNOWN;
 
             if (name[0] == 'm' && name[1] == 'a')
                 sex = FRIEND_FACE_MALE;

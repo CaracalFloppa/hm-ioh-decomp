@@ -367,7 +367,7 @@ bool Map3d::update()
     ModelInstance *object;
     G3AnmSlot *anim;
     NNSG3dAnmObj *anm;
-    int phase;
+    DayPhase phase;
     int limit;
     NNSG3dResMdl *model;
     NNSG3dResMat *window_mats;
@@ -2070,7 +2070,7 @@ void map3d_position_copy(VecFx32 *dst, VecFx32 *src)
 
 /* On every object whose model has a node called `name`: play animation `slot` once from its
  * start, or without `play` stop it where it is. */
-void Map3d::anim_play(char *name, int slot, int play)
+void Map3d::anim_play(char *name, Map3dObjectSlot slot, int play)
 {
     NNSG3dResName res_name;
     u32 i;
@@ -2093,7 +2093,7 @@ void Map3d::anim_play(char *name, int slot, int play)
 }
 
 /* The same objects: stop animation `slot` and rewind it. */
-void Map3d::anim_stop(char *name, int slot)
+void Map3d::anim_stop(char *name, Map3dObjectSlot slot)
 {
     NNSG3dResName res_name;
     u32 i;

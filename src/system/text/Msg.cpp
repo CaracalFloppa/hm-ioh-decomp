@@ -24,7 +24,7 @@
 // --------------------
 
 /* The pen at (x, y), the pace from `mode`, a heap copy of the text. */
-Msg::Msg(const char *text, int x, int y, int mode, u8 color, u8 sprites)
+Msg::Msg(const char *text, int x, int y, MsgMode mode, u8 color, u8 sprites)
 {
     int length;
 

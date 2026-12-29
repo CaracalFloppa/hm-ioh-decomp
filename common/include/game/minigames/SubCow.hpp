@@ -4,6 +4,7 @@
 #ifndef IOH_SUBCOW_HPP
 #define IOH_SUBCOW_HPP
 
+#include "common/map_ids.hpp"
 #include "common/object_manager.hpp"
 #include "common/types.h"
 
@@ -37,7 +38,7 @@ enum SubCowStream {
 /* The milking minigame's upper screen: an object node with two more bases, a SubScreenBase and a
  * SpriteScreen. Its members are in src/game/minigames/SubCow.cpp. */
 struct SubCow : ObjectNode, SubScreenBase, SpriteScreen {
-    SubCow(int map); /* on map `map` */
+    SubCow(MapId map); /* on map `map` */
     virtual ~SubCow();
     virtual bool update(); /* returns 1 */
     virtual void render();

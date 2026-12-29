@@ -71,7 +71,7 @@ enum MsgMode {
 struct Msg : ObjectNode {
     /* Copies `text` and places the pen at (x, y); `mode` a MsgMode; `color` is the default glyph
      * palette; `sprites` == 0 renders into the font buffer instead of glyph sprites. */
-    Msg(const char *text, int x, int y, int mode, u8 color, u8 sprites);
+    Msg(const char *text, int x, int y, MsgMode mode, u8 color, u8 sprites);
     virtual ~Msg();
     virtual bool update(); /* paces the tokens */
     virtual void render(); /* submits the glyph sprites */

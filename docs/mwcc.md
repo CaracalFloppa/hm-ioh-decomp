@@ -146,6 +146,69 @@ what that numbering gives in the simple cases. Consequences:
 - Inline functions emitted out of line, inline vtables and this-adjusting thunks (`_ZThn<N>_...`) are emitted
   "multidef"; the thunks come after every other function of the file, which marks the end of a retail file.
 
+## Order of the functions
+
+These rules hold for the whole game, which is built with them and matches:
+
+- **Functions** come out in the order of the source. One that is `inline`, or a member of a template, comes later, when
+  the compiler first needs it, and the linker keeps one copy of all the files'. So the place of an inline function shows
+  which function was the first to use it, also where the call itself has left no trace.
+- **Constructors and destructors.** A virtual destructor defined in the source gives the complete one (`D1`), the deleting one
+  (`D0`) and, where a derived class needs it, the base's (`D2`). A constructor that is needed as a base's too gives that one
+  (`C2`) before the complete one (`C1`). When the body uses a template, such as `Singleton<GameState>::instance()`, the order
+  is another: `D2`, `D0`, `D1` and `C1`, `C2`.
+- **A destructor that nobody writes** comes out at another place than one that is written and empty.
+- **Code that isn't in the ROM** still counts. Nothing calls the constructor of `ResourceBankInMemory`, and the linker left
+  it out, but the inline functions of that file come out in the ROM's order only when its work is in a function of its own.
+
+Every source of the game gives its functions in the ROM's order. A few have more than one entry in `delinks.txt`, because
+part of their code or data lies elsewhere, most often in the ITCM.
+
+What the order can't show is a name. Some small inline functions are in the source only because the order asks for one at
+that place: `ResourceBankInMemory::load`, `ObjectPoolList::entry`, `MotionCellSet::facing_count`,
+`ModelAnmWrapper::channel_get` and `occupied_slots`. That there was a function is what the order says; what it was called, and
+whether it was a member, is our reading. In the same way `FixedList` and `FixedStack` are our names. For the slots of
+`BehaviorSelector` and of `ScriptActorPool`, and for the script VM's stack, only a template gives the order. The arrays of
+`WildDogTargetPool`, `MilkBottleRow`, `ModelNode` and `AnimalManager` match either way; that they are the same template is
+likely.
+
+## Where a file ended
+
+The ROM has no file names, but the rules on this page leave traces. Each was tried on the 168 files whose names are known from the
+program itself.
+
+- A file has one pool of `.data`. Two pools are two files (161 of 161 files that have one).
+- Two functions that reach their variables from one common address are in one file (380 pairs, no exception).
+- The vtables of two files stand in the order of their code (256 of 256 pairs). Vtables in reverse are in one file. In the
+  order of the code they can be either.
+- A table or variable in a file's pool is used by that file's functions first of all: of 397 functions that use one and lie
+  beside a boundary, none belongs to the neighbor.
+- One class with a constructor in a file is the rule (159 of 168), not a law.
+- A function that only one file calls is that file's in 92% of the cases. That isn't enough to move one.
+- Many files' `.bss` ends with one word that no code reads or writes (16 of the 20 files that have a `.bss`). Behind a larger
+  variable, such a word was never found in the middle of a file's `.bss`.
+
+[`evidence/edges.tsv`](../evidence/edges.tsv) has a row for each place where one of our files ends and the next begins: the
+program module, the address where the second file's code starts, the two files, the verdict and the evidence.
+
+- *Proven*: these are two files, and the functions on both sides of the cut are tied to theirs.
+- *Likely*: the evidence is weaker, or a few functions beside the cut are tied to neither file.
+- *Open*: nothing decides whether there are two files, or where the cut lies. The place is our choice.
+
+What the evidence column says, strongest first:
+
+| In the table | What it means |
+| --- | --- |
+| two pools of .data | the two files' tables and vtables don't lie together, as one file's would |
+| two static initializers | each side has its own start-up function for its global objects; a file has at most one |
+| the developers' names of both files | the program contains both files' names, in the text it gives to its memory allocator (`"model.cpp(444)"`), and each side uses its own |
+| an unread word closes the first file's .bss, larger variables before it | the word described above, where only the end of a file has it |
+| an unread word lies between their .bss | the same word without a larger variable before it: a hint |
+| the second file begins with the constructor of another class | a hint, as most files have one class with a constructor |
+| their vtables stand in the order of the code | a hint: two files always have it, but one file can have it too |
+| but … | some functions beside the cut use nothing that shows which file they belong to |
+| none | nothing of all this was found |
+
 ## How a file's data is laid out
 
 How `mwccarm` 2.0/sp1p5 does it, checked with test files:

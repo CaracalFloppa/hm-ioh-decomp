@@ -191,7 +191,7 @@ void Friendcode::vblank()
 
 bool Friendcode::update()
 {
-    int touch;
+    WifiTouchPhase touch;
     int registered;
 
     switch (state) {

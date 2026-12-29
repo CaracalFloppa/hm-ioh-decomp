@@ -242,33 +242,10 @@ flowchart RL
 ```mermaid
 flowchart RL
     c_FixedArray_T_["FixedArray#lt;T#gt;"]
-    c_AnimalCellList["AnimalCellList"]
-    c_BehaviorSlots["BehaviorSlots"]
     c_FixedList_T__N_["FixedList#lt;T, N#gt;"]
     c_FixedPtrSet_T__N_["FixedPtrSet#lt;T, N#gt;"]
     c_HeapArray_T_["HeapArray#lt;T#gt;"]
-    c_MilkBottleArray["MilkBottleArray"]
-    c_ModelAnmWrapperSlots["ModelAnmWrapperSlots"]
-    c_ScriptActorSlots["ScriptActorSlots"]
     c_StaticArray_T__N_["StaticArray#lt;T, N#gt;"]
-    c_WildDogTargetSlots["WildDogTargetSlots"]
-    c_Operation_T_["Operation#lt;T#gt;"]
-    c_SlotClear["SlotClear"]
-    c_AnimalCellList --> c_FixedArray_T_
-    c_BehaviorSlots --> c_FixedArray_T_
-    c_FixedList_T__N_ --> c_FixedArray_T_
-    c_FixedPtrSet_T__N_ --> c_FixedArray_T_
-    c_HeapArray_T_ --> c_FixedArray_T_
-    c_MilkBottleArray --> c_FixedArray_T_
-    c_ModelAnmWrapperSlots --> c_FixedArray_T_
-    c_ScriptActorSlots --> c_FixedArray_T_
-    c_StaticArray_T__N_ --> c_FixedArray_T_
-    c_WildDogTargetSlots --> c_FixedArray_T_
-    c_SlotClear --> c_Operation_T_
-```
-
-```mermaid
-flowchart RL
     c_Deck_T__N_["Deck#lt;T, N#gt;"]
     c_IdDeck_T__N_["IdDeck#lt;T, N#gt;"]
     c_PositionDeck_T__N_["PositionDeck#lt;T, N#gt;"]
@@ -278,6 +255,10 @@ flowchart RL
     c_RanchGrassDeck["RanchGrassDeck"]
     c_BirthingPenDeck["BirthingPenDeck"]
     c_SpawnPositionDeck["SpawnPositionDeck"]
+    c_FixedList_T__N_ --> c_FixedArray_T_
+    c_FixedPtrSet_T__N_ --> c_FixedArray_T_
+    c_HeapArray_T_ --> c_FixedArray_T_
+    c_StaticArray_T__N_ --> c_FixedArray_T_
     c_IdDeck_T__N_ --> c_Deck_T__N_
     c_PositionDeck_T__N_ --> c_Deck_T__N_
     c_BarnFeederDeck --> c_IdDeck_T__N_
@@ -286,6 +267,13 @@ flowchart RL
     c_RanchGrassDeck --> c_IdDeck_T__N_
     c_BirthingPenDeck --> c_PositionDeck_T__N_
     c_SpawnPositionDeck --> c_PositionDeck_T__N_
+```
+
+```mermaid
+flowchart RL
+    c_Operation_T_["Operation#lt;T#gt;"]
+    c_SlotClear["SlotClear"]
+    c_SlotClear --> c_Operation_T_
 ```
 
 ```mermaid
@@ -616,8 +604,8 @@ Every class under its first base; classes whose base has no vtable (or that have
   - `FixedList<AnimalPosition, 26>`
   - `FixedList<AnimalPosition, 4>`
 - `FixedArray<Slot<AnimalActorBase> >`
-  - `ScriptActorSlots`
-  - `WildDogTargetSlots`
+  - `FixedList<Slot<AnimalActorBase>, 16>`
+  - `FixedList<Slot<AnimalActorBase>, 24>`
 - `FixedArray<unsigned long>`
   - `FixedList<unsigned long, 26>`
   - `HeapArray<unsigned long>`
@@ -632,7 +620,7 @@ Every class under its first base; classes whose base has no vtable (or that have
 - `DebugAssertCtx`
   - `DebugAssertDisplayCtx`
 - `FixedArray<AnimalBehavior*>`
-  - `BehaviorSlots`
+  - `FixedList<AnimalBehavior*, 4>`
 - `FixedArray<bool>`
   - `FixedList<bool, 4>`
 - `FixedArray<CachedFile>`
@@ -642,13 +630,13 @@ Every class under its first base; classes whose base has no vtable (or that have
 - `FixedArray<FieldObject*>`
   - `FixedList<FieldObject*, 50>`
 - `FixedArray<long>`
-  - `AnimalCellList`
+  - `FixedList<long, 27>`
 - `FixedArray<MilkBottle>`
-  - `MilkBottleArray`
+  - `FixedList<MilkBottle, 3>`
 - `FixedArray<ModelAnmChannel>`
   - `HeapArray<ModelAnmChannel>`
 - `FixedArray<ModelAnmWrapper*>`
-  - `ModelAnmWrapperSlots`
+  - `FixedList<ModelAnmWrapper*, 4>`
 - `FixedArray<ObjectPoolEntry>`
   - `HeapArray<ObjectPoolEntry>`
 - `FixedArray<unsigned char>`
@@ -702,6 +690,7 @@ Every class under its first base; classes whose base has no vtable (or that have
 - `DiaryMessageRow`
 - `DragBlock`
 - `File`
+- `FixedStack<int, 100>`
 - `Font`
 - `FontFile`
 - `GameApp`
@@ -713,16 +702,15 @@ Every class under its first base; classes whose base has no vtable (or that have
 - `LanguageBack`
 - `LanguageWindow`
 - `ModelNode`
+- `MotionCellSet`
 - `MsgSelect`
 - `MsgTalk`
 - `ObjectPool`
 - `PlayerEquipmentIcon`
 - `PlayerMenuIcon`
 - `PlayerMotion`
-- `MotionCellSet`
 - `PlayerToolSwing`
 - `RegionBox`
-- `ScriptStack`
 - `ShisanAnimalBackground`
 - `ShisanAnimalMenu`
 - `ShisanBuildBackground`
@@ -766,7 +754,6 @@ Every class under its first base; classes whose base has no vtable (or that have
 | `AnimalActorBase` | `FieldActor` | (unknown) | `game/animals` | [`animal_behavior.hpp`](../common/include/game/animals/animal_behavior.hpp) | overrides `update`, `render`, `vblank`, `set_pos`, `set_xyz`, `touched`; adds `action_handler`, `brush`, `milk`, `shear`, `miracle_potion`, `medicine`, `bell_answer`, `approach_arrived`, `hit`, `can_be_pushed`, `is_not_held`, `walk_step`, `let_go` |
 | `AnimalApproachBehavior` | `AnimalBehavior` | (unknown) | `game/animals` | [`animal_behavior.hpp`](../common/include/game/animals/animal_behavior.hpp) | overrides `update`, `start`, `stop`, `turn_facing_select` |
 | `AnimalBehavior` | `Behavior` | (unknown) | `game/animals` | [`animal_behavior.hpp`](../common/include/game/animals/animal_behavior.hpp) | overrides `update`; adds `start`, `stop`, `turn_facing_select` |
-| `AnimalCellList` | `FixedArray<long>` | (unknown) | `game/animals` | [`animal_manager.hpp`](../common/include/game/animals/animal_manager.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `AnimalFollowBehavior` | `AnimalBehavior` | (unknown) | `game/animals` | [`animal_behavior.hpp`](../common/include/game/animals/animal_behavior.hpp) | overrides `update`, `start`, `stop` |
 | `AnimalHitBehavior` | `AnimalBehavior` | (unknown) | `game/animals` | [`animal_behavior.hpp`](../common/include/game/animals/animal_behavior.hpp) | overrides `update`, `start`, `stop` |
 | `AnimalIdleBehavior` | `AnimalBehavior` | (unknown) | `game/animals` | [`animal_behavior.hpp`](../common/include/game/animals/animal_behavior.hpp) | overrides `update`, `start`, `stop` |
@@ -777,7 +764,6 @@ Every class under its first base; classes whose base has no vtable (or that have
 | `BarnFeederDeck` | `IdDeck<int, 12>` | (unknown) | `game/animals` | [`animal_decks.hpp`](../common/include/game/animals/animal_decks.hpp) | overrides `fill_entries` |
 | `Behavior` | - | (unknown) | `game/animals` | [`animal_behavior.hpp`](../common/include/game/animals/animal_behavior.hpp) | adds `update = 0` |
 | `BehaviorSelector` | `Behavior` | (unknown) | `game/animals` | [`animal_behavior.hpp`](../common/include/game/animals/animal_behavior.hpp) | overrides `update` |
-| `BehaviorSlots` | `FixedArray<AnimalBehavior*>` | (unknown) | `game/animals` | [`animal_behavior.hpp`](../common/include/game/animals/animal_behavior.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `BillboardDrawList` | `Singleton<BillboardDrawList>` | `sprite.cpp` | `system/sprite` | [`billboard_sprite.hpp`](../common/include/system/sprite/billboard_sprite.hpp) | inherits all |
 | `BirthingPenDeck` | `PositionDeck<AnimalPosition, 4>` | (unknown) | `game/animals` | [`animal_decks.hpp`](../common/include/game/animals/animal_decks.hpp) | overrides `fill_entries` |
 | `BoxBase` | `ConsoleBase` | `BoxBase.cpp` | `ui/rucksack` | [`BoxBase.hpp`](../common/include/ui/rucksack/BoxBase.hpp) | overrides `update`, `make_drag`; adds `handle_keys` |
@@ -886,6 +872,7 @@ Every class under its first base; classes whose base has no vtable (or that have
 | `FixedArray<Slot<AnimalActorBase> >` | - | (unknown) | `common` | [`fixed_array.hpp`](../common/include/common/fixed_array.hpp) | adds `begin = 0`, `begin = 0`, `end = 0`, `end = 0`, `size = 0`, `operator[] = 0`, `operator[] = 0`, `empty = 0` |
 | `FixedArray<unsigned char>` | - | (unknown) | `common` | [`fixed_array.hpp`](../common/include/common/fixed_array.hpp) | adds `begin = 0`, `begin = 0`, `end = 0`, `end = 0`, `size = 0`, `operator[] = 0`, `operator[] = 0`, `empty = 0` |
 | `FixedArray<unsigned long>` | - | (unknown) | `common` | [`fixed_array.hpp`](../common/include/common/fixed_array.hpp) | adds `begin = 0`, `begin = 0`, `end = 0`, `end = 0`, `size = 0`, `operator[] = 0`, `operator[] = 0`, `empty = 0` |
+| `FixedList<AnimalBehavior*, 4>` | `FixedArray<AnimalBehavior*>` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `FixedList<AnimalPosition, 26>` | `FixedArray<AnimalPosition>` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `FixedList<AnimalPosition, 4>` | `FixedArray<AnimalPosition>` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `FixedList<bool, 4>` | `FixedArray<bool>` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
@@ -893,9 +880,15 @@ Every class under its first base; classes whose base has no vtable (or that have
 | `FixedList<int, 12>` | `FixedArray<int>` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `FixedList<int, 2>` | `FixedArray<int>` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `FixedList<int, 58>` | `FixedArray<int>` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
+| `FixedList<long, 27>` | `FixedArray<long>` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
+| `FixedList<MilkBottle, 3>` | `FixedArray<MilkBottle>` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
+| `FixedList<ModelAnmWrapper*, 4>` | `FixedArray<ModelAnmWrapper*>` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
+| `FixedList<Slot<AnimalActorBase>, 16>` | `FixedArray<Slot<AnimalActorBase> >` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
+| `FixedList<Slot<AnimalActorBase>, 24>` | `FixedArray<Slot<AnimalActorBase> >` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `FixedList<unsigned long, 26>` | `FixedArray<unsigned long>` | (unknown) | `common` | [`fixed_list.hpp`](../common/include/common/fixed_list.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `FixedPtrSet<AnimalActorBase, 4>` | `FixedArray<AnimalActorBase*>` | (unknown) | `game/animals` | [`actor_registry.hpp`](../common/include/game/animals/actor_registry.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `FixedPtrSet<AnimalActorBase, 8>` | `FixedArray<AnimalActorBase*>` | (unknown) | `game/animals` | [`actor_registry.hpp`](../common/include/game/animals/actor_registry.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
+| `FixedStack<int, 100>` | - | (unknown) | `common` | [`fixed_stack.hpp`](../common/include/common/fixed_stack.hpp) | destructor only |
 | `Font` | - | `Font.cpp` | `system/text` | [`Font.hpp`](../common/include/system/text/Font.hpp) | destructor only |
 | `FontFile` | - | `Font.cpp` | `system/text` | [`Font.hpp`](../common/include/system/text/Font.hpp) | destructor only |
 | `FontManager` | `ManageList` | `FontManager.cpp` | `system/text` | [`FontManager.hpp`](../common/include/system/text/FontManager.hpp) | inherits all |
@@ -958,17 +951,16 @@ Every class under its first base; classes whose base has no vtable (or that have
 | `MenuRegion` | - | `PlayerMenuIcon.cpp` | `ui/field` | [`PlayerMenuIcon.hpp`](../common/include/ui/field/PlayerMenuIcon.hpp) | destructor only |
 | `MenuWidget` | - | (unknown) | `ui` | [`menu_widget.hpp`](../common/include/ui/menu_widget.hpp) | adds `update`, `render`, `press`, `outside`, `not_touching` |
 | `MessageManager` | `Singleton<MessageManager>` | `MessageManager.cpp` | `system/text` | [`MessageManager.hpp`](../common/include/system/text/MessageManager.hpp) | inherits all |
-| `MilkBottleArray` | `FixedArray<MilkBottle>` | (unknown) | `game/minigames` | [`milk_bottle_row.hpp`](../common/include/game/minigames/milk_bottle_row.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `MilkBottleRow` | `ObjectNode` | (unknown) | `game/minigames` | [`milk_bottle_row.hpp`](../common/include/game/minigames/milk_bottle_row.hpp) | overrides `update`, `render` |
 | `MilkingMachineNode` | `ObjectNode` | (unknown) | `game/minigames` | [`milking_machine_node.hpp`](../common/include/game/minigames/milking_machine_node.hpp) | overrides `update` |
 | `Minigame` | `Singleton<Minigame>` | (unknown) | `game/minigames` | [`minigame.hpp`](../common/include/game/minigames/minigame.hpp) | adds `next_step`, `pre_update`, `post_update` |
 | `MinigameScene` | `ObjectNode` | (unknown) | `game/minigames` | [`minigame_scene.hpp`](../common/include/game/minigames/minigame_scene.hpp) | overrides `update`, `render`, `vblank` |
 | `MiniMap` | `ObjectNode` | `MiniMap.cpp` | `ui/field` | [`MiniMap.hpp`](../common/include/ui/field/MiniMap.hpp) | overrides `update`, `render`, `vblank`; adds `build_parts` |
 | `MMVLogo` | `ObjectNode` | `MMVLogo.cpp` | `ui/title` | [`MMVLogo.hpp`](../common/include/ui/title/MMVLogo.hpp) | overrides `update`, `render`, `vblank` |
-| `ModelAnmWrapperSlots` | `FixedArray<ModelAnmWrapper*>` | (unknown) | `game/minigames` | [`model_node.hpp`](../common/include/game/minigames/model_node.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `ModelEffectNode` | `EffectNode` | (unknown) | `game/minigames` | [`model_effect_node.hpp`](../common/include/game/minigames/model_effect_node.hpp) | overrides `update_hook`, `render_hook`; adds `pre_update_hook`, `post_update_hook` |
 | `ModelList` | `Singleton<ModelList>` | `model.cpp` | `system/render` | [`model.hpp`](../common/include/system/render/model.hpp) | inherits all |
 | `ModelNode` | - | (unknown) | `game/minigames` | [`model_node.hpp`](../common/include/game/minigames/model_node.hpp) | adds `update`, `render` |
+| `MotionCellSet` | - | `motion.cpp` | `game/player` | [`motion.hpp`](../common/include/game/player/motion.hpp) | destructor only |
 | `Msg` | `ObjectNode` | `Msg.cpp` | `system/text` | [`Msg.hpp`](../common/include/system/text/Msg.hpp) | overrides `update`, `render` |
 | `MsgSelect` | - | `MsgSelect.cpp` | `system/text` | [`MsgSelect.hpp`](../common/include/system/text/MsgSelect.hpp) | destructor only |
 | `MsgTalk` | - | `MsgTalk.cpp` | `system/text` | [`MsgTalk.hpp`](../common/include/system/text/MsgTalk.hpp) | destructor only |
@@ -996,7 +988,6 @@ Every class under its first base; classes whose base has no vtable (or that have
 | `PlayerEquipmentIcon` | - | `PlayerEquipmentIcon.cpp` | `ui/field` | [`PlayerEquipmentIcon.hpp`](../common/include/ui/field/PlayerEquipmentIcon.hpp) | destructor only |
 | `PlayerMenuIcon` | - | `PlayerMenuIcon.cpp` | `ui/field` | [`PlayerMenuIcon.hpp`](../common/include/ui/field/PlayerMenuIcon.hpp) | destructor only |
 | `PlayerMotion` | - | `PlayerMotion.cpp` | `game/player` | [`PlayerMotion.hpp`](../common/include/game/player/PlayerMotion.hpp) | destructor only |
-| `MotionCellSet` | - | `motion.cpp` | `game/player` | [`motion.hpp`](../common/include/game/player/motion.hpp) | destructor only |
 | `PlayerToolSwing` | - | (unknown) | `game/player` | [`player_tool_swing.hpp`](../common/include/game/player/player_tool_swing.hpp) | destructor only |
 | `PlayerUser` | `Player` | `PlayerUser.cpp` | `game/player` | [`PlayerUser.hpp`](../common/include/game/player/PlayerUser.hpp) | overrides `update`, `render`, `touched` |
 | `PoolBase` | - | (unknown) | `game/animals` | [`pool_base.hpp`](../common/include/game/animals/pool_base.hpp) | destructor only |
@@ -1026,9 +1017,7 @@ Every class under its first base; classes whose base has no vtable (or that have
 | `ScreenFade` | `FieldObject` | (unknown) | `system/sprite` | [`screen_fade.hpp`](../common/include/system/sprite/screen_fade.hpp) | overrides `update`, `render` |
 | `ScriptActor` | `AnimalActorBase` | (unknown) | `game/animals` | [`script_actor.hpp`](../common/include/game/animals/script_actor.hpp) | inherits all |
 | `ScriptActorPool` | `PoolBase` | (unknown) | `game/animals` | [`script_actor_pool.hpp`](../common/include/game/animals/script_actor_pool.hpp) | inherits all |
-| `ScriptActorSlots` | `FixedArray<Slot<AnimalActorBase> >` | (unknown) | `game/animals` | [`script_actor_pool.hpp`](../common/include/game/animals/script_actor_pool.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `ScriptIdleActor` | `AnimalActorBase` | (unknown) | `game/animals` | [`script_idle_actor.hpp`](../common/include/game/animals/script_idle_actor.hpp) | overrides `action_handler` |
-| `ScriptStack` | - | (unknown) | `game/script` | [`script_vm.hpp`](../common/include/game/script/script_vm.hpp) | destructor only |
 | `ScriptVm` | - | (unknown) | `game/script` | [`script_vm.hpp`](../common/include/game/script/script_vm.hpp) | adds `close`, `step`, `dispatch = 0` |
 | `SheepMinigame` | `Minigame` | (unknown) | `game/minigames` | [`sheep_minigame.hpp`](../common/include/game/minigames/sheep_minigame.hpp) | overrides `next_step`, `pre_update`, `post_update` |
 | `SheepNode` | `ObjectNode` | (unknown) | `game/minigames` | [`sheep_node.hpp`](../common/include/game/minigames/sheep_node.hpp) | overrides `update`, `render` |
@@ -1168,7 +1157,6 @@ Every class under its first base; classes whose base has no vtable (or that have
 | `Wifisystem` | `ObjectNode` | `Wifisystem.cpp` | `game/wifi` | [`Wifisystem.hpp`](../common/include/game/wifi/Wifisystem.hpp) | overrides `update` |
 | `WildDogActor` | `DogActorBase` | (unknown) | `game/animals` | [`wild_dog_actor.hpp`](../common/include/game/animals/wild_dog_actor.hpp) | overrides `approach_arrived`, `hit`, `chase_start`, `attack_target`, `chase_missed`, `target_reached` |
 | `WildDogTargetPool` | `PoolBase` | (unknown) | `game/animals` | [`wild_dog_target_pool.hpp`](../common/include/game/animals/wild_dog_target_pool.hpp) | inherits all |
-| `WildDogTargetSlots` | `FixedArray<Slot<AnimalActorBase> >` | (unknown) | `game/animals` | [`wild_dog_target_pool.hpp`](../common/include/game/animals/wild_dog_target_pool.hpp) | overrides `begin`, `begin`, `end`, `end`, `size`, `operator[]`, `operator[]`, `empty` |
 | `WmExchangeNode` | `ObjectNode` | (unknown) | `game/wifi` | [`wm_exchange_node.hpp`](../common/include/game/wifi/wm_exchange_node.hpp) | overrides `update`, `vblank` |
 | `WordsNode` | `ObjectNode` | (unknown) | `game/minigames` | [`words_node.hpp`](../common/include/game/minigames/words_node.hpp) | overrides `update`, `render` |
 | `WordsPawNode` | `ObjectNode` | (unknown) | `game/minigames` | [`words_paw_node.hpp`](../common/include/game/minigames/words_paw_node.hpp) | overrides `update`, `render` |

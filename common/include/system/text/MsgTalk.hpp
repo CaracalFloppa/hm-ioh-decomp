@@ -5,6 +5,7 @@
 
 #include "common/types.h"
 
+#include "system/text/Msg.hpp"
 #include "system/text/MsgCharacter.hpp"
 #include "system/text/text_window.hpp"
 
@@ -47,6 +48,7 @@ struct MsgTalk {
     bool is_finished();
     bool is_active();
     void set_depth(int z);
+    /* `bank` is a MessageBank, `id` a message of that bank. */
     void show_message_typed(int bank, int id);
     void show_message_typed_slow(int bank, int id);
     void show_message_typed_fast(int bank, int id);
@@ -55,7 +57,7 @@ struct MsgTalk {
     void set_choices(int bank, int choice_1, int choice_2, int choice_3, int choice_4, int choice_5,
                      int choice_6);
     void show_string(const char *text);
-    void show_message_choices(int msg_bank, int msg_id, int mode, int bank, int choice_1,
+    void show_message_choices(int msg_bank, int msg_id, MsgMode mode, int bank, int choice_1,
                               int choice_2, int choice_3, int choice_4);
     /* the picked choice, from 0 in show_message_choices' order (ChoicePicked) */
     int choice_cursor_get();
@@ -65,12 +67,12 @@ struct MsgTalk {
     void slot_set_int_font(int slot, int value); /* the slot gets ASCII digits, as slot_set_int */
 
     void slot_set_int(int slot, int value);
-    void character_place(int side, int face_id, int name_id, int expression);
-    void character_face_show(int side, int face_id, int expression);
+    void character_place(int side, NpcId face_id, NpcId name_id, int expression);
+    void character_face_show(int side, NpcId face_id, int expression);
     void character_expression_set(int side, int expression);
-    void character_name_set(int side, int name_id);
+    void character_name_set(int side, NpcId name_id);
     void tail_side_set(int side, bool on); /* the tail on `side`, or none when `on` is false */
-    void show_message(int bank, int id, int mode);
+    void show_message(int bank, int id, MsgMode mode);
     void append_choice(int bank, int id);
 
     Msg *msg;

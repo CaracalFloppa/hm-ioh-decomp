@@ -25,7 +25,7 @@ class EffectManager : public Singleton<EffectManager>
     void retire_effects();         /* marks the effects no one keeps for release, finished or not */
     bool is_alive(Effect *effect); /* `effect` is live in the effect pool */
     /* Spawn effect `id` at (x, y, z), the field code's entry; build sets cell_z as the cell's
-     * depth, then set_world_position replaces it with z. */
+     * depth, then set_world_position replaces it with z. `id` is an EffectId here and below. */
     Effect *spawn(unsigned int id, int x, int y, int z, int cell_z, unsigned char endless,
                   int warmup, unsigned short sequence);
     Effect *build(int id, short x, short y, int cell_z, u8 endless, int warmup, u16 sequence);

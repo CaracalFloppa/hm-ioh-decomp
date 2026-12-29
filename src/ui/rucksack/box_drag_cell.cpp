@@ -60,7 +60,7 @@ void BoxDragCell::drag_refused()
         ->box_message_show(MSG_FIELD_CANNOT_PUT_HERE);
 }
 
-int BoxDragCell::depth()
+ItemCellDepth BoxDragCell::depth()
 {
     return DRAG_CELL_DEPTH;
 }

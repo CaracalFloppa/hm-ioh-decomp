@@ -30,7 +30,7 @@
 // --------------------
 
 /* The base of BoxBase and of the rucksack console (Ruck). */
-ConsoleBase::ConsoleBase(FieldScene *scene, int kind)
+ConsoleBase::ConsoleBase(FieldScene *scene, ConsoleKind kind)
 {
     this->scene = scene;
     this->kind = kind;

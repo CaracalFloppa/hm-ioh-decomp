@@ -46,13 +46,14 @@ class SceneManager : public ObjectNode, public Singleton<SceneManager>
     virtual bool update(); /* the loader state machine */
     virtual void render();
     virtual void vblank();
-    void request(int scene); /* arm the loader for world scene `scene` */
+    void request(WorldSceneId scene); /* arm the loader for world scene `scene` */
 
-    s32 current;  /* the scene on screen: index into g_scene_pool_table */
-    s32 resident; /* the resident overlay's slot in scene_overlay_table: WORLD_SCENE_RESIDENT_* */
-    s32 next;     /* the requested scene, WORLD_SCENE_NONE once it is built */
-    s32 loaded;   /* the scene overlay that is loaded */
-    s32 state;    /* a SceneManagerState */
+    WorldSceneId current; /* the scene on screen: index into g_scene_pool_table */
+    /* the resident overlay's slot in scene_overlay_table: WORLD_SCENE_RESIDENT_* */
+    WorldSceneId resident;
+    WorldSceneId next; /* the requested scene, WORLD_SCENE_NONE once it is built */
+    s32 loaded;        /* the scene overlay that is loaded */
+    SceneManagerState state;
 };
 
 IOH_CHECK_OFFSET(SceneManager, current, 0x18);

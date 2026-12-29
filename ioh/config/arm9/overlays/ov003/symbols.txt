@@ -49,7 +49,7 @@ _ZN17LoopingEffectNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216c688
 _ZN17LoopingEffectNodeD2Ev kind:function(arm,size=0x14) addr:0x0216c6a4
 _ZN17LoopingEffectNode12set_positionEPK7VecFx32 kind:function(arm,size=0x10) addr:0x0216c6b8
 _ZN17LoopingEffectNode9set_scaleEl kind:function(arm,size=0x18) addr:0x0216c6c8
-_ZN8OnpuNodeC1Ei kind:function(arm,size=0x3c) addr:0x0216c6e0
+_ZN8OnpuNodeC1E9OnpuColor kind:function(arm,size=0x3c) addr:0x0216c6e0
 _ZN8OnpuNodeD1Ev kind:function(arm,size=0x14) addr:0x0216c71c
 _ZN8OnpuNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216c730
 _ZN8OnpuNodenwEm kind:function(arm,size=0x3c) addr:0x0216c74c
@@ -108,7 +108,7 @@ _ZN18NadenadeAnimalNodeD0Ev kind:function(arm,size=0x50) addr:0x0216cfc0
 _ZN18NadenadeAnimalNode6updateEv kind:function(arm,size=0x4c) addr:0x0216d010
 _ZN18NadenadeAnimalNode6renderEv kind:function(arm,size=0x14) addr:0x0216d05c
 _ZN18NadenadeAnimalNodenwEm kind:function(arm,size=0x3c) addr:0x0216d070
-_ZN18NadenadeAnimalNode8set_poseEi kind:function(arm,size=0x4c) addr:0x0216d0ac
+_ZN18NadenadeAnimalNode8set_poseE12NadenadePose kind:function(arm,size=0x4c) addr:0x0216d0ac
 _ZN18NadenadeAnimalNode4loadEv kind:function(arm,size=0x48) addr:0x0216d0f8
 _ZN18NadenadeAnimalNode10free_partsEv kind:function(arm,size=0x2c) addr:0x0216d140
 _ZN18NadenadeAnimalNode12place_cameraEv kind:function(arm,size=0x44) addr:0x0216d16c
@@ -154,7 +154,7 @@ _ZN19NadenadeAnimalCheekD0Ev kind:function(arm,size=0x1c) addr:0x0216d9e8
 _ZN19NadenadeAnimalCheek4loadEP9ModelNodei kind:function(arm,size=0x70) addr:0x0216da04
 _ZN19NadenadeAnimalCheek6updateEv kind:function(arm,size=0x30) addr:0x0216da74
 _ZN19NadenadeAnimalCheek11post_updateEv kind:function(arm,size=0x4) addr:0x0216daa4
-_ZN19NadenadeAnimalCheek9set_stateEi kind:function(arm,size=0x24) addr:0x0216daa8
+_ZN19NadenadeAnimalCheek9set_stateE13NadenadeCheek kind:function(arm,size=0x24) addr:0x0216daa8
 _ZN18NadenadeAnimalNode15camera_positionEi kind:function(arm,size=0x1c) addr:0x0216dacc
 _ZN18NadenadeAnimalNode23closing_camera_positionEi kind:function(arm,size=0x1c) addr:0x0216dae8
 _ZN18NadenadeAnimalNode13camera_targetEi kind:function(arm,size=0x1c) addr:0x0216db04
@@ -206,7 +206,7 @@ _ZN13PawButtonNodenwEm kind:function(arm,size=0x3c) addr:0x0216e4e8
 _ZN13PawButtonNode6notifyEv kind:function(arm,size=0x10) addr:0x0216e524
 _ZN10CellHandleC1Ev kind:function(arm,size=0xc) addr:0x0216e534
 _ZN10CellHandleD1Ev kind:function(arm,size=0x14) addr:0x0216e540
-_ZN10CellHandle6createEPKcS1_S1_S1_iii kind:function(arm,size=0xfc) addr:0x0216e554
+_ZN10CellHandle6createEPKcS1_S1_S1_ii12SceneUiLayer kind:function(arm,size=0xfc) addr:0x0216e554
 _ZN10CellHandle7releaseEv kind:function(arm,size=0x28) addr:0x0216e650
 _ZN10CellHandle6submitEv kind:function(arm,size=0x24) addr:0x0216e678
 _ZN10CellHandle7set_posEii kind:function(arm,size=0x30) addr:0x0216e69c
@@ -215,8 +215,8 @@ _ZN10CellHandle7get_posEPiS0_ kind:function(arm,size=0x38) addr:0x0216e6f0
 _ZN10CellHandle5checkEv kind:function(arm,size=0x4) addr:0x0216e728
 _ZN12SpriteHandleC1Ev kind:function(arm,size=0xc) addr:0x0216e72c
 _ZN12SpriteHandleD1Ev kind:function(arm,size=0x14) addr:0x0216e738
-_ZN12SpriteHandle6createEPKcS1_iii kind:function(arm,size=0xb4) addr:0x0216e74c
-_ZN12SpriteHandle12create_sizedEPKcS1_iiiii kind:function(arm,size=0xc0) addr:0x0216e800
+_ZN12SpriteHandle6createEPKcS1_ii12SceneUiLayer kind:function(arm,size=0xb4) addr:0x0216e74c
+_ZN12SpriteHandle12create_sizedEPKcS1_iiii12SceneUiLayer kind:function(arm,size=0xc0) addr:0x0216e800
 _ZN12SpriteHandle7releaseEv kind:function(arm,size=0x24) addr:0x0216e8c0
 _ZN12SpriteHandle6submitEv kind:function(arm,size=0x24) addr:0x0216e8e4
 _ZN12SpriteHandle7set_posEii kind:function(arm,size=0x30) addr:0x0216e908
@@ -260,15 +260,15 @@ _ZN11BadIconNodeC1Ev kind:function(arm,size=0x30) addr:0x0216eea8
 _ZN11BadIconNodeD1Ev kind:function(arm,size=0x14) addr:0x0216eed8
 _ZN11BadIconNodeD0Ev kind:function(arm,size=0x1c) addr:0x0216eeec
 _ZN11BadIconNodenwEm kind:function(arm,size=0x3c) addr:0x0216ef08
-_ZN16SpriteEffectNodeC2EPKcS1_i kind:function(arm,size=0x58) addr:0x0216ef44
+_ZN16SpriteEffectNodeC2EPKcS1_12SceneUiLayer kind:function(arm,size=0x58) addr:0x0216ef44
 _ZN16SpriteEffectNodeD1Ev kind:function(arm,size=0x34) addr:0x0216ef9c
 _ZN16SpriteEffectNodeD0Ev kind:function(arm,size=0x3c) addr:0x0216efd0
 _ZN16SpriteEffectNodeD2Ev kind:function(arm,size=0x34) addr:0x0216f00c
 _ZN16SpriteEffectNode11render_hookEv kind:function(arm,size=0x10) addr:0x0216f040
 _ZN16SpriteEffectNode11update_hookEv kind:function(arm,size=0x4) addr:0x0216f050
 _ZN13MilkBottleRowC1Ev kind:function(arm,size=0xb4) addr:0x0216f054
-_ZN15MilkBottleArrayD1Ev kind:function(arm,size=0x30) addr:0x0216f108 weak
-_ZN15MilkBottleArrayixEm kind:function(arm,size=0x10) addr:0x0216f138 weak
+_ZN9FixedListI10MilkBottleLi3EED1Ev kind:function(arm,size=0x30) addr:0x0216f108 weak
+_ZN9FixedListI10MilkBottleLi3EEixEm kind:function(arm,size=0x10) addr:0x0216f138 weak
 _ZN13MilkBottleRowD1Ev kind:function(arm,size=0x7c) addr:0x0216f148
 _ZN13MilkBottleRowD0Ev kind:function(arm,size=0x84) addr:0x0216f1c4
 _ZN13MilkBottleRow6updateEv kind:function(arm,size=0x8c) addr:0x0216f248
@@ -287,24 +287,24 @@ _ZN11BottleArrow6submitEv kind:function(arm,size=0xc) addr:0x0216f5c4
 _ZN11BottleArrow5get_xEv kind:function(arm,size=0x8) addr:0x0216f5d0
 _ZN10MilkBottleC1Ev kind:function(arm,size=0x30) addr:0x0216f5d8
 _ZN10MilkBottleD1Ev kind:function(arm,size=0x24) addr:0x0216f608
-_ZN10MilkBottle9configureEii kind:function(arm,size=0x20) addr:0x0216f62c
+_ZN10MilkBottle9configureE14MilkBottleSizei kind:function(arm,size=0x20) addr:0x0216f62c
 _ZN10MilkBottle7releaseEv kind:function(arm,size=0x1c) addr:0x0216f64c
 _ZN10MilkBottle6updateEPK11BottleArrow kind:function(arm,size=0x68) addr:0x0216f668
 _ZN10MilkBottle6renderEv kind:function(arm,size=0x1c) addr:0x0216f6d0
 _ZN10MilkBottle5scoreEv kind:function(arm,size=0x40) addr:0x0216f6ec
 _ZN10MilkBottle11build_frameEv kind:function(arm,size=0x58) addr:0x0216f72c
 _ZN10MilkBottle12build_bottleEv kind:function(arm,size=0x5c) addr:0x0216f784
-_ZN15MilkBottleArrayD0Ev kind:function(arm,size=0x30) addr:0x0216f7e0 weak
+_ZN9FixedListI10MilkBottleLi3EED0Ev kind:function(arm,size=0x30) addr:0x0216f7e0 weak
 _ZN10FixedArrayI10MilkBottleED2Ev kind:function(arm,size=0x4) addr:0x0216f810 weak
 _ZN10FixedArrayI10MilkBottleED0Ev kind:function(arm,size=0x14) addr:0x0216f814 weak
 _ZN10FixedArrayI10MilkBottleED1Ev kind:function(arm,size=0x4) addr:0x0216f828 weak
-_ZNK15MilkBottleArray5emptyEv kind:function(arm,size=0x8) addr:0x0216f82c weak
-_ZNK15MilkBottleArrayixEm kind:function(arm,size=0x10) addr:0x0216f834 weak
-_ZNK15MilkBottleArray4sizeEv kind:function(arm,size=0x8) addr:0x0216f844 weak
-_ZNK15MilkBottleArray3endEv kind:function(arm,size=0x8) addr:0x0216f84c weak
-_ZN15MilkBottleArray3endEv kind:function(arm,size=0x8) addr:0x0216f854 weak
-_ZNK15MilkBottleArray5beginEv kind:function(arm,size=0x8) addr:0x0216f85c weak
-_ZN15MilkBottleArray5beginEv kind:function(arm,size=0x8) addr:0x0216f864 weak
+_ZNK9FixedListI10MilkBottleLi3EE5emptyEv kind:function(arm,size=0x8) addr:0x0216f82c weak
+_ZNK9FixedListI10MilkBottleLi3EEixEm kind:function(arm,size=0x10) addr:0x0216f834 weak
+_ZNK9FixedListI10MilkBottleLi3EE4sizeEv kind:function(arm,size=0x8) addr:0x0216f844 weak
+_ZNK9FixedListI10MilkBottleLi3EE3endEv kind:function(arm,size=0x8) addr:0x0216f84c weak
+_ZN9FixedListI10MilkBottleLi3EE3endEv kind:function(arm,size=0x8) addr:0x0216f854 weak
+_ZNK9FixedListI10MilkBottleLi3EE5beginEv kind:function(arm,size=0x8) addr:0x0216f85c weak
+_ZN9FixedListI10MilkBottleLi3EE5beginEv kind:function(arm,size=0x8) addr:0x0216f864 weak
 _ZN14MinigameCameraC1Ev kind:function(arm,size=0x4) addr:0x0216f86c
 _ZN14MinigameCameraD1Ev kind:function(arm,size=0x4) addr:0x0216f870
 _ZN14MinigameCamera4initEv kind:function(arm,size=0xd4) addr:0x0216f874
@@ -312,17 +312,17 @@ _ZN14MinigameCamera5applyEv kind:function(arm,size=0xd8) addr:0x0216f948
 _ZN14MinigameCamera12set_positionEPK7VecFx32 kind:function(arm,size=0xc) addr:0x0216fa20
 _ZN14MinigameCamera10set_targetEPK7VecFx32 kind:function(arm,size=0x14) addr:0x0216fa2c
 _ZN9ModelNodeC1Ev kind:function(arm,size=0x34) addr:0x0216fa40
-_ZN20ModelAnmWrapperSlotsD1Ev kind:function(arm,size=0x14) addr:0x0216fa74 weak
+_ZN9FixedListIP15ModelAnmWrapperLi4EED1Ev kind:function(arm,size=0x14) addr:0x0216fa74 weak
 _ZN9ModelNodeD1Ev kind:function(arm,size=0x28) addr:0x0216fa88
 _ZN9ModelNodeD0Ev kind:function(arm,size=0x30) addr:0x0216fab0
 _ZN9ModelNode6updateEv kind:function(arm,size=0x68) addr:0x0216fae0
-_ZN20ModelAnmWrapperSlots3endEv kind:function(arm,size=0x8) addr:0x0216fb48 weak
-_ZN20ModelAnmWrapperSlots5beginEv kind:function(arm,size=0x8) addr:0x0216fb50 weak
+_ZN9FixedListIP15ModelAnmWrapperLi4EE3endEv kind:function(arm,size=0x8) addr:0x0216fb48 weak
+_ZN9FixedListIP15ModelAnmWrapperLi4EE5beginEv kind:function(arm,size=0x8) addr:0x0216fb50 weak
 _ZN9ModelNode6renderEv kind:function(arm,size=0x24) addr:0x0216fb58
 _ZN9ModelNode4loadEPc kind:function(arm,size=0x2c) addr:0x0216fb7c
 _ZN9ModelNode10free_modelEv kind:function(arm,size=0x40) addr:0x0216fba8
-_ZN9ModelNode8set_slotEiP15ModelAnmWrapper kind:function(arm,size=0x1c) addr:0x0216fbe8
-_ZN20ModelAnmWrapperSlotsixEm kind:function(arm,size=0xc) addr:0x0216fc04 weak
+_ZN9ModelNode8set_slotE13ModelNodeSlotP15ModelAnmWrapper kind:function(arm,size=0x1c) addr:0x0216fbe8
+_ZN9FixedListIP15ModelAnmWrapperLi4EEixEm kind:function(arm,size=0xc) addr:0x0216fc04 weak
 _ZN9ModelNode11clear_slotsEv kind:function(arm,size=0x58) addr:0x0216fc10
 _ZN9ModelNode13set_init_funcEPFvP9NNSG3dRS_E kind:function(arm,size=0x20) addr:0x0216fc68
 _ZN9ModelNode12set_callbackEPFvP9NNSG3dRS_Eh23NNSG3dSbcCallBackTiming kind:function(arm,size=0x34) addr:0x0216fc88
@@ -332,15 +332,15 @@ _ZN9ModelNode9set_angleEi kind:function(arm,size=0x44) addr:0x0216fcfc
 _ZN9ModelNode6rotateEi kind:function(arm,size=0x5c) addr:0x0216fd40
 _ZN9ModelNode9set_scaleElll kind:function(arm,size=0x2c) addr:0x0216fd9c
 _ZN9ModelNode5checkEv kind:function(arm,size=0x4) addr:0x0216fdc8
-_ZN20ModelAnmWrapperSlotsD0Ev kind:function(arm,size=0x14) addr:0x0216fdcc weak
+_ZN9FixedListIP15ModelAnmWrapperLi4EED0Ev kind:function(arm,size=0x14) addr:0x0216fdcc weak
 _ZN10FixedArrayIP15ModelAnmWrapperED2Ev kind:function(arm,size=0x4) addr:0x0216fde0 weak
 _ZN10FixedArrayIP15ModelAnmWrapperED0Ev kind:function(arm,size=0x14) addr:0x0216fde4 weak
 _ZN10FixedArrayIP15ModelAnmWrapperED1Ev kind:function(arm,size=0x4) addr:0x0216fdf8 weak
-_ZNK20ModelAnmWrapperSlots5emptyEv kind:function(arm,size=0x8) addr:0x0216fdfc weak
-_ZNK20ModelAnmWrapperSlotsixEm kind:function(arm,size=0xc) addr:0x0216fe04 weak
-_ZNK20ModelAnmWrapperSlots4sizeEv kind:function(arm,size=0x8) addr:0x0216fe10 weak
-_ZNK20ModelAnmWrapperSlots3endEv kind:function(arm,size=0x8) addr:0x0216fe18 weak
-_ZNK20ModelAnmWrapperSlots5beginEv kind:function(arm,size=0x8) addr:0x0216fe20 weak
+_ZNK9FixedListIP15ModelAnmWrapperLi4EE5emptyEv kind:function(arm,size=0x8) addr:0x0216fdfc weak
+_ZNK9FixedListIP15ModelAnmWrapperLi4EEixEm kind:function(arm,size=0xc) addr:0x0216fe04 weak
+_ZNK9FixedListIP15ModelAnmWrapperLi4EE4sizeEv kind:function(arm,size=0x8) addr:0x0216fe10 weak
+_ZNK9FixedListIP15ModelAnmWrapperLi4EE3endEv kind:function(arm,size=0x8) addr:0x0216fe18 weak
+_ZNK9FixedListIP15ModelAnmWrapperLi4EE5beginEv kind:function(arm,size=0x8) addr:0x0216fe20 weak
 _ZN15ModelAnmWrapperC1Ev kind:function(arm,size=0x34) addr:0x0216fe28
 _ZN9HeapArrayI15ModelAnmChannelED1Ev kind:function(arm,size=0x58) addr:0x0216fe5c weak
 _ZNK9HeapArrayI15ModelAnmChannelE5emptyEv kind:function(arm,size=0x14) addr:0x0216feb4 weak
@@ -659,7 +659,7 @@ s_arrow_tiles kind:data(any) addr:0x02172d90 local
 s_milk_files kind:data(any) addr:0x02172d94 local
 s_frame_files kind:data(any) addr:0x02172dac local
 _ZTV13MilkBottleRow kind:data(word[7]) addr:0x02172ddc
-_ZTV15MilkBottleArray kind:data(word[12]) addr:0x02172df8 weak
+_ZTV9FixedListI10MilkBottleLi3EE kind:data(word[12]) addr:0x02172df8 weak
 _ZTV10FixedArrayI10MilkBottleE kind:data(word[12]) addr:0x02172e28 weak
 @9793 kind:data(byte[10]) addr:0x02172e58 local
 @9795 kind:data(byte[10]) addr:0x02172e64 local
@@ -682,7 +682,7 @@ _ZTV10FixedArrayI10MilkBottleE kind:data(word[12]) addr:0x02172e28 weak
 @9776 kind:data(byte[14]) addr:0x02172f54 local
 @9777 kind:data(byte[14]) addr:0x02172f64 local
 _ZTV9ModelNode kind:data(word[6]) addr:0x02172f74
-_ZTV20ModelAnmWrapperSlots kind:data(word[12]) addr:0x02172f8c weak
+_ZTV9FixedListIP15ModelAnmWrapperLi4EE kind:data(word[12]) addr:0x02172f8c weak
 _ZTV10FixedArrayIP15ModelAnmWrapperE kind:data(word[12]) addr:0x02172fbc weak
 _ZTV9HeapArrayI15ModelAnmChannelE kind:data(word[12]) addr:0x02172fec weak
 _ZTV10FixedArrayI15ModelAnmChannelE kind:data(word[12]) addr:0x0217301c weak

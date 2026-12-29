@@ -56,7 +56,7 @@ void ScheduleLoader::load_all_today()
 }
 
 /* Inhabitant `index`, today's schedule. */
-void ScheduleLoader::load_one_today(int index)
+void ScheduleLoader::load_one_today(NpcId index)
 {
     from_saved = 0;
     schedules_load(index, 0);
@@ -70,7 +70,7 @@ void ScheduleLoader::load_all_saved()
 }
 
 /* Open the archive and load inhabitant `index`'s schedule (SCHEDULE_ALL_INHABITANTS: all). */
-void ScheduleLoader::schedules_load(int index, int unused)
+void ScheduleLoader::schedules_load(NpcId index, int unused)
 {
     ScheduleList list;
     const XbbFile *bin;
@@ -204,7 +204,7 @@ Schedule *ScheduleLoader::schedule_select(int id, int *out, ScheduleList *list)
 {
     Schedule *schedule;
     int presence;
-    int marriage;
+    CoupleState marriage;
     int i;
     GameState *game_state;
 

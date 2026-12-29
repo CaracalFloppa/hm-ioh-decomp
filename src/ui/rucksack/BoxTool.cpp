@@ -22,7 +22,7 @@
 
 /* Console kind `kind` (a storage box or the Quality Improver) with the return button; the rucksack
  * trunk with its equipment page, the box's BoxTrunkStorage and the detail panel. */
-BoxTool::BoxTool(struct FieldScene *scene, int kind) : BoxBase(scene, kind, 1)
+BoxTool::BoxTool(struct FieldScene *scene, ConsoleKind kind) : BoxBase(scene, kind, 1)
 {
     GameState *game_state;
 
@@ -51,7 +51,7 @@ BoxTool::BoxTool(struct FieldScene *scene, int kind) : BoxBase(scene, kind, 1)
             game_state->stat_get(STAT_BEAUTY_BOX_MATERIAL) & 0xff));
         break;
     case CONSOLE_KIND_QUALITY_IMPROVER:
-        partner_trunk_set(new ("BoxTool.cpp(54)") BoxTrunkStorage(this, 0, 0));
+        partner_trunk_set(new ("BoxTool.cpp(54)") BoxTrunkStorage(this, STORAGE_UPGRADE_NONE, 0));
         break;
     }
     detail = new (g_object_manager.pool[POOL_SUB_ITEM_DETAIL]) SubItemDetail(scene);

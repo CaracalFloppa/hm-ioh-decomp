@@ -3,6 +3,7 @@
 #ifndef IOH_SHOP_PANEL_HPP
 #define IOH_SHOP_PANEL_HPP
 
+#include "common/message_ids.hpp"
 #include "common/types.h"
 
 #include "game/items/item_stack.hpp"
@@ -50,7 +51,7 @@ class ShopPanel
     void update();
     void show_empty();
     void stack_set(int from_enlarge, int index, ItemStack *shown);
-    void show_material_order(int message_id);
+    void show_material_order(UpgradesMessageId message_id);
     bool is_idle();
     void fill();
     void content_choose(int from_enlarge, int index, int item_id);
@@ -59,13 +60,13 @@ class ShopPanel
     SubItemDetail *detail;   /* while the detail kind is built */
     SubExtension *extension; /* while the extension kind is built */
 
-    u8 active;       /* 1 = update runs; is_idle() is its negation */
-    s32 step;        /* a ShopPanelStep, update()'s switch */
-    s32 built_kind;  /* the ShopPanelKind last built */
-    s32 wanted_kind; /* the ShopPanelKind fill builds */
-    s32 unk_20;      /* ctor stores 0; nothing reads it */
-    ItemStack stack; /* the item stack stack_set copies */
-    s32 content;     /* a ShopPanelContent, fill's switch */
+    u8 active;                 /* 1 = update runs; is_idle() is its negation */
+    ShopPanelStep step;        /* update()'s switch */
+    ShopPanelKind built_kind;  /* the last one built */
+    ShopPanelKind wanted_kind; /* the one fill builds */
+    s32 unk_20;                /* ctor stores 0; nothing reads it */
+    ItemStack stack;           /* the item stack stack_set copies */
+    ShopPanelContent content;  /* fill's switch */
     /* SHOP_PANEL_EXTENSION's ExtensionPage or SHOP_PANEL_UPGRADE's UpgradesMessageId */
     s32 content_id;
 };

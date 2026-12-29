@@ -45,8 +45,8 @@ enum BrightnessFadeMode {
 bool brightness_fade_active(int screen);
 void brightness_fade_start(BrightnessFadeMode mode, int speed, int screen);
 void brightness_fade_state_reset(void);
-void brightness_fade_step(int direction);
-void brightness_fade_stop(int screen);
+void brightness_fade_step(FadeStepDirection direction);
+void brightness_fade_stop(FadeScreen screen);
 void brightness_fade_update(void);
 
 #endif

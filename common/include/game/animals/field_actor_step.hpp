@@ -33,12 +33,12 @@ inline FieldScene *field_scene()
  * FieldActor::facing_toward_point_for_pose rounds to, and each facing's animation sequence for
  * the actors drawn with 8 or 4 facings (FieldActor::facing_sequence,
  * AnimalActorBase::shadow_place). Nothing reads the two quarter-turn tables. */
-extern const int facing_by_angle_quarters[DIRECTION_COUNT];
+extern const Facing facing_by_angle_quarters[DIRECTION_COUNT];
 extern const int eight_facing_sequences[FACING_COUNT];
 extern const int four_facing_sequences[FACING_COUNT];
-extern const int facing_quarter_turn_table[FACING_COUNT];
+extern const Facing facing_quarter_turn_table[FACING_COUNT];
 extern const int direction_quarter_turn_table[DIRECTION_COUNT];
-extern const int facing_opposite_table[FACING_COUNT]; /* the facing turned around */
-extern const int facing_by_angle_eighths[FACING_COUNT];
+extern const Facing facing_opposite_table[FACING_COUNT]; /* the facing turned around */
+extern const Facing facing_by_angle_eighths[FACING_COUNT];
 
 #endif

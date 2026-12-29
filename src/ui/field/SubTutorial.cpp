@@ -59,7 +59,7 @@ static const char *sub_tutorial_names[TUTORIAL_COUNT] = {
 // --------------------
 
 /* Sub BG0 on, then tutorial `page`'s .bin: its palette, characters and screen go to the sub BG0. */
-SubTutorial::SubTutorial(int page)
+SubTutorial::SubTutorial(TutorialPage page)
 {
     File file;
     char name[TUTORIAL_PATH_SIZE] = {0};

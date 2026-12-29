@@ -221,7 +221,7 @@ ModelInstance *model_create_from_buffer_setup(NNSG3dResFileHeader *buffer, int b
 }
 
 /* Attach a loaded animation in the next slot (0 for a NULL animation). */
-bool ModelInstance::add_anm(void *anm_res, int kind)
+bool ModelInstance::add_anm(void *anm_res, ModelAnmKind kind)
 {
     if (anm_res == 0) {
         return false;
@@ -240,7 +240,7 @@ bool ModelInstance::add_anm(void *anm_res, int kind)
 
 /* The same in the slot `index`, which must be empty (what it held would be lost, not freed);
  * anm_count goes up here too. */
-bool ModelInstance::set_anm_slot(void *anm_res, int index, int kind)
+bool ModelInstance::set_anm_slot(void *anm_res, int index, ModelAnmKind kind)
 {
     if (anm_res == 0) {
         return false;

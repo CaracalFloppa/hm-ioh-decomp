@@ -43,7 +43,7 @@ static char *onpu_models[] = {
 };
 static char *onpu_anm = "rom/mdls/EFFECT/ONPU_HEART/ONPU_green_a.nsbca";
 
-OnpuNode::OnpuNode(int color) : LoopingEffectNode(onpu_models[color], onpu_anm, 0)
+OnpuNode::OnpuNode(OnpuColor color) : LoopingEffectNode(onpu_models[color], onpu_anm, 0)
 {
 }
 

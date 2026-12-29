@@ -59,7 +59,7 @@ void RuckItemEquip::tap()
  * is full. */
 void RuckItemEquip::held_move_across()
 {
-    int item_class;
+    ItemClass item_class;
     ItemCell *cell;
     ConsoleBase *console;
     if (enabled_get() == 0) {

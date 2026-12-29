@@ -17,7 +17,7 @@ struct BoxDragCell : ItemCell, DragBlock {
     virtual void outside();      /* the same */
     virtual void not_touching(); /* released: end the drag */
     virtual void drag_finish();  /* drop the item here */
-    virtual int depth();
+    virtual ItemCellDepth depth();
     virtual void deselect(); /* none */
     virtual u8 slot_x();     /* the touch */
     virtual u8 slot_y();

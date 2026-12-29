@@ -119,6 +119,7 @@ struct RecordsObject : Singleton<RecordsObject> {
     void star_shopper_add(int amount);
     void season_income_set(int season, int value);
     void storm_damage_add(int amount);
+    /* `id` is an ItemId. */
     void shipping_stat_add(int id, int amount);
     int shipping_stat_index(int id);
     void shipping_quality_stat_raise(int id, unsigned int quality);

@@ -120,7 +120,7 @@ class SceneRequest : public ObjectNode
     virtual bool update();
 
     static bool begin(int scene_id, bool fade);
-    static bool submit(int scene_id, int page, int title, bool fade);
+    static bool submit(SceneId scene_id, int page, int title, bool fade);
     static u8 built_scene();
     static ObjectNode *screen();
     static bool ready();

@@ -4,11 +4,15 @@
 
 #include <nitro/os/common/tick.h>
 
+#include "common/game_stat_ids.hpp"
+#include "common/item_ids.hpp"
+#include "common/map_ids.hpp"
 #include "common/types.h"
 
 #include "game/script/DSFarmScriptPlayer.hpp"
 
 #include "system/objects/object_node.hpp"
+#include "system/render/gx_display_init.hpp"
 #include "system/scene/scene_manager.hpp"
 
 struct SceneCamera;
@@ -67,7 +71,7 @@ class FieldScene : public ObjectNode, public DSFarmScriptPlayer
     void mine_ladder_event();
     void player_toolbar_rebuild();
     void exit_to(WorldSceneId target);
-    void facility_items_place(int map);
+    void facility_items_place(MapId map);
     int music_id_get();
     void music_apply();
     void display_init();
@@ -76,19 +80,20 @@ class FieldScene : public ObjectNode, public DSFarmScriptPlayer
     void event_pump();
     void light_setup();
     void day_light_update();
-    int light_channel_get(int day_phase, int channel);
+    int light_channel_get(int day_phase, GxLightChannel channel);
     bool is_clock_paused();
     bool exit_is_petting();
-    void facility_item_place(int item, int x, int z);
-    void facility_item_place_if_filled(GameState *game_state, int first_slot, int count_stat,
-                                       int min_slots, int item, int x, int z);
-    void start_first_event(int map);
+    void facility_item_place(ItemId item, int x, int z);
+    void facility_item_place_if_filled(GameState *game_state, GameStatId first_slot,
+                                       GameStatId count_stat, int min_slots, ItemId item, int x,
+                                       int z);
+    void start_first_event(MapId map);
 
     u8 unk_780;          /* the constructor sets 1 */
     u8 game_ready;       /* the scene was built whole: the game state has been set up */
     bool exiting;        /* everything is released; the scene goes when its script has ended */
     bool exit_requested; /* exit_to */
-    s32 exit_target;
+    WorldSceneId exit_target;
     /* how long render's last passes took */
     OSTick billboard_ticks;
     OSTick widget_ticks;

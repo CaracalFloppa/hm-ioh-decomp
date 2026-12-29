@@ -67,6 +67,10 @@ struct SpriteRect {
     s32 bottom;
 };
 
+/* The engines a mask names (sprite_oam_shadow_flush, sprite_obj_vram_offset_set / _get); one
+ * engine's bit is also its number (sprite_screen_configure, sprite_obj_vram_upload's engine). */
+enum SpriteEngineMask { SPRITE_ENGINE_MAIN = 0x01, SPRITE_ENGINE_SUB = 0x02 };
+
 /* The layers' state: the node pool, the three layers, the visible area and the OAM they drain
  * into. */
 struct SpriteLayerState {
@@ -79,8 +83,8 @@ struct SpriteLayerState {
     s32 scroll_y;
     GXOamAttr *oam; /* the next free entry (sprite_screen_configure) */
     s32 oam_left;
-    u32 obj_vram;   /* HW_OBJ_VRAM or HW_DB_OBJ_VRAM */
-    s32 engine;     /* 1 main */
+    u32 obj_vram; /* HW_OBJ_VRAM or HW_DB_OBJ_VRAM */
+    SpriteEngineMask engine;
     s16 char_shift; /* sprite_obj_char_shift_get */
     s32 obj_vram_offset[2];
     u32 unk_a88; /* no code touches it */
@@ -99,16 +103,13 @@ extern GXOamAttr main_oam_shadow[4];
 extern GXOamAttr sub_oam_shadow[96];
 extern SpriteLayerState g_sprite_layer_state;
 
-int sprite_obj_vram_upload(char *knch, int engine, int offset, ObjStream *owner);
+int sprite_obj_vram_upload(char *knch, SpriteEngineMask engine, int offset, ObjStream *owner);
 void sprite_layer_reset(void);
 void sprite_layer_bounds_set(int left, int top, int right, int bottom);
-void sprite_screen_configure(GXOamAttr *oam, int count, int engine);
+void sprite_screen_configure(GXOamAttr *oam, int count, SpriteEngineMask engine);
 void sprite_view_scroll_set(int x, int y);
 void sprite_layer_submit(int index, unsigned int key, int x, int y, ObjStream *stream);
 void sprite_layer_drain(void);
-/* The engines a mask names (sprite_oam_shadow_flush, sprite_obj_vram_offset_set / _get); one
- * engine's bit is also its number (sprite_screen_configure, sprite_obj_vram_upload's engine). */
-enum SpriteEngineMask { SPRITE_ENGINE_MAIN = 0x01, SPRITE_ENGINE_SUB = 0x02 };
 
 void sprite_oam_shadow_flush(int engines);
 void sprite_oam_shadow_clear(int dmaNo);

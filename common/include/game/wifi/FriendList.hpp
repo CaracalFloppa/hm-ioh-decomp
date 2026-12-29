@@ -94,7 +94,7 @@ struct FriendList : ObjectNode {
     virtual void render();
     virtual void vblank(); /* none */
 
-    int result_get(); /* WifiGame */
+    FriendListResult result_get(); /* WifiGame */
     void scroll_update();
     int touch_hit();
     void rows_refresh();
@@ -112,8 +112,8 @@ struct FriendList : ObjectNode {
     struct Cell *cursor;                       /* over the selected row, else off screen */
     struct Cell *row_digits[FRIEND_LIST_ROWS][FRIEND_LIST_NUMBER_DIGITS]; /* each row's number */
     u32 unk_7C[2];                                                        /* no code touches it */
-    s32 result;                                                           /* FriendListResult */
-    s32 state;                                                            /* FriendListState */
+    FriendListResult result;
+    FriendListState state;
     s32 selected_row;                   /* the selected row on screen, -1 none */
     s32 selected_friend;                /* its roster index, -1 none */
     s32 first_row;                      /* the first row's position in the list */
@@ -126,7 +126,7 @@ struct FriendList : ObjectNode {
     WifiGame *scene;
     struct SubFriendList *panel; /* the upper screen */
     u32 unk_13C;                 /* no code touches it */
-    s32 scroll;                  /* FRIEND_LIST_KEY_UP_ARROW / _DOWN_ARROW, _NONE */
+    FriendListKey scroll;        /* FRIEND_LIST_KEY_UP_ARROW / _DOWN_ARROW, _NONE */
     s32 repeat_frames;           /* frames until a held arrow scrolls again */
     s32 rows_left;               /* row names left to rebuild (one a frame) */
 };

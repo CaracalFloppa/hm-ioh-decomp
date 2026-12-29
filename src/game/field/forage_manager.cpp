@@ -52,7 +52,7 @@ ForageManager::~ForageManager()
 {
     int i;
 
-    if (map != -1) {
+    if (map != MAP_NONE) {
         for (i = 0; i < map_forage_record_count(map); i++) {
             if (objects[i] != 0)
                 delete objects[i];
@@ -61,18 +61,18 @@ ForageManager::~ForageManager()
 }
 
 /* Show the forage of `map`. The ranch, the rice field and everything indoors have none. */
-void ForageManager::build_objects(int map)
+void ForageManager::build_objects(MapId map)
 {
     MapForageRecord *record;
     int i;
 
     take_requested = false;
     if (map > MAP_RICE_FIELD_AREA) {
-        this->map = -1;
+        this->map = MAP_NONE;
         return;
     }
     if (map == MAP_RANCH_AREA || map == MAP_RICE_FIELD_AREA) {
-        this->map = -1;
+        this->map = MAP_NONE;
         return;
     }
     this->map = map;
@@ -92,7 +92,7 @@ void ForageManager::release_objects()
 {
     int i;
 
-    if (map == -1)
+    if (map == MAP_NONE)
         return;
     for (i = 0; i < map_forage_record_count(map); i++) {
         if (objects[i] != 0) {
@@ -101,7 +101,7 @@ void ForageManager::release_objects()
             objects[i] = 0;
         }
     }
-    map = -1;
+    map = MAP_NONE;
 }
 
 /* The record drawn nearest the stylus, or -1. */
@@ -119,7 +119,7 @@ int ForageManager::index_at_touch(u16 *touch_x, u16 *touch_y)
     int dy;
     int dist;
 
-    if (map == -1)
+    if (map == MAP_NONE)
         return -1;
     if (map == MAP_RANCH_AREA || map == MAP_RICE_FIELD_AREA)
         return -1;

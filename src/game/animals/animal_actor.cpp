@@ -102,7 +102,7 @@ const int animal_type_sound_streams[ANIMAL_TYPE_COUNT] = {
     /* ANIMAL_FROG */ 0,
     /* ANIMAL_WILD_DOG */ STRM_DOG_BARK,
 };
-const int animal_type_kinds[ANIMAL_TYPE_COUNT] = {
+const AnimalKind animal_type_kinds[ANIMAL_TYPE_COUNT] = {
     /* ANIMAL_CHICK */ ANIMAL_KIND_COOP,
     /* ANIMAL_CHICKEN */ ANIMAL_KIND_COOP,
     /* ANIMAL_CALF */ ANIMAL_KIND_BARN,
@@ -122,7 +122,7 @@ const int animal_type_kinds[ANIMAL_TYPE_COUNT] = {
     /* ANIMAL_FROG */ ANIMAL_KIND_CRITTERS,
     /* ANIMAL_WILD_DOG */ ANIMAL_KIND_STRAYDOG,
 };
-const int animal_type_shadows[ANIMAL_TYPE_COUNT] = {
+const AnimalShadowType animal_type_shadows[ANIMAL_TYPE_COUNT] = {
     /* ANIMAL_CHICK */ ANIMAL_SHADOW_EFFECT,
     /* ANIMAL_CHICKEN */ ANIMAL_SHADOW_EFFECT,
     /* ANIMAL_CALF */ ANIMAL_SHADOW_CELL,
@@ -225,7 +225,7 @@ const s32 animal_pose_sequences[ANIMAL_TYPE_COUNT][ANIMAL_POSE_COUNT] = {
     /* ANIMAL_WILD_DOG */ {1, -1, -1, -1, 2, 2, -1, -1, 0},
 };
 
-const s32 animal_idle_pose_modes[IDLE_CHOICES] = {
+const AnimalPoseId animal_idle_pose_modes[IDLE_CHOICES] = {
     /* IDLE_STAND */ ANIMAL_POSE_STAND,
     /* IDLE_WALK */ ANIMAL_POSE_WALK,
     /* IDLE_WALK_TO_FOOD */ ANIMAL_POSE_WALK,
@@ -636,7 +636,7 @@ bool AnimalActor::is_not_held()
     return (record->marks[ANIMAL_MARK_HELD] == 0);
 }
 
-int AnimalActor::walk_step(const VecFx32 *step, int new_pose)
+int AnimalActor::walk_step(const VecFx32 *step, AnimalPoseId new_pose)
 {
     int result = WALK_STEP_NONE;
     fx32 length = VEC_Mag(step);
@@ -730,7 +730,7 @@ void AnimalActor::let_go(bool canceled)
 /* Makes the animal one of the wild dog's targets: only a healthy barn or coop animal. */
 bool AnimalActor::wild_dog_target_add()
 {
-    int kind = animal_type_kinds[type];
+    AnimalKind kind = animal_type_kinds[type];
     WildDogTargetPool *targets = &AnimalManager::instance()->wild_dog_targets;
     bool result = false;
 
@@ -758,17 +758,17 @@ void AnimalActor::wild_dog_target_remove()
  * kind, the ways out lead to the Ranch. A chick, calf or lamb may not go. */
 void AnimalActor::door_transfer()
 {
-    const int barn_maps[BARN_SIZE_COUNT] = {
+    const MapId barn_maps[BARN_SIZE_COUNT] = {
         /* BARN_SIZE_SMALL */ MAP_BARN_SMALL_ROOM,
         /* BARN_SIZE_MEDIUM */ MAP_BARN_MEDIUM_ROOM,
         /* BARN_SIZE_XL */ MAP_BARN_XL_ROOM,
     };
-    const int coop_maps[COOP_SIZE_COUNT] = {
+    const MapId coop_maps[COOP_SIZE_COUNT] = {
         /* COOP_SIZE_SMALL */ MAP_COOP_SMALL_ROOM,
         /* COOP_SIZE_MEDIUM */ MAP_COOP_MEDIUM_ROOM,
         /* COOP_SIZE_XL */ MAP_COOP_XL_ROOM,
     };
-    int dest = -1;
+    MapId dest = MAP_NONE;
     Map3d *map = AnimalManager::instance()->scene->map3d;
 
     if (map != 0 && record->marks[ANIMAL_MARK_HELD] == 0 && can_be_pushed()) {
@@ -785,7 +785,7 @@ void AnimalActor::door_transfer()
         VEC_Add(pos(), &ahead.vec, &probe);
         target = map->script_event_under(&probe);
         if (is_animal_door_open(target)) {
-            int kind = animal_type_kinds[type];
+            AnimalKind kind = animal_type_kinds[type];
 
             switch (target) {
             case EVENT_DOOR_STABLE:
@@ -811,7 +811,7 @@ void AnimalActor::door_transfer()
             }
         }
     }
-    if (dest == -1)
+    if (dest == MAP_NONE)
         return;
     switch (type) {
     case ANIMAL_CHICK:

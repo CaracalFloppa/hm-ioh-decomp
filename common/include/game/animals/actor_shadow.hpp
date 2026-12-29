@@ -26,8 +26,8 @@ class ActorShadow
 {
   public:
     ActorShadow();
-    ActorShadow(int kind, int y_offset); /* spawn(kind, y_offset) */
-    ~ActorShadow();                      /* release() */
+    ActorShadow(ActorShadowKind kind, int y_offset); /* spawn(kind, y_offset) */
+    ~ActorShadow();                                  /* release() */
 
     void spawn(int kind, int y_offset); /* the ActorShadowKind's effect */
     void release();                     /* the effect's release byte, then none */

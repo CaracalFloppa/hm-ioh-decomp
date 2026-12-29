@@ -55,7 +55,7 @@ static const char *s_icon_palette = "calendar_icon.NCLR";
 // --------------------
 
 /* The festival icon's cell file, "calendar_icon0<n>.NCBR" for festival `id`. */
-char *calendar_icon_file(int id)
+char *calendar_icon_file(FestivalId id)
 {
     static char name[] = "calendar_icon00.NCBR";
     signed char digit = '0';
@@ -86,7 +86,7 @@ char *calendar_icon_file(int id)
 /* The character `id`'s icon files, "calendar_chara<id - 1 in hex>":
  * the tiles (.NCBR) for a `file_kind` of CELL_FILE_TILES, the palette (.NCLR) for
  * CELL_FILE_PALETTE. */
-char *calendar_chara_file(int id, int file_kind)
+char *calendar_chara_file(int id, CellFileKind file_kind)
 {
     static char tiles[] = "calendar_chara00.NCBR";
     static char palette[] = "calendar_chara00.NCLR";
@@ -289,7 +289,7 @@ void CalendarDay::build_anniversary(GameDate *date)
 void CalendarDay::build_child_birthday(GameDate *date)
 {
     int child;
-    int chara;
+    NpcId chara;
     XbbTable *table;
     const char *tiles_name;
     const char *palette_name;
@@ -318,7 +318,7 @@ void CalendarDay::build_child_birthday(GameDate *date)
 /* The day's festival icon. */
 void CalendarDay::build_festival(GameDate *date)
 {
-    int id;
+    FestivalId id;
     XbbTable *table;
     const char *tiles_name;
     int x;

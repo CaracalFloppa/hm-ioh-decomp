@@ -173,7 +173,7 @@ void GameState::apply_defaults()
     income_paid_set(0);
     VecFx32 origin = {0, 0, 0};
     player_pos = origin;
-    current_map = -1;
+    current_map = MAP_NONE;
     friendship_scale = 1.0f;
     time_scale = 1.0f;
     player_facing_angle = 0;
@@ -334,9 +334,9 @@ void GameState::income_paid_set(bool paid)
  * events (EVENT_RICE_CAKE_FESTIVAL_CEREMONY .. EVENT_NEW_YEARS_EVE_FESTIVAL_SETUP) map to its
  * decorations (FestivalDecoration), any other event to FESTIVAL_DECORATION_NONE. The state is not
  * read. */
-int GameState::festival_decoration_get(int event)
+FestivalDecoration GameState::festival_decoration_get(int event)
 {
-    int variant = FESTIVAL_DECORATION_NONE;
+    FestivalDecoration variant = FESTIVAL_DECORATION_NONE;
 
     switch (event) {
     case EVENT_RICE_CAKE_FESTIVAL_CEREMONY:
@@ -534,7 +534,7 @@ void GameState::inhabitant_friendship_add(int npc, int amount)
 
     /* NPC_CHILD is not mapped to NPC_CHILD_A / _B here as in inhabitant_friendship_get, and it lies
      * past the end of inhabitant_records: pass the child's own record. */
-    if (engagement_state(npc) != 0)
+    if (engagement_state(npc) != COUPLE_NONE)
         return;
     /* The scale applies to losses too: Friendship Pendants multiply neglect, littering and
      * bad-gift losses as well as gains. */
@@ -553,9 +553,9 @@ void GameState::inhabitant_friendship_add(int npc, int amount)
 /* Set the record's friendship points, unless the inhabitant is engaged (engagement_state). No
  * clamp, unlike inhabitant_friendship_add: is_resident's answer is unused, so a visitor can be set
  * above 0xFF. */
-void GameState::inhabitant_friendship_set(int npc, int value)
+void GameState::inhabitant_friendship_set(NpcId npc, int value)
 {
-    if (engagement_state(npc) != 0)
+    if (engagement_state(npc) != COUPLE_NONE)
         return;
     InhabitantManager::instance()->is_resident(npc);
     inhabitant_records[npc].friendship = value;
@@ -625,7 +625,7 @@ void GameState::inhabitant_talked_here_set(int npc, bool value)
     inhabitant_records[npc].status.talked_here = value;
 }
 
-bool GameState::inhabitant_talked_here(int npc)
+bool GameState::inhabitant_talked_here(NpcId npc)
 {
     return inhabitant_records[npc].status.talked_here == 1;
 }
@@ -745,7 +745,7 @@ int GameState::inhabitant_schedule_get(int npc)
  * until the wedding, SCRIPT_CMD_WEDDING, clears it), to the rival (a rival couple once its fourth
  * event is seen and before its wedding). inhabitant_friendship_add and _set leave the record alone
  * while the inhabitant is engaged. */
-int GameState::engagement_state(int inhabitant)
+CoupleState GameState::engagement_state(int inhabitant)
 {
     if (stat_get(STAT_FIANCE) == inhabitant) {
         return COUPLE_WITH_PLAYER;
@@ -786,7 +786,7 @@ int GameState::engagement_state(int inhabitant)
 
 /* Whether the inhabitant is married, a CoupleState: to the player (SCRIPT_CMD_WEDDING sets
  * STAT_MARRIED and STAT_SPOUSE), to the rival (a rival couple once its wedding is held). */
-int GameState::marriage_state(int inhabitant)
+CoupleState GameState::marriage_state(int inhabitant)
 {
     if (stat_get(STAT_MARRIED) != 0) {
         if (stat_get(STAT_SPOUSE) == inhabitant)
@@ -820,7 +820,7 @@ int GameState::marriage_state(int inhabitant)
 /* Whether a family is expecting a child: its expecting stat reads 1 and its born stat 0. The
  * nightly refresh counts the days the player's family is expecting while this holds; the others are
  * the rival couples, from the doctor's news until they leave for the birth. */
-bool GameState::expecting_child(int family)
+bool GameState::expecting_child(ExpectingFamily family)
 {
     if (family == FAMILY_PLAYER) {
         if (stat_get(STAT_EXPECTING) == 1) {
@@ -973,7 +973,7 @@ u32 GameState::animal_count(AnimalType type)
 
 /* The animals of `category`'s kind, as the records screens count them: an AnimalType names its kind
  * (the chickens, the cows, the sheep, the dog or the horse); 0 for any other. */
-int GameState::animal_category_count(int category)
+int GameState::animal_category_count(AnimalType category)
 {
     int count = 0;
 
@@ -1312,7 +1312,7 @@ void GameState::stat_sub_clamped(int id, unsigned int amount)
 }
 
 /* The stat's maximum (a milestone check stops at it). */
-int GameState::stat_max_get(int id)
+int GameState::stat_max_get(GameStatId id)
 {
     return game_stat_max_get(id);
 }
@@ -1755,7 +1755,7 @@ int GameState::shipping_total_ores()
 }
 
 /* The vegetables of one season (winter has none). */
-int GameState::shipping_total_crops(int season)
+int GameState::shipping_total_crops(Season season)
 {
     bool (*is_crop)(int);
     s32 total = 0;
@@ -1787,7 +1787,7 @@ int GameState::shipping_total_crops(int season)
 }
 
 /* The fruits of one season: they grow in summer and fall. */
-int GameState::shipping_total_fruit(int season)
+int GameState::shipping_total_fruit(Season season)
 {
     s32 total = 0;
 

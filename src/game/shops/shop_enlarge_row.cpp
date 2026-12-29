@@ -26,7 +26,7 @@ static const s16 cell_text_offsets[] = {0, 0, -100, -8};
 // FUNCTIONS
 // --------------------
 
-ShopEnlargeRow::ShopEnlargeRow(ShopMain *owner, XbbTable *gfx_table, int index,
+ShopEnlargeRow::ShopEnlargeRow(ShopMain *owner, XbbTable *gfx_table, ShopEnlargeEntry index,
                                ShopEnlargeRecord record, int x, int y, u8 z)
 {
     this->owner = owner;
@@ -103,7 +103,7 @@ int ShopEnlargeRow::material_count_get()
     return record.material_count;
 }
 
-int ShopEnlargeRow::column_get(int column)
+int ShopEnlargeRow::column_get(ShopEnlargeColumn column)
 {
     int result = 0;
 

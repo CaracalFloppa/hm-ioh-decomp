@@ -126,8 +126,8 @@ void Cook::step_list()
             text_step = &Cook::text_list;
             return;
         }
-        text_box->show_message_choices(MSG_BANK_FIELD, MSG_FIELD_COOK_PROMPT, 0, MSG_BANK_FIELD,
-                                       MSG_FIELD_COOK_BEST, MSG_FIELD_COOK_BASIC,
+        text_box->show_message_choices(MSG_BANK_FIELD, MSG_FIELD_COOK_PROMPT, MSG_MODE_TYPED,
+                                       MSG_BANK_FIELD, MSG_FIELD_COOK_BEST, MSG_FIELD_COOK_BASIC,
                                        MSG_FIELD_COOK_ALTER, MSG_FIELD_COOK_QUIT);
         text_step = &Cook::text_make_choice;
         return;

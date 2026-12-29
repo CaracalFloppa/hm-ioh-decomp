@@ -78,7 +78,7 @@ struct SubRecipe;
 
 /* ShisanMain: an ObjectNode that keeps ObjectNode's vblank. */
 struct ShisanMain : ObjectNode {
-    ShisanMain(FieldScene *owner, int mode, FontManager *fonts, s32 cook_page_arg);
+    ShisanMain(FieldScene *owner, ShisanMode mode, FontManager *fonts, s32 cook_page_arg);
     virtual ~ShisanMain();
     virtual bool update(); /* the page change behind a fade, menu and page */
     virtual void render(); /* the menu, the page and its own fonts */

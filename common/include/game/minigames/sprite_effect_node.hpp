@@ -10,7 +10,7 @@
 /* SpriteEffectNode: an EffectNode drawing one sprite (made off the screen, then placed), the
  * base of the icons. */
 struct SpriteEffectNode : EffectNode {
-    SpriteEffectNode(const char *tiles, const char *palette, int layer);
+    SpriteEffectNode(const char *tiles, const char *palette, SceneUiLayer layer);
     virtual ~SpriteEffectNode();
     virtual void update_hook(); /* empty */
     virtual void render_hook(); /* the sprite */

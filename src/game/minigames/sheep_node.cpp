@@ -69,7 +69,7 @@ int sheep_fanim_frame(int sheared)
     return frames[sheep_shear_stage(sheared)];
 }
 
-int sheep_shear_stage(unsigned int sheared)
+SheepShearStage sheep_shear_stage(unsigned int sheared)
 {
     if (sheared <= SHEEP_SHEAR_EARLY_MAX) {
         return SHEEP_SHEAR_EARLY;

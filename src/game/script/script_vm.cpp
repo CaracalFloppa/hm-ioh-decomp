@@ -1,6 +1,6 @@
 /* script_vm.cpp: the script VM ScriptVm, DSFarmScriptPlayer's base (game/script/script_vm.hpp): its
  * constructor and destructors, the script loader parse, step, the operand readers and the
- * interpreter execute, with the operand stack ScriptStack's inline members and the JUMP-table
+ * interpreter execute, with the operand stack's inline members (FixedStack) and the JUMP-table
  * search (a lower_bound). The engine is Friends of Mineral Town's (docs/systems/script-vm.md). */
 #include "game/script/script_vm.hpp"
 
@@ -40,7 +40,7 @@ Iter lower_bound(Iter first, Iter last, const T &value, Compare comp)
     return first;
 }
 
-ScriptVm::ScriptVm() : state(0)
+ScriptVm::ScriptVm() : state(SCRIPT_VM_IDLE)
 {
 }
 
@@ -118,7 +118,7 @@ bool ScriptVm::parse(u8 *data, u32 flag)
     return true;
 }
 
-int ScriptVm::step()
+ScriptVmState ScriptVm::step()
 {
     if (state != SCRIPT_VM_IDLE) {
         switch (state) {
@@ -147,7 +147,7 @@ int ScriptVm::step()
     return state;
 }
 
-int ScriptVm::get_state()
+ScriptVmState ScriptVm::get_state()
 {
     return state;
 }

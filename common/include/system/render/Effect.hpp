@@ -19,7 +19,8 @@ struct CellImage {
 };
 
 struct Effect : public ObjectNode {
-    /* The cell from four effect files (cell_create_files_transfer). */
+    /* The cell from four effect files (cell_create_files_transfer). `id` is an EffectId here and
+     * below. */
     Effect(const char *chr_path, const char *pltt_path, const char *cells_path,
            const char *anims_path, int id, short x, short y, u16 sequence, u8 endless, int warmup,
            u8 alpha);

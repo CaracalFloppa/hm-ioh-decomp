@@ -44,7 +44,7 @@ static const char *const s_titles[LANGUAGE_COUNT] = {
 
 /* Constructor. The pages' sprites, the backdrop in the refrigerator's material, the title, then the
  * pages: the rucksack pages, the equipment page, the storage pages. */
-BoxTrunkCook::BoxTrunkCook(ConsoleBase *console) : ConsoleTrunk(console, 0)
+BoxTrunkCook::BoxTrunkCook(ConsoleBase *console) : ConsoleTrunk(console, CONSOLE_TRUNK_UPPER)
 {
     XbbTable *gfx_table;
     GameState *game_state;
@@ -235,7 +235,7 @@ static const char *s_backdrop_files[MATERIAL_COUNT][CELL_FILE_KIND_COUNT] = {
 };
 
 /* Backdrop file `file` (a CellFileKind) of refrigerator material `material`. */
-const char *BoxTrunkCook::backdrop_file(int material, int file)
+const char *BoxTrunkCook::backdrop_file(int material, CellFileKind file)
 {
     return s_backdrop_files[material][file];
 }

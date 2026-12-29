@@ -145,7 +145,7 @@ static const char *gfx_paths[LANGUAGE_COUNT] = {
 
 /* Load the .bin, pick the art and, from the time of day, the light, set up BG0..BG2 and the
  * sprites. */
-SubSheep::SubSheep(int map) : SubScreenBase(SUB_SCREEN_BG0 | SUB_SCREEN_BG1 | SUB_SCREEN_BG2)
+SubSheep::SubSheep(MapId map) : SubScreenBase(SUB_SCREEN_BG0 | SUB_SCREEN_BG1 | SUB_SCREEN_BG2)
 {
     int size;
     int light;

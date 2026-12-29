@@ -696,7 +696,7 @@ void SubItemDetail::vblank()
 
 /* Show the rank label of a QualityRank at tile (25, 16) of BG2; rank S also starts the label's
  * shimmer (quality_rank_update). */
-void SubItemDetail::quality_rank_label_set(int quality_rank)
+void SubItemDetail::quality_rank_label_set(QualityRank quality_rank)
 {
     quality_rank_shimmers = false;
     switch (quality_rank) {
@@ -783,7 +783,7 @@ void SubItemDetail::quality_rank_palette_load()
 
 /* Draw one of the three grade bars, with a full cell per 20 points and a half cell for another
  * 10. */
-void SubItemDetail::grade_bar_draw(int bar, int grade)
+void SubItemDetail::grade_bar_draw(ItemGradeBar bar, int grade)
 {
     GXScrFmtText *half;
     GXScrFmtText *full;

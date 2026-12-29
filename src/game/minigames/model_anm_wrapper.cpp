@@ -198,5 +198,3 @@ void ModelAnmChannel::release()
 void ModelAnmChannel::check()
 {
 }
-
-template const ModelAnmChannel &HeapArray<ModelAnmChannel>::operator[](u32 i) const;

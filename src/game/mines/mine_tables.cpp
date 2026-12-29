@@ -155,12 +155,12 @@ int mine_rock_roll(int floor)
 }
 
 /* How many of a floor's rocks hold a MineMineral. */
-int mine_break_roll(int ore, int floor)
+int mine_break_roll(int mineral, int floor)
 {
     const MineFloorRange *ranges = mine_break_range_table;
     int i;
     const MineRoll *rolls = mine_roll_tables.break_rolls;
-    int entry = ore * MINE_BREAK_RANGE_COUNT;
+    int entry = mineral * MINE_BREAK_RANGE_COUNT;
 
     for (i = 0;; i++) {
         if (floor >= ranges[i].first && floor <= ranges[i].last) {
@@ -182,7 +182,7 @@ int mine_buried_find(int buried, int find)
 }
 
 /* The crop type of a mineral's rock. */
-int mine_mineral_to_rock_type(int mineral)
+CropType mine_mineral_to_rock_type(int mineral)
 {
     switch (mineral) {
     case MINE_MINERAL_JUNK_ORE:
@@ -226,7 +226,7 @@ int mine_mineral_to_rock_type(int mineral)
     case MINE_MINERAL_AMETHYST:
         return CROP_MINE_AMETHYST;
     }
-    return -1;
+    return CROP_NONE;
 }
 
 int mine_rock_type_to_mineral(int type)

@@ -553,7 +553,7 @@ static const char *shop_enlarge_menu_files[LANGUAGE_COUNT] = {
  * the widgets and the money display, picks the kind's entry table and its count, creates the
  * upper screen's panel, then enters SHOP_MAIN_MODE_DONE (no touches until the script picks a
  * mode) and marks the screen live (SHOP_MAIN_LIVE). */
-ShopMain::ShopMain(FieldScene *scene, int kind)
+ShopMain::ShopMain(FieldScene *scene, ShopKind kind)
     : scene(scene), kind(kind), gfx(0), gfx_table(0), stock(0), enlarge(0), screen_flags(0),
       panel(0)
 {
@@ -1121,7 +1121,7 @@ u8 ShopMain::selected_row_wonderful_slots()
 }
 
 /* One cost of the selected row, by ShopRowColumn. SCRIPT_CMD_SHOP_SELECTED_VALUE. */
-int ShopMain::selected_row_value(int column)
+int ShopMain::selected_row_value(ShopRowColumn column)
 {
     return selected_row->column_get(column);
 }
@@ -1165,7 +1165,7 @@ int ShopMain::enlarge_row_material_count()
 
 /* One of the selected enlarge row's prices (ShopEnlargeRow::column_get).
  * SCRIPT_CMD_SHOP_ENLARGE_VALUE. */
-int ShopMain::enlarge_row_value(int column)
+int ShopMain::enlarge_row_value(ShopEnlargeColumn column)
 {
     return selected_enlarge_row->column_get(column);
 }
@@ -1267,7 +1267,7 @@ void ShopMain::quantity_dialog_open(int index, int item_id, int limit)
  * SCRIPT_CMD_SHOP_SHOW_MATERIAL_ORDER. */
 void ShopMain::material_order_show(int material, int level)
 {
-    s32 ids[] = {
+    UpgradesMessageId ids[] = {
         MSG_UPGRADE_CHANGE_MATERIAL_LEVEL_0_LUMBER,
         MSG_UPGRADE_CHANGE_MATERIAL_LEVEL_0_MATERIAL_STONE,
         MSG_UPGRADE_CHANGE_MATERIAL_LEVEL_0_GOLD_LUMBER,
@@ -1630,7 +1630,7 @@ bool ShopMain::row_pool_build_step()
 }
 
 /* Make one row for stock line `index`, hidden and disabled, in the row pool. */
-void ShopMain::row_create(int index, int item_id)
+void ShopMain::row_create(ShopStockIndex index, int item_id)
 {
     row_pool[row_pool_count] = new ("ShopMain.cpp(1725)")
         ShopMainMenu(this, gfx_table, index, item_id, stock[index], 128, 96, 1);
@@ -1648,7 +1648,7 @@ void ShopMain::row_append(int index)
 }
 
 /* Build the row of enlarge line `index` and add it below the enlarge rows already there. */
-void ShopMain::enlarge_row_create(int index)
+void ShopMain::enlarge_row_create(ShopEnlargeEntry index)
 {
     ShopEnlargeRow *row = new ("ShopMain.cpp(1758)") ShopEnlargeRow(
         this, gfx_table, index, enlarge[index], 128, enlarge_row_count * SHOP_ROW_HEIGHT + 52, 6);
@@ -2138,7 +2138,7 @@ void ShopMain::stock_accessories_build()
 }
 
 /* The number of a tool in the Tool Box, the rucksack and the toolbar. */
-static inline int tools_owned(int item_id)
+static inline int tools_owned(ItemId item_id)
 {
     int tool_box_count = item_count_in_tool_box(item_id);
     int rucksack_count = item_count_in_rucksack(item_id);

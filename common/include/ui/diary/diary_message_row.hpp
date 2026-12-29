@@ -2,6 +2,7 @@
 #ifndef IOH_DIARY_MESSAGE_ROW_HPP
 #define IOH_DIARY_MESSAGE_ROW_HPP
 
+#include "common/message_ids.hpp"
 #include "common/types.h"
 
 struct Cell;
@@ -13,9 +14,9 @@ struct DiaryScreen;
 struct DiaryMessageRow {
     DiaryMessageRow(DiaryScreen *owner);
     virtual ~DiaryMessageRow();
-    bool update();                      /* the cell into WidgetList; returns 1 */
-    static char *text_load(int id);     /* a DiaryMessageId's text, copied to the heap */
-    static u8 text_x(const char *text); /* the x that centers `text` on the screen */
+    bool update();                             /* the cell into WidgetList; returns 1 */
+    static char *text_load(DiaryMessageId id); /* copied to the heap */
+    static u8 text_x(const char *text);        /* the x that centers `text` on the screen */
 
     DiaryScreen *owner;
     FontNode *text;

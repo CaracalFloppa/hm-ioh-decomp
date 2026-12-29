@@ -207,7 +207,7 @@ void FriendList::vblank()
 {
 }
 
-int FriendList::result_get()
+FriendListResult FriendList::result_get()
 {
     return result;
 }
@@ -217,7 +217,7 @@ bool FriendList::update()
     int hit;
     int old_selected_row = selected_row;
     int old_top = first_row;
-    int touch;
+    WifiTouchPhase touch;
     int i;
     int j;
 

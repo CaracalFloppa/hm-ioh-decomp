@@ -18,7 +18,7 @@ struct BoxItem : StorageCell {
     virtual void circle_refresh(); /* the circle's animation for the console kind */
     virtual Cell *circle_create(); /* tbox_circle */
     virtual ItemStack *stack_read(ItemStack *stack);
-    virtual int depth();
+    virtual ItemCellDepth depth();
     virtual u8 slot_x();
     virtual u8 slot_y();
     virtual bool accepts(u8 item_class);         /* the page's trunk */

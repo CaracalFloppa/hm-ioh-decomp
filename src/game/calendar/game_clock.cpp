@@ -57,7 +57,7 @@ Clock *game_clock_get(void)
 
 /* The day phase the clock is in (night before the season's first boundary and after its last,
  * game_clock_season_time). */
-int game_clock_day_phase(void)
+DayPhase game_clock_day_phase(void)
 {
     Clock now;
     const Clock *phase_start;

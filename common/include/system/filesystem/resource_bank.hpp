@@ -32,6 +32,7 @@ class ResourceBankInMemory : public ResourceBankInterface
 {
   public:
     ResourceBankInMemory(const char *path);
+    void load(const char *path);
     virtual ~ResourceBankInMemory()
     {
     }
@@ -68,9 +69,6 @@ class ResourceFileBank : public ResourceBankInterface
 {
   public:
     ResourceFileBank(const char *path);
-    virtual ~ResourceFileBank()
-    {
-    }
     virtual void read(u32 seg, u32 maxlen, void *dst);
 
     FSFileID id;
@@ -84,9 +82,6 @@ class ResourceBankCached : public ResourceFileBank
 {
   public:
     ResourceBankCached(const char *path);
-    virtual ~ResourceBankCached()
-    {
-    }
     virtual bool empty() const;
     virtual u32 segment_count() const
     {
@@ -109,9 +104,6 @@ class ResourceBank : public ResourceFileBank
 {
   public:
     ResourceBank(const char *path);
-    virtual ~ResourceBank()
-    {
-    }
     virtual bool empty() const
     {
         return count == 0;

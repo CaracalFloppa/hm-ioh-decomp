@@ -40,7 +40,7 @@ enum StepSide {
 /* The facing tables: the facing for an angle rounded to the nearest eighth or quarter turn (the
  * actors drawn in 8 or 4 facings), and each facing's animation sequence for the actors drawn in 8
  * or 4 facings. */
-const int facing_by_angle_eighths[FACING_COUNT] = {
+const Facing facing_by_angle_eighths[FACING_COUNT] = {
     /* 0 */ FACING_RIGHT,
     /* 1 eighth of a turn */ FACING_DOWN_RIGHT,
     /* 2 eighths */ FACING_DOWN,
@@ -50,7 +50,7 @@ const int facing_by_angle_eighths[FACING_COUNT] = {
     /* 6 eighths */ FACING_UP,
     /* 7 eighths */ FACING_UP_RIGHT,
 };
-const int facing_opposite_table[FACING_COUNT] = {
+const Facing facing_opposite_table[FACING_COUNT] = {
     /* FACING_DOWN */ FACING_UP,
     /* FACING_DOWN_RIGHT */ FACING_UP_LEFT,
     /* FACING_RIGHT */ FACING_LEFT,
@@ -60,7 +60,7 @@ const int facing_opposite_table[FACING_COUNT] = {
     /* FACING_LEFT */ FACING_RIGHT,
     /* FACING_DOWN_LEFT */ FACING_UP_RIGHT,
 };
-const int facing_by_angle_quarters[DIRECTION_COUNT] = {
+const Facing facing_by_angle_quarters[DIRECTION_COUNT] = {
     /* 0 */ FACING_RIGHT,
     /* 1 quarter of a turn */ FACING_DOWN,
     /* 2 quarters */ FACING_LEFT,
@@ -89,7 +89,7 @@ const int eight_facing_sequences[FACING_COUNT] = {
     /* FACING_DOWN_LEFT */ 1,
 };
 /* The eight facings, each turned a quarter; nothing reads it. */
-const int facing_quarter_turn_table[FACING_COUNT] = {
+const Facing facing_quarter_turn_table[FACING_COUNT] = {
     /* FACING_DOWN */ FACING_LEFT,
     /* FACING_DOWN_RIGHT */ FACING_DOWN_LEFT,
     /* FACING_RIGHT */ FACING_DOWN,
@@ -322,7 +322,7 @@ bool FieldActor::is_step_blocked_ground(VecFx32 *step, VecFx32 *out)
 }
 
 /* Does another object of pool `pool_index` have `point` in reach (FieldObject::in_reach)? */
-bool FieldActor::is_point_in_reach_of_pool(VecFx32 *point, int pool_index)
+bool FieldActor::is_point_in_reach_of_pool(VecFx32 *point, ObjectPoolId pool_index)
 {
     ObjectPool *pool = g_object_manager.pool[pool_index];
 
@@ -334,16 +334,15 @@ bool FieldActor::is_point_in_reach_of_pool(VecFx32 *point, int pool_index)
 }
 
 /* The facing toward `point` for the actor's shown pose. */
-int FieldActor::facing_toward_point(VecFx32 *point)
+Facing FieldActor::facing_toward_point(VecFx32 *point)
 {
     return facing_toward_point_for_pose(point, motion.shown);
 }
 
 /* The facing toward `point` , rounded to the 8 or 4 facings the pose is drawn in. */
-int FieldActor::facing_toward_point_for_pose(VecFx32 *point, int pose)
+Facing FieldActor::facing_toward_point_for_pose(VecFx32 *point, int pose)
 {
-    const HeapArray<Cell *> &cells = motion.cells;
-    int count = cells[pose]->anim_bank->numSequences;
+    int count = motion.facing_count(pose);
     VecFx32 *here = pos();
     int angle = FX_Atan2Idx(point->z - here->z, point->x - pos()->x);
 
@@ -353,7 +352,7 @@ int FieldActor::facing_toward_point_for_pose(VecFx32 *point, int pose)
     case DIRECTION_COUNT:
         return facing_by_angle_quarters[((angle + ANGLE_45) & 0xffff) / ANGLE_90];
     }
-    return 0;
+    return FACING_DOWN;
 }
 
 /* Whether a field cell blocks the step: half a unit to each side the step goes toward, then the

@@ -46,9 +46,9 @@ are in the code named here.
 
 - `AnimalManager::AnimalManager`: the count of frames before the next butterfly or frog sound starts at 0; no check looks right after power-on.
 - `AnimalManager::spawn_critters`: the question whether there was room for one more butterfly; no session fills all places.
-- The destructors of `AnimalManager`, `AnimalCellList`, `Singleton<AnimalManager>` and `FixedArray<long>`: no session
+- The destructors of `AnimalManager`, `FixedList<long, 27>`, `Singleton<AnimalManager>` and `FixedArray<long>`: no session
   enters them, and the game never calls them. The one manager is a global that lives as long as the game.
-- `begin`, `end` and `empty` of `AnimalCellList`: no session enters them. The code uses the list by its index; these
+- `begin`, `end` and `empty` of `FixedList<long, 27>`: no session enters them. The code uses the list by its index; these
   are there for the class's virtual table.
 
 | Function | What can change unnoticed |
@@ -64,14 +64,14 @@ are in the code named here.
 | `WildDogTargetPool::insert` | a number one higher |
 | `WildDogTargetPool::random_actor` | a condition reversed (2 places) |
 
-No session enters `WildDogTargetSlots::empty`, `WildDogTargetSlots::operator[]`, `WildDogTargetSlots::size` or the destructors of
-`WildDogTargetSlots` and `WildDogTargetPool`.
+No session enters `empty`, `operator[]` and `size` of `FixedList<Slot<AnimalActorBase>, 24>`, its destructors, or those of
+`WildDogTargetPool`.
 
 ## `src/game/animals/script_actor_pool.cpp`
 
 | Function | What can change unnoticed |
 |---|---|
-| `ScriptActorSlots::end` | a number one higher |
+| `FixedList<Slot<AnimalActorBase>, 16>::end` | a number one higher |
 | `ScriptActorPool::release_all` | a number that becomes 0 |
 | `ScriptActorPool::set_target_x` | a number one higher |
 | `ScriptActorPool::set_target_z` | a number one higher |
@@ -82,8 +82,8 @@ No session enters `WildDogTargetSlots::empty`, `WildDogTargetSlots::operator[]`,
 
 No session enters `ScriptActorPool::set_type`, `ScriptActorPool::set_pose`, `ScriptActorPool::set_facing`,
 `ScriptActorPool::face_point`, `ScriptActorPool::icon_show`, `ScriptActorPool::icon_clear`, `ScriptActorPool::effect_alive`,
-`ScriptActorSlots::empty` or the destructors of `ScriptActorSlots`, `Slot<AnimalActorBase>`, `ScriptActorPool` and
-`FixedArray<Slot<AnimalActorBase> >`.
+`FixedList<Slot<AnimalActorBase>, 16>::empty` or the destructors of `FixedList<Slot<AnimalActorBase>, 16>`, `Slot<AnimalActorBase>`,
+`ScriptActorPool` and `FixedArray<Slot<AnimalActorBase> >`.
 
 ## `src/game/animals/script_actor.cpp`
 
@@ -123,7 +123,7 @@ are in the code named here.
   are parts of an actor or globals.
 - `AnimalActorBase::~AnimalActorBase()`, two of its three forms: no session enters them. Every actor is of a derived
   class, whose destructor calls the third.
-- `begin`, `end`, `empty`, `size` and the constant `operator[]` of `BehaviorSlots` and `FixedPtrSet`: no session
+- `begin`, `end`, `empty`, `size` and the constant `operator[]` of `FixedList<AnimalBehavior*, 4>` and `FixedPtrSet`: no session
   enters them. They are there for the classes' virtual tables.
 - The defaults of `AnimalBehavior` (`update`, `start`, `stop`) and of `AnimalActorBase` (`walk_step`, `bell_answer`,
   `approach_arrived`, `vblank`): no session enters them. Each actor that is asked has its own.
