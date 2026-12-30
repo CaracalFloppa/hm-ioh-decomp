@@ -21,7 +21,6 @@ each lies in the folder that most of its files are from. So ask for the file:
 | `boot.toml` | What every session starts with: the title, slot 1, the field; and the date and time of the console's clock, so that each run is the same |
 | `names.toml`, `game/cooking/names.toml`, ... | Names for places in memory. The top one is for all sessions. A folder can have its own, for the sessions in it |
 | `order.txt` | The order the sessions are played in. A new session needs no line |
-| `shift_test.toml` | A session for a test that moves the game's code: the functions that the test puts in |
 
 ## A session's file
 

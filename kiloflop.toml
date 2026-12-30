@@ -101,6 +101,11 @@ names = "symbols/ioh_abje.yaml"                         # what is known about ea
 words = "config/words.toml"
 data_formats = "tools/romdata"
 
+[[checks.fixed_address]]
+in = "MD5Transform"
+address = 0x021ac7f4
+reason = "Not an address: the compiler subtracts it for one of MD5's own constants, 0xfde5380c."
+
 [link]
 linker = "2.0/sp1p5"
 flags = ["-proc", "arm946e", "-nostdlib", "-interworking", "-m", "_start", "-msgstyle", "gcc", "-nodead"]

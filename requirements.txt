@@ -1,1 +1,1 @@
-kiloflop @ https://github.com/CaracalFloppa/kiloflop/releases/download/v2.2.0/kiloflop-2.2.0-py3-none-any.whl#sha256=21afa849254a846848889013f733514ab422ee7da9333f31f15787afccf35af5
+kiloflop @ https://github.com/CaracalFloppa/kiloflop/releases/download/v2.3.0/kiloflop-2.3.0-py3-none-any.whl#sha256=5215ab62be1f4de284440e1ea1f65bda76d719bbbc27d8177d226db820e20c6e
